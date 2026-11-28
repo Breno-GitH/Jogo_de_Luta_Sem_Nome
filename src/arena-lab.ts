@@ -52,7 +52,7 @@ document.querySelector<HTMLButtonElement>("#collapse")!.onclick = () => { void s
 document.querySelector<HTMLButtonElement>("#pause")!.onclick = () => { running = !running; };
 document.querySelector<HTMLButtonElement>("#step")!.onclick = () => { running = false; advance(); };
 const benEventSelect = document.querySelector<HTMLSelectElement>("#ben-event")!;
-benEventSelect.innerHTML = Object.values(benEventSpecs).map(s => `<option value="${s.kind}">${s.label}</option>`).join("");
+benEventSelect.innerHTML = Object.values(benEventOrder).flat().map(kind => benEventSpecs[kind]).map(s => `<option value="${s.kind}">${s.label}</option>`).join("");
 document.querySelector<HTMLButtonElement>("#ben-force")!.onclick = () => { void sound.unlock(); lab.benEvent(benEventSelect.value as BenArenaEventKind); running = true; };
 document.querySelector<HTMLButtonElement>("#ben-lift")!.onclick = () => { void sound.unlock(); lab.lift(); running = true; };
 document.querySelector<HTMLButtonElement>("#dojo-travel")!.onclick = () => {

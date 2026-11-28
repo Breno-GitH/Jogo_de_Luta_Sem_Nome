@@ -1,6 +1,7 @@
 import type { CombatHit, Match } from "./combat";
 import { arenaLayouts, descentProgress, descentTicks, lowerLevelOffset, openStage } from "./arena-layouts";
-import { advanceEventClock, applyEventContacts, eventSpec, createArenaEvent, isArenaEvent, type ArenaEventState } from "./arena-events";
+import { advanceEventClock, applyEventContacts, eventSpec, eventTiming, createArenaEvent, isArenaEvent, type ArenaEventState } from "./arena-events";
+import { isArenaVehicle, vehicleCargoAt } from "./arena-vehicles";
 import { applyEventConsequence, ringBounds, stepArenaTerrain, type ArenaTerrain } from "./arena-terrain";
 import { createDojoRooms, stepDojoRooms, type DojoRooms } from "./arena-rooms";
 import { createBenArena, stepBenArena, type BenArenaState } from "./ben-arena";
@@ -233,7 +234,7 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
       a.hazard = undefined; a.integrity = 0; a.nextEventAt = a.eventClock + 150;
       return;
     }
-    if (h.stage === "impact" && !h.consequence) {
+    if ((h.stage === "impact" || isArenaVehicle(h.kind) && h.age >= vehicleCargoAt(h, eventTiming(a, h))) && !h.consequence) {
       applyEventConsequence(a, h);
       a.reactionKind = "super"; a.reactionX = h.x; a.reactionUntil = a.tick + 36;
       if (h.variant === "transformation" && !a.level && ["enies", "godvalley"].includes(a.id)) {

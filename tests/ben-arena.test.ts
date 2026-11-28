@@ -17,9 +17,11 @@ describe("Undertown and Mr Smoothy inside one match", () => {
     for (const x of [40, 90, 1190, 1240]) { expect(hasMainFloor(m.arena, x)).toBe(true); const f = m.fighters[0]; f.x = x; f.y = 600; f.setState("air"); tick(m); expect(f.y).toBe(580); expect(f.health).toBe(1000); }
     const clover = new Match(characters.asta, { arenaId: "clover", arenaMode: "interativo" }); expect(openStage(clover.arena)).toBe(true); expect(arenaPlatforms(clover.arena)).toHaveLength(2); expect(clover.roundsToWin).toBe(3);
   });
-  it("cycles four events per area, with fixed routes independent of fighter position", () => {
-    const m = fight(); expect(Array.from({ length: 4 }, () => createArenaEvent(m.arena).kind)).toEqual(benEventOrder.market);
-    m.arena.ben!.area = "smoothy"; expect(Array.from({ length: 4 }, () => createArenaEvent(m.arena).kind)).toEqual(benEventOrder.smoothy);
+  it("cycles the active events per area without generators, independently of fighter position", () => {
+    const m = fight(); expect(Array.from({ length: benEventOrder.market.length }, () => createArenaEvent(m.arena).kind)).toEqual(benEventOrder.market);
+    expect(benEventOrder.market).not.toContain("pressure-pipe"); expect(benEventOrder.market).not.toContain("alien-overload");
+    m.arena.ben!.area = "smoothy"; m.arena.eventSerial = 0;
+    expect(Array.from({ length: benEventOrder.smoothy.length }, () => createArenaEvent(m.arena).kind)).toEqual(benEventOrder.smoothy);
     const mirror = restore(snapshot(m)); m.fighters[0].x = 40; mirror.fighters[0].x = 1240;
     expect(createArenaEvent(m.arena)).toEqual(createArenaEvent(mirror.arena));
   });
@@ -27,6 +29,7 @@ describe("Undertown and Mr Smoothy inside one match", () => {
     it(`${area}/${kind}: telegraphs, contacts once, creates its own consequence and synchronizes`, () => {
       const m = fight(); m.arena.ben!.area = area; forceArenaEvent(m.arena, "primary", kind);
       const h = m.arena.hazard!; if (!isArenaEvent(h)) throw Error("Expected authored event");
+      h.vehicleCross = false;
       expect(eventSpec(m.arena, h)).toBe(benEventSpecs[kind]); expect(eventTiming(m.arena, h).warning).toBeGreaterThanOrEqual(84);
       m.fighters[1].x = h.x; const health = m.fighters[1].health;
       h.age = ["cargo-cart", "delivery-cart"].includes(kind) ? benEventSpecs[kind].timing.preparation + benEventSpecs[kind].timing.warning - 1 : impactAt(m.arena, h) - 1;

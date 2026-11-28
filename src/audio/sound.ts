@@ -450,6 +450,10 @@ export class Sound {
       const shotTick = eventStage(match.arena, environmental).tick, key = `${environmental.serial}:${environmental.age}`;
       if ([13, 26].includes(shotTick) && this.arenaShot !== key) { this.play("arenaCannon"); this.arenaShot = key; }
     }
+      if (environmental && ["cargo-cart", "delivery-cart"].includes(environmental.kind) && !environmental.vehicleCross && environmental.stage === "aftermath") {
+        const tick = eventStage(match.arena, environmental).tick, key = `${environmental.serial}:${environmental.age}`;
+        if ([0, 24, 48, 72].includes(tick) && this.arenaShot !== key) { this.play("arenaWarning"); this.arenaShot = key; }
+      }
     if(this.owner!==match || match.intro.tick<this.introClock) this.introClock=match.intro.tick-1;
     if(match.phase==="intro" && match.intro.full && !match.intro.skipped) {
       const cues:Record<string,[number,Cue][]>= {

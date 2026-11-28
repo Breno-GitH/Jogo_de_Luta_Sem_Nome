@@ -15,8 +15,10 @@ Capturas do `Match` e `Renderer` reais, por `art/arenas.html`, em 28/11/2026. Os
 
 Cada nome abaixo possui cinco PNGs (`-origem`, `-aviso`, `-acao`, `-impacto`, `-consequencia`) e um WebM. Os vídeos registram a progressão real de preparação, aviso, movimento, contato e destroços:
 
-- Mercado: `alien-sign`, `pressure-pipe`, `cargo-cart`, `alien-overload`.
+- Mercado: `alien-sign`, `cargo-cart`.
 - Praça: `smoothie-spill`, `smoothy-sign`, `patio-collapse`, `delivery-cart`.
+
+Os vídeos `cargo-cart.webm` e `delivery-cart.webm` mostram avanço, lançamento da carga e retirada de ré. Os quadros `*-re.png` registram a retirada; `*-travessia-rara.webm` mostra a variante de 10% que atravessa a via inteira. `pressure-pipe` e `alien-overload` são provas históricas de eventos desativados; os geradores não aparecem na versão atual.
 
 [eventos.json](eventos.json) registra HP, terreno resultante, alfa dos atlas e tempos de desenho. [supers.json](supers.json) registra 54 combinações: nove lutadores nas duas áreas de Ben e nos quatro ambientes do dojo. Os 18 arquivos `super-market-*.png` / `super-smoothy-*.png` mostram um quadro real de cada Super nas duas áreas, e não simulações desenhadas para a documentação.
 

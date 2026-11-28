@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 const out = "docs/arenas/evidencias/ben-dojo";
-const events = ["alien-sign", "pressure-pipe", "cargo-cart", "alien-overload", "smoothie-spill", "smoothy-sign", "patio-collapse", "delivery-cart"];
+const events = ["alien-sign", "cargo-cart", "smoothie-spill", "smoothy-sign", "patio-collapse", "delivery-cart"];
 async function open(page) {
   await page.goto("./art/arenas.html"); await expect(page.locator("canvas").first()).toHaveAttribute("data-ready", "true", { timeout: 120000 }); await page.evaluate(() => window.arenaLab.pause());
 }
@@ -19,14 +19,15 @@ async function saveVideo(path, bytes) {
 async function video(page, name, mode, key) {
   const base64 = await page.evaluate(async ({ mode, key }) => {
     const lab = window.arenaLab; lab.reset(mode === "dojo" ? "dojo" : "undertown", mode === "dojo" ? "asta" : "ben");
-    if (mode === "event") lab.benEvent(key);
+    if (mode === "event") { lab.benEvent(key); lab.match.arena.hazard.vehicleCross = false; }
+    else if (mode === "cross") { lab.benEvent(key); lab.match.arena.hazard.vehicleCross = true; }
     else if (mode === "lift") lab.lift();
     else if (mode === "return") { lab.benArea("smoothy"); lab.match.arena.ben.used = true; lab.lift(); }
     else { if (key === "garden") lab.match.arena.dojo.room = "veranda"; lab.match.fighters[0].x = 1060; lab.match.fighters[1].x = 1140; }
     const chunks = [], stream = document.querySelector("canvas").captureStream(24), recorder = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp8" });
     const finish = new Promise(resolve => recorder.onstop = () => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1]); reader.readAsDataURL(new Blob(chunks, { type: "video/webm" })); stream.getTracks().forEach(t => t.stop()); });
     recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; recorder.start();
-    const duration = mode === "event" ? lab.eventInfo().impactAt + 100 : mode === "dojo" ? 140 : 175;
+    const duration = mode === "event" || mode === "cross" ? lab.eventInfo().impactAt + 155 : mode === "dojo" ? 140 : 175;
     for (let n = 0; n < duration; n += 2) {
       if (mode === "dojo" && n === 0) { lab.advance(1, { direction: 0, down: false, pressed: ["heavy"] }); lab.advance(); }
       else lab.advance(2);
@@ -36,11 +37,12 @@ async function video(page, name, mode, key) {
   }, { mode, key });
   await saveVideo(`${out}/${name}.webm`, Buffer.from(base64, "base64"));
 }
-test("Undertown and Smoothy: eight authored events, atlas alpha, movement, consequences and videos", async ({ page }) => {
+test("Undertown and Smoothy: active events, atlas alpha, forward and reverse vehicles, consequences and videos", async ({ page }) => {
   test.setTimeout(240000); await mkdir(out, { recursive: true }); await open(page);
   const errors = []; page.on("pageerror", e => errors.push(e.message)); const proof = [];
-  for (const kind of events) {
-    await page.evaluate(kind => { const lab = window.arenaLab; lab.reset("undertown", "ben"); lab.benEvent(kind); const h = lab.eventInfo(); lab.match.fighters[1].x = h.x; lab.match.fighters[0].x = h.x < 640 ? 650 : 450; }, kind);
+  const selected = process.env.MSFD_BEN_EVENTS?.split(",") ?? events;
+  for (const kind of selected) {
+    await page.evaluate(kind => { const lab = window.arenaLab; lab.reset("undertown", "ben"); lab.benEvent(kind); lab.match.arena.hazard.vehicleCross = false; const h = lab.eventInfo(); lab.match.fighters[1].x = h.x; lab.match.fighters[0].x = h.x < 640 ? 650 : 450; }, kind);
     const info = await page.evaluate(() => window.arenaLab.eventInfo()); await shot(page, `${kind}-origem`);
     for (const [name, age] of [["aviso", info.timing.preparation + 35], ["acao", info.timing.preparation + info.timing.warning + Math.floor(info.timing.action / 2)], ["impacto", info.impactAt + 3], ["consequencia", info.impactAt + info.timing.impact + 35]]) {
       await page.evaluate(age => { const lab = window.arenaLab; lab.advance(age - lab.eventInfo().age); }, age); await shot(page, `${kind}-${name}`);
@@ -55,8 +57,14 @@ test("Undertown and Smoothy: eight authored events, atlas alpha, movement, conse
     });
     expect(result.readOnly).toBe(true); expect(result.p95).toBeLessThan(90); expect(result.matte.every(p => p.alpha <= 2)).toBe(true);
     proof.push({ kind, ...result }); await video(page, kind, "event", kind); console.log(`${kind}: captured`);
+    if (["cargo-cart", "delivery-cart"].includes(kind)) {
+      await page.evaluate(kind => { const lab = window.arenaLab; lab.reset("undertown", "ben"); lab.benEvent(kind); lab.match.arena.hazard.vehicleCross = false; const h = lab.eventInfo(); lab.advance(h.impactAt + h.timing.impact + 40); }, kind);
+      await shot(page, `${kind}-re`); await video(page, `${kind}-travessia-rara`, "cross", kind);
+    }
   }
-  expect(errors).toEqual([]); await writeFile(`${out}/eventos.json`, JSON.stringify(proof, null, 2));
+  expect(errors).toEqual([]);
+  const previous = selected.length < events.length ? JSON.parse(await readFile(`${out}/eventos.json`, "utf8")) : [];
+  await writeFile(`${out}/eventos.json`, JSON.stringify([...previous.filter(record => !selected.includes(record.kind)), ...proof], null, 2));
 });
 test("lift boarding, ascent, daylight arrival and connected dojo rooms use the real renderer", async ({ page }) => {
   test.setTimeout(150000); await mkdir(out, { recursive: true }); await open(page);
@@ -110,7 +118,7 @@ test("all nine supers restore combat in both Ben areas and all four dojo rooms",
     }, { area, fighter });
     expect(result.started, `${area}/${fighter}`).toBe(true); expect(result.restored).toBe(true); expect(result.finite).toBe(true);
     const { capture, ...record } = result;
-    if (capture) await writeFile(`${out}/super-${area}-${fighter}.png`, Buffer.from(capture, "base64"));
+    if (capture) await saveVideo(`${out}/super-${area}-${fighter}.png`, Buffer.from(capture, "base64"));
     proof.push(record);
   }
   await writeFile(`${out}/supers.json`, JSON.stringify(proof, null, 2));

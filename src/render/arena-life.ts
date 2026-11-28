@@ -29,14 +29,13 @@ function npcState(a: ArenaState, index: number, role: CrowdRole): NpcState {
   if (age > 0) return "returning";
   return Math.floor((a.tick + index * 53) / 130) % 4 === 0 ? "walking" : index % 3 ? "watching" : "idle";
 }
-function person(c: CanvasRenderingContext2D, x: number, y: number, t: number, mood: NpcState, coat: string, skin: string, role: CrowdRole, escape = 0) {
+function person(c: CanvasRenderingContext2D, x: number, y: number, t: number, mood: NpcState, coat: string, skin: string, role: CrowdRole, escape = 0, worldX = x) {
   if (escape > 70 && ["civilian", "passerby"].includes(role)) return;
   const step = Math.floor(t / 12) % 4;
   const startled = mood === "surprised" || mood === "afraid";
-  const recoil = startled ? (step % 2 ? -3 : 3) : mood === "cheering" || mood === "victory" ? -step % 2 * 2 : 0;
-  const flee = mood === "fleeing" ? (x < 640 ? -1 : 1) * Math.max(13, Math.min(75, escape * 1.4)) : mood === "returning" ? (x < 640 ? -5 : 5) :
-    mood === "walking" ? wave(t + x, 35, 4) : 0;
-  x = Math.round(x + flee); y += recoil;
+  const flee = mood === "fleeing" ? (worldX < 640 ? -1 : 1) * Math.max(8, Math.min(25, escape)) : mood === "returning" ? (worldX < 640 ? -5 : 5) :
+    mood === "walking" ? wave(t + worldX, 35, 4) : 0;
+  x = Math.round(x + flee);
   px(c, "#151721", x - 5, y + 19, 11, 2);
   px(c, coat, x - 3, y + 7, 7, role === "mage" ? 12 : 9);
   px(c, skin, x - 2, y + 1, 5, 6);
@@ -54,8 +53,12 @@ function person(c: CanvasRenderingContext2D, x: number, y: number, t: number, mo
   px(c, role === "kendo" ? "#293c60" : "#24232a", x - 3 + (step === 1 ? -1 : 0), y + 16, 2, 4);
   px(c, role === "kendo" ? "#293c60" : "#24232a", x + 2 + (step === 3 ? 1 : 0), y + 16, 2, 4);
 }
-function spectators(c: CanvasRenderingContext2D, a: ArenaState, spots: number[], color: string, role: CrowdRole) {
-  spots.forEach((x, i) => person(c, x, 447 + (i % 3) * 4, a.tick + i * 17, npcState(a, i, role), i % 2 ? color : "#52616a", role === "alien" ? ["#9bc75e", "#c9a3eb", "#9ca8dc"][i % 3] : "#c99d79", role, isArenaEvent(a.hazard) ? a.hazard.age : 0));
+function spectators(c: CanvasRenderingContext2D, a: ArenaState, spots: number[], color: string, role: CrowdRole, footY = 468, scale = 1) {
+  spots.forEach((x, i) => {
+    c.save(); c.translate(x, footY); c.scale(scale, scale);
+    person(c, 0, -20, a.tick + i * 17, npcState(a, i, role), i % 2 ? color : "#52616a", role === "alien" ? ["#9bc75e", "#c9a3eb", "#9ca8dc"][i % 3] : "#c99d79", role, isArenaEvent(a.hazard) ? a.hazard.age : 0, x);
+    c.restore();
+  });
 }
 
 /** Undertown residents are drawn from distinct Omniverse silhouettes, not the shared crowd actor. */
@@ -63,14 +66,13 @@ function undertownResidents(c: CanvasRenderingContext2D, a: ArenaState, images?:
   if (!images?.get("arenas/events/ben-residents.png")?.complete) { if (!surface) fallbackUndertownResidents(c, a); return; }
   const event = isArenaEvent(a.hazard) ? a.hazard : undefined;
   const startled = event && event.stage !== "cooldown" || a.tick < a.reactionUntil;
-  const phase = Math.floor(a.tick / 16) % 2;
   const positions = surface ? [[500, 535, 2, 48], [785, 535, 3, 40]] :
-    [[148, 410, 0, 43], [1080, 411, 1, 56], [555, 398, 2, 50], [725, 398, 3, 40]];
+    [[165, 450, 0, 43], [980, 452, 1, 56], [480, 452, 2, 50], [815, 453, 3, 40]];
   for (const [start, y, column, height] of positions) {
     const retreat = startled ? (start < 640 ? -1 : 1) * Math.min(26, (event?.age ?? 10) / 4) : 0;
     const x = start + retreat;
     c.save(); c.globalAlpha *= .22; c.fillStyle = "#111b21"; c.beginPath(); c.ellipse(x, y + 1, height * .28, 3, 0, 0, Math.PI * 2); c.fill(); c.restore();
-    drawArenaSprite(c, images, "ben-residents", column + (startled ? 4 : 0), x, y - phase, height * 1.2, height, start > 640);
+    drawArenaSprite(c, images, "ben-residents", column + (startled ? 4 : 0), x, y, height * 1.2, height, start > 640);
   }
 }
 function fallbackUndertownResidents(c: CanvasRenderingContext2D, a: ArenaState) {
@@ -295,13 +297,16 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
     c.restore(); return;
   }
   switch (a.id) {
-    case "dojo":
-      spectators(c, a, dojoRoom(a) === "garden" ? [112, 155] : [111, 145, 1145], "#e7e0c1", "kendo");
+    case "dojo": {
+      const room = dojoRoom(a);
+      spectators(c, a, room === "garden" ? [130, 180] : room === "west" ? [330, 1000] : [180, 1120], "#e7e0c1", "kendo", room === "garden" ? 550 : room === "west" ? 495 : 515, 1.8);
       motes(c, a, dojoRoom(a) === "garden" ? "#759d43" : "#b96837", dojoRoom(a) === "garden" ? 24 : 12, 312, .6);
       if (recent) motes(c, a, "#c5a178", 8, 380, 1);
       break;
+    }
     case "budokai":
-      spectators(c, a, [92, 129, 166, 1110, 1144, 1178], "#e6a742", "spectator");
+      c.save(); c.beginPath(); c.rect(0, 0, 1280, 402); c.clip();
+      spectators(c, a, [92, 129, 166, 1110, 1144, 1178], "#e6a742", "spectator", 403, 1.3); c.restore();
       for (const x of [64, 1213]) px(c, "#d75843", x + wave(t, 12, 4), 132, 14, 7);
       if (recent) motes(c, a, "#d9c6a8", 8, 501, 0.9);
       if (a.mode !== "classico") for (const x of ringBounds(a)) {
@@ -311,12 +316,12 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
       }
       break;
     case "cairo":
-      spectators(c, a, [160, 1120], "#b28c69", "civilian");
+      spectators(c, a, [410, 1080], "#b28c69", "civilian", 496, 1.8);
       motes(c, a, "#b8a182", 7, 402, 0.4);
       if (recent) px(c, "#ffd692", 914 + wave(t, 2, 2), 250, 8, 11);
       break;
     case "enies":
-      spectators(c, a, [154, 1129], "#f3f3f3", "marine");
+      spectators(c, a, [335, 960], "#f3f3f3", "marine", 452, 1.5);
       for (let i = 0; i < 8; i++) px(c, "#ecf8fa", 120 + i * 149 + wave(t + i * 17, 17, 8), 318 + i % 2 * 8, 23, 2);
       motes(c, a, "#d6dce2", 9, 220, 0.5);
       break;
@@ -328,20 +333,20 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
       if (match?.kirin) { c.fillStyle = "#a6bdff44"; c.fillRect(0, 0, 1280, 580); }
       break;
     case "anteiku":
-      spectators(c, a, [91, 1172], "#6b6c7c", "passerby");
+      spectators(c, a, [160, 1120], "#6b6c7c", "passerby", 500, 1.5);
       break;
     case "undertown":
       if (benArea(a) === "market") {
         undertownResidents(c, a, events);
         motes(c, a, "#899c9b", 8, 260, 0.35);
       } else {
-        spectators(c, a, [210, 260, 1030, 1080], "#cd8c9e", "civilian");
+        spectators(c, a, [185, 1080], "#cd8c9e", "civilian", 535, 2.5);
         undertownResidents(c, a, events, true);
         motes(c, a, "#8caf6e", 9, 235, .4);
       }
       break;
     case "godvalley":
-      spectators(c, a, [155, 1070, 1110], "#4c6079", "pirate");
+      spectators(c, a, [230, 1060, 1120], "#4c6079", "pirate", 550, 1.7);
       motes(c, a, "#c7b99a", 17, 256, 0.8);
       for (let i = 0; i < 4; i++) px(c, "#6b7480", 92 + i * 318 + wave(t + i * 26, 31, 7), 185 + i % 2 * 17, 9, 5);
       if (a.phase) motes(c, a, "#7f6962", 11, 345, 1.2);
@@ -349,9 +354,7 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
       break;
     case "clover":
       if (openStage(a)) {
-        c.save(); c.translate(0, 38); c.scale(.5, .5);
-        spectators(c, a, [1100, 1220, 1340, 1460], "#595e8d", "mage");
-        c.restore();
+        spectators(c, a, [604, 623, 660, 680], "#595e8d", "mage", 300, .65);
       } else spectators(c, a, [273, 329, 960, 1011], "#595e8d", "mage");
       motes(c, a, "#c6d7e9", 7, 198, 0.15);
       if (match?.astaUnion) { c.fillStyle = "#22273366"; c.fillRect(0, 0, 1280, 580); }

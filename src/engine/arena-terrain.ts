@@ -31,7 +31,7 @@ export function resolveArenaObstacles(arena: ArenaState, actor: Fighter, previou
 export function applyEventConsequence(arena: ArenaState, event: ArenaEventState) {
   if (event.consequence) return;
   event.consequence = true;
-  if (arena.ben && ["alien-sign", "cargo-cart", "smoothy-sign", "patio-collapse", "delivery-cart"].includes(event.kind)) arena.ben.objects[`${event.kind}:${event.source.x}`] = true;
+  if (arena.ben && ["alien-sign", "smoothy-sign", "patio-collapse"].includes(event.kind)) arena.ben.objects[`${event.kind}:${event.source.x}`] = true;
   const add = (kind: ArenaTerrainKind, x: number, y: number, w: number, h: number, life: number, health = 0) => {
     const id = `${kind}:${event.serial}`;
     arena.terrain = arena.terrain.filter(t => t.kind !== kind || kind === "ring-edge" && Math.abs(t.x - x) > 100);

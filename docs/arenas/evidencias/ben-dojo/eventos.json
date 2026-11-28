@@ -9,7 +9,7 @@
       "market-wreck"
     ],
     "readOnly": true,
-    "p95": 2,
+    "p95": 1.7999999821186066,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
@@ -21,62 +21,6 @@
       },
       {
         "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-smoothie.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-smoothy-sign.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-patio.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-delivery.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-lift.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-residents.png",
-        "alpha": 0
-      }
-    ]
-  },
-  {
-    "kind": "pressure-pipe",
-    "hp": [
-      1000,
-      992
-    ],
-    "terrain": [],
-    "readOnly": true,
-    "p95": 1.5,
-    "matte": [
-      {
-        "id": "arenas/events/undertown.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-sign.png",
-        "alpha": 1
-      },
-      {
-        "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
         "alpha": 0
       },
       {
@@ -108,7 +52,7 @@
   {
     "kind": "cargo-cart",
     "hp": [
-      1000,
+      991,
       991
     ],
     "terrain": [
@@ -127,62 +71,6 @@
       },
       {
         "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-smoothie.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-smoothy-sign.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-patio.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-delivery.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-lift.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-residents.png",
-        "alpha": 0
-      }
-    ]
-  },
-  {
-    "kind": "alien-overload",
-    "hp": [
-      1000,
-      989
-    ],
-    "terrain": [],
-    "readOnly": true,
-    "p95": 1.7999999821186066,
-    "matte": [
-      {
-        "id": "arenas/events/undertown.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-sign.png",
-        "alpha": 1
-      },
-      {
-        "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
         "alpha": 0
       },
       {
@@ -221,7 +109,7 @@
       "slick"
     ],
     "readOnly": true,
-    "p95": 1.600000023841858,
+    "p95": 2,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
@@ -233,10 +121,6 @@
       },
       {
         "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
         "alpha": 0
       },
       {
@@ -275,7 +159,7 @@
       "market-wreck"
     ],
     "readOnly": true,
-    "p95": 1.5999999940395355,
+    "p95": 2.399999976158142,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
@@ -287,10 +171,6 @@
       },
       {
         "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
         "alpha": 0
       },
       {
@@ -329,7 +209,7 @@
       "patio-wreck"
     ],
     "readOnly": true,
-    "p95": 1.9000000059604645,
+    "p95": 1.5999999940395355,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
@@ -341,10 +221,6 @@
       },
       {
         "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
         "alpha": 0
       },
       {
@@ -383,7 +259,7 @@
       "market-wreck"
     ],
     "readOnly": true,
-    "p95": 1.199999988079071,
+    "p95": 2,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
@@ -395,10 +271,6 @@
       },
       {
         "id": "arenas/events/ben-market-cart.png",
-        "alpha": 0
-      },
-      {
-        "id": "arenas/events/ben-market-generator.png",
         "alpha": 0
       },
       {

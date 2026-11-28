@@ -30,7 +30,7 @@
         988
       ],
       "terrain": [],
-      "renderMs": 1.2999999821186066,
+      "renderMs": 2.199999988079071,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -71,7 +71,7 @@
         989
       ],
       "terrain": [],
-      "renderMs": 1.600000023841858,
+      "renderMs": 1.7999999821186066,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -112,7 +112,7 @@
       "terrain": [
         "rubble"
       ],
-      "renderMs": 1.600000023841858,
+      "renderMs": 1.100000023841858,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -154,7 +154,7 @@
       "terrain": [
         "lamp"
       ],
-      "renderMs": 1.4000000059604645,
+      "renderMs": 1.9000000059604645,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -195,7 +195,7 @@
       "terrain": [
         "rubble"
       ],
-      "renderMs": 1.2000000178813934,
+      "renderMs": 1.600000023841858,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -237,7 +237,7 @@
       "terrain": [
         "beam"
       ],
-      "renderMs": 0.7000000178813934,
+      "renderMs": 1.199999988079071,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -278,7 +278,7 @@
       "terrain": [
         "ring-edge"
       ],
-      "renderMs": 2.100000023841858,
+      "renderMs": 1,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -320,7 +320,7 @@
       "terrain": [
         "market-wreck"
       ],
-      "renderMs": 1.7999999821186066,
+      "renderMs": 2.5999999940395355,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -362,7 +362,7 @@
       "terrain": [
         "crystal"
       ],
-      "renderMs": 6.699999988079071,
+      "renderMs": 1.0999999940395355,
       "readOnly": true,
       "stages": [
         "preparation",

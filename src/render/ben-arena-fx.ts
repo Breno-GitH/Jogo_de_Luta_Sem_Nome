@@ -1,6 +1,7 @@
 import type { ArenaState } from "../engine/arenas";
 import type { Match } from "../engine/combat";
-import { benArea, benEventOrder, benEventSpecs, benVehicleX, type BenArenaEventKind } from "../engine/ben-arena";
+import { benArea, benEventOrder, benEventSpecs, type BenArenaEventKind } from "../engine/ben-arena";
+import { isArenaVehicle, vehicleMotion, vehicleCargoAt, vehicleCargo } from "../engine/arena-vehicles";
 import { eventSpec, eventStage, eventTiming, impactAt, isArenaEvent } from "../engine/arena-events";
 import { drawArenaSprite as sprite, type EventImages } from "./arena-sprites";
 import { drawArena, visibleWorldBounds } from "./arena";
@@ -9,7 +10,7 @@ export const benSheets: Record<BenArenaEventKind, string> = {
   "alien-sign": "ben-market-sign", "pressure-pipe": "undertown", "cargo-cart": "ben-market-cart", "alien-overload": "ben-market-generator",
   "smoothie-spill": "ben-smoothie", "smoothy-sign": "ben-smoothy-sign", "patio-collapse": "ben-patio", "delivery-cart": "ben-delivery",
 };
-export const benEventSheets = [...new Set([...Object.values(benSheets), "ben-lift", "ben-residents"])].map(id => `arenas/events/${id}.png`);
+export const benEventSheets = [...new Set([...Object.values(benEventOrder).flat().map(kind => benSheets[kind]), "ben-lift", "ben-residents"])].map(id => `arenas/events/${id}.png`);
 const ease = (n: number) => { const p = Math.max(0, Math.min(1, n)); return p * p * (3 - 2 * p); };
 const rect = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
 function shadow(c: CanvasRenderingContext2D, x: number, y: number, width: number, alpha = .22) {
@@ -83,13 +84,16 @@ export function drawBenArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, i
     const active = event?.kind === kind && event.source.x === source.x && event.stage !== "cooldown", stage = active ? event!.stage : "idle";
     const broken = state?.objects[`${kind}:${source.x}`];
     const detached = ["alien-sign", "smoothy-sign", "patio-collapse"].includes(kind) && ["action", "impact", "aftermath"].includes(stage);
-    const frame = detached || broken && !active ? 3 : stage === "preparation" || stage === "idle" ? 0 : stage === "warning" ? 1 : stage === "action" ? 2 : 3;
+    let frame = detached || broken && !active ? 3 : stage === "preparation" || stage === "idle" ? 0 : stage === "warning" ? 1 : stage === "action" ? 2 : 3;
     const moving = ["cargo-cart", "delivery-cart"].includes(kind), beat = active ? eventStage(a, event!) : undefined;
     if (moving && (!active || !["action", "impact", "aftermath"].includes(stage))) continue;
     let x = source.x;
     if (moving && active) {
-      const target = event!.x, p = stage === "action" ? beat!.progress : ["impact", "aftermath"].includes(stage) ? 1 : 0;
-      x = benVehicleX(source.x, target, p);
+      const timing = eventTiming(a, event!), motion = vehicleMotion(event!, timing);
+      if (!motion.visible) continue;
+      // The cart's fourth cel includes settled ground cargo: keep that cargo
+      // in the terrain layer instead of dragging it backward with the vehicle.
+      x = motion.x; frame = kind === "delivery-cart" && event!.age >= vehicleCargoAt(event!, timing) ? 3 : 1;
     }
     const w = moving ? kind === "delivery-cart" ? 380 : 360 : kind === "smoothy-sign" ? 104 : 132;
     const h = kind === "smoothy-sign" ? 170 : moving ? 300 : 140;
@@ -122,6 +126,19 @@ export function drawBenArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, i
     c.fillText(spec.warningLabel, event.x, 557);
     for (const x of [event.x - spec.radius, event.x + spec.radius]) rect(c, c.fillStyle, x, 565, 3, 15);
     c.restore();
+  }
+  if (isArenaVehicle(event.kind)) {
+    const motion = vehicleMotion(event, t), release = vehicleCargoAt(event, t), cargoAge = event.age - release;
+    if (event.vehicleCross && event.age < t.preparation + t.warning) {
+      c.fillStyle = "#f4bd67"; c.font = "bold 12px monospace"; c.textAlign = "center"; c.fillText("VEÍCULO SEM FREIO · VIA INTEIRA", 640, 535);
+      for (let x = 50; x < 1240; x += 55) { rect(c, "#f4bd67", x, 574, 25, 3); rect(c, "#f4bd67", x + 20, 569, 5, 3); }
+    }
+    if (motion.reversing && motion.visible) {
+      rect(c, "#fff4d2", motion.x + (event.source.x < 640 ? -135 : 135), 510, 8, 5);
+    }
+    for (const cargo of vehicleCargo(event, t)) sprite(c, images, sheet, 4, cargo.x, cargo.y, cargo.size, cargo.size, event.source.x > 640, cargo.rotation);
+    if (cargoAge >= 25 && cargoAge < 45) sprite(c, images, sheet, 6, event.x, 586, 160, 65);
+    return;
   }
   if (event.stage === "action") {
     const p = beat.progress, source = event.source, x = source.x + (event.x - source.x) * p;

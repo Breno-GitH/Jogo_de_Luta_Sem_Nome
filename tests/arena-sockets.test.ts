@@ -32,8 +32,8 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
     match.phase = "fight";
     // Test starts from an authoritative checkpoint, before the environmental event.
     const extraBen = [...benEventOrder.market, ...benEventOrder.smoothy];
-    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "dojo-rooms", ...extraBen] as const) {
-      const id = stage === "enies-descent" ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage === "ben-lift" || stage === "ben-return" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
+    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "dojo-rooms", "cargo-cross", ...extraBen] as const) {
+      const id = stage === "enies-descent" ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage === "ben-lift" || stage === "ben-return" || stage === "cargo-cross" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
       match.phase = "fight";
       match.arena = createArena(id, "interativo");
       for (const f of match.fighters) { f.health = 1000; f.y = 580; f.vx = f.vy = 0; f.stun = 0; f.setState("idle"); }
@@ -48,6 +48,9 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         match.fighters[0].x = 1140; match.fighters[1].x = 940; duration = 230;
       } else if (stage === "dojo-rooms") {
         match.fighters[0].x = 1060; match.fighters[1].x = 1140; duration = 130;
+      } else if (stage === "cargo-cross") {
+        forceArenaEvent(match.arena, "primary", "cargo-cart");
+        if (!isArenaEvent(match.arena.hazard)) throw Error("vehicle"); match.arena.hazard.vehicleCross = true; duration = 370;
       } else if (stage !== "clover-fall") {
         if (extraBen.includes(stage as BenArenaEventKind)) match.arena.ben!.area = benEventOrder.smoothy.includes(stage as BenArenaEventKind) ? "smoothy" : "market";
         forceArenaEvent(match.arena, stage === "enies-descent" ? "transformation" : "primary", extraBen.includes(stage as BenArenaEventKind) ? stage as BenArenaEventKind : undefined);
@@ -56,7 +59,9 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         match.fighters[0].x = event.x;
         duration = impactAt(match.arena, event) + (stage === "enies-descent" ? 100 : 270);
         if (extraBen.includes(stage as BenArenaEventKind)) {
+          event.vehicleCross = false;
           event.age = impactAt(match.arena, event) - 8; event.stage = eventStage(match.arena, event).stage; event.ticks = 8; duration = 64;
+          if (["cargo-cart", "delivery-cart"].includes(stage)) duration = 190;
         }
       }
       const mirrors = clients.map(() => restore(snapshot(match)));

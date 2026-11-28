@@ -2,7 +2,8 @@ import type { ArenaId, ArenaState } from "./arenas";
 import type { Match } from "./combat";
 import { overlaps, type Point, type Rect } from "./types";
 import { dojoRoom, dojoRoomProfiles } from "./arena-rooms";
-import { benEventSpec, benVehicleX, type BenArenaEventKind } from "./ben-arena";
+import { benEventSpec, type BenArenaEventKind } from "./ben-arena";
+import { isArenaVehicle, vehicleCrosses, vehicleContactVolumes, vehicleMotion } from "./arena-vehicles";
 
 export type ArenaEventKind = "buster-call" | "storm" | "canyon-shock" | "car-crash" | "column-collapse" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
 export type ArenaEventStage = "preparation" | "warning" | "action" | "impact" | "aftermath" | "cooldown";
@@ -18,6 +19,7 @@ export interface ArenaEventState {
   stage: ArenaEventStage; ticks: number; age: number; serial: number; seed: number;
   source: Point; x: number; y: number;
   affected: boolean[]; residueAffected: boolean[]; consequence: boolean;
+  vehicleCross?: boolean;
 }
 const timing = (preparation: number, warning: number, action: number, impact: number, aftermath: number, cooldown = 660): EventTiming =>
   ({ preparation, warning, action, impact, aftermath, cooldown });
@@ -47,6 +49,7 @@ export function eventSpec(arena: ArenaState, event?: ArenaEventState): ArenaEven
 }
 export function eventTiming(arena: ArenaState, event: ArenaEventState = arena.hazard as ArenaEventState): EventTiming {
   const t = eventSpec(arena, event).timing;
+  if (isArenaVehicle(event.kind) && event.vehicleCross) return { ...t, action: 156 };
   return event.variant === "transformation" ? { ...t, warning: t.warning + 30, action: t.action + 18 } : t;
 }
 export function eventStage(arena: ArenaState, event: ArenaEventState): { stage: ArenaEventStage; tick: number; progress: number } {
@@ -76,6 +79,7 @@ export function createArenaEvent(arena: ArenaState, variant?: ArenaEventVariant)
     seed: (Math.imul(serial + arena.id.length, 1664525) + 1013904223) >>> 0,
     affected: [], residueAffected: [], consequence: false,
   };
+  if (isArenaVehicle(event.kind)) event.vehicleCross = vehicleCrosses(event.seed);
   if (arena.id === "dojo") {
     const room = dojoRoom(arena); event.source.y = dojoRoomProfiles[room].sourceY;
     if (room === "garden") { event.source.x = 300; event.x = 420; }
@@ -91,6 +95,8 @@ export function forceArenaEvent(arena: ArenaState, variant: ArenaEventVariant = 
   if (kind && arena.id === "undertown") {
     const h = arena.hazard, spec = benEventSpec(arena, kind);
     h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.ticks = impactAt(arena, h);
+    h.vehicleCross = isArenaVehicle(h.kind) ? vehicleCrosses(h.seed) : undefined;
+    h.ticks = impactAt(arena, h);
   }
 }
 export function eventProjectile(arena: ArenaState, event: ArenaEventState, shot = 0): { x: number; y: number; progress: number; visible: boolean } {
@@ -104,12 +110,7 @@ export function eventProjectile(arena: ArenaState, event: ArenaEventState, shot 
 }
 export function eventVolumes(arena: ArenaState, event: ArenaEventState): Rect[] {
   const age = event.age - impactAt(arena, event), spec = eventSpec(arena, event);
-  if (["cargo-cart", "delivery-cart"].includes(event.kind)) {
-    const beat = eventStage(arena, event);
-    if (beat.stage !== "action" && beat.stage !== "impact") return [];
-    const x = benVehicleX(event.source.x, event.x, beat.stage === "action" ? beat.progress : 1);
-    return [{ x: x - spec.radius + 12, y: 405, w: spec.radius * 2 - 24, h: 175 }];
-  }
+  if (isArenaVehicle(event.kind)) return vehicleContactVolumes(event, eventTiming(arena, event), spec.radius);
   if (event.kind === "buster-call") return [0, 1, 2].flatMap(shot => age >= shot * 13 && age < shot * 13 + 9 ?
     [{ x: event.x + (shot - 1) * 66 - 45, y: event.y - 85, w: 90, h: 95 }] : []);
   return age >= 0 && age < eventTiming(arena, event).impact && spec.damage ?
@@ -132,7 +133,7 @@ export function applyEventContacts(match: Match, event: ArenaEventState) {
     (channel === "primary" ? event.affected : event.residueAffected)[actor.id] = true;
     actor.health = Math.max(1, actor.health - damage);
     actor.setState("hitstun"); actor.stun = Math.max(actor.stun, channel === "primary" ? 12 : 7);
-    actor.vx = (["cargo-cart", "delivery-cart"].includes(event.kind) ? event.source.x < 640 ? 1 : -1 : actor.x < event.x ? -1 : 1) * (channel === "primary" ? 3 : 1);
+    actor.vx = (isArenaVehicle(event.kind) ? vehicleMotion(event, eventTiming(a, event)).direction : actor.x < event.x ? -1 : 1) * (channel === "primary" ? 3 : 1);
     a.reactionKind = "hit"; a.reactionX = event.x; a.reactionUntil = a.tick + 28;
   }
 }

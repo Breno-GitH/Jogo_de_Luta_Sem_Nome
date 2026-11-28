@@ -68,7 +68,11 @@ test("nine real arena event sequences: source, warning, action, impact, conseque
       }
       recorder.stop(); return finish;
     }, id);
-    await writeFile(`${out}/${id}/sequencia.webm`, Buffer.from(video.base64, "base64"));
+    const videoBytes = Buffer.from(video.base64, "base64");
+    for (let attempt = 0; ; attempt++) {
+      try { await writeFile(`${out}/${id}/sequencia.webm`, videoBytes); break; }
+      catch (error) { if (attempt >= 12 || !["EPERM", "EBUSY", "UNKNOWN"].includes(error.code)) throw error; await new Promise(r => setTimeout(r, 250)); }
+    }
     results.push({ id, kind: info.kind, source: info.source, target: info.x, timing: info.timing, asset, ...consequence, stages: [...new Set(video.samples)] });
     console.log(`${id}: visual sequence recorded`);
   }

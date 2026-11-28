@@ -22,12 +22,16 @@ docs/arenas/evidencias/ben-dojo/cargo-cart-aviso.png
 docs/arenas/evidencias/ben-dojo/cargo-cart-consequencia.png
 docs/arenas/evidencias/ben-dojo/cargo-cart-impacto.png
 docs/arenas/evidencias/ben-dojo/cargo-cart-origem.png
+docs/arenas/evidencias/ben-dojo/cargo-cart-re.png
+docs/arenas/evidencias/ben-dojo/cargo-cart-travessia-rara.webm
 docs/arenas/evidencias/ben-dojo/cargo-cart.webm
 docs/arenas/evidencias/ben-dojo/delivery-cart-acao.png
 docs/arenas/evidencias/ben-dojo/delivery-cart-aviso.png
 docs/arenas/evidencias/ben-dojo/delivery-cart-consequencia.png
 docs/arenas/evidencias/ben-dojo/delivery-cart-impacto.png
 docs/arenas/evidencias/ben-dojo/delivery-cart-origem.png
+docs/arenas/evidencias/ben-dojo/delivery-cart-re.png
+docs/arenas/evidencias/ben-dojo/delivery-cart-travessia-rara.webm
 docs/arenas/evidencias/ben-dojo/delivery-cart.webm
 docs/arenas/evidencias/ben-dojo/dojo-garden-evento.png
 docs/arenas/evidencias/ben-dojo/dojo-garden.png
@@ -259,6 +263,7 @@ src/engine/arena-events.ts
 src/engine/arena-layouts.ts
 src/engine/arena-rooms.ts
 src/engine/arena-terrain.ts
+src/engine/arena-vehicles.ts
 src/engine/arenas.ts
 src/engine/ben-arena.ts
 src/engine/combat.ts
@@ -275,5 +280,6 @@ src/render/renderer.ts
 tests/arena-events.test.ts
 tests/arena-rooms.test.ts
 tests/arena-sockets.test.ts
+tests/arena-vehicles.test.ts
 tests/arenas.test.ts
 tests/ben-arena.test.ts

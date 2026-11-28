@@ -24,7 +24,7 @@ export const benVehicleX = (sourceX: number, targetX: number, progress: number) 
   return origin + (targetX - origin) * Math.max(0, Math.min(1, progress));
 };
 export const benEventOrder: Record<BenArea, readonly BenArenaEventKind[]> = {
-  market: ["alien-sign", "pressure-pipe", "cargo-cart", "alien-overload"],
+  market: ["alien-sign", "cargo-cart"],
   smoothy: ["smoothie-spill", "smoothy-sign", "patio-collapse", "delivery-cart"],
 };
 const spec = (kind: BenArenaEventKind, label: string, warningLabel: string, damage: number, radius: number, sources: { x: number; y: number }[], lanes: number[], action = 44, aftermath = 160, cooldown = 840): ArenaEventSpec =>
@@ -32,21 +32,21 @@ const spec = (kind: BenArenaEventKind, label: string, warningLabel: string, dama
 export const benEventSpecs: Record<BenArenaEventKind, ArenaEventSpec> = {
   "alien-sign": spec("alien-sign", "LETREIRO INSTÁVEL", "CABOS SOLTANDO", 10, 74, [{ x: 345, y: 210 }, { x: 925, y: 195 }], [360, 910]),
   "pressure-pipe": spec("pressure-pipe", "PRESSÃO NA REDE", "VÁLVULA EM FALHA", 8, 66, [{ x: 240, y: 420 }, { x: 1040, y: 420 }], [350, 930], 28, 100),
-  "cargo-cart": spec("cargo-cart", "CARGA SEM CONTROLE", "VEÍCULO NA VIA", 9, 170, [{ x: 75, y: 555 }, { x: 1205, y: 555 }], [440, 840], 64, 150),
+  "cargo-cart": { ...spec("cargo-cart", "CARGA SEM CONTROLE", "VEÍCULO NA VIA", 9, 170, [{ x: 75, y: 555 }, { x: 1205, y: 555 }], [440, 840], 64, 160), timing: { preparation: 30, warning: 84, action: 64, impact: 24, aftermath: 160, cooldown: 840 } },
   "alien-overload": spec("alien-overload", "SOBRECARGA DA REDE", "CABO ENERGIZADO", 8, 66, [{ x: 225, y: 440 }, { x: 1055, y: 440 }], [355, 925], 24, 200),
   "smoothie-spill": spec("smoothie-spill", "SMOOTHIE SOB PRESSÃO", "MANGUEIRA ROMPENDO", 0, 90, [{ x: 890, y: 460 }, { x: 390, y: 460 }], [810, 470], 32, 220),
   "smoothy-sign": spec("smoothy-sign", "MASCOTE INSTÁVEL", "SUPORTE DO MASCOTE", 10, 75, [{ x: 135, y: 210 }], [340]),
   "patio-collapse": spec("patio-collapse", "MOBILIÁRIO DA PRAÇA", "GUARDA-SOL CEDENDO", 0, 70, [{ x: 280, y: 485 }, { x: 1000, y: 485 }], [390, 890], 42, 180),
-  "delivery-cart": spec("delivery-cart", "ENTREGA ATRAPALHADA", "VEÍCULO NA CALÇADA", 8, 180, [{ x: 80, y: 515 }, { x: 1200, y: 515 }], [410, 870], 68, 160, 1080),
+  "delivery-cart": { ...spec("delivery-cart", "ENTREGA ATRAPALHADA", "VEÍCULO NA CALÇADA", 8, 180, [{ x: 80, y: 515 }, { x: 1200, y: 515 }], [410, 870], 68, 160, 1080), timing: { preparation: 30, warning: 84, action: 68, impact: 24, aftermath: 160, cooldown: 1080 } },
 };
 export function benEventSpec(a: ArenaState, kind?: string, serial = a.eventSerial): ArenaEventSpec {
-  if (kind && kind in benEventSpecs) return benEventSpecs[kind as BenArenaEventKind];
+  if (kind && kind in benEventSpecs && !["pressure-pipe", "alien-overload"].includes(kind)) return benEventSpecs[kind as BenArenaEventKind];
   const order = benEventOrder[benArea(a)];
   for (let n = 0; n < order.length; n++) {
     const candidate = benEventSpecs[order[(serial + n) % order.length]], sources = candidate.sources.filter(p => !a.ben?.objects[`${candidate.kind}:${p.x}`]);
     if (sources.length) return sources.length === candidate.sources.length ? candidate : { ...candidate, sources };
   }
-  return benEventSpecs[benArea(a) === "market" ? "pressure-pipe" : "smoothie-spill"];
+  return benEventSpecs[benArea(a) === "market" ? "cargo-cart" : "smoothie-spill"];
 }
 export function beginBenLift(match: Match): boolean {
   const a = match.arena, state = a.ben;
