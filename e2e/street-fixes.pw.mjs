@@ -135,11 +135,10 @@ test("Ben versus Ben reaches the first lift from the normal training menu and ke
   await page.locator("#fight").click(); const canvas = page.locator("canvas").first();
   await expect(page.locator("#app")).toHaveAttribute("data-screen", "fight", { timeout: 240000 });
   await expect(canvas).toHaveAttribute("data-ben-area", "market", { timeout: 120000 });
+  await page.keyboard.press("Enter");
+  await expect(canvas).toHaveAttribute("data-intro-stage", "none", { timeout: 30000 });
   await page.keyboard.down("d");
-  for (let n = 0; n < 35; n++) {
-    if (Number(await canvas.getAttribute("data-player-x")) >= 1020 && Number(await canvas.getAttribute("data-target-x")) >= 1100) break;
-    await page.keyboard.press("k"); await page.waitForTimeout(450);
-  }
+  await expect.poll(async () => Number(await canvas.getAttribute("data-player-x")), { timeout: 12000 }).toBeGreaterThanOrEqual(1100);
   await page.keyboard.up("d");
   await expect.poll(async () => Number(await canvas.getAttribute("data-player-x")), { timeout: 8000 }).toBeGreaterThanOrEqual(1000);
   await shot(page, "treino-ben-porta");

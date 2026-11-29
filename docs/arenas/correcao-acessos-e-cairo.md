@@ -42,3 +42,9 @@ Ferramenta integrada `image_gen.imagegen`; originais preservados em `C:/Users/Us
 - As limitações históricas das duas suítes de arte de Goku e o teste em dois computadores físicos continuam descritos no relatório anterior. Nenhum sprite de lutador foi modificado.
 
 A nova missão avançada está acompanhada em [reformulação avançada](reformulacao-avancada-status.md). Esta entrega não declara essas expansões concluídas.
+
+## Publicação confirmada
+
+Commit compilado `71b3a550cb2b52aea251f903041c998a89e40952`, motor `6e5756df21f5498e7cf7c827`, build `2026-11-29T19:46:11.977Z`. Ambos os aliases do Apache tiveram 212 arquivos comparados por SHA-256, backend e handshake Socket.IO confirmados. O treino Ben × Ben foi aberto pelo menu normal da build publicada; caminhada até a porta e comando de teclado levaram ao Mr. Smoothy. Seis provas Playwright aprovadas ao todo (cinco no inspetor e esta na produção).
+
+A verificação de publicação limita a 12 transferências simultâneas, evitando falsos timeouts causados por centenas de atlas disputando os mesmos processos do Apache. Isso não altera o jogo.

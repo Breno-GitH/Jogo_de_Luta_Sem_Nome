@@ -11,7 +11,20 @@
   "playwright": {
     "labPassed": 5,
     "superCombinations": 27,
-    "productionTraining": "pending publication"
+    "productionTraining": "passed: actual menu, Ben vs Ben, held keyboard command",
+    "passed": 6
   },
-  "artPrompts": "../../cairo-street-event-prompts.json"
+  "artPrompts": "../../cairo-street-event-prompts.json",
+  "publication": {
+    "commit": "71b3a550cb2b52aea251f903041c998a89e40952",
+    "engine": "6e5756df21f5498e7cf7c827",
+    "builtAt": "2026-11-29T19:46:11.977Z",
+    "aliases": [
+      "http://localhost/2025/M.S.F.D/",
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/"
+    ],
+    "sha256FilesPerAlias": 212,
+    "backend": true,
+    "socketIo": true
+  }
 }
