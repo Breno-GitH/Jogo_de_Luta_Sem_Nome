@@ -14,6 +14,8 @@ import { isArenaEvent } from "../engine/arena-events";
 import { drawDojoRooms, drawDojoExits } from "./arena-room-fx";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 import { drawBenArenaBackground } from "./ben-arena-fx";
+import { drawAnteikuBackground } from "./anteiku-fx";
+import { prepareNpcMotion } from "./npc-motion";
 import benArt from "../data/ben-art.json";
 import { alienXScene } from "../engine/ben-alien-x";
 import { alienXSuper } from "../engine/ben-omnitrix";
@@ -101,7 +103,7 @@ export class Renderer {
   ];
   debug = false;
   paintArena(c: CanvasRenderingContext2D, arena: ArenaState, padding = 0) {
-    if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites)) return;
+    if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites) || drawAnteikuBackground(c, arena, this.arenaImages)) return;
     const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? "uchiha-ruin" : "";
     drawArena(c, arena, this.arenaImages.get(openStage(arena) ? `${arena.id}-open` : arena.id), padding,
       this.arenaImages.get(variant), this.arenaImages.get(`${arena.id}-lower`), this.arenaImages.get(`${arena.id}-world`));
@@ -171,7 +173,7 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     for (const sheet of arenaEventSheets) sheets.add(sheet);
-    for (const id of [...arenaIds, "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
+    for (const id of [...arenaIds, "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
       loads.push(new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();
@@ -201,6 +203,7 @@ export class Renderer {
     const generation = ++this.preparation;
     await this.loading;
     if (generation !== this.preparation) return;
+    prepareNpcMotion(this.sprites);
     for (const key of this.variants.keys())
       if (!key.startsWith(`${palette}:`)) this.variants.delete(key);
     for (const [name, image] of this.sprites) {
@@ -388,6 +391,8 @@ export class Renderer {
     this.canvas.dataset.arenaRoom = match.arena.dojo ? dojoRoom(match.arena) : "";
     this.canvas.dataset.benArea = match.arena.ben?.area ?? "";
     this.canvas.dataset.benLift = String(match.arena.ben?.lift?.tick ?? -1);
+    this.canvas.dataset.anteikuArea = match.arena.anteiku?.area ?? "";
+    this.canvas.dataset.anteikuTravel = String(match.arena.anteiku?.travel?.tick ?? -1);
     this.canvas.dataset.arenaEventStage = isArenaEvent(match.arena.hazard) ? match.arena.hazard.stage : "none";
     this.canvas.dataset.centipedePhase = kakuja?.phase ?? "";
     this.canvas.dataset.centipedeArmor = String(kakuja?.armor ?? 0);
@@ -615,8 +620,8 @@ export class Renderer {
     } else if (!match.cinematicActive && !match.capture) {
       // Fit both feet and heads during high launches/platform play, without changing simulation.
       const top = Math.min(self.y, other.y) - 170, bottom = Math.max(FLOOR, self.y, other.y);
-      if (top < 145 || bottom > FLOOR + 20 || openStage(match.arena)) {
-        const scale = Math.max(.38, Math.min(openStage(match.arena) ? .82 : 1, 440 / (bottom - top)));
+      if (top < 145 || bottom > FLOOR + 20 || match.arena.id === "clover") {
+        const scale = Math.max(.38, Math.min(match.arena.id === "clover" ? .82 : 1, 440 / (bottom - top)));
         c.translate(640, 580); c.scale(scale, scale); c.translate(-640, -bottom);
       }
     }

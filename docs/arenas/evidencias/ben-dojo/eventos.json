@@ -9,10 +9,14 @@
       "market-wreck"
     ],
     "readOnly": true,
-    "p95": 1.7999999821186066,
+    "p95": 2.699999999254942,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
         "alpha": 0
       },
       {
@@ -59,10 +63,14 @@
       "market-wreck"
     ],
     "readOnly": true,
-    "p95": 1.0999999940395355,
+    "p95": 1.5,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
         "alpha": 0
       },
       {
@@ -109,10 +117,14 @@
       "slick"
     ],
     "readOnly": true,
-    "p95": 2,
+    "p95": 6,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
         "alpha": 0
       },
       {
@@ -159,10 +171,14 @@
       "market-wreck"
     ],
     "readOnly": true,
-    "p95": 2.399999976158142,
+    "p95": 2.800000000745058,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
         "alpha": 0
       },
       {
@@ -209,10 +225,14 @@
       "patio-wreck"
     ],
     "readOnly": true,
-    "p95": 1.5999999940395355,
+    "p95": 1.800000000745058,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
         "alpha": 0
       },
       {
@@ -259,10 +279,14 @@
       "market-wreck"
     ],
     "readOnly": true,
-    "p95": 2,
+    "p95": 1.300000000745058,
     "matte": [
       {
         "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
         "alpha": 0
       },
       {

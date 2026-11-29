@@ -1,0 +1,6 @@
+{
+  "tool": "image_gen.imagegen",
+  "target": "public/arenas/anteiku-interior.png",
+  "reference": "exec-9e657ae9-d90f-401b-8e56-ef285e6a18c3.png",
+  "prompt": "Edit ONLY the far-RIGHT doorway/landing area of the supplied original pixel-art Anteiku cafe image. The user clarifies this entire supposed doorway is actually JUST A WALL. Remove the door, opening, doorframe, handle, doormat, landing, light inside the landing, stair rail, stairs, and every suggestion of a passage at that location. Reconstruct a CONTINUOUS SOLID WALL below the upper fixed window: matching cream plaster, dark wooden wainscot and baseboard, correct perspective and warm lighting. NO replacement door, no corridor, no entrance anywhere on this right wall. Keep upper fixed windows with treetops and upper-storey neighboring buildings; cafe is on SECOND FLOOR. Keep the real left STAFF ONLY door unchanged. Preserve counter, jars, shelves, tables, chairs, fan, lamps, floor, exact perspective and scale. No painted people or fighters. Crisp original MUGEN pixel art, opaque16:9. Do not change any other part of image."
+}

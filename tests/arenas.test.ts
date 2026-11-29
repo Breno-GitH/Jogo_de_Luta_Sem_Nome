@@ -37,6 +37,7 @@ describe("unified living arenas", () => {
   it("unified interactions telegraph for a second, damage once, remain nonlethal and cool down", () => {
     for (const id of arenaIds.filter(id => !["budokai", "enies", "godvalley"].includes(id))) {
       const m = fight(id); m.fighters[1].health = 5;
+      if (id === "anteiku") m.fighters[1].x = 1000; // Test scheduling away from the cafe entrance.
       stepArena(m, [hit(1), hit(2)]);
       const h = m.arena.hazard!;
       m.fighters[1].x = h.x;
@@ -71,7 +72,8 @@ describe("unified living arenas", () => {
     const event = m.arena.hazard;
     if (!isArenaEvent(event)) throw new Error("Expected transformation");
     m.fighters[0].x = event.x;
-    step(m, impactAt(m.arena, event));
+    const salvoCompletion = id === "enies" ? eventTiming(m.arena, event).impact : 0;
+    step(m, impactAt(m.arena, event) + salvoCompletion);
     expect(m.arena.transition).toBeDefined();
     const timer = m.timer, health = m.fighters.map(f => f.health);
     const mirrors = [restore(snapshot(m)), restore(snapshot(m))];
@@ -201,6 +203,12 @@ describe("one-way platforms in existing fighter physics", () => {
       step(m, 1); step(mirror, 1); expect(hashState(snapshot(mirror))).toBe(hashState(snapshot(m)));
       if (n === 0) expect(f.y).toBeLessThan(460);
     }
-    expect(f.groundY).toBe(468);
+    expect(f.groundY).toBe(arenaPlatforms(m.arena)[0].y);
+  });
+  it("Clover internal drops never cost health, while only the lateral chasm can end the round", () => {
+    const m = fight("clover"), f = m.fighters[0];
+    f.x = 640; f.y = 945; f.health = 731; f.setState("air"); step(m, 2);
+    expect(f.health).toBe(731); expect(f.y).toBe(FLOOR); expect(m.arena.ringOutSeat).toBeUndefined();
+    expect(arenaPlatforms(m.arena).every(p => FLOOR - p.y <= 64)).toBe(true);
   });
 });

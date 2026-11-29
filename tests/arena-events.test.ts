@@ -76,6 +76,22 @@ describe("authored environmental events", () => {
       expect(eventVolumes(a, h).some(v => v.x + v.w / 2 === shell.x)).toBe(true);
     }
   });
+  it("every Buster Call shell breaks its floor, including the primary event, only once", () => {
+    const m = fight("enies"), h = createArenaEvent(m.arena, "primary"); m.arena.hazard = h;
+    m.fighters[0].x = 80; m.fighters[1].x = 1200;
+    h.age = impactAt(m.arena, h) - 2;
+    stepArena(m, []); expect(m.arena.collapsed).toEqual([]);
+    for (let shot = 0; shot < 3; shot++) {
+      h.age = impactAt(m.arena, h) + shot * 13 - 1; stepArena(m, []);
+      expect(m.arena.collapsed).toEqual(Array.from({ length: shot + 1 }, (_, n) => h.x + (n - 1) * 66));
+      expect(m.arena.terrain.filter(t => t.kind === "bridge-breach")).toHaveLength(shot + 1);
+    }
+    const mirror = restore(snapshot(m));
+    for (let i = 0; i < 80; i++) { stepArena(m, []); stepArena(mirror, []); }
+    expect(m.arena.terrain.filter(t => t.kind === "bridge-breach")).toHaveLength(3);
+    expect(hashState(snapshot(m))).toBe(hashState(snapshot(mirror)));
+    expect(m.fighters.map(f => f.health)).toEqual([1000, 1000]);
+  });
   it("electrical residue is shallow, escapable and cannot repeatedly stun", () => {
     for (const id of ["cairo", "anteiku"] as const) {
       const m = fight(id), h = createArenaEvent(m.arena); m.arena.hazard = h;

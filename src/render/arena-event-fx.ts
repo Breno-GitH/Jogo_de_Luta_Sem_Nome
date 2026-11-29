@@ -1,14 +1,17 @@
 import { drawArenaSprite as sprite, type EventImages } from "./arena-sprites";
 import { drawBenArenaEvents, benEventSheets } from "./ben-arena-fx";
+import { drawAnteikuEvents, anteikuSheets } from "./anteiku-fx";
+import { cloverExamSheets } from "./clover-exam-fx";
+import { npcMotionSheets } from "./npc-motion";
 import type { ArenaId, ArenaState } from "../engine/arenas";
 import { arenaIds } from "../engine/arenas";
-import { arenaEventSpecs, eventProjectile, eventStage, eventTiming, impactAt, isArenaEvent, type ArenaEventState } from "../engine/arena-events";
+import { arenaEventSpecs, eventSpec, eventProjectile, eventStage, eventTiming, impactAt, isArenaEvent, type ArenaEventState } from "../engine/arena-events";
 import type { Match } from "../engine/combat";
 import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...benEventSheets];
+export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/clover-outcrops.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -43,7 +46,7 @@ function debris(c: CanvasRenderingContext2D, event: ArenaEventState, age: number
   }
 }
 function marker(c: CanvasRenderingContext2D, a: ArenaState, event: ArenaEventState) {
-  const spec = arenaEventSpecs[a.id];
+  const spec = eventSpec(a, event);
   const radius = event.kind === "buster-call" ? 111 : spec.radius;
   if (["cooldown", "aftermath"].includes(event.stage)) return;
   const color = event.kind === "storm" ? "#c0e6ff" : event.kind === "alien-overload" ? "#97f48b" : event.kind === "mana-fracture" ? "#9fe7ff" : "#f4c881";
@@ -77,6 +80,15 @@ function eventTerrain(c: CanvasRenderingContext2D, a: ArenaState, images?: Event
     } else if (item.kind === "ring-edge") {
       px(c, "#263642", item.x, 583, item.w, 35);
       sprite(c, images, "budokai", 7, item.x + item.w / 2, 623, item.w, 25);
+    } else if (item.kind === "bridge-breach") {
+      // Fractures follow the actual paving plane. No detached crater/paver sprite
+      // is pasted onto it; the shared descent supplies the structural collapse.
+      for (let n = 0; n < 7; n++) {
+        const angle = n * Math.PI * 2 / 7, x = item.x + item.w / 2;
+        const end = { x: x + Math.cos(angle) * 48, y: 580 + Math.sin(angle) * 15 };
+        pixelLine(c, { x, y: 580 }, end, 2, "#4b5056");
+        pixelLine(c, end, { x: end.x + Math.cos(angle + .5) * 12, y: end.y + 4 }, 1, "#d7cdb6");
+      }
     } else if (item.kind === "roof") sprite(c, images, "uchiha", 5, 640, 190, 520, 140);
     c.restore();
   }
@@ -107,14 +119,14 @@ function storm(c: CanvasRenderingContext2D, a: ArenaState, event: ArenaEventStat
 function idleSource(c: CanvasRenderingContext2D, a: ArenaState, source: Point, images?: EventImages) {
   const flip = source.x > 640;
   switch (a.id) {
-    case "enies": sprite(c, images, a.id, 0, source.x + (flip ? 76 : -76), source.y + 80, 194, 180, flip); break;
+    case "enies": sprite(c, images, a.id, 0, source.x, source.y + 38 + Math.round(Math.sin(a.tick / 37 + source.x) * 2), 120, 132, flip); break;
     case "anteiku": sprite(c, images, a.id, 0, source.x, 494, 150, 260); break;
     case "godvalley": sprite(c, images, a.id, 0, source.x, 580, 220, 420, flip); break;
     case "cairo": sprite(c, images, a.id, 4, source.x, 580, 83, 210, flip); break;
     case "uchiha": sprite(c, images, a.id, 0, source.x, 573, 135, 310, flip); break;
     case "dojo": break; // Existing full-size room architecture is the source; no miniature shoji props.
     case "undertown": sprite(c, images, a.id, 0, source.x, 460, 112, 141); break;
-    case "clover": sprite(c, images, a.id, 0, source.x, source.y + 60, 88, 132); break;
+    case "clover": sprite(c, images, a.id, 0, source.x, source.y + 39 + Math.round(Math.sin(a.tick / 30) * 2), 55, 74); break;
   }
 }
 /** Environment animation is read-only; all contact rectangles come from arena-events.ts. */
@@ -123,15 +135,19 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
   c.save(); c.imageSmoothingEnabled = false;
   eventTerrain(c, a, images);
   if (a.id === "undertown") { drawBenArenaEvents(c, a, images, match); c.restore(); return; }
-  if (a.id === "anteiku") storm(c, a, event, images);
+  if (a.id === "anteiku") {
+    drawAnteikuEvents(c, a, images, match);
+    if (a.anteiku?.travel) { c.restore(); return; }
+    if (a.anteiku?.area !== "cafe") storm(c, a, event?.kind === "storm" ? event : undefined, images);
+    if (event && event.kind !== "storm") { marker(c, a, event); c.restore(); return; }
+    if (a.anteiku?.area === "cafe") { c.restore(); return; }
+  }
   for (const source of arenaEventSpecs[a.id].sources) {
     if (event?.source.x === source.x) continue;
     idleSource(c, a, a.level ? { ...source, y: a.id === "enies" ? 170 : 90 } : source, images);
   }
   if (!event) {
     // Small distant activity remains cosmetic in Classic, without colliders or terrain writes.
-    const frame = Math.floor(a.tick / 15) % 4;
-    if (a.id === "budokai") sprite(c, images, a.id, a.tick < a.reactionUntil ? 5 : 4, 242 + (frame % 2), 473, 38, 56);
     c.restore(); return;
   }
   const beat = eventStage(a, event), action = event.stage === "action", impact = event.stage === "impact";
@@ -146,7 +162,7 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
       const t = eventTiming(a, event);
       const firing = event.age - t.preparation - t.warning;
       const muzzle = firing >= 0 && firing <= 30 && firing % 13 < 4;
-      sprite(c, images, a.id, calm ? 0 : action ? muzzle ? 2 : 3 : sourceFrame, event.source.x + (flip ? 76 : -76), event.source.y + 80, 194, 180, flip);
+      sprite(c, images, a.id, calm ? 0 : action ? muzzle ? 2 : 3 : sourceFrame, event.source.x, event.source.y + 38 + Math.round(Math.sin(a.tick / 37 + event.source.x) * 2), 120, 132, flip);
       for (let shot = 0; shot < 3; shot++) {
         const shell = eventProjectile(a, event, shot);
         if (shell.visible) {
@@ -162,7 +178,6 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
           debris(c, { ...event, x: event.x + (shot - 1) * 66 }, hitAge, ["#eee2ca", "#9fabb9", "#66758c"]);
         }
       }
-      if (event.variant === "transformation" && !calm) sprite(c, images, a.id, 7, event.x, 642, 160, 150);
       break;
     }
     case "storm": break;
@@ -210,7 +225,6 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
       break;
     case "ring-fracture":
       if (!calm && !after) sprite(c, images, a.id, action ? 2 : impact ? 3 : sourceFrame, event.x, 600 + (impact ? Math.min(85, age * age * .4) : 0), 130, 80, event.x > 640, action ? progress * .18 : 0);
-      sprite(c, images, a.id, calm ? 4 : 5, 240 + (calm ? 0 : Math.min(90, event.age)), 473, 38, 56, !calm);
       if (impact) debris(c, event, age, ["#dcd8c6", "#8f95a6", "#bbb7a8"]);
       break;
     case "alien-overload":
@@ -227,7 +241,7 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
     case "mana-fracture": {
       const anti = match?.fighters.some(f => f.asta && f.state === "attack" && Math.abs(f.x - event.source.x) < 280);
       c.save(); if (anti) c.globalAlpha = .48;
-      sprite(c, images, a.id, calm ? 0 : sourceFrame, event.source.x, event.source.y + 60, 88, 132);
+      sprite(c, images, a.id, calm ? 0 : sourceFrame, event.source.x, event.source.y + 39 + Math.round(Math.sin(a.tick / 30) * 2), 55, 74);
       if (action) {
         const mana = eventProjectile(a, event); sprite(c, images, a.id, 6, mana.x, mana.y, 85, 90, false, progress * 2, .5);
         for (let n = 0; n < 12; n++) px(c, "#b6eff5b0", mana.x - n * 4, mana.y + Math.sin(n + event.age / 5) * 13, 3, 5);

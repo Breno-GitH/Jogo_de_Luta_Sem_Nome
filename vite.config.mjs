@@ -3,6 +3,9 @@ import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   base: "./",
+  // Verification backups inside .npm-cache are historical copies, not tests
+  // for this checkout. Keep the suite scoped to the project's source tests.
+  test: { include: ["tests/**/*.test.ts"] },
   server: {
     hmr: process.env.PLAYWRIGHT_NO_HMR === "1" ? false : undefined,
     proxy: {

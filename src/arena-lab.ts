@@ -5,12 +5,14 @@ import { arenaPlatforms, openStage } from "./engine/arena-layouts";
 import { neutral, type Button, type InputFrame } from "./engine/types";
 import { Renderer } from "./render/renderer";
 import { Sound } from "./audio/sound";
-import { drawArena, visibleWorldBounds } from "./render/arena";
+import { cloverWorld, drawArena, visibleWorldBounds } from "./render/arena";
 import { createArena } from "./engine/arenas";
 import { assetBase } from "./asset-base";
 import { forceArenaEvent, eventTiming, impactAt, isArenaEvent } from "./engine/arena-events";
 import { beginDojoTravel, type DojoRoom } from "./engine/arena-rooms";
 import { beginBenLift, benEventOrder, benEventSpecs, type BenArea, type BenArenaEventKind } from "./engine/ben-arena";
+import { beginAnteikuTravel, type AnteikuArea } from "./engine/anteiku-arena";
+import type { ArenaEventKind } from "./engine/arena-events";
 
 const canvas = document.querySelector("canvas")!;
 const renderer = new Renderer(canvas), sound = new Sound();
@@ -76,6 +78,9 @@ const lab = {
     return beginDojoTravel(match, room, direction, false, { attacker: 0, victim: 1 });
   },
   benArea(area: BenArea) { if (!match.arena.ben) return; match.arena.ben.area = area; match.arena.hazard = undefined; match.arena.terrain = []; render(); },
+  anteikuArea(area: AnteikuArea) { if (!match.arena.anteiku) return; match.arena.anteiku.area = area; match.arena.hazard = undefined; match.arena.terrain = []; render(); },
+  anteikuEvent(kind: ArenaEventKind) { if (!match.arena.anteiku) return; match.arena.anteiku.area = ["storm", "ccg-raid"].includes(kind) ? "street" : "cafe"; forceArenaEvent(match.arena, "primary", kind); render(); },
+  enterCafe() { return beginAnteikuTravel(match); },
   benEvent(kind: BenArenaEventKind) { if (!match.arena.ben) return; match.arena.ben.area = benEventOrder.smoothy.includes(kind) ? "smoothy" : "market"; forceArenaEvent(match.arena, "primary", kind); render(); },
   lift() { return beginBenLift(match); },
   coverageScene(camera: { x: number; y: number; scale: number; angle?: number }) {
@@ -99,7 +104,8 @@ const lab = {
     const c = composite.getContext("2d")!, reference = original.getContext("2d")!;
     c.imageSmoothingEnabled = reference.imageSmoothingEnabled = false;
     drawArena(c, createArena(id, "interativo"), upper, 0, undefined, undefined, lower);
-    reference.drawImage(upper, 0, 0, 1280, 720);
+    if (id === "clover") reference.drawImage(lower, cloverWorld.left, cloverWorld.top, cloverWorld.width, cloverWorld.height);
+    else reference.drawImage(upper, 0, 0, 1280, 720);
     const actual = c.getImageData(0, 0, 1280, 720).data, expected = reference.getImageData(0, 0, 1280, 720).data;
     let changed = 0; for (let i = 0; i < actual.length; i++) if (actual[i] !== expected[i]) changed++;
     return { changed, channels: actual.length };

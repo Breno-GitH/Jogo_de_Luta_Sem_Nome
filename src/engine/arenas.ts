@@ -1,10 +1,11 @@
 import type { CombatHit, Match } from "./combat";
-import { arenaLayouts, descentProgress, descentTicks, lowerLevelOffset, openStage } from "./arena-layouts";
-import { advanceEventClock, applyEventContacts, eventSpec, eventTiming, createArenaEvent, isArenaEvent, type ArenaEventState } from "./arena-events";
+import { arenaLayouts, descentProgress, descentTicks, lowerLevelOffset, openStage, hasMainFloor } from "./arena-layouts";
+import { advanceEventClock, applyEventContacts, eventSpec, eventTiming, impactAt, createArenaEvent, isArenaEvent, type ArenaEventState } from "./arena-events";
 import { isArenaVehicle, vehicleCargoAt } from "./arena-vehicles";
-import { applyEventConsequence, ringBounds, stepArenaTerrain, type ArenaTerrain } from "./arena-terrain";
+import { applyCannonBreach, applyEventConsequence, ringBounds, stepArenaTerrain, type ArenaTerrain } from "./arena-terrain";
 import { createDojoRooms, stepDojoRooms, type DojoRooms } from "./arena-rooms";
 import { createBenArena, stepBenArena, type BenArenaState } from "./ben-arena";
+import { createAnteiku, stepAnteiku, type AnteikuState } from "./anteiku-arena";
 
 /** Arena state is part of the deterministic match snapshot. Decoration is not. */
 export const arenaIds = ["dojo", "budokai", "cairo", "enies", "uchiha", "anteiku", "undertown", "godvalley", "clover"] as const;
@@ -19,7 +20,7 @@ export const arenas: ArenaInfo[] = [
   { id: "cairo", name: "Ruas do Cairo", origin: "JoJo", description: "Cidade do confronto final de Jotaro e DIO", hazard: "Objetos urbanos" },
   { id: "enies", name: "Ponte da Hesitação", origin: "One Piece", description: "Enies Lobby sob o Buster Call", hazard: "Ponte instável" },
   { id: "uchiha", name: "Esconderijo Uchiha", origin: "Naruto", description: "Salão do duelo entre irmãos", hazard: "Teto e colunas" },
-  { id: "anteiku", name: "Exterior do Anteiku", origin: "Tokyo Ghoul", description: "Café da 20ª Ala", hazard: "Vitrine quebrável" },
+  { id: "anteiku", name: "Anteiku · Distrito 20", origin: "Tokyo Ghoul", description: "Rua e interior do café antes da destruição", hazard: "Tempestade, CCG e intervenção do café" },
   { id: "undertown", name: "Undertown", origin: "Ben 10", description: "Cidade de Baixo → Mr. Smoothy · Arena viva: vença 3 rounds", hazard: "Mercado, tubulações, cargas e elevador" },
   { id: "godvalley", name: "God Valley", origin: "One Piece", description: "Ravina do incidente lendário", hazard: "Colapso rochoso" },
   { id: "clover", name: "Exame dos Cavaleiros Reais", origin: "Black Clover", description: "Campo de cristais · ravina e patamares de pedra", hazard: "Cristais reativos" },
@@ -66,9 +67,10 @@ export interface ArenaState {
   terrain: ArenaTerrain[];
   dojo?: DojoRooms;
   ben?: BenArenaState;
+  anteiku?: AnteikuState;
 }
 export function createArena(id: ArenaId = "dojo", mode: ArenaMode = "classico"): ArenaState {
-  return { id, mode: mode === "caotico" ? "interativo" : mode, tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : {}) };
+  return { id, mode: mode === "caotico" ? "interativo" : mode, tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : {}) };
 }
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 
@@ -178,6 +180,7 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
   // Structural hits may be recorded during hitstop, but boarding waits for a safe live tick.
   if (stepBenArena(match, previousHits)) return;
   if (stepDojoRooms(match, previousHits)) return;
+  if (stepAnteiku(match, previousHits)) return;
   if (!paused && advanceDescent(match)) return;
   if (paused) a.supports = [null, null];
   if (!paused) advanceFalls(match);
@@ -187,6 +190,10 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
   }
   if (!paused && openStage(a)) for (const f of match.fighters) {
     if (f.y < 920 || a.falling[f.id] || f.health <= 0) continue;
+    if (hasMainFloor(a, f.x)) {
+      f.y = 580; f.vy = 0; f.hitLaunch = f.knockedDown = false; f.stun = 0; f.setState("landing");
+      continue; // Only the lateral abyss is fatal; internal height changes never cost HP.
+    }
     a.falling[f.id] = { kind: "void", tick: 0, x: f.x };
     a.supports[f.id] = null;
     f.setState("hitstun"); f.stun = 30; f.hitLaunch = true; f.knockedDown = false;
@@ -234,14 +241,20 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
       a.hazard = undefined; a.integrity = 0; a.nextEventAt = a.eventClock + 150;
       return;
     }
+    if (h.kind === "buster-call") {
+      for (let shot = 0; shot < 3; shot++) if (h.age >= impactAt(a, h) + shot * 13) applyCannonBreach(a, h, shot);
+    }
     if ((h.stage === "impact" || isArenaVehicle(h.kind) && h.age >= vehicleCargoAt(h, eventTiming(a, h))) && !h.consequence) {
       applyEventConsequence(a, h);
       a.reactionKind = "super"; a.reactionX = h.x; a.reactionUntil = a.tick + 36;
-      if (h.variant === "transformation" && !a.level && ["enies", "godvalley"].includes(a.id)) {
+      if (h.variant === "transformation" && !a.level && a.id === "godvalley") {
         if (!a.collapsed.some(x => Math.abs(x - h.x) < 125)) a.collapsed.push(h.x);
         if (match.fighters.some(f => f.health > 0 && f.y >= 535 && Math.abs(f.x - h.x) <= hazardRadius(a))) beginDescent(match, h.x);
       }
     }
+    // The three impacts finish before a shared descent can take ownership of the actors.
+    if (h.kind === "buster-call" && h.stage === "aftermath" && !a.level &&
+        match.fighters.some(f => f.health > 0 && f.y >= 535 && a.collapsed.some(x => Math.abs(f.x - x) <= 44))) beginDescent(match, h.x);
     if (!a.transition) applyEventContacts(match, h);
     return;
   }

@@ -11,6 +11,7 @@ export type Cue =
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
   | "arenaWarning" | "arenaImpact" | "arenaDescent"
   | "arenaHorn" | "arenaCannon" | "arenaThunder" | "arenaCliff" | "arenaTraffic" | "arenaColumn" | "arenaWood" | "arenaRing" | "arenaMachine" | "arenaMana"
+  | "arenaGlass" | "arenaCCG" | "arenaUkaku"
   | "swing"
   | "hit"
   | "heavy"
@@ -254,6 +255,12 @@ export class Sound {
       tone(240, 680, .2, "square", .1); tone(510, 122, .15, "triangle", .14, .1);
     } else if (cue === "arenaMana") {
       tone(842, 1260, .16, "sine", .12); tone(1190, 470, .24, "triangle", .1, .07);
+    } else if (cue === "arenaGlass") {
+      tone(1510, 920, .035, "square", .08); tone(2140, 1380, .08, "triangle", .07, .04);
+    } else if (cue === "arenaCCG") {
+      tone(780, 160, .055, "square", .11); tone(174, 64, .09, "triangle", .09);
+    } else if (cue === "arenaUkaku") {
+      tone(640, 190, .13, "sawtooth", .09); tone(1260, 610, .07, "triangle", .06, .03);
     } else if (cue === "arenaWarning") {
       tone(360, 420, .1, "triangle", .16);
       tone(420, 360, .12, "triangle", .13, .18);
@@ -439,8 +446,8 @@ export class Sound {
       else if (this.arenaCue.startsWith("dojo:")) this.play("arenaImpact");
       else if (match.arena.transition) this.play("arenaDescent");
       else if (environmental && ["preparation", "action", "impact"].includes(environmental.stage)) {
-        const cues: Record<string, Cue> = { "buster-call": "arenaCannon", storm: "arenaThunder", "canyon-shock": "arenaCliff", "car-crash": "arenaTraffic", "column-collapse": "arenaColumn", "timber-break": "arenaWood", "ring-fracture": "arenaRing", "alien-overload": "arenaMachine", "mana-fracture": "arenaMana", "alien-sign": "arenaMachine", "pressure-pipe": "arenaMachine", "cargo-cart": "arenaTraffic", "smoothie-spill": "arenaMana", "smoothy-sign": "arenaWood", "patio-collapse": "arenaWood", "delivery-cart": "arenaTraffic" };
-        this.play(environmental.stage === "preparation" && environmental.kind === "buster-call" ? "arenaHorn" : cues[environmental.kind]);
+        const cues: Record<string, Cue> = { "buster-call": "arenaCannon", storm: "arenaThunder", "ccg-raid": "arenaCCG", "cafe-rattle": "arenaGlass", "cafe-intervention": "arenaUkaku", "canyon-shock": "arenaCliff", "car-crash": "arenaTraffic", "column-collapse": "arenaColumn", "timber-break": "arenaWood", "ring-fracture": "arenaRing", "alien-overload": "arenaMachine", "mana-fracture": "arenaMana", "alien-sign": "arenaMachine", "pressure-pipe": "arenaMachine", "cargo-cart": "arenaTraffic", "smoothie-spill": "arenaMana", "smoothy-sign": "arenaWood", "patio-collapse": "arenaWood", "delivery-cart": "arenaTraffic" };
+        this.play(environmental.stage === "preparation" && environmental.kind === "buster-call" ? "arenaHorn" : environmental.stage === "preparation" && environmental.kind === "ccg-raid" ? "arenaWarning" : cues[environmental.kind] ?? "arenaWarning");
       }
       else if (match.arena.hazard?.phase === "warning") this.play("arenaWarning");
       else if (match.arena.hazard?.phase === "active" || match.arena.level && this.arenaCue.startsWith("descent")) this.play("arenaImpact");

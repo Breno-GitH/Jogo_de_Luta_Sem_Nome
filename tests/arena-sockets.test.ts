@@ -6,7 +6,7 @@ import { INPUT_DELAY, type StepPacket } from "../src/net/protocol";
 import { restore, snapshot, hashState } from "../src/engine/state";
 import { neutral } from "../src/engine/types";
 import { arenaIds, createArena } from "../src/engine/arenas";
-import { forceArenaEvent, impactAt, isArenaEvent, eventStage } from "../src/engine/arena-events";
+import { forceArenaEvent, impactAt, isArenaEvent, eventStage, type ArenaEventKind } from "../src/engine/arena-events";
 import { benEventOrder, type BenArenaEventKind } from "../src/engine/ben-arena";
 
 it("replays all nine authored events, terrain, a descent and a fatal ledge fall over two actual Socket.IO connections", async () => {
@@ -32,15 +32,23 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
     match.phase = "fight";
     // Test starts from an authoritative checkpoint, before the environmental event.
     const extraBen = [...benEventOrder.market, ...benEventOrder.smoothy];
-    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "dojo-rooms", "cargo-cross", ...extraBen] as const) {
-      const id = stage === "enies-descent" ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage === "ben-lift" || stage === "ben-return" || stage === "cargo-cross" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
+    const extraCafe = ["ccg-raid", "cafe-rattle", "cafe-intervention"] as const;
+    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "dojo-rooms", "cargo-cross", "anteiku-entry", "anteiku-return", ...extraBen, ...extraCafe] as const) {
+      const id = stage.startsWith("anteiku-") || (extraCafe as readonly string[]).includes(stage) ? "anteiku" : stage === "enies-descent" ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage === "ben-lift" || stage === "ben-return" || stage === "cargo-cross" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
       match.phase = "fight";
+      // Each scenario starts a fresh round checkpoint; the shared 99-second clock
+      // must not expire cumulatively while replaying many independent arenas.
+      match.timer = 99 * 60; match.wins = [0, 0]; match.phaseFrames = 0;
       match.arena = createArena(id, "interativo");
       for (const f of match.fighters) { f.health = 1000; f.y = 580; f.vx = f.vy = 0; f.stun = 0; f.setState("idle"); }
       match.fighters[0].x = stage === "clover-fall" ? 90 : 400;
       match.fighters[1].x = 880;
       let duration = 135;
-      if (stage === "ben-lift") {
+      if (stage === "anteiku-entry" || stage === "anteiku-return") {
+        match.arena.anteiku!.area = stage === "anteiku-entry" ? "street" : "cafe";
+        match.fighters[0].x = stage === "anteiku-entry" ? 425 : 1185;
+        match.fighters[1].x = stage === "anteiku-entry" ? 650 : 1000; duration = 145;
+      } else if (stage === "ben-lift") {
         match.arena.ben!.supports = 3; match.arena.ben!.exposed = true;
         match.fighters[0].x = 1060; match.fighters[1].x = 1130; duration = 240;
       } else if (stage === "ben-return") {
@@ -53,11 +61,12 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         if (!isArenaEvent(match.arena.hazard)) throw Error("vehicle"); match.arena.hazard.vehicleCross = true; duration = 370;
       } else if (stage !== "clover-fall") {
         if (extraBen.includes(stage as BenArenaEventKind)) match.arena.ben!.area = benEventOrder.smoothy.includes(stage as BenArenaEventKind) ? "smoothy" : "market";
-        forceArenaEvent(match.arena, stage === "enies-descent" ? "transformation" : "primary", extraBen.includes(stage as BenArenaEventKind) ? stage as BenArenaEventKind : undefined);
+        if ((extraCafe as readonly string[]).includes(stage)) match.arena.anteiku!.area = stage === "ccg-raid" ? "street" : "cafe";
+        forceArenaEvent(match.arena, stage === "enies-descent" ? "transformation" : "primary", extraBen.includes(stage as BenArenaEventKind) || (extraCafe as readonly string[]).includes(stage) ? stage as ArenaEventKind : undefined);
         const event = match.arena.hazard;
         if (!isArenaEvent(event)) throw Error("Missing event");
         match.fighters[0].x = event.x;
-        duration = impactAt(match.arena, event) + (stage === "enies-descent" ? 100 : 270);
+        duration = impactAt(match.arena, event) + (stage === "enies-descent" ? 160 : 270);
         if (extraBen.includes(stage as BenArenaEventKind)) {
           event.vehicleCross = false;
           event.age = impactAt(match.arena, event) - 8; event.stage = eventStage(match.arena, event).stage; event.ticks = 8; duration = 64;
@@ -73,7 +82,7 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
           socket.once("match:step", packet => { clearTimeout(timer); resolve(packet); });
         }));
         const tick = room.tick + INPUT_DELAY + 1;
-        clients.forEach((socket, seat) => socket.emit("match:input", { matchId: room.matchId, tick, input: seat === 0 && ["ben-lift", "dojo-rooms"].includes(stage) && n === 0 ? { ...neutral(), pressed: ["heavy"] } : seat === 0 && stage === "ben-return" ? { ...neutral(), down: true } : neutral() }));
+        clients.forEach((socket, seat) => socket.emit("match:input", { matchId: room.matchId, tick, input: seat === 0 && ["ben-lift", "dojo-rooms"].includes(stage) && n === 0 ? { ...neutral(), pressed: ["heavy"] } : seat === 0 && ["ben-return", "anteiku-entry", "anteiku-return"].includes(stage) ? { ...neutral(), down: true } : neutral() }));
         await Promise.all(clients.map(socket => new Promise<void>(resolve => socket.emit("net:ping", resolve))));
         room.nextAt = performance.now() - 1; app.rooms.pump();
         const steps = await Promise.all(packets);
@@ -87,6 +96,8 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
       else if (stage === "ben-lift") expect(match.arena.ben!.area).toBe("smoothy");
       else if (stage === "ben-return") expect(match.arena.ben!.area).toBe("market");
       else if (stage === "dojo-rooms") expect(match.arena.dojo!.room).toBe("veranda");
+      else if (stage === "anteiku-entry") expect(match.arena.anteiku!.area).toBe("cafe");
+      else if (stage === "anteiku-return") expect(match.arena.anteiku!.area).toBe("street");
       else if (stage === "clover-fall") {
         expect(match.fighters[0].health).toBe(0); expect(match.phase).toBe("roundEnd");
         expect(match.arena.ringOutSeat).toBe(0); expect(match.fighters[0].y).toBeGreaterThan(920);
@@ -96,4 +107,4 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
   } finally {
     clients.forEach(socket => socket.disconnect()); await app.close();
   }
-}, 180000);
+}, 210000);

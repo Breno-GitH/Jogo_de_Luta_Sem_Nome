@@ -1,0 +1,17 @@
+{
+  "tool": "image_gen.imagegen",
+  "jobs": [
+    {
+      "id": "budokai-public-motion",
+      "target": "public/sprites/arenas/events/budokai-public-motion.png",
+      "prompt": "Create original MUGEN pixel-art transparent atlas, EXACT4columns4rows16cells. TWO actors, each owns2consecutive rows8frames. Actor0 rows0-1: a group of SIX varied ADULT DragonBall tournament spectators behind a lowwall (wall NOT painted in sprite). Distinct faces, skin tones, bright casualclothes, one sunglassesman, one darkhairedwoman, no identicalclones. Frames0..7: calmwatching, leanforward, handsbeginclap, fullclap, cheerarmsrise, startled, duckfromblast, recover. Genuine anatomicalchanges acrossall8frames, notshiftedcopiedgroup. Feetallregistersamebaseline, no floor.\nActor1 rows2-3: ONE recognizable Tenkaichi Budokai announcer/referee: ADULT MAN normal7headproportions, blond slickedbackhair, sunglasses, darkpurplebusinesssuit, whiteshirt/darktie, handheldmicrophone. NOT chibi! Frames0idleholdingmic;1stepsforward;2raisesmic;3speaks/points;4armextendedannouncement;5seesshock;6ducksprotectively;7recovers. Clearlydifferentwholebodycels, stablebody/headsizeandfeet. Allcellsseparatewithtransparentmargins, noclip, fullfigures, samepixelsize/contour/paletteastheprovidedpixelstage, noHDsmoothblur, noletterlabels/grid/ground/extraobjects. Truealpha0background.",
+      "reference": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\public\\arenas\\budokai.png"
+    },
+    {
+      "id": "budokai-no-baked-crowd",
+      "target": "public/arenas/budokai.png",
+      "prompt": "Edit ONLY the painted stationary SPECTATORS in the supplied originalpixel-art Budokai stage. Remove ALL baked people/heads/arms behind the leftandright enclosingwalls. Filltheirplaceswiththeexistingtropicaltrees/greenery/backdropnaturally, preservingthewallheightandarchitecture exactly. Animatedcrowdspriteswillbeplacedthere separately ingame; leavebothsidesclearofthepaintedpeople. KeeptheWHOLEtournamentbuildingwithgoldentieredroofs/two guardianfaces/centralgate/sign exactly, ringtilegridandbluefrontfascia, polesandpennants, palms, sky, perspective, floorregistration andpixelstyle. No otherchanges. Opaquefullimage, no newcharacters orHUD.",
+      "reference": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\public\\arenas\\budokai.png"
+    }
+  ]
+}

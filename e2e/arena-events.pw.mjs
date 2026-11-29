@@ -12,7 +12,7 @@ async function capture(page, path) {
 test("nine real arena event sequences: source, warning, action, impact, consequence and animation", async ({ page }) => {
   test.setTimeout(240000); await mkdir(out, { recursive: true });
   const errors = []; page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./art/arenas.html");
+  await page.goto("./art/arenas.html", { waitUntil: "domcontentloaded" });
   await expect(page.locator("canvas").first()).toHaveAttribute("data-ready", "true", { timeout: 120000 });
   await page.evaluate(() => window.arenaLab.pause());
   const results = [];
@@ -63,7 +63,7 @@ test("nine real arena event sequences: source, warning, action, impact, conseque
       });
       recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; recorder.start();
       for (let n = 0; n < info.impactAt + info.timing.impact + 110; n += 2) {
-        lab.advance(2); if (n % 24 === 0) samples.push(lab.eventInfo().stage);
+        lab.advance(2); if (n % 24 === 0) samples.push(lab.eventInfo()?.stage ?? (lab.match.arena.transition ? "descent" : lab.match.arena.level ? "lower" : "ambient"));
         await new Promise(r => setTimeout(r, 30));
       }
       recorder.stop(); return finish;

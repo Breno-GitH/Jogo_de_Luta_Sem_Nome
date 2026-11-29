@@ -29,8 +29,12 @@
         1000,
         988
       ],
-      "terrain": [],
-      "renderMs": 2.199999988079071,
+      "terrain": [
+        "bridge-breach",
+        "bridge-breach",
+        "bridge-breach"
+      ],
+      "renderMs": 2.599999997764826,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -38,7 +42,7 @@
         "action",
         "impact",
         "aftermath",
-        "cooldown"
+        "lower"
       ]
     },
     {
@@ -71,7 +75,7 @@
         989
       ],
       "terrain": [],
-      "renderMs": 1.7999999821186066,
+      "renderMs": 2.699999999254942,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -112,7 +116,7 @@
       "terrain": [
         "rubble"
       ],
-      "renderMs": 1.100000023841858,
+      "renderMs": 1.5999999977648258,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -154,7 +158,7 @@
       "terrain": [
         "lamp"
       ],
-      "renderMs": 1.9000000059604645,
+      "renderMs": 1.5,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -195,7 +199,7 @@
       "terrain": [
         "rubble"
       ],
-      "renderMs": 1.600000023841858,
+      "renderMs": 1.1000000014901161,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -237,7 +241,7 @@
       "terrain": [
         "beam"
       ],
-      "renderMs": 1.199999988079071,
+      "renderMs": 1.7000000029802322,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -278,7 +282,7 @@
       "terrain": [
         "ring-edge"
       ],
-      "renderMs": 1,
+      "renderMs": 1.5,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -320,7 +324,7 @@
       "terrain": [
         "market-wreck"
       ],
-      "renderMs": 2.5999999940395355,
+      "renderMs": 7.800000000745058,
       "readOnly": true,
       "stages": [
         "preparation",
@@ -334,8 +338,8 @@
       "id": "clover",
       "kind": "mana-fracture",
       "source": {
-        "x": 260,
-        "y": 185
+        "x": 430,
+        "y": 305
       },
       "target": 410,
       "timing": {
@@ -350,7 +354,7 @@
         "width": 1774,
         "height": 887,
         "corners": [
-          0,
+          1,
           0,
           0
         ]
@@ -362,7 +366,7 @@
       "terrain": [
         "crystal"
       ],
-      "renderMs": 1.0999999940395355,
+      "renderMs": 6.5,
       "readOnly": true,
       "stages": [
         "preparation",

@@ -61,7 +61,7 @@ test("real arena engine: collision, descent, lower combat and opaque camera matr
     }
   }
   for (const id of ["enies", "godvalley"]) {
-    await page.evaluate(id => { const lab = window.arenaLab; lab.reset(id); lab.event(true); lab.advance(lab.eventInfo().impactAt); }, id);
+    await page.evaluate(id => { const lab = window.arenaLab; lab.reset(id); lab.event(true); const e = lab.eventInfo(); lab.advance(e.impactAt + (id === "enies" ? e.timing.impact : 0)); }, id);
     expect(await page.evaluate(() => !!window.arenaLab.match.arena.transition)).toBe(true);
     await capture(page, `${out}/${id}-queda-inicio.png`);
     await page.evaluate(() => window.arenaLab.advance(36));
@@ -86,7 +86,7 @@ test("real arena engine: collision, descent, lower combat and opaque camera matr
         reader.readAsDataURL(new Blob(chunks, { type: "video/webm" })); stream.getTracks().forEach(track => track.stop());
       });
       recorder.start();
-      for (let n = 0, duration = lab.eventInfo().impactAt + 100; n < duration; n++) { lab.advance(); await new Promise(resolve => setTimeout(resolve, 17)); }
+      for (let n = 0, duration = lab.eventInfo().impactAt + (id === "enies" ? lab.eventInfo().timing.impact : 0) + 100; n < duration; n++) { lab.advance(); await new Promise(resolve => setTimeout(resolve, 17)); }
       recorder.stop(); return finished;
     }, id);
     await writeFile(`${out}/${id}-descida.webm`, Buffer.from(video, "base64"));

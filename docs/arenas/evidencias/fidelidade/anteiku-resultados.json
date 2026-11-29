@@ -1,0 +1,213 @@
+{
+  "results": [
+    {
+      "kind": "storm",
+      "source": {
+        "x": 252,
+        "y": 355
+      },
+      "target": 320,
+      "timing": {
+        "preparation": 36,
+        "warning": 78,
+        "action": 10,
+        "impact": 8,
+        "aftermath": 240,
+        "cooldown": 780
+      }
+    },
+    {
+      "kind": "ccg-raid",
+      "source": {
+        "x": 1115,
+        "y": 520
+      },
+      "target": 875,
+      "timing": {
+        "preparation": 36,
+        "warning": 84,
+        "action": 32,
+        "impact": 12,
+        "aftermath": 80,
+        "cooldown": 960
+      }
+    },
+    {
+      "kind": "cafe-rattle",
+      "source": {
+        "x": 390,
+        "y": 450
+      },
+      "target": 425,
+      "timing": {
+        "preparation": 36,
+        "warning": 78,
+        "action": 36,
+        "impact": 10,
+        "aftermath": 110,
+        "cooldown": 840
+      }
+    },
+    {
+      "kind": "cafe-intervention",
+      "source": {
+        "x": 1060,
+        "y": 470
+      },
+      "target": 900,
+      "timing": {
+        "preparation": 40,
+        "warning": 84,
+        "action": 26,
+        "impact": 10,
+        "aftermath": 80,
+        "cooldown": 1080
+      }
+    },
+    {
+      "area": "street",
+      "fighter": "samurai",
+      "started": true,
+      "cinematic": false,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "dio",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "goku",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "luffy",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "sasuke",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "kaneki",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "ben",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "xebec",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "street",
+      "fighter": "asta",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "samurai",
+      "started": true,
+      "cinematic": false,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "dio",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "goku",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "luffy",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "sasuke",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "kaneki",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "ben",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "xebec",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    },
+    {
+      "area": "cafe",
+      "fighter": "asta",
+      "started": true,
+      "cinematic": true,
+      "restored": true,
+      "finite": true
+    }
+  ],
+  "errors": []
+}

@@ -18,8 +18,8 @@ export const arenaLayouts: Record<ArenaId, ArenaLayout> = {
   undertown: { structure: "traditional", platforms: [] },
   godvalley: { structure: "descent", lowerName: "Leito da ravina", platforms: [] },
   clover: { structure: "platform", platforms: [
-    { id: "left-ruin", x: 230, y: 468, width: 225, material: "stone" },
-    { id: "right-ruin", x: 825, y: 468, width: 225, material: "stone" },
+    { id: "left-ruin", x: 180, y: 516, width: 150, material: "stone" },
+    { id: "right-ruin", x: 950, y: 516, width: 150, material: "stone" },
   ] },
 };
 export const arenaPlatforms = (a: ArenaState): readonly ArenaPlatform[] => {

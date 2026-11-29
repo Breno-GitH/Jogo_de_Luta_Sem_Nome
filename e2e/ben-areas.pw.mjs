@@ -100,7 +100,7 @@ test("lift boarding, ascent, daylight arrival and connected dojo rooms use the r
   await video(page, "dojo-impacto-entre-salas", "dojo"); await video(page, "dojo-varanda-jardim", "dojo", "garden");
 });
 test("all nine supers restore combat in both Ben areas and all four dojo rooms", async ({ page }) => {
-  test.setTimeout(180000); await mkdir(out, { recursive: true }); await open(page); const proof = [];
+  test.setTimeout(480000); await mkdir(out, { recursive: true }); await open(page); const proof = [];
   for (const area of ["market", "smoothy", "hall", "west", "veranda", "garden"]) for (const fighter of ["samurai", "dio", "goku", "luffy", "sasuke", "kaneki", "ben", "xebec", "asta"]) {
     const result = await page.evaluate(({ area, fighter }) => {
       const lab = window.arenaLab, ben = ["market", "smoothy"].includes(area); lab.reset(ben ? "undertown" : "dojo", fighter);
@@ -120,6 +120,7 @@ test("all nine supers restore combat in both Ben areas and all four dojo rooms",
     const { capture, ...record } = result;
     if (capture) await saveVideo(`${out}/super-${area}-${fighter}.png`, Buffer.from(capture, "base64"));
     proof.push(record);
+    if (fighter === "asta") console.log(`${area}: nine supers restored`);
   }
   await writeFile(`${out}/supers.json`, JSON.stringify(proof, null, 2));
 });

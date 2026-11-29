@@ -8,14 +8,17 @@ import { drawArenaEvents, type EventImages } from "./arena-event-fx";
 import { dojoRoom } from "../engine/arena-rooms";
 import { benArea } from "../engine/ben-arena";
 import { drawArenaSprite } from "./arena-sprites";
+import { drawAnteikuResidents } from "./anteiku-fx";
+import { drawCloverExam } from "./clover-exam-fx";
+import { drawNpcFrame, npcMotion } from "./npc-motion";
 
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
   c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
 };
 const wave = (t: number, period: number, size: number) => Math.round(Math.sin(t / period) * size);
 
-/** Tiny hand-coded pixel actors: alternate limbs, look, recoil, flee and celebrate. */
-type CrowdRole = "kendo" | "spectator" | "civilian" | "marine" | "passerby" | "alien" | "pirate" | "mage";
+/** Named sprite actors follow bounded routes; procedural silhouettes are loading fallbacks. */
+type CrowdRole = "kendo" | "spectator" | "civilian" | "bellwood" | "marine" | "passerby" | "alien" | "pirate" | "mage";
 type NpcState = "idle" | "walking" | "watching" | "cheering" | "surprised" | "afraid" | "fleeing" | "returning" | "victory" | "defeat";
 function npcState(a: ArenaState, index: number, role: CrowdRole): NpcState {
   if (isArenaEvent(a.hazard) && a.hazard.stage !== "cooldown") {
@@ -36,27 +39,51 @@ function person(c: CanvasRenderingContext2D, x: number, y: number, t: number, mo
   const flee = mood === "fleeing" ? (worldX < 640 ? -1 : 1) * Math.max(8, Math.min(25, escape)) : mood === "returning" ? (worldX < 640 ? -5 : 5) :
     mood === "walking" ? wave(t + worldX, 35, 4) : 0;
   x = Math.round(x + flee);
-  px(c, "#151721", x - 5, y + 19, 11, 2);
-  px(c, coat, x - 3, y + 7, 7, role === "mage" ? 12 : 9);
-  px(c, skin, x - 2, y + 1, 5, 6);
+  px(c, "#151721", x - 5, y + 29, 11, 2);
+  px(c, coat, x - 3, y + 7, 7, role === "mage" ? 17 : 12);
+  px(c, skin, x - 2, y + 1, 5, 4);
   px(c, role === "marine" ? "#f1e6d3" : role === "mage" ? coat : role === "alien" ? "#6155a5" : "#282632", x - 3, y, 7, role === "marine" ? 3 : 2);
   if (role === "alien") { px(c, skin, x - 4, y - 3, 2, 4); px(c, skin, x + 3, y - 3, 2, 4); }
   if (role === "mage") { px(c, coat, x - 2, y - 3, 5, 4); px(c, "#c9ac6a", x - 1, y + 10, 3, 2); }
   if (role === "marine") { px(c, "#2273ad", x - 2, y + 7, 5, 2); px(c, "#f1e6d3", x - 5, y + 6, 11, 2); }
   if (role === "pirate") px(c, "#a93d39", x - 4, y + 7, 9, 2);
-  if (role === "kendo") { px(c, "#f1e9d0", x - 4, y + 7, 9, 6); px(c, "#293c60", x - 5, y + 13, 11, 5); }
-  if (role === "passerby") { px(c, "#51415f", x - 10, y - 5, 21, 2); px(c, "#51415f", x - 1, y - 4, 2, 20); }
+  if (role === "kendo") { px(c, "#f1e9d0", x - 4, y + 7, 9, 10); px(c, "#293c60", x - 5, y + 17, 11, 11); }
+  if (role === "passerby") { px(c, "#51415f", x - 10, y - 5, 21, 2); px(c, "#51415f", x - 1, y - 4, 2, 26); }
   px(c, "#11121a", x + (startled ? -2 : 1), y + 4, 1, 1);
   const arm = startled || mood === "cheering" || mood === "victory" ? -3 : step % 2 ? 1 : 0;
-  px(c, skin, x - 5, y + 9 + arm, 2, 6);
-  px(c, skin, x + 5, y + 9 - arm, 2, 6);
-  px(c, role === "kendo" ? "#293c60" : "#24232a", x - 3 + (step === 1 ? -1 : 0), y + 16, 2, 4);
-  px(c, role === "kendo" ? "#293c60" : "#24232a", x + 2 + (step === 3 ? 1 : 0), y + 16, 2, 4);
+  px(c, skin, x - 5, y + 9 + arm, 2, 10);
+  px(c, skin, x + 5, y + 9 - arm, 2, 10);
+  px(c, role === "kendo" ? "#293c60" : "#24232a", x - 3 + (step === 1 ? -1 : 0), y + 19, 2, 11);
+  px(c, role === "kendo" ? "#293c60" : "#24232a", x + 2 + (step === 3 ? 1 : 0), y + 19, 2, 11);
 }
-function spectators(c: CanvasRenderingContext2D, a: ArenaState, spots: number[], color: string, role: CrowdRole, footY = 468, scale = 1) {
+function spectators(c: CanvasRenderingContext2D, a: ArenaState, spots: number[], color: string, role: CrowdRole, footY = 468, scale = 1, images?: EventImages) {
   spots.forEach((x, i) => {
+    const column = ({ kendo: 0, civilian: 1, spectator: 2, marine: 3 } as Partial<Record<CrowdRole, number>>)[role];
+    const mood = npcState(a, i, role);
+    const local = role === "passerby" ? i % 2 : role === "bellwood" ? 2 : role === "pirate" ? 3 : undefined;
+    const actor = local ?? column;
+    if (actor !== undefined) {
+      const motion = npcMotion(a, i + actor * 4, role === "kendo" ? 42 : role === "marine" ? 32 : 24);
+      const sheet = local !== undefined ? "arena-civilians-motion" : "arena-human-motion";
+      const facing = x > 640;
+      if (drawNpcFrame(c, images, sheet, actor, motion.frame, x + motion.dx, footY, scale * 30,
+        motion.action === "walk" ? motion.returning !== (i % 2 === 0) : facing)) return;
+    }
+    if (local !== undefined && images?.get("arenas/events/arena-civilians.png")?.complete) {
+      const reaction = ["surprised", "afraid", "fleeing", "cheering", "victory", "defeat"].includes(mood);
+      const drift = reaction ? (x < 640 ? -14 : 14) : mood === "walking" ? wave(a.tick + i * 17, 35, 4) : 0;
+      drawArenaSprite(c, images, "arena-civilians", local + (reaction ? 4 : 0), x + drift, footY, 150, scale * 30, x > 640);
+      return;
+    }
+    if (column !== undefined && images?.get("arenas/events/arena-people.png")?.complete) {
+      const reaction = ["surprised", "afraid", "fleeing", "cheering", "victory", "defeat"].includes(mood);
+      const age = isArenaEvent(a.hazard) ? a.hazard.age / 5 : (a.reactionUntil - a.tick + 30) / 3;
+      const retreat = reaction ? (x < 640 ? -1 : 1) * Math.max(0, Math.min(18, age)) : 0;
+      drawArenaSprite(c, images, "arena-people", column + (reaction ? 4 : 0), x + Math.max(-18, Math.min(18, retreat)), footY, 36 * scale, 30 * scale, x > 640);
+      return;
+    }
     c.save(); c.translate(x, footY); c.scale(scale, scale);
-    person(c, 0, -20, a.tick + i * 17, npcState(a, i, role), i % 2 ? color : "#52616a", role === "alien" ? ["#9bc75e", "#c9a3eb", "#9ca8dc"][i % 3] : "#c99d79", role, isArenaEvent(a.hazard) ? a.hazard.age : 0, x);
+    person(c, 0, -30, a.tick + i * 17, mood, i % 2 ? color : "#52616a", role === "alien" ? ["#9bc75e", "#c9a3eb", "#9ca8dc"][i % 3] : "#c99d79", role, isArenaEvent(a.hazard) ? a.hazard.age : 0, x);
     c.restore();
   });
 }
@@ -69,6 +96,9 @@ function undertownResidents(c: CanvasRenderingContext2D, a: ArenaState, images?:
   const positions = surface ? [[500, 535, 2, 48], [785, 535, 3, 40]] :
     [[165, 450, 0, 43], [980, 452, 1, 56], [480, 452, 2, 50], [815, 453, 3, 40]];
   for (const [start, y, column, height] of positions) {
+    const motion = npcMotion(a, column + (surface ? 8 : 0), column >= 2 ? 20 : 32);
+    if (drawNpcFrame(c, images, "ben-residents-motion", column, motion.frame, start + motion.dx, y, height,
+      motion.action === "walk" ? motion.returning !== (column % 2 === 0) : start > 640)) continue;
     const retreat = startled ? (start < 640 ? -1 : 1) * Math.min(26, (event?.age ?? 10) / 4) : 0;
     const x = start + retreat;
     c.save(); c.globalAlpha *= .22; c.fillStyle = "#111b21"; c.beginPath(); c.ellipse(x, y + 1, height * .28, 3, 0, 0, Math.PI * 2); c.fill(); c.restore();
@@ -248,9 +278,12 @@ function warning(c: CanvasRenderingContext2D, a: ArenaState) {
   c.restore();
 }
 
-function collapsedGround(c: CanvasRenderingContext2D, a: ArenaState, image?: HTMLImageElement) {
+function collapsedGround(c: CanvasRenderingContext2D, a: ArenaState, image?: HTMLImageElement, events?: EventImages) {
   if (!a.collapsed.length) return;
   const bridge = a.id === "enies";
+  // The cannon damage is integrated into the paving by drawArenaEvents.
+  // Never paste a crater slab or a tall blue cutout over the bridge.
+  if (bridge) return;
   for (const x of a.collapsed) {
     const radius = hazardRadius(a);
     const left = Math.round(x - radius), width = radius * 2;
@@ -286,27 +319,35 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
   c.save(); c.imageSmoothingEnabled = false;
   if (a.dojo?.transition) { c.restore(); return; }
   if (a.ben?.lift) { drawArenaEvents(c, a, match, events); c.restore(); return; }
+  if (a.anteiku?.travel) { drawArenaEvents(c, a, match, events); c.restore(); return; }
   if (a.level) {
     drawLowerArenaLife(c, a); warning(c, a); drawArenaEvents(c, a, match, events);
     c.restore(); return;
   }
   if (a.transition) {
     c.save(); c.translate(0, lowerLevelOffset); drawLowerArenaLife(c, a); c.restore();
-    c.save(); c.beginPath(); c.rect(-2000, -1000, 6000, 1710); c.clip(); collapsedGround(c, a, image); c.restore();
+    c.save(); c.beginPath(); c.rect(-2000, -1000, 6000, 1710); c.clip(); collapsedGround(c, a, image, events); c.restore();
     drawDescentDebris(c, a);
     c.restore(); return;
   }
   switch (a.id) {
     case "dojo": {
       const room = dojoRoom(a);
-      spectators(c, a, room === "garden" ? [130, 180] : room === "west" ? [330, 1000] : [180, 1120], "#e7e0c1", "kendo", room === "garden" ? 550 : room === "west" ? 495 : 515, 1.8);
+      spectators(c, a, room === "garden" ? [130, 220] : room === "west" ? [330, 1000] : [180, 1120], "#e7e0c1", "kendo", room === "garden" ? 550 : room === "west" ? 495 : 515, 3.2, events);
       motes(c, a, dojoRoom(a) === "garden" ? "#759d43" : "#b96837", dojoRoom(a) === "garden" ? 24 : 12, 312, .6);
       if (recent) motes(c, a, "#c5a178", 8, 380, 1);
       break;
     }
-    case "budokai":
-      c.save(); c.beginPath(); c.rect(0, 0, 1280, 402); c.clip();
-      spectators(c, a, [92, 129, 166, 1110, 1144, 1178], "#e6a742", "spectator", 403, 1.3); c.restore();
+    case "budokai": {
+      // The authored background has empty spectator rails, so each visible
+      // group can cheer, duck, and recover without a second painted crowd.
+      for (const [index, x] of [112, 1168].entries()) {
+        const motion = npcMotion(a, index + 62, 0, false);
+        drawNpcFrame(c, events, "budokai-public-motion", 0, motion.frame, x, 410, 53, index > 0, 4, 200);
+      }
+      const announcer = npcMotion(a, 71, 44, false);
+      drawNpcFrame(c, events, "budokai-public-motion", 1, announcer.frame,
+        242 + (announcer.action === "react" ? Math.min(36, a.hazard && isArenaEvent(a.hazard) ? a.hazard.age / 3 : 18) : 0), 473, 92);
       for (const x of [64, 1213]) px(c, "#d75843", x + wave(t, 12, 4), 132, 14, 7);
       if (recent) motes(c, a, "#d9c6a8", 8, 501, 0.9);
       if (a.mode !== "classico") for (const x of ringBounds(a)) {
@@ -315,13 +356,14 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
         px(c, "#c24631", x - 2, FLOOR - 1, 4, 8);
       }
       break;
+    }
     case "cairo":
-      spectators(c, a, [410, 1080], "#b28c69", "civilian", 496, 1.8);
+      spectators(c, a, [410, 1080], "#b28c69", "civilian", 496, 3.1, events);
       motes(c, a, "#b8a182", 7, 402, 0.4);
       if (recent) px(c, "#ffd692", 914 + wave(t, 2, 2), 250, 8, 11);
       break;
     case "enies":
-      spectators(c, a, [335, 960], "#f3f3f3", "marine", 452, 1.5);
+      spectators(c, a, [295, 985], "#f3f3f3", "marine", 480, 3.0, events);
       for (let i = 0; i < 8; i++) px(c, "#ecf8fa", 120 + i * 149 + wave(t + i * 17, 17, 8), 318 + i % 2 * 8, 23, 2);
       motes(c, a, "#d6dce2", 9, 220, 0.5);
       break;
@@ -333,29 +375,28 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
       if (match?.kirin) { c.fillStyle = "#a6bdff44"; c.fillRect(0, 0, 1280, 580); }
       break;
     case "anteiku":
-      spectators(c, a, [160, 1120], "#6b6c7c", "passerby", 500, 1.5);
+      if (a.anteiku?.area === "cafe") drawAnteikuResidents(c, a, events);
+      else spectators(c, a, [160, 1120], "#6b6c7c", "passerby", 537, 4.8, events);
       break;
     case "undertown":
       if (benArea(a) === "market") {
         undertownResidents(c, a, events);
         motes(c, a, "#899c9b", 8, 260, 0.35);
       } else {
-        spectators(c, a, [185, 1080], "#cd8c9e", "civilian", 535, 2.5);
+        spectators(c, a, [185, 1080], "#cd8c9e", "bellwood", 535, 3.8, events);
         undertownResidents(c, a, events, true);
         motes(c, a, "#8caf6e", 9, 235, .4);
       }
       break;
     case "godvalley":
-      spectators(c, a, [230, 1060, 1120], "#4c6079", "pirate", 550, 1.7);
+      spectators(c, a, [230, 1060, 1150], "#4c6079", "pirate", 550, 3.9, events);
       motes(c, a, "#c7b99a", 17, 256, 0.8);
       for (let i = 0; i < 4; i++) px(c, "#6b7480", 92 + i * 318 + wave(t + i * 26, 31, 7), 185 + i % 2 * 17, 9, 5);
       if (a.phase) motes(c, a, "#7f6962", 11, 345, 1.2);
       if (match?.pandemonium) { c.fillStyle = "#6a2a3440"; c.fillRect(0, 0, 1280, 580); }
       break;
     case "clover":
-      if (openStage(a)) {
-        spectators(c, a, [604, 623, 660, 680], "#595e8d", "mage", 300, .65);
-      } else spectators(c, a, [273, 329, 960, 1011], "#595e8d", "mage");
+      drawCloverExam(c, a, events);
       motes(c, a, "#c6d7e9", 7, 198, 0.15);
       if (match?.astaUnion) { c.fillStyle = "#22273366"; c.fillRect(0, 0, 1280, 580); }
       break;
@@ -368,8 +409,8 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
     }
   }
   stageCracks(c, a, a.id === "enies" ? "#4c5964" : "#302c31");
-  drawArenaPlatforms(c, a, image);
-  collapsedGround(c, a, image);
+  drawArenaPlatforms(c, a, image, events);
+  collapsedGround(c, a, image, events);
   warning(c, a);
   drawArenaEvents(c, a, match, events);
   for (const fall of a.falling) if (fall && fall.kind !== "void") {

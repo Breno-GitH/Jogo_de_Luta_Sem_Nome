@@ -1,9 +1,13 @@
-# Cairo noturno — DIO
+# Rua noturna do Cairo — DIO
 
-- **Obra/período:** JoJo's Bizarre Adventure: Stardust Crusaders, confronto final. [Sinopses oficiais dos episódios “DIO's World”](https://jojo-portal.com/en/anime/sc/story/) confirmam a perseguição e o duelo de DIO contra Jotaro no Egito.
-- **Composição:** rua urbana noturna estreita, fachadas e postes coerentes entre si; um veículo ao fundo só se compatível com o enquadramento escolhido.
-- **Cinco elementos obrigatórios:** rua de Cairo, alvenaria urbana, iluminação noturna, passeio/rua, objetos urbanos que possam reagir.
-- **Evitar:** pirâmides coladas à rua, mesquita monumental sem evidência na cena, bonde decorativo só para dizer “Cairo”.
-- **Vida:** transeuntes distantes fogem, luz de poste oscila, papéis se movem, janela se quebra após impacto.
-- **Mecânica original:** destruição pontual de poste/placa com telegraph. A arena congela elementos somente durante parada de tempo já ativada por personagem; nunca inicia parada por conta própria.
-- **Perspectiva e rascunho:** `cairo.png` mistura pirâmides, mesquita e bonde e não identifica uma rua do confronto. Refazer após seleção de quadro específico; evitar inventar coordenadas/edifícios.
+Revisão de 29/11/2026; APROVEITAR a composição atual, corrigindo escala dos civis.
+
+1. Local: rua do Cairo no contexto do confronto DIO/Jotaro, não a arena da ponte.
+2. Fontes: anexos do usuário e [cenários oficiais de JoJo All-Star Battle R](https://jojoasbr.bn-ent.net/stage/). A imagem oficial de estudo https://jojoasbr.bn-ent.net/images/stage/img_3_2.jpg foi aberta e comparada com a pintura; não foi incorporada aos assets.
+3. Construções: fachadas de alvenaria, arco à esquerda, balcões, toldos/café à direita, rua em profundidade e horizonte urbano com minaretes.
+4. Cinco elementos: arco; fachadas e balcões; luz amarela contra céu verde-azulado; mesas do café; veículos e postes urbanos.
+5. Rascunho histórico inadequado: pirâmides/bonde condensados na rua. Esses elementos não existem na pintura atual.
+6. Correção desta etapa: preservar arquitetura já próxima da referência e substituir os civis minúsculos por sprites adultos em escala coerente. Não converter a rua na ponte nem colocar um poder de DIO como perigo automático.
+7. Câmera lateral: faixa livre de pavimento diante do café e da rua recuada; automóvel e poste têm origem visível e rota fixa.
+
+Carro, poste, fiação, destroços e NPCs congelam junto com o relógio da arena no Time Stop. Aviso e contato único precedem o obstáculo quebrável. A sequência de colisão é uma adaptação original de gameplay. Evidências: ../evidencias/eventos/cairo/ e ../evidencias/renderizado/.

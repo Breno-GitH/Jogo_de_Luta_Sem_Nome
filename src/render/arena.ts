@@ -48,6 +48,26 @@ export function drawTestArena(c: CanvasRenderingContext2D, padding = 0) {
 /** Image is only the architecture layer; ambient and reactive layers are drawn separately. */
 export interface WorldBounds { left: number; top: number; right: number; bottom: number }
 
+/** One authored master supplies the normal view, side ravines and deep fall.
+ * Its front lip is registered to the physical arena floor, not another image. */
+export const cloverWorld = { left: -320, top: -220, width: 1920, height: 1440 };
+
+function drawCloverWorld(c: CanvasRenderingContext2D, image: HTMLImageElement, b: WorldBounds, arena: ArenaState) {
+  const w = cloverWorld;
+  // Far overscan is atmospheric distance, never a mirrored temple or a second
+  // version of the examination field. The whole playable view is authored art.
+  const sky = c.createLinearGradient(0, b.top, 0, Math.max(400, b.bottom));
+  sky.addColorStop(0, "#0968cd"); sky.addColorStop(.32, "#5b8a9b"); sky.addColorStop(1, "#183344");
+  c.fillStyle = sky; c.fillRect(b.left, b.top, b.right - b.left, b.bottom - b.top);
+  c.drawImage(image, w.left, w.top, w.width, w.height);
+  if (b.bottom > w.top + w.height) {
+    const fog = c.createLinearGradient(0, w.top + w.height - 120, 0, Math.max(1600, b.bottom));
+    fog.addColorStop(0, "#18334400"); fog.addColorStop(.35, "#183344d0"); fog.addColorStop(1, "#183344");
+    c.fillStyle = fog; c.fillRect(b.left, w.top + w.height - 120, b.right - b.left, b.bottom - w.top - w.height + 120);
+  }
+  if (b.top < w.top) drawSky(c, { ...b, bottom: w.top }, skyColors.clover!, arena);
+}
+
 /** The inverse of the complete camera transform also handles shake and rotated cinematics. */
 export function visibleWorldBounds(c: CanvasRenderingContext2D): WorldBounds {
   const m = c.getTransform().inverse();
@@ -167,36 +187,6 @@ function drawOpenStage(c: CanvasRenderingContext2D, image: HTMLImageElement, b: 
   }
 }
 
-/** Keep the approved upper arena intact; the larger painting only continues the abyss.
- * Both pictures keep their aspect ratio; the join lies below the combat floor. */
-function drawOpenWorld(c: CanvasRenderingContext2D, upper: HTMLImageElement, lower: HTMLImageElement, b: WorldBounds, arena: ArenaState) {
-  const clover = arena.id === "clover";
-  const width = clover ? 2160 : 2240, height = width * lower.naturalHeight / lower.naturalWidth;
-  const top = clover ? -188 : -304;
-  c.fillStyle = clover ? "#293e58" : "#080e21";
-  c.fillRect(b.left, b.top, b.right - b.left, b.bottom - b.top);
-  c.save();
-  c.beginPath(); c.rect(b.left, 720, b.right - b.left, Math.max(0, b.bottom - 720)); c.clip();
-  c.drawImage(lower, 640 - width / 2, top, width, height);
-  c.restore();
-  // Existing overscan modules are sampled at their original proportions, never stretched.
-  c.save(); c.beginPath(); c.rect(b.left, b.top, b.right - b.left, Math.max(0, 720 - b.top)); c.clip();
-  // These margins exclude the main island, so overscan cannot invent extra platforms.
-  const edge = clover ? 128 : 180;
-  drawExtended(c, upper, b, { ...arena, mode: "classico" }, false, edge);
-  c.drawImage(upper, 0, 0, 1280, 720); c.restore();
-  // Match boundary colors below the original picture without overlapping either platform.
-  const sx = upper.naturalWidth / 1280;
-  for (let y = 720; y < 784; y += 4) {
-    c.globalAlpha = (784 - y) / 64;
-    for (const x of bands(b.left, b.right, 1280, edge)) {
-      c.save(); c.translate(x.at + (x.reverse ? x.size : 0), y); c.scale(x.reverse ? -1 : 1, 1);
-      c.drawImage(upper, x.source * sx, upper.naturalHeight - 1, x.size * sx, 1, 0, 0, x.size, 4); c.restore();
-    }
-  }
-  c.globalAlpha = 1;
-}
-
 export function drawArena(c: CanvasRenderingContext2D, arena: ArenaState, image?: HTMLImageElement, _padding = 0, damaged?: HTMLImageElement, lower?: HTMLImageElement, world?: HTMLImageElement) {
   const bounds = visibleWorldBounds(c);
   c.save();
@@ -208,8 +198,8 @@ export function drawArena(c: CanvasRenderingContext2D, arena: ArenaState, image?
     drawTestArena(c, Math.ceil(Math.max(0, -bounds.left, bounds.right - 1280)));
     c.restore(); return;
   }
-  if (openStage(arena) && world?.complete && world.naturalWidth) {
-    drawOpenWorld(c, image, world, bounds, arena);
+  if (arena.id === "clover" && world?.complete && world.naturalWidth) {
+    drawCloverWorld(c, world, bounds, arena);
     c.restore(); return;
   }
   if (arena.level && lower?.complete && lower.naturalWidth) {

@@ -1,0 +1,166 @@
+{
+  "tool": "image_gen.imagegen (ferramenta integrada)",
+  "sourceDirectory": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04",
+  "notes": "Ferramenta integrada de imagens; originais preservados na pasta de geração. Prompts literais em *-prompt.json e npc-*-prompts.json. A geometria real dos atlas foi registrada no renderer; quatro atores por folha em 8 colunas/4 linhas, exceto público/narrador Budokai (4 colunas/4 linhas). As primeiras tentativas com quadros cortados e Julius infantilizado não foram integradas. A imagem grande de Clover explicitamente aprovada encerrou a exploração desse fundo; panoramas posteriores não foram aplicados.",
+  "assets": [
+    {
+      "target": "public/arenas/clover.png",
+      "source": "exec-95e1a5aa-5ea5-4d02-9821-0bd27f48d53a.png",
+      "directionSummary": "Imagem grande explicitamente aprovada, também aplicada a clover-open.png e clover-world.png; arquivo único coerente para fundo e seleção."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover.png",
+      "source": "exec-49edfd3c-6c2d-4c7a-862f-02510c468b8f.png",
+      "directionSummary": "Cristais azuis/ciano flutuantes, sem rosa ou pedestal inventado."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-cast.png",
+      "source": "exec-f683aeb0-014d-4ad0-a925-0997761a3fe6.png",
+      "directionSummary": "Yuno, Rill, Magna e Luck: espera e conjuração/reação."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-judges.png",
+      "source": "exec-f4ead42e-8b5e-47a9-9c5c-5e2e6c4ec08a.png",
+      "directionSummary": "Julius adulto, Augustus, Marx sem óculos e Noelle; versão limpa de margens."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-defenders.png",
+      "source": "exec-147c4182-4eaf-4db0-be2b-e7120dfef4ae.png",
+      "directionSummary": "Noelle, En, Nils e Ruben defendem os cristais, com silhuetas e esquadrões distintos."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-waiting.png",
+      "source": "exec-298c6f84-9019-48cb-afff-8ed75491a1a1.png",
+      "directionSummary": "Mimosa, Finral, Zora e Kirsch esperando/reagindo no palanque."
+    },
+    {
+      "target": "public/arenas/enies.png",
+      "source": "exec-760877e8-f97d-4160-b36f-3ba55bca00b3.png",
+      "directionSummary": "Ponte e Portões da Justiça; bandeiras/polos retirados. Navios são sprites separados, sem barcos pintados no fundo."
+    },
+    {
+      "target": "public/sprites/arenas/events/enies.png",
+      "source": "exec-289fedd6-8add-4ea9-aab2-c00cc39086cb.png",
+      "directionSummary": "Navios da Marinha com três canhões frontais, salvas, balas e explosões. Célula de cratera preservada como recurso histórico, sem uso na renderização."
+    },
+    {
+      "target": "public/arenas/anteiku.png",
+      "source": "exec-c80f5a8f-afd3-4b98-958f-0abd9bf6f5d3.png",
+      "directionSummary": "Fachada de dois pisos, escadaria, marquise vermelha e placa; café no segundo andar."
+    },
+    {
+      "target": "public/arenas/anteiku-interior.png",
+      "source": "exec-357f5de7-2ce3-4af9-93cf-da37b88c7651.png",
+      "directionSummary": "Escala humana, vista do segundo andar, parede direita sem acesso inventado e último painel da janela completo. Prompts literais em anteiku-wall-prompt.json e anteiku-window-prompt.json."
+    },
+    {
+      "target": "public/sprites/arenas/events/anteiku-staff.png",
+      "source": "exec-32e9c952-5244-4b78-8e80-69ec92d0c9c5.png",
+      "directionSummary": "Touka, Yoshimura, Irimi e Koma em espera/reação."
+    },
+    {
+      "target": "public/sprites/arenas/events/anteiku-interventions.png",
+      "source": "exec-220759bb-560e-4b3c-82fb-fe869ac516e9.png",
+      "directionSummary": "CCG, louça e ukaku vermelha/alaranjada cristalina da primeira temporada, raiz ancorada na escápula de Touka."
+    },
+    {
+      "target": "public/arenas/budokai.png",
+      "source": "exec-1adc831f-676a-4d10-85a5-8bad1ea1cb7d.png",
+      "directionSummary": "Fachada de torneio com telhados dourados, leões e porta 武; retirado público fixo para receber grupos realmente animados."
+    },
+    {
+      "target": "public/arenas/uchiha.png",
+      "source": "exec-a374a17b-7e25-4439-bfa3-42cbb34aa3f7.png",
+      "directionSummary": "Trono e painel ocre com 狐/quatro espirais, substituindo leque gigante incorreto."
+    },
+    {
+      "target": "public/arenas/uchiha-ruin.png",
+      "source": "exec-3220e71a-4377-4cd1-82ec-3936a1baff72.png",
+      "directionSummary": "Mesmo enquadramento e piso; teto/colunas rompidos sem mudar o trono e a escadaria."
+    },
+    {
+      "target": "public/sprites/arenas/events/arena-people.png",
+      "source": "exec-200693d5-34c4-43b0-b3c7-e55c6f36604e.png",
+      "directionSummary": "Adultos com anatomia natural: aluno de dojo, civil do Cairo, espectadora do Budokai e marinheiro de Enies. Dois estados por pessoa."
+    },
+    {
+      "target": "public/sprites/arenas/events/arena-civilians.png",
+      "source": "exec-571ea42c-b600-4a86-aea8-dbebd32254f9.png",
+      "directionSummary": "Transeuntes japoneses com guarda-chuva, cliente humano de Bellwood e tripulante original de God Valley. Dois estados por pessoa."
+    },
+    {
+      "target": "public/arenas/clover-world.png",
+      "source": "exec-95e1a5aa-5ea5-4d02-9821-0bd27f48d53a.png",
+      "directionSummary": "Mundo completo aprovado no anexo c5602f31: floresta, templo/ruínas, lago, pântano, escadarias, palanque e ravina. Pixels idênticos ao anexo. Única fonte da vista principal, laterais e queda; sem sobreposição de outro campo."
+    },
+    {
+      "target": "public/sprites/arenas/events/arena-human-motion.png",
+      "source": "exec-fbc6afe8-361a-4501-bbb7-21ccc86e8b26.png",
+      "directionSummary": "Quatro atores: aluno de dojo, civil do Cairo, espectadora e marinheiro; oito desenhos por ator, com caminhada em quatro fases e reação finita."
+    },
+    {
+      "target": "public/sprites/arenas/events/arena-civilians-motion.png",
+      "source": "exec-6b22d741-8e00-4571-9a0e-31e5a131a3a6.png",
+      "directionSummary": "Pedestres com guarda-chuva, cliente de Bellwood e pirata; oito desenhos por ator."
+    },
+    {
+      "target": "public/sprites/arenas/events/ben-residents-motion.png",
+      "source": "exec-1ea5e59b-0a3c-414d-b181-f3330ffa045b.png",
+      "directionSummary": "Pakmar, Argit, Blukic e Driba com anatomias Omniverse distintas e oito desenhos por ator."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-cast-motion.png",
+      "source": "exec-8b013501-8a38-483c-9c80-2016aeda554c.png",
+      "directionSummary": "Yuno, Rill, Magna e Luck; caminhada e preparo/conjuração/recuperação."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-defenders-motion.png",
+      "source": "exec-2f5f8c1d-3bdf-4fe3-800d-d66b64bf82b8.png",
+      "directionSummary": "Noelle, En, Nils e Ruben: oito desenhos completos, incluindo defesa e retomada."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-judges-motion.png",
+      "source": "exec-b6b46b32-51f0-4362-bcd6-b71e047a1136.png",
+      "directionSummary": "Julius adulto, Augustus no trono, Marx e Noelle: observação, gestos e reações sem caminhada parada."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-waiting-motion.png",
+      "source": "exec-033a2175-8801-45fb-b9ba-82b740d74756.png",
+      "directionSummary": "Mimosa, Finral, Zora e Kirsch: espera, movimento e gestos de personalidade."
+    },
+    {
+      "target": "public/sprites/arenas/events/budokai-public-motion.png",
+      "source": "exec-ec98933e-18d9-4085-b75b-4c6a2ed46d91.png",
+      "directionSummary": "Grupo de público e narrador; oito desenhos cada para torcida, aviso, proteção e recuperação."
+    },
+    {
+      "target": "public/sprites/arenas/events/clover-outcrops.png",
+      "source": "exec-dafcd751-341b-41de-8f66-2b8b36886ffd.png",
+      "directionSummary": "Duas saliências diferentes com pedras, raízes e vegetação na paleta do mundo; substituem o recorte retangular de cenário."
+    }
+  ],
+  "rejected": [
+    "Clover coliseu do exame inicial",
+    "Clover palanque grande próximo da disputa",
+    "Clover cristais rosa e altares",
+    "Anteiku ukaku roxa genérica",
+    "Anteiku porta para a rua no segundo andar",
+    "Anteiku escadaria inventada na parede direita",
+    "Enies atlas com matte branco",
+    "Enies bandeiras e crateras mal encaixadas"
+  ],
+  "approvedClover": {
+    "userAttachment": "codex-clipboard-c5602f31-99fa-4275-9647-bd5d70ff9d70.png",
+    "identicalPixels": true,
+    "size": [
+      1448,
+      1086
+    ],
+    "world": {
+      "left": -320,
+      "top": -220,
+      "width": 1920,
+      "height": 1440
+    }
+  }
+}

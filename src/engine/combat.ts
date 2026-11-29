@@ -1498,10 +1498,11 @@ export class Match {
     this.frame++;
     const dojoWasTravelling = !!this.arena.dojo?.transition;
     const benWasTravelling = !!this.arena.ben?.lift;
+    const anteikuWasTravelling = !!this.arena.anteiku?.travel;
     stepArena(this, this.hits);
     this.hits = [];
     // A stage descent owns both actors and the timer until landing; no queued inputs leak out.
-    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling) return;
+    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling) return;
     if (this.phase === "fight" && this.arena.ringOutSeat !== undefined) {
       this.checkRoundEnd();
       return;

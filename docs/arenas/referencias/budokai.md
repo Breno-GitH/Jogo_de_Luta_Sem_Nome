@@ -1,9 +1,13 @@
 # Tenkaichi Budokai — Goku
 
-- **Obra/período:** Dragon Ball; arena externa das finais. [Pesquisa do site oficial](https://en.dragon-ball-official.com/news/01_833.html) informa primeira aparição no conto/capítulo 32, Ilha Papaya, salão de preliminares, ringue externo, vestiários e restaurante. A versão 21º–23º torneio terá plateia menor; a escolha do torneio exato ainda requer conferência visual quadro a quadro.
-- **Composição:** ringue retangular elevado em primeiro plano, edifício da competição central, espectadores nas laterais e céu visível.
-- **Cinco elementos obrigatórios:** piso delimitado, borda legível, edifício do torneio, público, árbitro/apresentador.
-- **Evitar:** templo genérico sem organização de torneio, arquibancada de estádio moderno e risco de ring-out invisível.
-- **Vida:** plateia com ciclos observar/aplaudir/recuar, bandeiras discretas, árbitro reage ao impacto. Kamehameha causa iluminação breve.
-- **Mecânica original:** ring-out opcional em modo caótico, só quando a trajetória realmente cruza borda visível. [O site oficial descreve vitória por ring-out](https://en.dragon-ball-official.com/news/01_833.html).
-- **Perspectiva e rascunho:** `budokai.png` já contém plataforma, edifício e público. A multidão pintada ainda é estática e a borda precisa corresponder ao limite físico; pode ser base após separar camadas e animar espectadores.
+Revisão de 29/11/2026; CORRIGIR, aproveitando piso e composição.
+
+1. Local: ringue externo do Tenkaichi Budokai na Ilha Papaya.
+2. Versão: arquitetura clássica mostrada no anexo do usuário, sem atribuir um número de torneio não comprovado pela captura. O [guia oficial](https://en.dragon-ball-official.com/news/01_833.html) distingue edifícios, ringue externo, apresentador e ring-out.
+3. Construções: portão central elevado, telhados dourados em níveis, duas faces de guardiões nas paredes, muro claro e pequenas coberturas azuis laterais.
+4. Cinco elementos: piso quadriculado; frente azul do ringue; telhados em níveis; dupla de guardiões; público/apresentador.
+5. Erro anterior: uma máscara única sobre a porta e telhado de templo genérico.
+6. Correção: dupla de guardiões, pilares e painel central, porta com 武 e telhados reorganizados segundo o anexo. Público em escala distante atrás da mureta, apresentador em sprite.
+7. Câmera lateral: plataforma ampliada em primeiro plano, arquitetura ao fundo e bordas válidas sinalizadas. A perspectiva de luta é uma adaptação; não há arquibancada moderna inventada.
+
+Lajes danificadas, reação da plateia, apresentador recuando e ring-out persistem. Sem perigos de canhão ou raio. Clássico é cosmético; Arena viva permite redução temporária de uma borda. Capturas e vídeos: ../evidencias/eventos/budokai/ e ../evidencias/renderizado/.

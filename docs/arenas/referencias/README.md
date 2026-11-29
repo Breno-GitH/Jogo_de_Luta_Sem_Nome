@@ -1,5 +1,7 @@
 # Auditoria inicial de cenários — 26/11/2026 (histórico)
 
+Estado atual: [revisão de fidelidade e NPCs de 29/11](../revisao-fidelidade-e-npcs.md). Os dossiês de cada arena foram atualizados com referências estudadas, adaptações de gameplay e limites de validação.
+
 Esta tabela registra os problemas dos primeiros rascunhos, antes da reintegração. As nove arenas já estão integradas; o estado atual está em [estado-implementacao.md](../estado-implementacao.md). Os dossiês distinguem fatos das obras, inferências e adaptações do M.S.F.D. As novas áreas inferiores são adaptações de gameplay, sem alegação de arquitetura canônica. Capturas de terceiros servem apenas de referência, nunca de textura final.
 
 | Arena | Estado do rascunho | Bloqueio principal |

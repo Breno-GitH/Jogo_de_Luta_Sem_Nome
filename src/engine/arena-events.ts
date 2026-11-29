@@ -4,8 +4,9 @@ import { overlaps, type Point, type Rect } from "./types";
 import { dojoRoom, dojoRoomProfiles } from "./arena-rooms";
 import { benEventSpec, type BenArenaEventKind } from "./ben-arena";
 import { isArenaVehicle, vehicleCrosses, vehicleContactVolumes, vehicleMotion } from "./arena-vehicles";
+import { anteikuEventSpec } from "./anteiku-arena";
 
-export type ArenaEventKind = "buster-call" | "storm" | "canyon-shock" | "car-crash" | "column-collapse" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
+export type ArenaEventKind = "buster-call" | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "canyon-shock" | "car-crash" | "column-collapse" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
 export type ArenaEventStage = "preparation" | "warning" | "action" | "impact" | "aftermath" | "cooldown";
 export type ArenaEventVariant = "primary" | "transformation";
 export interface EventTiming { preparation: number; warning: number; action: number; impact: number; aftermath: number; cooldown: number }
@@ -20,6 +21,7 @@ export interface ArenaEventState {
   source: Point; x: number; y: number;
   affected: boolean[]; residueAffected: boolean[]; consequence: boolean;
   vehicleCross?: boolean;
+  structuralShots?: number[];
 }
 const timing = (preparation: number, warning: number, action: number, impact: number, aftermath: number, cooldown = 660): EventTiming =>
   ({ preparation, warning, action, impact, aftermath, cooldown });
@@ -41,10 +43,11 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
   undertown: { kind: "alien-overload", label: "PANE NA REDE DE SERVIÇO", warningLabel: "PRESSÃO NA TUBULAÇÃO", timing: timing(30, 78, 22, 14, 300, 780), radius: 72, damage: 10,
     sources: [{ x: 240, y: 355 }, { x: 1010, y: 355 }], lanes: [350, 930, 640] },
   clover: { kind: "mana-fracture", label: "CRISTAL INSTÁVEL", warningLabel: "MANA EM RUPTURA", timing: timing(30, 84, 32, 14, 250, 780), radius: 72, damage: 10,
-    sources: [{ x: 260, y: 185 }, { x: 1018, y: 185 }], lanes: [410, 870, 640] },
+    sources: [{ x: 430, y: 305 }, { x: 850, y: 305 }], lanes: [410, 870, 640] },
 };
 export const eventStages: readonly ArenaEventStage[] = ["preparation", "warning", "action", "impact", "aftermath", "cooldown"];
 export function eventSpec(arena: ArenaState, event?: ArenaEventState): ArenaEventSpec {
+  if (arena.id === "anteiku") return anteikuEventSpec(arena, arenaEventSpecs.anteiku, event?.kind, event?.serial ?? arena.eventSerial);
   return arena.id === "undertown" ? benEventSpec(arena, event?.kind, Math.max(0, (event?.serial ?? arena.eventSerial) - 1)) : arenaEventSpecs[arena.id];
 }
 export function eventTiming(arena: ArenaState, event: ArenaEventState = arena.hazard as ArenaEventState): EventTiming {
@@ -69,7 +72,7 @@ export function isArenaEvent(value: ArenaState["hazard"]): value is ArenaEventSt
 }
 /** Selection never reads fighter position, health, score, seat or input. */
 export function createArenaEvent(arena: ArenaState, variant?: ArenaEventVariant): ArenaEventState {
-  const serial = ++arena.eventSerial, spec = arena.id === "undertown" ? benEventSpec(arena, undefined, serial - 1) : arenaEventSpecs[arena.id];
+  const serial = ++arena.eventSerial, spec = eventSpec(arena);
   const index = serial - 1, source = spec.sources[index % spec.sources.length];
   const transforms = ["enies", "godvalley", "uchiha", "dojo"].includes(arena.id) && !arena.level && serial % 3 === 0;
   const event: ArenaEventState = {
@@ -97,6 +100,10 @@ export function forceArenaEvent(arena: ArenaState, variant: ArenaEventVariant = 
     h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.ticks = impactAt(arena, h);
     h.vehicleCross = isArenaVehicle(h.kind) ? vehicleCrosses(h.seed) : undefined;
     h.ticks = impactAt(arena, h);
+  }
+  if (kind && arena.id === "anteiku") {
+    const h = arena.hazard, spec = anteikuEventSpec(arena, arenaEventSpecs.anteiku, kind);
+    h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.ticks = impactAt(arena, h);
   }
 }
 export function eventProjectile(arena: ArenaState, event: ArenaEventState, shot = 0): { x: number; y: number; progress: number; visible: boolean } {
