@@ -129,11 +129,11 @@ describe("unified living arenas", () => {
   });
 });
 
-describe("one-way platforms in existing fighter physics", () => {
-  it("requires three wins in Undertown and Clover, while Classic and other arenas retain two", () => {
+describe("central arena and lateral ravines in existing fighter physics", () => {
+  it("requires three wins in Clover and live Undertown, while traditional Classic retains two", () => {
     for (const id of ["clover", "undertown"] as const) {
       const m = fight(id); m.rules.training = false;
-      expect(m.roundsToWin).toBe(3); expect(fight(id, "classico").roundsToWin).toBe(2);
+      expect(m.roundsToWin).toBe(3); expect(fight(id, "classico").roundsToWin).toBe(id === "clover" ? 3 : 2);
       for (let won = 1; won <= 3; won++) {
         m.phase = "fight";
         const loser = m.fighters[1]; loser.x = 1190; loser.y = id === "clover" ? 940 : 580; loser.setState("air"); if (id === "undertown") loser.health = 0;
@@ -185,30 +185,38 @@ describe("one-way platforms in existing fighter physics", () => {
     expect(m.message).toBe("EMPATE"); expect(m.wins).toEqual([0, 0]);
   });
   for (const id of ["clover"] as const) for (const character of Object.values(characters))
-    it(`${character.id} lands, attacks, drops through and walks off ${id}`, () => {
-      const m = fight(id, "interativo", character), f = m.fighters[0], p = arenaPlatforms(m.arena)[0];
-      f.x = p.x + p.width / 2; f.y = p.y - 8; f.vy = 8; f.setState("air"); step(m, 1);
-      expect(f.y).toBe(p.y); expect(f.airborne).toBe(false); step(m, 12);
+    it(`${character.id} lands and attacks on the central arena, then walks into the lateral ravine`, () => {
+      const m = fight(id, "interativo", character), f = m.fighters[0];
+      expect(arenaPlatforms(m.arena)).toEqual([]);
+      f.x = 400; f.y = FLOOR - 8; f.vy = 8; f.setState("air"); step(m, 1);
+      expect(f.y).toBe(FLOOR); expect(f.airborne).toBe(false); step(m, 12);
       m.step([{ ...neutral(), pressed: ["light"] }, neutral()]); expect(f.state).toBe("attack");
-      step(m, 85); m.step([{ ...neutral(), down: true, pressed: ["jump"] }, neutral()]);
+      step(m, 85); m.step([{ ...neutral(), pressed: ["jump"] }, neutral()]);
+      for (let n = 0; n < 18 && !f.airborne; n++) step(m, 1);
       expect(f.airborne).toBe(true); step(m, 60); expect(f.y).toBe(FLOOR);
-      f.x = p.x + p.width - 1; f.y = p.y; f.vx = 8; f.setState("walk"); m.arena.supports[0] = p.id;
+      f.x = 1129; f.y = FLOOR; f.vx = 8; f.setState("walk");
       for (let n = 0; n < 30; n++) m.step([{ ...neutral(), direction: 1 }, neutral()]);
-      expect(f.y).toBeGreaterThan(p.y); expect(f.airborne || f.y === FLOOR).toBe(true);
+      expect(f.x).toBeGreaterThan(1130); expect(f.y).toBeGreaterThan(FLOOR); expect(f.airborne).toBe(true);
     });
-  it("does not catch a rising actor and replays platform motion identically", () => {
+  it("does not catch a rising actor and replays central-floor motion identically", () => {
     const m = fight("clover"), f = m.fighters[0]; f.x = 290; f.y = 465; f.vy = -8; f.setState("air");
     const mirror = restore(snapshot(m));
     for (let n = 0; n < 90; n++) {
       step(m, 1); step(mirror, 1); expect(hashState(snapshot(mirror))).toBe(hashState(snapshot(m)));
       if (n === 0) expect(f.y).toBeLessThan(460);
     }
-    expect(f.groundY).toBe(arenaPlatforms(m.arena)[0].y);
+    expect(f.groundY).toBe(FLOOR); expect(arenaPlatforms(m.arena)).toEqual([]);
   });
   it("Clover internal drops never cost health, while only the lateral chasm can end the round", () => {
     const m = fight("clover"), f = m.fighters[0];
     f.x = 640; f.y = 945; f.health = 731; f.setState("air"); step(m, 2);
     expect(f.health).toBe(731); expect(f.y).toBe(FLOOR); expect(m.arena.ringOutSeat).toBeUndefined();
-    expect(arenaPlatforms(m.arena).every(p => FLOOR - p.y <= 64)).toBe(true);
+    expect(arenaPlatforms(m.arena)).toEqual([]);
+  });
+  it("keeps empty lethal ravines in both Clover modes without invisible lateral floors", () => {
+    for (const mode of ["classico", "interativo"] as const) for (const x of [90, 1190]) {
+      const m = fight("clover", mode), f = m.fighters[0]; f.x = x; f.y = FLOOR; f.setState("air");
+      step(m, 120); expect(f.health).toBe(0); expect(m.arena.ringOutSeat).toBe(0); expect(m.roundsToWin).toBe(3);
+    }
   });
 });

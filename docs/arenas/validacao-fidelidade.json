@@ -5,19 +5,20 @@
   "typescript": "passed",
   "vitest": {
     "files": 71,
-    "tests": 1640,
-    "passed": 1640,
-    "durationSeconds": 330.51,
-    "socketIoTwoClientsIncluded": true
+    "tests": 1641,
+    "passed": 1641,
+    "socketIoTwoClientsIncluded": true,
+    "command": "npx vitest run --maxWorkers=2 --testTimeout=15000"
   },
   "playwright": {
-    "passed": 11,
+    "passed": 12,
     "suites": [
       "arena-npcs.pw.mjs (1)",
       "arena-fidelity.pw.mjs (3)",
       "arena-structures.pw.mjs (3)",
       "arenas.pw.mjs (1)",
-      "ben-areas.pw.mjs (3)"
+      "ben-areas.pw.mjs (3)",
+      "clover-central.pw.mjs (1)"
     ],
     "superArenaCombinations": 81,
     "superBenDojoCombinations": 54,

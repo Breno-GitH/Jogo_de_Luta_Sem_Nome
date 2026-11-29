@@ -132,11 +132,6 @@
       "target": "public/sprites/arenas/events/budokai-public-motion.png",
       "source": "exec-ec98933e-18d9-4085-b75b-4c6a2ed46d91.png",
       "directionSummary": "Grupo de público e narrador; oito desenhos cada para torcida, aviso, proteção e recuperação."
-    },
-    {
-      "target": "public/sprites/arenas/events/clover-outcrops.png",
-      "source": "exec-dafcd751-341b-41de-8f66-2b8b36886ffd.png",
-      "directionSummary": "Duas saliências diferentes com pedras, raízes e vegetação na paleta do mundo; substituem o recorte retangular de cenário."
     }
   ],
   "rejected": [
@@ -162,5 +157,13 @@
       "width": 1920,
       "height": 1440
     }
-  }
+  },
+  "withdrawn": [
+    {
+      "target": "public/sprites/arenas/events/clover-outcrops.png",
+      "source": "exec-dafcd751-341b-41de-8f66-2b8b36886ffd.png",
+      "directionSummary": "Duas saliências diferentes com pedras, raízes e vegetação na paleta do mundo; substituem o recorte retangular de cenário.",
+      "reason": "Usuário pediu apenas a arena central com laterais vazias; apoios retirados da arte, colisão e pré-carregamento."
+    }
+  ]
 }

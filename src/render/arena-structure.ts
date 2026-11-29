@@ -1,28 +1,17 @@
 import { arenaPlatforms, descentProgress, lowerLevelOffset } from "../engine/arena-layouts";
 import type { ArenaState } from "../engine/arenas";
-import { drawArenaSprite, type EventImages } from "./arena-sprites";
+import type { EventImages } from "./arena-sprites";
 
 const rect = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
   c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
 };
 
 /** Solid tops are exactly the collision surfaces; uprights remain in the background plane. */
-export function drawArenaPlatforms(c: CanvasRenderingContext2D, a: ArenaState, image?: HTMLImageElement, events?: EventImages) {
-  if (a.id === "clover" && a.mode === "classico" && events?.get("arenas/events/clover-outcrops.png")?.complete) {
-    // Classic retains the conventional continuous floor and fighter corner
-    // limits. Authored rock aprons cover that floor without copying scenery or
-    // moving the distant observation slab away from its NPCs.
-    for (const [frame, x] of [[0, 72], [1, 1208]])
-      drawArenaSprite(c, events, "clover-outcrops", frame, x, 580, 340, 180, false, 0, 0, .5, { columns: 2, rows: 1 });
-  }
+export function drawArenaPlatforms(c: CanvasRenderingContext2D, a: ArenaState, image?: HTMLImageElement, _events?: EventImages) {
+  if (a.id === "clover") return;
   for (const p of arenaPlatforms(a)) {
     if (p.id.startsWith("crystal:") || p.id.startsWith("rubble:")) continue;
     const metal = p.material === "metal", y = p.y;
-    if (a.id === "clover" && events?.get("arenas/events/clover-outcrops.png")?.complete) {
-      drawArenaSprite(c, events, "clover-outcrops", p.id === "right-ruin" ? 1 : 0,
-        p.x + p.width / 2, y, p.width + 24, 112, false, 0, 0, .5, { columns: 2, rows: 1 });
-      continue;
-    }
     if (!metal) {
       // Rooted outcrops: their stone continues into the main mesa instead of hovering.
       const baseX = p.x + 12, baseWidth = p.width - 24;

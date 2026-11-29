@@ -17,18 +17,18 @@ export const arenaLayouts: Record<ArenaId, ArenaLayout> = {
   anteiku: { structure: "traditional", platforms: [] },
   undertown: { structure: "traditional", platforms: [] },
   godvalley: { structure: "descent", lowerName: "Leito da ravina", platforms: [] },
-  clover: { structure: "platform", platforms: [
-    { id: "left-ruin", x: 180, y: 516, width: 150, material: "stone" },
-    { id: "right-ruin", x: 950, y: 516, width: 150, material: "stone" },
-  ] },
+  clover: { structure: "platform", platforms: [] },
 };
 export const arenaPlatforms = (a: ArenaState): readonly ArenaPlatform[] => {
+  // Clover has exactly one central fighting surface. Neither a decorative
+  // ledge nor crystal debris may become an extra support over its ravines.
+  if (a.id === "clover") return [];
   if (a.mode === "classico" || a.transition) return [];
   const base = arenaLayouts[a.id].platforms;
   return [...base, ...a.terrain.filter(t => t.kind === "crystal" && t.age >= 36 || t.kind === "rubble").map(t =>
     ({ id: t.id, x: t.x, y: t.kind === "rubble" ? t.y - t.h : t.y, width: t.w, material: "stone" as const }))];
 };
-export function openStage(a: ArenaState): boolean { return a.mode !== "classico" && arenaLayouts[a.id].structure === "platform"; }
+export function openStage(a: ArenaState): boolean { return arenaLayouts[a.id].structure === "platform"; }
 export function hasMainFloor(a: ArenaState, x: number): boolean {
   const left = a.id === "clover" ? 150 : 245, right = a.id === "clover" ? 1130 : 1035;
   return !openStage(a) || x >= left && x <= right;

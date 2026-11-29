@@ -12,7 +12,8 @@ import { defaultBindings } from "../src/game/preferences";
 import { fighterHero, movesContent } from "../src/ui/catalog";
 
 function fight(id: CharacterId, gap = 57, side: 1 | -1 = 1, cursed = false) {
-  const match = new Match(characters.sasuke, {}, characters[id]);
+  // Corner grabs require a walled stage; Clover now has a real abyss at x40/1240.
+  const match = new Match(characters.sasuke, { arenaId: "uchiha" }, characters[id]);
   match.phase = "fight";
   const [a, b] = match.fighters;
   a.x = 620;

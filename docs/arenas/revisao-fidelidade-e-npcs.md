@@ -4,7 +4,7 @@ Esta revisão continua o trabalho local da branch `arenas-pr19`. A imagem de Clo
 
 O quadro principal é um recorte do mundo desenhado, registrado ao piso físico de 580 unidades. O palanque fica no fundo, com Julius adulto, Augustus, Marx e seis participantes em duas fileiras. Os observadores têm 32–44 unidades de altura, os participantes da outra disputa 51–60 e os lutadores mantêm seus próprios sprites. Os dois cristais são azuis. Yuno/Rill se aproximam, lançam magia, avançam, saltam e recuam; os quatro colegas defendem os objetivos. Não há dano dessa disputa cosmética sobre os jogadores.
 
-As duas saliências baixas receberam desenhos próprios de pedra, raízes e vegetação. Não são mais retângulos recortados da parede do penhasco. As regras de Clover continuam: três vitórias, abismo fatal lateral, queda interna sem retirada de vida e plataformas opcionais.
+Após a última correção do usuário, **Clover possui somente a arena grande central**. Foram retiradas as plataformas laterais, saliências opcionais, apoios visuais do Clássico e a plataforma temporária de cristal. Os estilhaços de mana ficam no chão e não sustentam os jogadores. As laterais permanecem abertas para queda em ambos os modos, com três vitórias para encerrar a partida. O Clássico desativa eventos perigosos; o abismo pertence à estrutura do mapa. Queda interna continua sem retirar vida.
 
 ## NPCs
 
@@ -30,10 +30,10 @@ Cada uma das três balas da salva de Enies Lobby produz dano estrutural persiste
 ## Verificação e evidências
 
 - `npx tsc --noEmit` e `git diff --check`.
-- 71 arquivos / **1.640 testes Vitest aprovados** na execução completa. Inclui dois clientes Socket.IO com comparação do estado por tick, eventos das nove arenas, viagens de Ben/Dojo/Anteiku, reinício, quedas e regras de vitória.
+- 71 arquivos / **1.641 testes Vitest aprovados** na execução completa. Inclui dois clientes Socket.IO com comparação do estado por tick, eventos das nove arenas, viagens de Ben/Dojo/Anteiku, reinício, quedas e regras de vitória.
 - `e2e/arena-npcs.pw.mjs`: os 30 atores têm oito imagens distintas renderizadas; registro dos quadros, estado somente de leitura, congelamento/retomada nas oito arenas com NPCs e oito gravações reais.
 - `e2e/arena-fidelity.pw.mjs` e `e2e/arena-structures.pw.mjs`: seis verificações aprovadas, incluindo as três camadas de Clover, queda interna, três vitórias, café/rua, três impactos de canhão, áreas inferiores, câmera e 81 combinações de Super/arena mais 18 no café/rua.
-- Os JSONs ao lado das capturas registram os resultados; o tempo de desenho P95 de Clover foi 1,3 ms neste computador, sem ser uma promessa de desempenho em outros aparelhos.
+- Os JSONs ao lado das capturas registram os resultados; o tempo de desenho P95 de Clover foi 2,1 ms neste computador, sem ser uma promessa de desempenho em outros aparelhos.
 
 Comparações: [Clover aplicado](evidencias/fidelidade/clover/depois.png), [Anteiku final](evidencias/fidelidade/anteiku-interior-final.png), [sequências de NPCs](evidencias/npcs/), [eventos e viagens](evidencias/fidelidade/), [dois ambientes de Ben e quatro do dojo](evidencias/ben-dojo/), [Supers e câmera](evidencias/estruturas/). Prompts e arquivos de origem: [fidelity-art.json](fidelity-art.json), `*-prompt.json` e `npc-*-prompts.json` nesta pasta. Os recursos foram criados com a ferramenta integrada de imagens e copiados ao projeto.
 

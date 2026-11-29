@@ -1,0 +1,34 @@
+[
+  {
+    "mode": "classico",
+    "side": "esquerda",
+    "y": 926,
+    "support": null,
+    "rounds": 3,
+    "fallKO": true
+  },
+  {
+    "mode": "classico",
+    "side": "direita",
+    "y": 926,
+    "support": null,
+    "rounds": 3,
+    "fallKO": true
+  },
+  {
+    "mode": "interativo",
+    "side": "esquerda",
+    "y": 926,
+    "support": null,
+    "rounds": 3,
+    "fallKO": true
+  },
+  {
+    "mode": "interativo",
+    "side": "direita",
+    "y": 926,
+    "support": null,
+    "rounds": 3,
+    "fallKO": true
+  }
+]

@@ -124,13 +124,13 @@ describe("authored environmental events", () => {
     for (const x of [40,90,640,1190,1240]) { const f=m.fighters[0]; f.x=x; f.y=590; f.setState("air"); tick(m,1); expect(f.y).toBe(580); expect(f.health).toBeGreaterThan(0); }
     expect(arenaPlatforms(m.arena)).toEqual([]);
   });
-  it("Clover forms a delayed platform and terrain expires without trapping actors", () => {
+  it("Clover crystal debris stays on the central floor and never becomes a platform", () => {
     const m = fight("clover"), h = createArenaEvent(m.arena); applyEventConsequence(m.arena, h);
-    expect(arenaPlatforms(m.arena)).toHaveLength(2);
+    expect(arenaPlatforms(m.arena)).toHaveLength(0);
     for (let i = 0; i < 36; i++) stepArenaTerrain(m);
-    expect(arenaPlatforms(m.arena)).toHaveLength(3);
-    const platform = m.arena.terrain[0]; m.fighters[0].x = 640; m.fighters[0].y = platform.y; m.arena.supports[0] = platform.id;
-    platform.life = platform.age + 1; stepArenaTerrain(m); tick(m, 60);
+    expect(arenaPlatforms(m.arena)).toHaveLength(0);
+    const debris = m.arena.terrain[0]; expect(debris.y).toBe(580);
+    debris.life = debris.age + 1; stepArenaTerrain(m); tick(m, 60);
     expect(m.fighters[0].y).toBe(580); expect(m.fighters[0].state).toBe("idle");
   });
   it("wood depression, damaged ring boundary and open roof are actual persistent consequences", () => {

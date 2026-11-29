@@ -1,7 +1,7 @@
 import { Match } from "./engine/combat";
 import { characters, type CharacterId } from "./engine/characters";
 import { arenas, type ArenaId } from "./engine/arenas";
-import { arenaPlatforms, openStage } from "./engine/arena-layouts";
+import { openStage } from "./engine/arena-layouts";
 import { neutral, type Button, type InputFrame } from "./engine/types";
 import { Renderer } from "./render/renderer";
 import { Sound } from "./audio/sound";
@@ -110,7 +110,6 @@ const lab = {
     let changed = 0; for (let i = 0; i < actual.length; i++) if (actual[i] !== expected[i]) changed++;
     return { changed, channels: actual.length };
   },
-  platform() { const p = arenaPlatforms(match.arena)[0]; if (!p) return; const f = match.fighters[0]; f.x = p.x + p.width / 2; f.y = p.y; f.setState("idle"); match.arena.supports[0] = p.id; render(); },
   async coverage(id: ArenaId, camera: { x: number; y: number; scale: number; angle?: number }, level: 0 | 1 = 0, transition?: number) {
     const proof = document.querySelector<HTMLCanvasElement>("#coverage") ?? document.createElement("canvas");
     proof.id = "coverage"; proof.width = 1280; proof.height = 720;

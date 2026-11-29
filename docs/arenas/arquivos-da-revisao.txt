@@ -1,3 +1,4 @@
+art/arenas.html
 docs/arenas/anteiku-wall-prompt.json
 docs/arenas/anteiku-window-prompt.json
 docs/arenas/arquivos-da-revisao.txt
@@ -88,6 +89,7 @@ docs/arenas/evidencias/estruturas/budokai-aviso.png
 docs/arenas/evidencias/estruturas/budokai-normal.png
 docs/arenas/evidencias/estruturas/cairo-aviso.png
 docs/arenas/evidencias/estruturas/cairo-normal.png
+docs/arenas/evidencias/estruturas/clover-arena-central.png
 docs/arenas/evidencias/estruturas/clover-aviso.png
 docs/arenas/evidencias/estruturas/clover-borda-aberta.png
 docs/arenas/evidencias/estruturas/clover-continuidade-depois.png
@@ -197,12 +199,19 @@ docs/arenas/evidencias/fidelidade/budokai/antes.png
 docs/arenas/evidencias/fidelidade/budokai/depois.png
 docs/arenas/evidencias/fidelidade/cairo/antes.png
 docs/arenas/evidencias/fidelidade/cairo/depois.png
+docs/arenas/evidencias/fidelidade/clover-central-resultados.json
+docs/arenas/evidencias/fidelidade/clover-classico-central.png
+docs/arenas/evidencias/fidelidade/clover-classico-queda-direita.png
+docs/arenas/evidencias/fidelidade/clover-classico-queda-esquerda.png
 docs/arenas/evidencias/fidelidade/clover-classico.png
 docs/arenas/evidencias/fidelidade/clover-disputa-dos-cristais.webm
 docs/arenas/evidencias/fidelidade/clover-exame-12.png
 docs/arenas/evidencias/fidelidade/clover-exame-120.png
 docs/arenas/evidencias/fidelidade/clover-exame-235.png
 docs/arenas/evidencias/fidelidade/clover-exame-360.png
+docs/arenas/evidencias/fidelidade/clover-interativo-central.png
+docs/arenas/evidencias/fidelidade/clover-interativo-queda-direita.png
+docs/arenas/evidencias/fidelidade/clover-interativo-queda-esquerda.png
 docs/arenas/evidencias/fidelidade/clover-resultados.json
 docs/arenas/evidencias/fidelidade/clover/antes.png
 docs/arenas/evidencias/fidelidade/clover/depois.png
@@ -300,6 +309,7 @@ e2e/arena-fidelity.pw.mjs
 e2e/arena-npcs.pw.mjs
 e2e/arena-structures.pw.mjs
 e2e/ben-areas.pw.mjs
+e2e/clover-central.pw.mjs
 public/arenas/anteiku-interior.png
 public/arenas/anteiku.png
 public/arenas/budokai.png
@@ -323,7 +333,6 @@ public/sprites/arenas/events/clover-defenders-motion.png
 public/sprites/arenas/events/clover-defenders.png
 public/sprites/arenas/events/clover-judges-motion.png
 public/sprites/arenas/events/clover-judges.png
-public/sprites/arenas/events/clover-outcrops.png
 public/sprites/arenas/events/clover-waiting-motion.png
 public/sprites/arenas/events/clover-waiting.png
 public/sprites/arenas/events/clover.png
@@ -347,9 +356,12 @@ src/render/arena.ts
 src/render/clover-exam-fx.ts
 src/render/npc-motion.ts
 src/render/renderer.ts
+src/ui/arena-picker.ts
 tests/anteiku-arena.test.ts
 tests/arena-events.test.ts
 tests/arena-sockets.test.ts
 tests/arenas.test.ts
+tests/ben-arena.test.ts
 tests/npc-motion.test.ts
+tests/sasuke-final.test.ts
 vite.config.mjs

@@ -11,7 +11,7 @@ import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/clover-outcrops.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets];
+export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -71,8 +71,7 @@ function eventTerrain(c: CanvasRenderingContext2D, a: ArenaState, images?: Event
     else if (item.kind === "rubble") sprite(c, images, a.id, 7, item.x + item.w / 2, item.y, item.w, item.h);
     else if (item.kind === "crystal") {
       const phase = Math.min(1, item.age / 36);
-      c.globalAlpha *= phase; sprite(c, images, "clover", item.age < 36 ? 4 : 5, item.x + item.w / 2, item.y, item.w, 74, false, 0, 0);
-      px(c, "#d2f9f2", item.x + 5, item.y, item.w - 10, 2);
+      c.globalAlpha *= phase; sprite(c, images, "clover", 5, item.x + item.w / 2, item.y + 7, item.w, 18);
     } else if (item.kind === "wood-floor") {
       px(c, "#1a1917", item.x, item.y + 1, item.w, item.h + 5);
       sprite(c, images, "dojo", 5, item.x + item.w / 2, item.y + item.h + 4, item.w, 48);

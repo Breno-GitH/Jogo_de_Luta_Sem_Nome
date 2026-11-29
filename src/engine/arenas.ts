@@ -23,7 +23,7 @@ export const arenas: ArenaInfo[] = [
   { id: "anteiku", name: "Anteiku · Distrito 20", origin: "Tokyo Ghoul", description: "Rua e interior do café antes da destruição", hazard: "Tempestade, CCG e intervenção do café" },
   { id: "undertown", name: "Undertown", origin: "Ben 10", description: "Cidade de Baixo → Mr. Smoothy · Arena viva: vença 3 rounds", hazard: "Mercado, tubulações, cargas e elevador" },
   { id: "godvalley", name: "God Valley", origin: "One Piece", description: "Ravina do incidente lendário", hazard: "Colapso rochoso" },
-  { id: "clover", name: "Exame dos Cavaleiros Reais", origin: "Black Clover", description: "Campo de cristais · ravina e patamares de pedra", hazard: "Cristais reativos" },
+  { id: "clover", name: "Exame dos Cavaleiros Reais", origin: "Black Clover", description: "Campo de cristais · arena central e abismos laterais", hazard: "Cristais reativos" },
 ];
 export const arenaForCharacter: Record<string, ArenaId> = {
   samurai: "dojo", dio: "cairo", goku: "budokai", luffy: "enies",

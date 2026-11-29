@@ -92,11 +92,11 @@ test("real arena engine: collision, descent, lower combat and opaque camera matr
     await writeFile(`${out}/${id}-descida.webm`, Buffer.from(video, "base64"));
   }
   for (const id of ["clover"]) {
-    await page.evaluate(id => { window.arenaLab.reset(id); window.arenaLab.platform(); }, id);
-    await capture(page, `${out}/${id}-plataforma.png`);
+    await page.evaluate(id => { window.arenaLab.reset(id); }, id);
+    await capture(page, `${out}/${id}-arena-central.png`);
     expect(await page.evaluate(() => window.arenaLab.match.fighters[0].airborne)).toBe(false);
     await page.evaluate(() => {
-      const lab = window.arenaLab; lab.advance(1, { direction: 0, down: true, pressed: ["jump"] }); lab.advance(50);
+      const lab = window.arenaLab; lab.advance(1, { direction: 0, down: false, pressed: ["jump"] }); lab.advance(60);
     });
     expect(await page.evaluate(() => window.arenaLab.match.fighters[0].y)).toBe(580);
     await page.evaluate(() => {

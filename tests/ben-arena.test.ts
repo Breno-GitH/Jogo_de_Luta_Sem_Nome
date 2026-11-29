@@ -15,7 +15,7 @@ describe("Undertown and Mr Smoothy inside one match", () => {
   it("keeps Undertown traditional at both edges while preserving three wins and Clover's separate layout", () => {
     const m = fight(); expect(openStage(m.arena)).toBe(false); expect(arenaPlatforms(m.arena)).toEqual([]); expect(m.roundsToWin).toBe(3);
     for (const x of [40, 90, 1190, 1240]) { expect(hasMainFloor(m.arena, x)).toBe(true); const f = m.fighters[0]; f.x = x; f.y = 600; f.setState("air"); tick(m); expect(f.y).toBe(580); expect(f.health).toBe(1000); }
-    const clover = new Match(characters.asta, { arenaId: "clover", arenaMode: "interativo" }); expect(openStage(clover.arena)).toBe(true); expect(arenaPlatforms(clover.arena)).toHaveLength(2); expect(clover.roundsToWin).toBe(3);
+    const clover = new Match(characters.asta, { arenaId: "clover", arenaMode: "interativo" }); expect(openStage(clover.arena)).toBe(true); expect(arenaPlatforms(clover.arena)).toHaveLength(0); expect(clover.roundsToWin).toBe(3);
   });
   it("cycles the active events per area without generators, independently of fighter position", () => {
     const m = fight(); expect(Array.from({ length: benEventOrder.market.length }, () => createArenaEvent(m.arena).kind)).toEqual(benEventOrder.market);

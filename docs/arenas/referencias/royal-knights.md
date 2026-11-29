@@ -24,8 +24,8 @@ Os NPCs não possuem volumes de dano dos jogadores. As equipes alternam aproxima
 
 - Três vitórias de round na arena viva.
 - Abismo fatal só nas laterais; queda interna recupera o piso sem retirar vida.
-- Duas saliências baixas opcionais de 64 pixels.
-- Ruptura de mana avisada e plataforma temporária quebrável; sem bônus de gameplay exclusivo para Asta.
+- Uma única arena central, sem saliências jogáveis nem plataformas laterais; abismos abertos nos dois modos.
+- Ruptura de mana avisada e estilhaços no piso, sem formar plataforma; sem bônus de gameplay exclusivo para Asta.
 - Os cristais ao fundo pertencem à outra partida; não substituem a condição de vitória dos jogadores.
 
 Os cenários finais são arte original; nenhum painel ou captura foi incorporado como textura. Prompts e versões estão em `../fidelity-art.json`; capturas e gravações reais em `../evidencias/fidelidade/`. Não se atribui fidelidade absoluta à adaptação lateral.

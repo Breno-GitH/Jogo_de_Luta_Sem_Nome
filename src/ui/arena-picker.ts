@@ -2,8 +2,8 @@ import { assetBase } from "../asset-base";
 import { arenas, arenaModes, type ArenaId, type ArenaMode } from "../engine/arenas";
 import { arenaLayouts } from "../engine/arena-layouts";
 
-const modeNames: Record<ArenaMode, string> = { classico: "Clássico · piso fixo e sem perigos", interativo: "Arena viva · interações, perigos e níveis", caotico: "Arena viva · interações, perigos e níveis" };
-const structureNames = { traditional: "Tradicional", descent: "Queda para área inferior", platform: "Derrube o adversário · queda = derrota · vença 3 rounds · ↓ + salto para descer", hybrid: "Estruturas destrutíveis" };
+const modeNames: Record<ArenaMode, string> = { classico: "Clássico · sem eventos perigosos", interativo: "Arena viva · interações, perigos e níveis", caotico: "Arena viva · interações, perigos e níveis" };
+const structureNames = { traditional: "Tradicional", descent: "Queda para área inferior", platform: "Arena central · laterais abertas · queda = derrota · vença 3 rounds", hybrid: "Estruturas destrutíveis" };
 const preview = (id: ArenaId, mode: ArenaMode) => `${id}${mode !== "classico" && arenaLayouts[id].structure === "platform" ? "-open" : ""}`;
 export function arenaPicker(id: ArenaId, mode: ArenaMode, editable: boolean) {
   const selected = arenas.find(a => a.id === id)!;
