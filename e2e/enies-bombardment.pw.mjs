@@ -1,6 +1,20 @@
 import { test, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 const out = "docs/arenas/evidencias/enies-avancado";
+test("normal training menu reaches the lower bridge through a scheduled cannon impact", async ({ page }) => {
+  test.setTimeout(240000); await mkdir(out, { recursive: true }); const errors = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto("./", { waitUntil: "domcontentloaded" }); await page.locator("#training").click();
+  await page.locator("#character-luffy").check(); await page.locator("#confirm-character").click();
+  await page.locator("#opponent-goku").check(); await page.locator("#confirm-character").click();
+  await page.selectOption("#arena-select", "enies"); await page.selectOption("#arena-mode", "interativo"); await page.locator("#fight").click();
+  await expect(page.locator("#app")).toHaveAttribute("data-screen", "fight", { timeout: 180000 });
+  const canvas = page.locator("canvas").first(); await page.keyboard.press("Enter"); await expect(canvas).toHaveAttribute("data-intro-stage", "none", { timeout: 30000 });
+  await page.locator("#infinite-health").uncheck();
+  await expect(canvas).toHaveAttribute("data-arena-level", "1", { timeout: 40000 });
+  await expect(canvas).toHaveAttribute("data-arena-transition", "none", { timeout: 8000 });
+  await shot(page, "enies-jogo-publicado");
+  expect(errors).toEqual([]);
+});
 async function open(page) {
   await mkdir(out, { recursive: true }); await page.goto("./art/arenas.html", { waitUntil: "domcontentloaded" });
   await expect(page.locator("canvas").first()).toHaveAttribute("data-ready", "true", { timeout: 120000 });

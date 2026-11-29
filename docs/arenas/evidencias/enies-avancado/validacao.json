@@ -10,7 +10,8 @@
   },
   "playwright": {
     "passed": 2,
-    "superCombinations": 18
+    "superCombinations": 18,
+    "productionMenu": 1
   },
   "proof": {
     "proof": [
@@ -60,5 +61,17 @@
     "errors": [],
     "heightDamage": 0
   },
-  "publication": "pending"
+  "publication": {
+    "commit": "ea1cc4509fb85dec6b838fd76dad6421b74dba05",
+    "engine": "e1ec7ea0b0c47310c912b990",
+    "builtAt": "2026-11-29T20:35:40.870Z",
+    "aliases": [
+      "http://localhost/2025/M.S.F.D/",
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/"
+    ],
+    "sha256FilesPerAlias": 213,
+    "backend": true,
+    "socketIo": true,
+    "actualMenuTraining": "passed: scheduled cannon opens floor and continues below"
+  }
 }

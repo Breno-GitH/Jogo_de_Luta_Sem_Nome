@@ -38,3 +38,7 @@ Ferramenta integrada `image_gen.imagegen`, originais preservados em `C:/Users/Us
 - **Duas provas Playwright:** os três eventos, fases, colisão, persistência, parada de tempo, entrada na brecha, descida, área inferior e cobertura de câmera; mais **18 combinações de Super** nos dois níveis.
 - O desenho é somente leitura. Vida e barras foram comparadas antes/depois da descida; o dano por altura é zero.
 - A composição foi inspecionada nas capturas reais. A extensão extrema das demais arenas permanece no trabalho global da missão avançada; não é declarada resolvida por esta etapa.
+
+## Publicação conferida
+
+Build do commit `ea1cc4509fb85dec6b838fd76dad6421b74dba05`, motor `e1ec7ea0b0c47310c912b990`, criada em `2026-11-29T20:35:40.870Z`. Os dois aliases Apache foram conferidos com 213 arquivos SHA-256, backend e Socket.IO. Um terceiro teste Playwright abriu o treino Luffy × Goku pelo menu da produção, sem forçar eventos pelo inspetor: o bombardeio agendado rompeu o piso e levou ao nível inferior. Captura `enies-jogo-publicado.png`.
