@@ -76,8 +76,10 @@ export function drawEniesBreaches(c: CanvasRenderingContext2D, a: ArenaState, lo
     const x = hole.x, right = x + hole.w;
     c.save(); c.beginPath(); c.moveTo(x + 12, 566); c.lineTo(right - 16, 564); c.lineTo(right + 2, 576);
     c.lineTo(right - 6, 589); c.lineTo(right - 20, 602); c.lineTo(x + 7, 603); c.lineTo(x - 3, 590); c.lineTo(x + 3, 577); c.closePath(); c.clip();
-    if (lower?.complete && lower.naturalWidth) c.drawImage(lower, lower.naturalWidth * .115, lower.naturalHeight * .56,
-      Math.min(hole.w, 180) / 1280 * lower.naturalWidth, lower.naturalHeight * .09, x - 4, 560, hole.w + 8, 50);
+    // Sample only open water: the old left-bank crop included a painted stone
+    // inside the opening even after the decorative rim sprites were removed.
+    if (lower?.complete && lower.naturalWidth) c.drawImage(lower, lower.naturalWidth * .4, lower.naturalHeight * .6,
+      Math.min(hole.w, 180) / 1280 * lower.naturalWidth, lower.naturalHeight * .035, x - 4, 560, hole.w + 8, 50);
     else { c.fillStyle = "#26374b"; c.fillRect(x - 4, 560, hole.w + 8, 50); }
     const shade = c.createLinearGradient(0, 564, 0, 608); shade.addColorStop(0, "#182a46e0"); shade.addColorStop(1, "#182a4680");
     c.fillStyle = shade; c.fillRect(x - 4, 560, hole.w + 8, 50); c.restore();
