@@ -3,7 +3,7 @@ import { Match } from "../src/engine/combat";
 import { characters } from "../src/engine/characters";
 import { stepArena } from "../src/engine/arenas";
 import { forceArenaEvent, eventTiming, impactAt, isArenaEvent, eventVolumes, applyEventContacts } from "../src/engine/arena-events";
-import { eniesBreachDelay, eniesShotCount, eniesShotDelay, eniesShotX, type EniesEventKind } from "../src/engine/enies-bombardment";
+import { eniesBreachDelay, eniesEventSpec, eniesShotCount, eniesShotX, type EniesEventKind } from "../src/engine/enies-bombardment";
 import { hasMainFloor, supportHeight } from "../src/engine/arena-layouts";
 import { restore, snapshot, hashState } from "../src/engine/state";
 import { neutral } from "../src/engine/types";
@@ -29,14 +29,13 @@ describe("Enies Lobby physical bombardments", () => {
     for (let n = 0; n < 900; n++) stepArena(m, []);
     expect(m.arena.terrain).toHaveLength(eniesShotCount(h)); expect(hasMainFloor(m.arena, 80)).toBe(true);
   });
-  it("the support receives two shells before the falling masonry breaks its floor; collision follows the masonry", () => {
-    const { m, h, impact } = setup("bridge-support"), actor = m.fighters[0]; actor.x = h.x;
-    h.age = impact; applyEventContacts(m, h); expect(actor.health).toBe(1000);
-    actor.x = 80; h.age = impact - 1; stepArena(m, []); expect(m.arena.terrain).toEqual([]);
-    h.age = impact + eniesShotDelay(h, 1); actor.x = h.x; applyEventContacts(m, h); expect(actor.health).toBe(1000);
-    h.age += 28; applyEventContacts(m, h); applyEventContacts(m, h); expect(actor.health).toBe(988);
-    actor.x = 80; h.age = impact + eniesBreachDelay(h, 1) - 1; stepArena(m, []);
-    expect(hasMainFloor(m.arena, h.x)).toBe(false); expect(m.arena.terrain[0].w).toBe(164);
+  it("only direct bombardments are scheduled; no pillar event returns in either level", () => {
+    const { m } = setup("buster-call");
+    for (const level of [0, 1] as const) {
+      m.arena.level = level;
+      const kinds = Array.from({ length: 18 }, (_, serial) => eniesEventSpec(m.arena, undefined, serial + 1).kind);
+      expect(new Set(kinds)).toEqual(new Set(["buster-call", "concentrated-salvo"]));
+    }
   });
   it("a real unsupported descent completes the already-fired salvo, preserves HP and replays identically", () => {
     const { m, h, impact } = setup("buster-call"); m.fighters[0].x = eniesShotX(h, 0);
@@ -49,10 +48,10 @@ describe("Enies Lobby physical bombardments", () => {
     }
     expect(m.arena.level).toBe(1); expect(m.fighters.map(f => f.health)).toEqual(hp); expect(m.timer).toBe(timer);
   });
-  it("a wide support breach still catches a late entrant after the event has ended", () => {
-    const { m, h, impact } = setup("bridge-support"); h.age = impact + eniesBreachDelay(h, 1) - 1; stepArena(m, []);
+  it("a breach still catches a late entrant near its edge after the event has ended", () => {
+    const { m, h, impact } = setup("buster-call"); h.age = impact - 1; stepArena(m, []);
     m.arena.hazard = undefined; m.arena.nextEventAt = 1e6;
-    m.fighters[0].x = h.x + 70; m.step([neutral(), neutral()]); expect(m.arena.transition).toBeDefined();
+    m.fighters[0].x = eniesShotX(h, 0) - 40; m.step([neutral(), neutral()]); expect(m.arena.transition).toBeDefined();
   });
   it("the lower arena keeps ships at water level and floor support, without a third-level fall", () => {
     const { m } = setup("concentrated-salvo"); m.arena.level = 1;

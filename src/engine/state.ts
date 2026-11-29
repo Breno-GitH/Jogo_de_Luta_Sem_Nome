@@ -3,6 +3,7 @@ import type { CommandBuffer } from "./input";
 import { characterById } from "./characters";
 import type { StandState } from "./stand-combat";
 import type { OmnitrixState } from "./ben-omnitrix";
+import { createUchihaStructure } from "./uchiha-structure";
 const fighterKeys = [
   "x",
   "y",
@@ -130,6 +131,13 @@ export function restore(state: MatchState, match = new Match()): Match {
     Object.fromEntries(matchKeys.map((key) => [key, clone(state[key])])),
   );
   if (state.temporal) match.temporal.s = clone(state.temporal);
+  if (match.arena.id === "uchiha" && !match.arena.uchiha) {
+    const structure = match.arena.uchiha = createUchihaStructure();
+    if (match.arena.terrain.some(t => t.kind === "roof")) {
+      structure.roofBroken = true;
+      for (const object of structure.objects) { object.broken = true; object.health = 0; }
+    }
+  }
   match.fighters = state.fighters.map((saved, id) => {
     const fighter = new Fighter(
       characterById(saved.characterId ?? "samurai"),

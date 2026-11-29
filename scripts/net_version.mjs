@@ -11,6 +11,7 @@ const files = [
   "src/engine/arena-vehicles.ts",
   "src/engine/cairo-event.ts",
   "src/engine/enies-bombardment.ts",
+  "src/engine/uchiha-structure.ts",
   "src/engine/entrances.ts",
   "src/engine/asta.ts",
   "src/engine/asta-super.ts",

@@ -16,6 +16,7 @@ import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 import { drawBenArenaBackground } from "./ben-arena-fx";
 import { drawAnteikuBackground } from "./anteiku-fx";
 import { drawEniesBreaches } from "./enies-fx";
+import { drawUchihaWallDamage } from "./uchiha-fx";
 import { prepareNpcMotion } from "./npc-motion";
 import benArt from "../data/ben-art.json";
 import { alienXScene } from "../engine/ben-alien-x";
@@ -105,10 +106,11 @@ export class Renderer {
   debug = false;
   paintArena(c: CanvasRenderingContext2D, arena: ArenaState, padding = 0) {
     if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites) || drawAnteikuBackground(c, arena, this.arenaImages)) return;
-    const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? "uchiha-ruin" : "";
-    drawArena(c, arena, this.arenaImages.get(arena.id === "cairo" ? "cairo-scene" : openStage(arena) ? `${arena.id}-open` : arena.id), padding,
+    const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? arena.uchiha ? "uchiha-structure-ruin" : "uchiha-ruin" : "";
+    drawArena(c, arena, this.arenaImages.get(arena.id === "cairo" ? "cairo-scene" : arena.id === "uchiha" && arena.uchiha ? "uchiha-structure" : openStage(arena) ? `${arena.id}-open` : arena.id), padding,
       this.arenaImages.get(variant), this.arenaImages.get(`${arena.id}-lower`), this.arenaImages.get(`${arena.id}-world`));
-    drawEniesBreaches(c, arena, this.arenaImages.get("enies-lower"), this.sprites);
+    drawEniesBreaches(c, arena, this.arenaImages.get("enies-lower"));
+    drawUchihaWallDamage(c, arena, this.arenaImages.get("uchiha-structure-ruin"));
   }
   effects = true;
   xebecEffects = true;
@@ -175,7 +177,7 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     for (const sheet of arenaEventSheets) sheets.add(sheet);
-    for (const id of [...arenaIds, "cairo-scene", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
+    for (const id of [...arenaIds, "cairo-scene", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
       loads.push(new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();

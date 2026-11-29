@@ -13,11 +13,13 @@
   "arenas/dojo-veranda.png": "366c2ff3da8d64c2",
   "arenas/dojo-west.png": "25d4c1916205169c",
   "arenas/dojo.png": "22fb795bc7b43ae0",
-  "arenas/enies-lower.png": "e49a8e6c510dc34a",
+  "arenas/enies-lower.png": "2fc5ecab5494cb77",
   "arenas/enies.png": "d57c3d828b9f26d5",
   "arenas/godvalley-lower.png": "b00e7579b217ca16",
   "arenas/godvalley.png": "8a971c39053f30c3",
   "arenas/uchiha-ruin.png": "0d7a8658496b069a",
+  "arenas/uchiha-structure-ruin.png": "e674d046476d7700",
+  "arenas/uchiha-structure.png": "55c852dff2c02ffe",
   "arenas/uchiha.png": "30579c5e9313c85a",
   "arenas/undertown-open.png": "2ef795885926ce41",
   "arenas/undertown-world.png": "73135520a1ccffb4",
@@ -57,6 +59,7 @@
   "sprites/arenas/events/enies-breakage.png": "b0e3e9569e6e43d6",
   "sprites/arenas/events/enies.png": "31755e5b2c11158d",
   "sprites/arenas/events/godvalley.png": "e58c6b9c522fe8b4",
+  "sprites/arenas/events/uchiha-structure.png": "3c5b8415d0e0446c",
   "sprites/arenas/events/uchiha.png": "f9b9b72874af215a",
   "sprites/arenas/events/undertown.png": "c9c4612e51f1fb69"
 }

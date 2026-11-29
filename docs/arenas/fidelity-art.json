@@ -153,15 +153,33 @@
     },
     {
       "target": "public/arenas/enies-lower.png",
-      "source": "exec-076ed79d-c8de-4143-8d19-7a8a3467332e.png",
-      "directionSummary": "Passarela inferior preservada com dois barcos grandes antigos retirados; nova frota separada permanece no plano da água, sem barcos suspensos.",
-      "prompts": "advanced-enies-prompts.json"
+      "source": "exec-9771b308-28b4-4654-bd21-654c7cc24f64.png",
+      "directionSummary": "Passarela inferior sem navios pintados no horizonte; somente os dois navios animados que disparam continuam no mar.",
+      "prompts": "enies-limpeza-prompt.json"
     },
     {
       "target": "public/sprites/arenas/events/enies-breakage.png",
       "source": "exec-47eb95e4-bf28-4538-85aa-61ccb9d1d08a.png",
-      "directionSummary": "Bordas irregulares de alvenaria e ferragem, suporte rompendo, fragmentação e impacto; materiais do próprio cenário, sem cratera retangular.",
+      "directionSummary": "Somente fragmentação e impacto temporários em uso. Bordas de pedra dos buracos e quadros de suporte retirados do renderer conforme pedido do usuário.",
       "prompts": "advanced-enies-prompts.json"
+    },
+    {
+      "target": "public/arenas/uchiha-structure.png",
+      "source": "exec-a5b298e4-e1b5-4eb5-98ac-623671894297.png",
+      "directionSummary": "Salão preservado sem pilares pintados, para estruturas interativas individuais.",
+      "prompts": "advanced-uchiha-prompts.json"
+    },
+    {
+      "target": "public/arenas/uchiha-structure-ruin.png",
+      "source": "exec-5f2cb89d-e45d-4262-a043-2fa9bbab530e.png",
+      "directionSummary": "Mesmo trono, painel e piso, teto aberto e paredes em ruínas.",
+      "prompts": "advanced-uchiha-prompts.json"
+    },
+    {
+      "target": "public/sprites/arenas/events/uchiha-structure.png",
+      "source": "exec-cd3cc8a2-587f-4770-8967-3592a78b2398.png",
+      "directionSummary": "Quatro estados de pilar estreito, lajes, alvenaria e entulho na paleta do salão.",
+      "prompts": "advanced-uchiha-prompts.json"
     }
   ],
   "rejected": [

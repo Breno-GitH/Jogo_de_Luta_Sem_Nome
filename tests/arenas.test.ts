@@ -35,7 +35,7 @@ describe("unified living arenas", () => {
     }
   });
   it("unified interactions telegraph for a second, damage once, remain nonlethal and cool down", () => {
-    for (const id of arenaIds.filter(id => !["budokai", "enies", "godvalley"].includes(id))) {
+    for (const id of arenaIds.filter(id => !["budokai", "enies", "godvalley", "uchiha"].includes(id))) {
       const m = fight(id); m.fighters[1].health = 5;
       if (id === "anteiku") m.fighters[1].x = 1000; // Test scheduling away from the cafe entrance.
       stepArena(m, [hit(1), hit(2)]);

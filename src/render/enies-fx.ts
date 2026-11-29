@@ -15,12 +15,7 @@ export function drawEniesBombardment(c: CanvasRenderingContext2D, a: ArenaState,
   for (const item of a.terrain) if (item.kind === "bridge-chip") sprite(c, images, "enies-breakage", 7, item.x + item.w / 2, 585, item.w, 24);
   const h = isArenaEvent(a.hazard) && isEniesBombardment(a.hazard.kind) ? a.hazard : undefined;
   const spec = eniesEventSpec(a, h?.kind ?? "buster-call"), timing = h && eventTiming(a, h);
-  // Two bombardment vessels, four escort vessels and four distant silhouettes
-  // occupy successive water planes. The lower plate already has its far fleet.
-  if (!a.level) for (const [x, waterY, size] of [[40,373,58],[225,365,47],[1055,365,47],[1240,373,58],[20,352,24],[260,353,25],[1020,353,25],[1260,352,24]]) {
-    const bob = Math.round(Math.sin(a.tick / 47 + x) * .8), drift = Math.sin(a.tick / 400 + x) * 2;
-    marine(c, images, 0, x + drift, waterY - 49 * size / 150, bob, size);
-  }
+  // Only the two vessels that actually fire belong to this encounter.
   for (const source of spec.sources) {
     const active = h && source.x === h.source.x;
     const firingAge = h && timing ? h.age - timing.preparation - timing.warning : -1;
@@ -41,7 +36,7 @@ export function drawEniesBombardment(c: CanvasRenderingContext2D, a: ArenaState,
     const x = eniesShotX(h, shot), shell = eventProjectile(a, h, shot);
     if (warned) {
       c.fillStyle = a.tick % 15 < 10 ? "#b7643790" : "#66463090";
-      c.beginPath(); c.ellipse(x, 582, h.kind === "bridge-support" ? 70 : 45, 9, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(x, 582, 45, 9, 0, 0, Math.PI * 2); c.fill();
       c.fillStyle = "#f3d4a8"; for (const offset of [-45, 45]) c.fillRect(x + offset, 570, 2, 11);
     }
     if (shell.visible) {
@@ -53,13 +48,7 @@ export function drawEniesBombardment(c: CanvasRenderingContext2D, a: ArenaState,
       sprite(c, images, "enies", 4 + Math.floor(h.age / 4) % 2, shell.x, shell.y, 23, 23, false, shell.progress * 8, .5);
     }
     const since = impactAge - eniesShotDelay(h, shot);
-    if (since >= 0 && since < 20) sprite(c, images, "enies-breakage", 6, x, h.kind === "bridge-support" ? 455 : 595, 130 + since * 2, 105);
-    if (h.kind === "bridge-support" && shot === 1 && since >= 0 && since < 36) {
-      const p = since / 36;
-      sprite(c, images, "enies-breakage", p < .35 ? 4 : 5, x, 445 + 140 * p * p, 155, 170, false, p * .6);
-    }
-    if (h.kind === "bridge-support" && shot === 1 && since >= 36 && since < 54)
-      sprite(c, images, "enies-breakage", 6, x, 590, 200 + since, 125);
+    if (since >= 0 && since < 20) sprite(c, images, "enies-breakage", 6, x, 595, 130 + since * 2, 105);
     if (since >= 0 && since < 55) for (let n = 0; n < 14; n++) {
       const vx = ((n * 37 % 17) - 8) * 1.5, dy = -since * (2 + n % 5) + since * since * .18;
       c.fillStyle = ["#eee2ca", "#9fabb9", "#66758c"][n % 3];
@@ -74,7 +63,7 @@ export function drawEniesBombardment(c: CanvasRenderingContext2D, a: ArenaState,
 
 /** A hole exposes authored water/underside through a jagged floor-plane mask.
  * The foreground never receives a rectangular crater or a solid blue patch. */
-export function drawEniesBreaches(c: CanvasRenderingContext2D, a: ArenaState, lower: HTMLImageElement | undefined, images?: EventImages) {
+export function drawEniesBreaches(c: CanvasRenderingContext2D, a: ArenaState, lower: HTMLImageElement | undefined) {
   if (a.id !== "enies" || a.level) return;
   const holes = a.terrain.filter(t => t.kind === "bridge-breach").sort((l, r) => l.x - r.x);
   const spans: { x: number; w: number }[] = [];
@@ -92,7 +81,5 @@ export function drawEniesBreaches(c: CanvasRenderingContext2D, a: ArenaState, lo
     else { c.fillStyle = "#26374b"; c.fillRect(x - 4, 560, hole.w + 8, 50); }
     const shade = c.createLinearGradient(0, 564, 0, 608); shade.addColorStop(0, "#182a46e0"); shade.addColorStop(1, "#182a4680");
     c.fillStyle = shade; c.fillRect(x - 4, 560, hole.w + 8, 50); c.restore();
-    c.save(); c.translate(x + hole.w / 2, 572); c.scale(1, .25); sprite(c, images, "enies-breakage", 2, 0, 0, hole.w + 12, 400); c.restore();
-    c.save(); c.translate(x + hole.w / 2, 613); c.scale(1, .35); sprite(c, images, "enies-breakage", 3, 0, 0, hole.w + 18, 400); c.restore();
   }
 }

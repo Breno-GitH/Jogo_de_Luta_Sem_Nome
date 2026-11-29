@@ -12,6 +12,7 @@ import samurai from "../data/samurai.json";
 import { CombatStand } from "./stand-combat";
 import { TemporalController, type DeferredReaction } from "./temporal";
 import { projectileHits, type KnifeProjectile } from "./projectiles";
+import { damageUchihaStructures } from "./uchiha-structure";
 import {
   gokuBalance,
   canStartGokuSpecial,
@@ -2432,6 +2433,7 @@ export class Match {
       );
       const pulse = Math.floor(b.age / move!.beam!.interval);
       const box = beamBox(b);
+      if (pulse < move!.beam!.hits) damageUchihaStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`, b.owner);
       const walls = this.benWalls();
       const wall = walls.find(w => w.owner !== b.owner && this.benWallSolid(w) &&
         (w.object.x - b.x) * b.facing > 0 && (target.x - w.object.x) * b.facing > 0 &&
@@ -2576,6 +2578,7 @@ export class Match {
   }
 
   private damageBenWalls(shapes: AttackShape[], damage: number, walls: BenWall[], key: string, owner: number) {
+    damageUchihaStructures(this, shapes, damage, key, owner);
     let stopped = false;
     for (const w of walls) {
       if (w.owner === owner || !this.benWallSolid(w) || !damage) continue;
@@ -2752,6 +2755,7 @@ export class Match {
             (field.type === "spikes" && object.age >= field.life - 6)) return true;
         const shape = benObjectShape(object, field, before.x, before.y);
         const damage = projectile.damage + (object.power === 50 ? 13 : object.power ? 8 : 0);
+        damageUchihaStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`, owner.id);
         const missile = benProjectile(field);
         if (missile && this.damageBenWalls([shape], damage, walls, `ben:${owner.id}:${object.cast}:${index}`, owner.id))
           return field.type === "car" ? crash() : false;

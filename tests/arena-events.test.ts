@@ -25,7 +25,8 @@ describe("authored environmental events", () => {
       expect(eventProjectile(a, h).y).toBe(h.source.y);
       expect(eventVolumes(a, h)).toEqual([]);
       h.age = impact - 1;
-      expect(eventVolumes(a, h)).toEqual([]);
+      if (id === "uchiha") expect(eventVolumes(a, h).length).toBeGreaterThan(0);
+      else expect(eventVolumes(a, h)).toEqual([]);
       h.age = impact; h.stage = "impact";
       const actor = m.fighters[1]; actor.x = h.x; actor.health = 100;
       const other = m.fighters[0]; other.x = id === "enies" ? h.x - 66 : h.x;
@@ -64,7 +65,7 @@ describe("authored environmental events", () => {
     m.fighters[0].health = 5; m.fighters[0].x = 12; mirror.fighters[0].x = 1200;
     const sequence = Array.from({ length: 8 }, () => createArenaEvent(m.arena));
     const other = Array.from({ length: 8 }, () => createArenaEvent(mirror.arena));
-    expect(sequence).toEqual(other); expect(new Set(sequence.map(h => h.x)).size).toBe(4);
+    expect(sequence).toEqual(other); expect(new Set(sequence.map(h => h.x)).size).toBe(3);
     expect(sequence[2].variant).toBe("transformation");
   });
   it("the staggered Buster Call shells have matching impact windows", () => {
@@ -137,8 +138,8 @@ describe("authored environmental events", () => {
     const dojo = fight("dojo"), timber = createArenaEvent(dojo.arena, "transformation"); applyEventConsequence(dojo.arena, timber);
     expect(mainFloorHeight(dojo.arena, timber.x)).toBe(604); expect(mainFloorHeight(dojo.arena, 640)).toBe(580);
     const ring = fight("budokai"); applyEventConsequence(ring.arena, createArenaEvent(ring.arena)); expect(ringBounds(ring.arena)).toEqual([150, 1212]);
-    const hall = fight("uchiha"); applyEventConsequence(hall.arena, createArenaEvent(hall.arena, "transformation"));
-    expect(hall.arena.terrain.some(t => t.kind === "roof" && !t.life)).toBe(true); expect(hall.arena.phase).toBe(3);
+    const hall = fight("uchiha"); forceArenaEvent(hall.arena, "primary", "roof-collapse"); applyEventConsequence(hall.arena, hall.arena.hazard as ReturnType<typeof createArenaEvent>);
+    expect(hall.arena.terrain.some(t => t.kind === "roof" && !t.life)).toBe(true); expect(hall.arena.phase).toBe(4);
   });
   it("an attack breaks terrain only once per cast, while a fresh cast can finish it", () => {
     const m = fight("dojo"), h = createArenaEvent(m.arena); applyEventConsequence(m.arena, h);

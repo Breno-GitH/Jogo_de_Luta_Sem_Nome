@@ -5,6 +5,7 @@ import { cloverExamSheets } from "./clover-exam-fx";
 import { npcMotionSheets } from "./npc-motion";
 import { cairoSheets, drawCairoStreet } from "./cairo-fx";
 import { drawEniesBombardment } from "./enies-fx";
+import { drawUchihaStructure } from "./uchiha-fx";
 import type { ArenaId, ArenaState } from "../engine/arenas";
 import { arenaIds } from "../engine/arenas";
 import { arenaEventSpecs, eventSpec, eventProjectile, eventStage, eventTiming, impactAt, isArenaEvent, type ArenaEventState } from "../engine/arena-events";
@@ -13,7 +14,7 @@ import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/enies-breakage.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
+export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/enies-breakage.png", "arenas/events/uchiha-structure.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -124,6 +125,7 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
   const event = isArenaEvent(a.hazard) ? a.hazard : undefined;
   c.save(); c.imageSmoothingEnabled = false;
   if (a.id === "enies") { drawEniesBombardment(c, a, images, background); c.restore(); return; }
+  if (a.uchiha) { drawUchihaStructure(c, a, images); c.restore(); return; }
   eventTerrain(c, a, images);
   if (a.id === "cairo") { drawCairoStreet(c, a, images); c.restore(); return; }
   if (a.id === "undertown") { drawBenArenaEvents(c, a, images, match); c.restore(); return; }

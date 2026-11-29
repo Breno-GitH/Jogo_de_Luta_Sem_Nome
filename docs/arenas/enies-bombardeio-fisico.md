@@ -1,5 +1,7 @@
 # Enies Lobby — bombardeio e suporte físico
 
+**Direção atual após o pedido de limpeza:** somente os dois navios que disparam permanecem. O evento `bridge-support` foi retirado do agendador, da colisão, do desenho e do áudio. Não há queda de pilares em Enies. Buster Call e salva concentrada continuam rompendo o piso. Os buracos mantêm sua máscara e suporte físico perdido, mas não desenham pedras/bordas do atlas ao redor. Os navios distantes pintados no nível inferior também foram removidos. Arte atual: `exec-9771b308-28b4-4654-bd21-654c7cc24f64.png`; [prompt exato](enies-limpeza-prompt.json). A captura e os vídeos de Buster Call/salva concentrada nesta pasta foram atualizados na validação. O relato abaixo registra a etapa anterior e suas provas históricas; a direção desta nota o substitui onde houver diferença.
+
 Etapa de 29/11/2026 sobre `db1741e`, na branch `arenas-pr19`. A missão avançada das nove arenas continua; esta etapa cobre Enies Lobby e a remoção do dano de altura nas descidas de continuação.
 
 ## Mudanças jogáveis

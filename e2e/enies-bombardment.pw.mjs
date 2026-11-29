@@ -31,9 +31,9 @@ async function record(page, name, ticks) {
   }, ticks);
   await writeFile(`${out}/${name}.webm`, Buffer.from(bytes, "base64"));
 }
-test("Enies has three distinct salvos, physical persistent breaches, coherent lower ships and a safe shared descent", async ({ page }) => {
+test("Enies keeps two firing vessels, direct salvos, bare persistent breaches and a safe shared descent", async ({ page }) => {
   test.setTimeout(240000); await open(page); const proof = [], errors = []; page.on("pageerror", e => errors.push(e.message));
-  for (const kind of ["buster-call", "bridge-support", "concentrated-salvo"]) {
+  for (const kind of ["buster-call", "concentrated-salvo"]) {
     const info = await page.evaluate(kind => {
       const lab = window.arenaLab; lab.reset("enies", "luffy"); lab.match.fighters[0].x = 80; lab.match.fighters[1].x = 1200; lab.eventKind(kind); return lab.eventInfo();
     }, kind);
@@ -46,7 +46,7 @@ test("Enies has three distinct salvos, physical persistent breaches, coherent lo
       const frozen = before === JSON.stringify(m.arena); m.temporal.finish();
       return { readOnly, frozen, hp, holes: m.arena.terrain.filter(t => t.kind === "bridge-breach").length, source: m.arena.hazard.source };
     });
-    expect(result.holes).toBe(kind === "bridge-support" ? 1 : kind === "buster-call" ? 3 : 5);
+    expect(result.holes).toBe(kind === "buster-call" ? 3 : 5);
     expect(result.hp).toEqual([1000, 1000]); expect(result.readOnly).toBe(true); expect(result.frozen).toBe(true); proof.push({ kind, ...result });
     await page.evaluate(kind => { const lab = window.arenaLab; lab.reset("enies", "luffy"); lab.match.fighters[0].x = 80; lab.match.fighters[1].x = 1200; lab.eventKind(kind); }, kind);
     await record(page, kind, info.impactAt + 160);

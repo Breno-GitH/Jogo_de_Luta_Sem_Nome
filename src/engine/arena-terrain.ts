@@ -5,6 +5,7 @@ import { shapeHitsRect } from "./geometry";
 import { dojoRoom } from "./arena-rooms";
 import { cairoAwning, cairoAwningLanded } from "./cairo-event";
 import { eniesShotX, isEniesBombardment } from "./enies-bombardment";
+import { applyUchihaConsequence, isUchihaEvent } from "./uchiha-structure";
 
 export type ArenaTerrainKind = "rubble" | "lamp" | "beam" | "wood-floor" | "ring-edge" | "crystal" | "roof" | "slick" | "market-wreck" | "patio-wreck" | "bridge-breach" | "bridge-chip" | "cairo-frame" | "cairo-wreck" | "awning-wreck";
 export interface ArenaTerrain {
@@ -35,8 +36,7 @@ export function resolveArenaObstacles(arena: ArenaState, actor: Fighter, previou
 export function applyCannonBreach(arena: ArenaState, event: ArenaEventState, shot: number) {
   if (!isEniesBombardment(event.kind) || event.structuralShots?.includes(shot)) return;
   (event.structuralShots ??= []).push(shot);
-  if (event.kind === "bridge-support" && shot === 0) return;
-  const x = eniesShotX(event, shot), width = event.kind === "bridge-support" ? 164 : 94;
+  const x = eniesShotX(event, shot), width = 94;
   arena.terrain.push({ id: `bridge-breach:${event.serial}:${shot}`, kind: arena.level ? "bridge-chip" : "bridge-breach",
     x: x - width / 2, y: 580, w: width, h: 42, age: 0, life: 0, health: 0, hitBy: [], eventKind: event.kind });
   if (!arena.level && !arena.collapsed.some(hole => Math.abs(hole - x) < 20)) arena.collapsed.push(x);
@@ -45,6 +45,7 @@ export function applyCannonBreach(arena: ArenaState, event: ArenaEventState, sho
 export function applyEventConsequence(arena: ArenaState, event: ArenaEventState) {
   if (event.consequence) return;
   event.consequence = true;
+  if (arena.uchiha && isUchihaEvent(event.kind)) { applyUchihaConsequence(arena, event); return; }
   if (arena.ben && ["alien-sign", "smoothy-sign", "patio-collapse"].includes(event.kind)) arena.ben.objects[`${event.kind}:${event.source.x}`] = true;
   const add = (kind: ArenaTerrainKind, x: number, y: number, w: number, h: number, life: number, health = 0) => {
     const id = `${kind}:${event.serial}`;

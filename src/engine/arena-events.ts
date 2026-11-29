@@ -7,8 +7,9 @@ import { isArenaVehicle, vehicleCrosses, vehicleContactVolumes, vehicleMotion } 
 import { anteikuEventSpec } from "./anteiku-arena";
 import { cairoAwningContact } from "./cairo-event";
 import { eniesEventSpec, eniesEventSpecs, eniesShotCount, eniesShotDelay, eniesShotX, eniesShotY, isEniesBombardment, type EniesEventKind } from "./enies-bombardment";
+import { isUchihaEvent, uchihaEventObject, uchihaEventSpec, uchihaEventVolumes, type UchihaEventKind } from "./uchiha-structure";
 
-export type ArenaEventKind = EniesEventKind | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "canyon-shock" | "car-crash" | "column-collapse" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
+export type ArenaEventKind = EniesEventKind | UchihaEventKind | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "canyon-shock" | "car-crash" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
 export type ArenaEventStage = "preparation" | "warning" | "action" | "impact" | "aftermath" | "cooldown";
 export type ArenaEventVariant = "primary" | "transformation";
 export interface EventTiming { preparation: number; warning: number; action: number; impact: number; aftermath: number; cooldown: number }
@@ -24,6 +25,7 @@ export interface ArenaEventState {
   affected: boolean[]; residueAffected: boolean[]; consequence: boolean;
   vehicleCross?: boolean;
   structuralShots?: number[];
+  objectId?: string;
 }
 const timing = (preparation: number, warning: number, action: number, impact: number, aftermath: number, cooldown = 660): EventTiming =>
   ({ preparation, warning, action, impact, aftermath, cooldown });
@@ -49,6 +51,7 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
 export const eventStages: readonly ArenaEventStage[] = ["preparation", "warning", "action", "impact", "aftermath", "cooldown"];
 export function eventSpec(arena: ArenaState, event?: ArenaEventState): ArenaEventSpec {
   if (arena.id === "enies") return eniesEventSpec(arena, event?.kind, event?.serial ?? arena.eventSerial);
+  if (arena.id === "uchiha") return uchihaEventSpec(arena, event?.kind);
   if (arena.id === "anteiku") return anteikuEventSpec(arena, arenaEventSpecs.anteiku, event?.kind, event?.serial ?? arena.eventSerial);
   return arena.id === "undertown" ? benEventSpec(arena, event?.kind, Math.max(0, (event?.serial ?? arena.eventSerial) - 1)) : arenaEventSpecs[arena.id];
 }
@@ -76,7 +79,7 @@ export function isArenaEvent(value: ArenaState["hazard"]): value is ArenaEventSt
 export function createArenaEvent(arena: ArenaState, variant?: ArenaEventVariant): ArenaEventState {
   const serial = ++arena.eventSerial, spec = eventSpec(arena);
   const index = serial - 1, source = spec.sources[index % spec.sources.length];
-  const transforms = ["enies", "godvalley", "uchiha", "dojo"].includes(arena.id) && !arena.level && serial % 3 === 0;
+  const transforms = ["enies", "godvalley", "dojo"].includes(arena.id) && !arena.level && serial % 3 === 0;
   const event: ArenaEventState = {
     kind: spec.kind, variant: variant ?? (transforms ? "transformation" : "primary"),
     source: { ...source }, x: spec.lanes[index % spec.lanes.length], y: 580,
@@ -91,12 +94,18 @@ export function createArenaEvent(arena: ArenaState, variant?: ArenaEventVariant)
     if (room === "west") { event.source.x = serial % 2 ? 780 : 1040; event.x = event.source.x - 50; }
   }
   if (arena.level && arena.id !== "enies") event.source.y = 90;
+  if (arena.uchiha) event.objectId = uchihaEventObject(arena, event)?.id;
   const t = eventTiming(arena, event);
   event.ticks = t.preparation + t.warning + t.action;
   return event;
 }
 export function forceArenaEvent(arena: ArenaState, variant: ArenaEventVariant = "primary", kind?: ArenaEventKind) {
   arena.hazard = createArenaEvent(arena, variant);
+  if (kind && arena.id === "uchiha" && isUchihaEvent(kind)) {
+    const h = arena.hazard, spec = uchihaEventSpec(arena, kind);
+    h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.objectId = undefined;
+    h.objectId = uchihaEventObject(arena, h)?.id; h.ticks = impactAt(arena, h);
+  }
   if (kind && arena.id === "enies" && isEniesBombardment(kind)) {
     const h = arena.hazard, spec = eniesEventSpec(arena, kind);
     h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.ticks = impactAt(arena, h);
@@ -125,9 +134,9 @@ export function eventProjectile(arena: ArenaState, event: ArenaEventState, shot 
 export function eventVolumes(arena: ArenaState, event: ArenaEventState): Rect[] {
   const age = event.age - impactAt(arena, event), spec = eventSpec(arena, event);
   if (isArenaVehicle(event.kind)) return vehicleContactVolumes(event, eventTiming(arena, event), spec.radius);
+  if (arena.uchiha && isUchihaEvent(event.kind)) return uchihaEventVolumes(arena, event, eventTiming(arena, event));
   if (isEniesBombardment(event.kind)) return Array.from({ length: eniesShotCount(event) }, (_, shot) => shot).flatMap(shot => {
     const since = age - eniesShotDelay(event, shot);
-    if (event.kind === "bridge-support") return shot === 1 && since >= 0 && since < 36 ? [{ x: event.x - 65, y: 445 + 140 * (since / 36) ** 2 - 150, w: 130, h: 160 }] : [];
     return since >= 0 && since < 9 ? [{ x: eniesShotX(event, shot) - 45, y: event.y - 85, w: 90, h: 95 }] : [];
   });
   return age >= 0 && age < eventTiming(arena, event).impact && spec.damage ?
@@ -141,6 +150,7 @@ export function residueVolume(arena: ArenaState, event: ArenaEventState): Rect |
 /** Cairo's major accident transforms the frontage once per round. Ambient
  * activity continues afterward, without resurrecting the wrecked awning. */
 export function canScheduleArenaEvent(arena: ArenaState) {
+  if (arena.uchiha?.roofBroken) return false;
   return arena.id !== "cairo" || !arena.terrain.some(item => item.kind === "cairo-frame");
 }
 /** One hit per actor and channel; iterable contact history can accommodate future FFA actors. */

@@ -6,15 +6,15 @@ Pedido adicional recebido em 29/11/2026. Continuar sobre a implementação exist
 
 Anteiku exata, carregamento de artes por conteúdo, primeira chamada e retorno do elevador e acidente do Cairo: implementação e validação descritas em [correções de acesso e Cairo](correcao-acessos-e-cairo.md).
 
-Enies Lobby: três bombardeios, suporte físico perdido, buracos persistentes, navios inferiores no mar e descida sem dano pela altura implementados e validados. [Relatório da etapa](enies-bombardeio-fisico.md).
+Enies Lobby: Buster Call e salva concentrada, suporte físico perdido, buracos persistentes sem pedras decorativas, somente os dois navios que disparam e descida sem dano pela altura. Eventos de pilares retirados conforme pedido mais recente. [Relatório da etapa](enies-bombardeio-fisico.md).
 
-Uchiha: recursos de estrutura separados em geração; ainda não integrado.
+Uchiha: estruturas individualmente atingíveis, três colapsos físicos, ruínas persistentes e Kirin integrado e validado com 18 Supers, vídeos e replay por dois clientes Socket.IO. [Relatório da etapa](uchiha-estruturas.md).
 
 ## Requisitos novos em execução
 
 - **Imagens:** garantir arte aprovada única de Clover em todas as variantes e quedas; revisar barco novo e fontes dos canhões, incluindo nível inferior. Corrigir colisão/arte quando houver divergência, além do cache.
 - **Modos:** apresentar apenas Clássico e Caótico; migrar `interativo` legado mantendo snapshots/sessões compatíveis.
-- **Enies Lobby:** buracos físicos em 100% dos impactos sobre piso destrutível, suporte perdido, destroços e descida compartilhada sem dano pela altura; salvas e suportes com eventos distintos. Navios coerentes no mar, sem barcos suspensos.
+- **Enies Lobby:** buracos físicos em 100% dos impactos sobre piso destrutível e descida compartilhada sem dano pela altura; dois bombardeios diretos. Somente os dois navios que disparam, sem eventos de pilares e sem pedras ao redor dos buracos.
 - **Clover:** manter arena horizontal central e abismos letais só nas laterais; magia perdida, encostas e cristais com avisos distintos; confrontos de fundo evoluindo por round; Exame Prolongado configurável, sem impor três vitórias no Arcade/LAN.
 - **Anteiku:** preservar exterior/interior aprovados, subir pelo acesso coerente ao segundo andar; entrada também por golpe forte; ampliar equipamentos e intervenção de funcionários sem destruir o café inteiro.
 - **Ben 10:** manter combate tradicional e acesso confiável nos dois sentidos; separar perigos de mercado e superfície; reavaliar infraestrutura do pedido novo sem ressuscitar os antigos objetos de energia provisórios.

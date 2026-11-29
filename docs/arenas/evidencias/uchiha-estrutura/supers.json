@@ -1,0 +1,164 @@
+[
+  {
+    "ruined": false,
+    "fighter": "samurai",
+    "started": true,
+    "peak": false,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": false,
+    "fighter": "dio",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": false,
+    "fighter": "goku",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": false,
+    "fighter": "luffy",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": false,
+    "fighter": "sasuke",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": false,
+    "fighter": "kaneki",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": false,
+    "fighter": "ben",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": false,
+    "fighter": "xebec",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": false,
+    "fighter": "asta",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": false
+  },
+  {
+    "ruined": true,
+    "fighter": "samurai",
+    "started": true,
+    "peak": false,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "dio",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "goku",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "luffy",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "sasuke",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "kaneki",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "ben",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "xebec",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  },
+  {
+    "ruined": true,
+    "fighter": "asta",
+    "started": true,
+    "peak": true,
+    "restored": true,
+    "finite": true,
+    "roof": true
+  }
+]
