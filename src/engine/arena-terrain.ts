@@ -4,8 +4,9 @@ import type { ArenaEventState } from "./arena-events";
 import { shapeHitsRect } from "./geometry";
 import { dojoRoom } from "./arena-rooms";
 import { cairoAwning, cairoAwningLanded } from "./cairo-event";
+import { eniesShotX, isEniesBombardment } from "./enies-bombardment";
 
-export type ArenaTerrainKind = "rubble" | "lamp" | "beam" | "wood-floor" | "ring-edge" | "crystal" | "roof" | "slick" | "market-wreck" | "patio-wreck" | "bridge-breach" | "cairo-frame" | "cairo-wreck" | "awning-wreck";
+export type ArenaTerrainKind = "rubble" | "lamp" | "beam" | "wood-floor" | "ring-edge" | "crystal" | "roof" | "slick" | "market-wreck" | "patio-wreck" | "bridge-breach" | "bridge-chip" | "cairo-frame" | "cairo-wreck" | "awning-wreck";
 export interface ArenaTerrain {
   id: string; kind: ArenaTerrainKind; x: number; y: number; w: number; h: number;
   age: number; life: number; health: number; hitBy: string[];
@@ -32,11 +33,12 @@ export function resolveArenaObstacles(arena: ArenaState, actor: Fighter, previou
 }
 /** Every shell breaks the masonry it reaches, independently of its contact with a fighter. */
 export function applyCannonBreach(arena: ArenaState, event: ArenaEventState, shot: number) {
-  if (event.kind !== "buster-call" || event.structuralShots?.includes(shot)) return;
+  if (!isEniesBombardment(event.kind) || event.structuralShots?.includes(shot)) return;
   (event.structuralShots ??= []).push(shot);
-  const x = event.x + (shot - 1) * 66;
-  arena.terrain.push({ id: `bridge-breach:${event.serial}:${shot}`, kind: "bridge-breach",
-    x: x - 47, y: 580, w: 94, h: 42, age: 0, life: 0, health: 0, hitBy: [], eventKind: event.kind });
+  if (event.kind === "bridge-support" && shot === 0) return;
+  const x = eniesShotX(event, shot), width = event.kind === "bridge-support" ? 164 : 94;
+  arena.terrain.push({ id: `bridge-breach:${event.serial}:${shot}`, kind: arena.level ? "bridge-chip" : "bridge-breach",
+    x: x - width / 2, y: 580, w: width, h: 42, age: 0, life: 0, health: 0, hitBy: [], eventKind: event.kind });
   if (!arena.level && !arena.collapsed.some(hole => Math.abs(hole - x) < 20)) arena.collapsed.push(x);
   arena.terrain = arena.terrain.slice(-24);
 }

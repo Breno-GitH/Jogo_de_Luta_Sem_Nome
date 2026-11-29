@@ -6,6 +6,7 @@ import { applyCannonBreach, applyEventConsequence, ringBounds, stepArenaTerrain,
 import { createDojoRooms, stepDojoRooms, type DojoRooms } from "./arena-rooms";
 import { createBenArena, stepBenArena, type BenArenaState } from "./ben-arena";
 import { createAnteiku, stepAnteiku, type AnteikuState } from "./anteiku-arena";
+import { eniesBreachDelay, eniesShotCount, isEniesBombardment } from "./enies-bombardment";
 
 /** Arena state is part of the deterministic match snapshot. Decoration is not. */
 export const arenaIds = ["dojo", "budokai", "cairo", "enies", "uchiha", "anteiku", "undertown", "godvalley", "clover"] as const;
@@ -125,7 +126,6 @@ function advanceDescent(match: Match): boolean {
     for (const f of match.fighters) {
       f.y = 580; f.combo = f.comboAge = f.comboAirHits = f.airChaseTicks = 0;
       f.hitLaunch = false; f.knockedDown = false; f.stun = 0;
-      f.health = Math.max(1, f.health - 8);
       f.setState("landing"); f.buffer.clear();
       a.fallSafeUntil[f.id] = a.tick + 180;
     }
@@ -181,7 +181,16 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
   if (stepBenArena(match, previousHits)) return;
   if (stepDojoRooms(match, previousHits)) return;
   if (stepAnteiku(match, previousHits)) return;
-  if (!paused && advanceDescent(match)) return;
+  if (!paused && a.transition) {
+    // The already-fired salvo finishes above the falling fighters. Starting a
+    // descent must not erase the remaining shells or restore their floor.
+    const event = isArenaEvent(a.hazard) && isEniesBombardment(a.hazard.kind) ? a.hazard : undefined;
+    if (event && !match.hitstop) {
+      advanceEventClock(a, event);
+      for (let shot = 0; shot < eniesShotCount(event); shot++) if (event.age >= impactAt(a, event) + eniesBreachDelay(event, shot)) applyCannonBreach(a, event, shot);
+    }
+    advanceDescent(match); return;
+  }
   if (paused) a.supports = [null, null];
   if (!paused) advanceFalls(match);
   if (!paused && !match.hitstop && a.mode !== "classico") {
@@ -229,7 +238,8 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
   if (!a.hazard && a.mode !== "classico" && a.eventClock >= a.nextEventAt && !a.falling.some(Boolean) && canScheduleArenaEvent(a)) a.hazard = createArenaEvent(a);
   if (a.collapsed.length && (!a.hazard || a.hazard.phase === "cooldown")) for (const f of match.fighters) {
     if (a.falling[f.id] || a.fallSafeUntil[f.id] > a.tick || f.y < 535 || f.health <= 0) continue;
-    const hole = a.collapsed.find(x => Math.abs(f.x - x) <= 44);
+    const breach = a.id === "enies" ? a.terrain.find(t => t.kind === "bridge-breach" && f.x > t.x && f.x < t.x + t.w) : undefined;
+    const hole = a.id === "enies" && a.terrain.some(t => t.kind === "bridge-breach") ? breach ? breach.x + breach.w / 2 : undefined : a.collapsed.find(x => Math.abs(f.x - x) <= 44);
     if (hole === undefined) continue;
     beginDescent(match, hole);
     break;
@@ -241,8 +251,8 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
       a.hazard = undefined; a.integrity = 0; a.nextEventAt = a.eventClock + 150;
       return;
     }
-    if (h.kind === "buster-call") {
-      for (let shot = 0; shot < 3; shot++) if (h.age >= impactAt(a, h) + shot * 13) applyCannonBreach(a, h, shot);
+    if (isEniesBombardment(h.kind)) {
+      for (let shot = 0; shot < eniesShotCount(h); shot++) if (h.age >= impactAt(a, h) + eniesBreachDelay(h, shot)) applyCannonBreach(a, h, shot);
     }
     if ((h.stage === "impact" || isArenaVehicle(h.kind) && h.age >= vehicleCargoAt(h, eventTiming(a, h))) && !h.consequence) {
       applyEventConsequence(a, h);
@@ -252,10 +262,9 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
         if (match.fighters.some(f => f.health > 0 && f.y >= 535 && Math.abs(f.x - h.x) <= hazardRadius(a))) beginDescent(match, h.x);
       }
     }
-    // The three impacts finish before a shared descent can take ownership of the actors.
-    if (h.kind === "buster-call" && h.stage === "aftermath" && !a.level &&
-        match.fighters.some(f => f.health > 0 && f.y >= 535 && a.collapsed.some(x => Math.abs(f.x - x) <= 44))) beginDescent(match, h.x);
-    if (!a.transition) applyEventContacts(match, h);
+    applyEventContacts(match, h);
+    if (isEniesBombardment(h.kind) && !a.level && match.fighters.some(f => f.health > 0 && f.y >= 575 &&
+        a.terrain.some(t => t.kind === "bridge-breach" && f.x > t.x && f.x < t.x + t.w))) beginDescent(match, h.x);
     return;
   }
   if (--h.ticks > 0) {

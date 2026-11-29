@@ -6,6 +6,10 @@ Pedido adicional recebido em 29/11/2026. Continuar sobre a implementação exist
 
 Anteiku exata, carregamento de artes por conteúdo, primeira chamada e retorno do elevador e acidente do Cairo: implementação e validação descritas em [correções de acesso e Cairo](correcao-acessos-e-cairo.md).
 
+Enies Lobby: três bombardeios, suporte físico perdido, buracos persistentes, navios inferiores no mar e descida sem dano pela altura implementados e validados. [Relatório da etapa](enies-bombardeio-fisico.md).
+
+Uchiha: recursos de estrutura separados em geração; ainda não integrado.
+
 ## Requisitos novos em execução
 
 - **Imagens:** garantir arte aprovada única de Clover em todas as variantes e quedas; revisar barco novo e fontes dos canhões, incluindo nível inferior. Corrigir colisão/arte quando houver divergência, além do cache.

@@ -15,6 +15,7 @@ import { drawDojoRooms, drawDojoExits } from "./arena-room-fx";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 import { drawBenArenaBackground } from "./ben-arena-fx";
 import { drawAnteikuBackground } from "./anteiku-fx";
+import { drawEniesBreaches } from "./enies-fx";
 import { prepareNpcMotion } from "./npc-motion";
 import benArt from "../data/ben-art.json";
 import { alienXScene } from "../engine/ben-alien-x";
@@ -107,6 +108,7 @@ export class Renderer {
     const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? "uchiha-ruin" : "";
     drawArena(c, arena, this.arenaImages.get(arena.id === "cairo" ? "cairo-scene" : openStage(arena) ? `${arena.id}-open` : arena.id), padding,
       this.arenaImages.get(variant), this.arenaImages.get(`${arena.id}-lower`), this.arenaImages.get(`${arena.id}-world`));
+    drawEniesBreaches(c, arena, this.arenaImages.get("enies-lower"), this.sprites);
   }
   effects = true;
   xebecEffects = true;

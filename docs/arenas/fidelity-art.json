@@ -150,6 +150,18 @@
       "source": "exec-b51ba721-c31e-45dc-8ef9-e04a8395ab2b.png",
       "directionSummary": "Toldo verde/creme do próprio café: suportes, rasgo, queda, impacto e tecido persistente.",
       "prompts": "cairo-street-event-prompts.json"
+    },
+    {
+      "target": "public/arenas/enies-lower.png",
+      "source": "exec-076ed79d-c8de-4143-8d19-7a8a3467332e.png",
+      "directionSummary": "Passarela inferior preservada com dois barcos grandes antigos retirados; nova frota separada permanece no plano da água, sem barcos suspensos.",
+      "prompts": "advanced-enies-prompts.json"
+    },
+    {
+      "target": "public/sprites/arenas/events/enies-breakage.png",
+      "source": "exec-47eb95e4-bf28-4538-85aa-61ccb9d1d08a.png",
+      "directionSummary": "Bordas irregulares de alvenaria e ferragem, suporte rompendo, fragmentação e impacto; materiais do próprio cenário, sem cratera retangular.",
+      "prompts": "advanced-enies-prompts.json"
     }
   ],
   "rejected": [

@@ -32,9 +32,10 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
     match.phase = "fight";
     // Test starts from an authoritative checkpoint, before the environmental event.
     const extraBen = [...benEventOrder.market, ...benEventOrder.smoothy];
+    const extraEnies = ["bridge-support", "concentrated-salvo"] as const;
     const extraCafe = ["ccg-raid", "cafe-rattle", "cafe-intervention"] as const;
-    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "ben-first-call", "ben-first-call-classic", "dojo-rooms", "cargo-cross", "anteiku-entry", "anteiku-return", ...extraBen, ...extraCafe] as const) {
-      const id = stage.startsWith("anteiku-") || (extraCafe as readonly string[]).includes(stage) ? "anteiku" : stage === "enies-descent" ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage.startsWith("ben-") || stage === "cargo-cross" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
+    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "ben-first-call", "ben-first-call-classic", "dojo-rooms", "cargo-cross", "anteiku-entry", "anteiku-return", ...extraBen, ...extraCafe, ...extraEnies] as const) {
+      const id = stage.startsWith("anteiku-") || (extraCafe as readonly string[]).includes(stage) ? "anteiku" : stage === "enies-descent" || (extraEnies as readonly string[]).includes(stage) ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage.startsWith("ben-") || stage === "cargo-cross" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
       match.phase = "fight";
       // Each scenario starts a fresh round checkpoint; the shared 99-second clock
       // must not expire cumulatively while replaying many independent arenas.
@@ -64,7 +65,7 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
       } else if (stage !== "clover-fall") {
         if (extraBen.includes(stage as BenArenaEventKind)) match.arena.ben!.area = benEventOrder.smoothy.includes(stage as BenArenaEventKind) ? "smoothy" : "market";
         if ((extraCafe as readonly string[]).includes(stage)) match.arena.anteiku!.area = stage === "ccg-raid" ? "street" : "cafe";
-        forceArenaEvent(match.arena, stage === "enies-descent" ? "transformation" : "primary", extraBen.includes(stage as BenArenaEventKind) || (extraCafe as readonly string[]).includes(stage) ? stage as ArenaEventKind : undefined);
+        forceArenaEvent(match.arena, stage === "enies-descent" ? "transformation" : "primary", extraBen.includes(stage as BenArenaEventKind) || (extraCafe as readonly string[]).includes(stage) || (extraEnies as readonly string[]).includes(stage) ? stage as ArenaEventKind : undefined);
         const event = match.arena.hazard;
         if (!isArenaEvent(event)) throw Error("Missing event");
         match.fighters[0].x = event.x;
@@ -94,7 +95,7 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         }
         if (stage === "clover-fall" && match.arena.ringOutSeat !== undefined) break;
       }
-      if (stage === "enies-descent") expect(match.arena.level).toBe(1);
+      if (stage === "enies-descent" || (extraEnies as readonly string[]).includes(stage)) expect(match.arena.level).toBe(1);
       else if (stage === "ben-lift" || stage.startsWith("ben-first-call")) expect(match.arena.ben!.area).toBe("smoothy");
       else if (stage === "ben-return") expect(match.arena.ben!.area).toBe("market");
       else if (stage === "dojo-rooms") expect(match.arena.dojo!.room).toBe("veranda");

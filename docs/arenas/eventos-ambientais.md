@@ -1,5 +1,7 @@
 # Eventos ambientais das nove arenas
 
+> Etapa avançada: [Enies Lobby com piso sem suporte, três bombardeios e descida sem dano por altura](enies-bombardeio-fisico.md), 1.655 testes.
+
 > Etapa mais recente: [Anteiku atualizada, acesso de Ben 10 e acidente do Cairo](correcao-acessos-e-cairo.md), com 1.649 testes. A [missão avançada](reformulacao-avancada-status.md) continua em implementação.
 
 > Revisão atual de 29/11: [continuidade de Clover, NPCs animados e fidelidade](revisao-fidelidade-e-npcs.md), incluindo a imagem grande aprovada, Anteiku no segundo andar, 1.641 testes e novas provas visuais. Os números de 28/11 abaixo são históricos.

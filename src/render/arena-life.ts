@@ -419,7 +419,7 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
   drawArenaPlatforms(c, a, image, events);
   collapsedGround(c, a, image, events);
   warning(c, a);
-  drawArenaEvents(c, a, match, events);
+  drawArenaEvents(c, a, match, events, image);
   for (const fall of a.falling) if (fall && fall.kind !== "void") {
     const radius = fall.kind === "ringout" ? 28 : hazardRadius(a);
     px(c, "#151b25", fall.x - radius, FLOOR + 4, radius * 2, 18);

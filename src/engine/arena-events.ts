@@ -6,8 +6,9 @@ import { benEventSpec, type BenArenaEventKind } from "./ben-arena";
 import { isArenaVehicle, vehicleCrosses, vehicleContactVolumes, vehicleMotion } from "./arena-vehicles";
 import { anteikuEventSpec } from "./anteiku-arena";
 import { cairoAwningContact } from "./cairo-event";
+import { eniesEventSpec, eniesEventSpecs, eniesShotCount, eniesShotDelay, eniesShotX, eniesShotY, isEniesBombardment, type EniesEventKind } from "./enies-bombardment";
 
-export type ArenaEventKind = "buster-call" | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "canyon-shock" | "car-crash" | "column-collapse" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
+export type ArenaEventKind = EniesEventKind | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "canyon-shock" | "car-crash" | "column-collapse" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
 export type ArenaEventStage = "preparation" | "warning" | "action" | "impact" | "aftermath" | "cooldown";
 export type ArenaEventVariant = "primary" | "transformation";
 export interface EventTiming { preparation: number; warning: number; action: number; impact: number; aftermath: number; cooldown: number }
@@ -27,8 +28,7 @@ export interface ArenaEventState {
 const timing = (preparation: number, warning: number, action: number, impact: number, aftermath: number, cooldown = 660): EventTiming =>
   ({ preparation, warning, action, impact, aftermath, cooldown });
 export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
-  enies: { kind: "buster-call", label: "BUSTER CALL", warningLabel: "CANHÕES APONTADOS", timing: timing(30, 66, 48, 42, 90), radius: 58, damage: 12,
-    sources: [{ x: 105, y: 350 }, { x: 1175, y: 350 }], lanes: [370, 910, 640] },
+  enies: eniesEventSpecs["buster-call"],
   anteiku: { kind: "storm", label: "TEMPESTADE", warningLabel: "CABO SOB TENSÃO", timing: timing(36, 78, 10, 8, 240, 780), radius: 69, damage: 8,
     sources: [{ x: 252, y: 355 }, { x: 1040, y: 355 }], lanes: [320, 975] },
   godvalley: { kind: "canyon-shock", label: "ABALO NA RAVINA", warningLabel: "PENHASCO CEDENDO", timing: timing(36, 84, 48, 14, 180, 780), radius: 75, damage: 14,
@@ -48,6 +48,7 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
 };
 export const eventStages: readonly ArenaEventStage[] = ["preparation", "warning", "action", "impact", "aftermath", "cooldown"];
 export function eventSpec(arena: ArenaState, event?: ArenaEventState): ArenaEventSpec {
+  if (arena.id === "enies") return eniesEventSpec(arena, event?.kind, event?.serial ?? arena.eventSerial);
   if (arena.id === "anteiku") return anteikuEventSpec(arena, arenaEventSpecs.anteiku, event?.kind, event?.serial ?? arena.eventSerial);
   return arena.id === "undertown" ? benEventSpec(arena, event?.kind, Math.max(0, (event?.serial ?? arena.eventSerial) - 1)) : arenaEventSpecs[arena.id];
 }
@@ -89,13 +90,17 @@ export function createArenaEvent(arena: ArenaState, variant?: ArenaEventVariant)
     if (room === "garden") { event.source.x = 300; event.x = 420; }
     if (room === "west") { event.source.x = serial % 2 ? 780 : 1040; event.x = event.source.x - 50; }
   }
-  if (arena.level) event.source.y = arena.id === "enies" ? 170 : 90;
+  if (arena.level && arena.id !== "enies") event.source.y = 90;
   const t = eventTiming(arena, event);
   event.ticks = t.preparation + t.warning + t.action;
   return event;
 }
 export function forceArenaEvent(arena: ArenaState, variant: ArenaEventVariant = "primary", kind?: ArenaEventKind) {
   arena.hazard = createArenaEvent(arena, variant);
+  if (kind && arena.id === "enies" && isEniesBombardment(kind)) {
+    const h = arena.hazard, spec = eniesEventSpec(arena, kind);
+    h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.ticks = impactAt(arena, h);
+  }
   if (kind && arena.id === "undertown") {
     const h = arena.hazard, spec = benEventSpec(arena, kind);
     h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.ticks = impactAt(arena, h);
@@ -108,19 +113,23 @@ export function forceArenaEvent(arena: ArenaState, variant: ArenaEventVariant = 
   }
 }
 export function eventProjectile(arena: ArenaState, event: ArenaEventState, shot = 0): { x: number; y: number; progress: number; visible: boolean } {
-  const t = eventTiming(arena, event), delay = event.kind === "buster-call" ? shot * 13 : 0;
+  const bombardment = isEniesBombardment(event.kind);
+  const t = eventTiming(arena, event), delay = bombardment ? eniesShotDelay(event, shot) : 0;
   const flight = (event.age - t.preparation - t.warning - delay) / t.action;
-  const p = Math.max(0, Math.min(1, flight)), targetX = event.x + (event.kind === "buster-call" ? (shot - 1) * 66 : 0);
-  const arc = event.kind === "buster-call" ? 235 : 35;
+  const p = Math.max(0, Math.min(1, flight)), targetX = bombardment ? eniesShotX(event, shot) : event.x;
+  const arc = bombardment ? 235 : 35, targetY = bombardment ? eniesShotY(event) : event.y;
   return { x: event.source.x + (targetX - event.source.x) * p,
-    y: event.source.y + (event.y - event.source.y) * p - Math.sin(p * Math.PI) * arc,
+    y: event.source.y + (targetY - event.source.y) * p - Math.sin(p * Math.PI) * arc,
     progress: p, visible: flight >= 0 && flight <= 1 };
 }
 export function eventVolumes(arena: ArenaState, event: ArenaEventState): Rect[] {
   const age = event.age - impactAt(arena, event), spec = eventSpec(arena, event);
   if (isArenaVehicle(event.kind)) return vehicleContactVolumes(event, eventTiming(arena, event), spec.radius);
-  if (event.kind === "buster-call") return [0, 1, 2].flatMap(shot => age >= shot * 13 && age < shot * 13 + 9 ?
-    [{ x: event.x + (shot - 1) * 66 - 45, y: event.y - 85, w: 90, h: 95 }] : []);
+  if (isEniesBombardment(event.kind)) return Array.from({ length: eniesShotCount(event) }, (_, shot) => shot).flatMap(shot => {
+    const since = age - eniesShotDelay(event, shot);
+    if (event.kind === "bridge-support") return shot === 1 && since >= 0 && since < 36 ? [{ x: event.x - 65, y: 445 + 140 * (since / 36) ** 2 - 150, w: 130, h: 160 }] : [];
+    return since >= 0 && since < 9 ? [{ x: eniesShotX(event, shot) - 45, y: event.y - 85, w: 90, h: 95 }] : [];
+  });
   return age >= 0 && age < eventTiming(arena, event).impact && spec.damage ?
     [{ x: event.x - spec.radius, y: event.y - 88, w: spec.radius * 2, h: 98 }] : [];
 }

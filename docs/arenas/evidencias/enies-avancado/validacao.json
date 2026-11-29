@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-29",
+  "priorCommit": "db1741e",
+  "typescript": "passed",
+  "vitest": {
+    "files": 74,
+    "tests": 1655,
+    "passed": 1655,
+    "twoSocketClients": true
+  },
+  "playwright": {
+    "passed": 2,
+    "superCombinations": 18
+  },
+  "proof": {
+    "proof": [
+      {
+        "kind": "buster-call",
+        "readOnly": true,
+        "frozen": true,
+        "hp": [
+          1000,
+          1000
+        ],
+        "holes": 3,
+        "source": {
+          "x": 120,
+          "y": 345
+        }
+      },
+      {
+        "kind": "bridge-support",
+        "readOnly": true,
+        "frozen": true,
+        "hp": [
+          1000,
+          1000
+        ],
+        "holes": 1,
+        "source": {
+          "x": 120,
+          "y": 345
+        }
+      },
+      {
+        "kind": "concentrated-salvo",
+        "readOnly": true,
+        "frozen": true,
+        "hp": [
+          1000,
+          1000
+        ],
+        "holes": 5,
+        "source": {
+          "x": 120,
+          "y": 345
+        }
+      }
+    ],
+    "errors": [],
+    "heightDamage": 0
+  },
+  "publication": "pending"
+}

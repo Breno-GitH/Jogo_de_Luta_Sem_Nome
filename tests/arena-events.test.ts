@@ -64,7 +64,7 @@ describe("authored environmental events", () => {
     m.fighters[0].health = 5; m.fighters[0].x = 12; mirror.fighters[0].x = 1200;
     const sequence = Array.from({ length: 8 }, () => createArenaEvent(m.arena));
     const other = Array.from({ length: 8 }, () => createArenaEvent(mirror.arena));
-    expect(sequence).toEqual(other); expect(new Set(sequence.map(h => h.x)).size).toBe(3);
+    expect(sequence).toEqual(other); expect(new Set(sequence.map(h => h.x)).size).toBe(4);
     expect(sequence[2].variant).toBe("transformation");
   });
   it("the staggered Buster Call shells have matching impact windows", () => {

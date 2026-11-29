@@ -70,6 +70,7 @@ window.addEventListener("keyup", e => held.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => { held.clear(); pressed = []; });
 const lab = {
   reset, advance, event, renderer,
+  eventKind(kind: ArenaEventKind) { forceArenaEvent(match.arena, "primary", kind); render(); },
   get match() { return match; },
   pause() { running = false; },
   travel(room: DojoRoom, direction: -1 | 1 = 1, depth = false) { return beginDojoTravel(match, room, direction, depth); },

@@ -72,8 +72,7 @@ describe("unified living arenas", () => {
     const event = m.arena.hazard;
     if (!isArenaEvent(event)) throw new Error("Expected transformation");
     m.fighters[0].x = event.x;
-    const salvoCompletion = id === "enies" ? eventTiming(m.arena, event).impact : 0;
-    step(m, impactAt(m.arena, event) + salvoCompletion);
+    for (let n = 0; n <= impactAt(m.arena, event) + eventTiming(m.arena, event).impact && !m.arena.transition; n++) step(m, 1);
     expect(m.arena.transition).toBeDefined();
     const timer = m.timer, health = m.fighters.map(f => f.health);
     const mirrors = [restore(snapshot(m)), restore(snapshot(m))];
@@ -89,7 +88,7 @@ describe("unified living arenas", () => {
     expect(m.arena.transition).toBeUndefined();
     expect(m.timer).toBe(timer);
     expect(m.fighters.every(f => f.y === FLOOR && f.health >= 1)).toBe(true);
-    expect(m.fighters[1].health).toBe(health[1] - 8);
+    expect(m.fighters[1].health).toBe(health[1]);
     step(m, 12); m.step([{ ...neutral(), direction: 1 }, neutral()]);
     expect(m.fighters[0].state).toBe("walk");
     expect(m.arena.level).toBe(1);

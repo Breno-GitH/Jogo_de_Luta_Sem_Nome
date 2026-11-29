@@ -8,6 +8,7 @@ import { pandemoniumBeats } from "../engine/xebec-pandemonium";
 import { chainFinishes } from "../engine/kaneki-chain";
 import { eventStage, isArenaEvent } from "../engine/arena-events";
 import { cairoAwningDelay, cairoAwningLanded, cairoImpactAge } from "../engine/cairo-event";
+import { eniesShotCount, eniesShotDelay, isEniesBombardment } from "../engine/enies-bombardment";
 import { eventTiming } from "../engine/arena-events";
 export type Cue =
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
@@ -450,16 +451,16 @@ export class Sound {
       else if (this.arenaCue.startsWith("dojo:")) this.play("arenaImpact");
       else if (match.arena.transition) this.play("arenaDescent");
       else if (environmental && ["preparation", "action", "impact"].includes(environmental.stage)) {
-        const cues: Record<string, Cue> = { "buster-call": "arenaCannon", storm: "arenaThunder", "ccg-raid": "arenaCCG", "cafe-rattle": "arenaGlass", "cafe-intervention": "arenaUkaku", "canyon-shock": "arenaCliff", "car-crash": "arenaTraffic", "column-collapse": "arenaColumn", "timber-break": "arenaWood", "ring-fracture": "arenaRing", "alien-overload": "arenaMachine", "mana-fracture": "arenaMana", "alien-sign": "arenaMachine", "pressure-pipe": "arenaMachine", "cargo-cart": "arenaTraffic", "smoothie-spill": "arenaMana", "smoothy-sign": "arenaWood", "patio-collapse": "arenaWood", "delivery-cart": "arenaTraffic" };
-          this.play(environmental.kind === "car-crash" ? environmental.stage === "preparation" ? "arenaHorn" : environmental.stage === "action" ? "arenaBrake" : "arenaGlass" : environmental.stage === "preparation" && environmental.kind === "buster-call" ? "arenaHorn" : environmental.stage === "preparation" && environmental.kind === "ccg-raid" ? "arenaWarning" : cues[environmental.kind] ?? "arenaWarning");
+        const cues: Record<string, Cue> = { "buster-call": "arenaCannon", "bridge-support": "arenaCannon", "concentrated-salvo": "arenaCannon", storm: "arenaThunder", "ccg-raid": "arenaCCG", "cafe-rattle": "arenaGlass", "cafe-intervention": "arenaUkaku", "canyon-shock": "arenaCliff", "car-crash": "arenaTraffic", "column-collapse": "arenaColumn", "timber-break": "arenaWood", "ring-fracture": "arenaRing", "alien-overload": "arenaMachine", "mana-fracture": "arenaMana", "alien-sign": "arenaMachine", "pressure-pipe": "arenaMachine", "cargo-cart": "arenaTraffic", "smoothie-spill": "arenaMana", "smoothy-sign": "arenaWood", "patio-collapse": "arenaWood", "delivery-cart": "arenaTraffic" };
+          this.play(environmental.kind === "car-crash" ? environmental.stage === "preparation" ? "arenaHorn" : environmental.stage === "action" ? "arenaBrake" : "arenaGlass" : environmental.stage === "preparation" && isEniesBombardment(environmental.kind) ? "arenaHorn" : environmental.stage === "preparation" && environmental.kind === "ccg-raid" ? "arenaWarning" : cues[environmental.kind] ?? "arenaWarning");
       }
       else if (match.arena.hazard?.phase === "warning") this.play("arenaWarning");
       else if (match.arena.hazard?.phase === "active" || match.arena.level && this.arenaCue.startsWith("descent")) this.play("arenaImpact");
       this.arenaCue = arenaCue;
     }
-    if (environmental?.kind === "buster-call" && environmental.stage === "action") {
+    if (environmental && isEniesBombardment(environmental.kind) && environmental.stage === "action") {
       const shotTick = eventStage(match.arena, environmental).tick, key = `${environmental.serial}:${environmental.age}`;
-      if ([13, 26].includes(shotTick) && this.arenaShot !== key) { this.play("arenaCannon"); this.arenaShot = key; }
+      if (Array.from({ length: eniesShotCount(environmental) - 1 }, (_, n) => eniesShotDelay(environmental, n + 1)).includes(shotTick) && this.arenaShot !== key) { this.play("arenaCannon"); this.arenaShot = key; }
     }
       if (environmental && ["cargo-cart", "delivery-cart"].includes(environmental.kind) && !environmental.vehicleCross && environmental.stage === "aftermath") {
         const tick = eventStage(match.arena, environmental).tick, key = `${environmental.serial}:${environmental.age}`;

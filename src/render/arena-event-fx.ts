@@ -4,6 +4,7 @@ import { drawAnteikuEvents, anteikuSheets } from "./anteiku-fx";
 import { cloverExamSheets } from "./clover-exam-fx";
 import { npcMotionSheets } from "./npc-motion";
 import { cairoSheets, drawCairoStreet } from "./cairo-fx";
+import { drawEniesBombardment } from "./enies-fx";
 import type { ArenaId, ArenaState } from "../engine/arenas";
 import { arenaIds } from "../engine/arenas";
 import { arenaEventSpecs, eventSpec, eventProjectile, eventStage, eventTiming, impactAt, isArenaEvent, type ArenaEventState } from "../engine/arena-events";
@@ -12,7 +13,7 @@ import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
+export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/enies-breakage.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -80,15 +81,6 @@ function eventTerrain(c: CanvasRenderingContext2D, a: ArenaState, images?: Event
     } else if (item.kind === "ring-edge") {
       px(c, "#263642", item.x, 583, item.w, 35);
       sprite(c, images, "budokai", 7, item.x + item.w / 2, 623, item.w, 25);
-    } else if (item.kind === "bridge-breach") {
-      // Fractures follow the actual paving plane. No detached crater/paver sprite
-      // is pasted onto it; the shared descent supplies the structural collapse.
-      for (let n = 0; n < 7; n++) {
-        const angle = n * Math.PI * 2 / 7, x = item.x + item.w / 2;
-        const end = { x: x + Math.cos(angle) * 48, y: 580 + Math.sin(angle) * 15 };
-        pixelLine(c, { x, y: 580 }, end, 2, "#4b5056");
-        pixelLine(c, end, { x: end.x + Math.cos(angle + .5) * 12, y: end.y + 4 }, 1, "#d7cdb6");
-      }
     } else if (item.kind === "roof") sprite(c, images, "uchiha", 5, 640, 190, 520, 140);
     c.restore();
   }
@@ -119,7 +111,6 @@ function storm(c: CanvasRenderingContext2D, a: ArenaState, event: ArenaEventStat
 function idleSource(c: CanvasRenderingContext2D, a: ArenaState, source: Point, images?: EventImages) {
   const flip = source.x > 640;
   switch (a.id) {
-    case "enies": sprite(c, images, a.id, 0, source.x, source.y + 38 + Math.round(Math.sin(a.tick / 37 + source.x) * 2), 120, 132, flip); break;
     case "anteiku": sprite(c, images, a.id, 0, source.x, 494, 150, 260); break;
     case "godvalley": sprite(c, images, a.id, 0, source.x, 580, 220, 420, flip); break;
     case "uchiha": sprite(c, images, a.id, 0, source.x, 573, 135, 310, flip); break;
@@ -129,9 +120,10 @@ function idleSource(c: CanvasRenderingContext2D, a: ArenaState, source: Point, i
   }
 }
 /** Environment animation is read-only; all contact rectangles come from arena-events.ts. */
-export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, match?: Match, images?: EventImages) {
+export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, match?: Match, images?: EventImages, background?: HTMLImageElement) {
   const event = isArenaEvent(a.hazard) ? a.hazard : undefined;
   c.save(); c.imageSmoothingEnabled = false;
+  if (a.id === "enies") { drawEniesBombardment(c, a, images, background); c.restore(); return; }
   eventTerrain(c, a, images);
   if (a.id === "cairo") { drawCairoStreet(c, a, images); c.restore(); return; }
   if (a.id === "undertown") { drawBenArenaEvents(c, a, images, match); c.restore(); return; }
@@ -144,7 +136,7 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
   }
   for (const source of arenaEventSpecs[a.id].sources) {
     if (event?.source.x === source.x) continue;
-    idleSource(c, a, a.level ? { ...source, y: a.id === "enies" ? 170 : 90 } : source, images);
+    idleSource(c, a, a.level ? { ...source, y: 90 } : source, images);
   }
   if (!event) {
     // Small distant activity remains cosmetic in Classic, without colliders or terrain writes.
@@ -157,29 +149,6 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
   const sourceFrame = event.stage === "preparation" ? 0 : event.stage === "warning" ? 1 : action ? 2 : 3;
   if (!calm) marker(c, a, event);
   switch (event.kind) {
-    case "buster-call": {
-      const flip = event.source.x > 640;
-      const t = eventTiming(a, event);
-      const firing = event.age - t.preparation - t.warning;
-      const muzzle = firing >= 0 && firing <= 30 && firing % 13 < 4;
-      sprite(c, images, a.id, calm ? 0 : action ? muzzle ? 2 : 3 : sourceFrame, event.source.x, event.source.y + 38 + Math.round(Math.sin(a.tick / 37 + event.source.x) * 2), 120, 132, flip);
-      for (let shot = 0; shot < 3; shot++) {
-        const shell = eventProjectile(a, event, shot);
-        if (shell.visible) {
-          for (let n = 1; n <= 7; n++) {
-            const sample = { ...event, age: event.age - n * 2 }, trail = eventProjectile(a, sample, shot);
-            if (trail.visible) px(c, ["#949ca3a0", "#d4d2c289", "#707b8790"][n % 3], trail.x - n, trail.y, 3 + n, 3 + n);
-          }
-          sprite(c, images, a.id, 4 + Math.floor((event.age - t.preparation - t.warning) / 4) % 2, shell.x, shell.y, 23, 23, false, shell.progress * 8, .5);
-        }
-        const hitAge = age - shot * 13;
-        if (hitAge >= 0 && hitAge < 20) {
-          sprite(c, images, a.id, 6, event.x + (shot - 1) * 66, 587, 110 + hitAge * 2, 105);
-          debris(c, { ...event, x: event.x + (shot - 1) * 66 }, hitAge, ["#eee2ca", "#9fabb9", "#66758c"]);
-        }
-      }
-      break;
-    }
     case "storm": break;
     case "canyon-shock":
       if (!calm) {
