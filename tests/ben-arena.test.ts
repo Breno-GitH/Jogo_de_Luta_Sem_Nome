@@ -48,6 +48,23 @@ describe("Undertown and Mr Smoothy inside one match", () => {
     for (let n = 1; n <= 3; n++) { m.hits = [hit(n + 1)]; tick(m); expect(m.arena.ben!.supports).toBe(n); expect(m.arena.ben!.lift).toBeUndefined(); }
     expect(m.arena.ben!.exposed).toBe(true); m.hits = [hit(5)]; tick(m); expect(m.arena.ben!.lift).toBeDefined();
   });
+  it("counts structural impacts at the actual right corner, including x1240", () => {
+    const m = fight();
+    for (let n = 0; n < 4; n++) { m.fighters[1].x = 1240; m.hits = [hit(50 + n)]; tick(m); }
+    expect(m.arena.ben!.lift?.to).toBe("smoothy");
+  });
+  for (const classic of [false, true]) it(`calls the lift on first use from the corner in ${classic ? "Classic" : "live"}, preserving resources and replay`, () => {
+    const m = fight(classic); m.fighters[0].x = 1135; m.fighters[1].x = 1240;
+    m.fighters[0].omnitrix!.active = "xlr8"; const before = m.fighters.map(f => [f.health, f.meter]);
+    const mirror = restore(snapshot(m));
+    for (let n = 0; n < 40; n++) {
+      const input: [InputFrame, InputFrame] = [neutral(), { ...neutral(), down: true }];
+      m.step(input); mirror.step(input); expect(hashState(snapshot(mirror))).toBe(hashState(snapshot(m)));
+    }
+    expect(m.arena.ben!.lift?.to).toBe("smoothy"); tick(m, benLiftTicks);
+    expect(m.arena.ben!.area).toBe("smoothy"); expect(m.fighters.map(f => [f.health, f.meter])).toEqual(before);
+    expect(m.fighters[0].omnitrix!.active).toBe("xlr8");
+  });
   it("keeps HP, meters and forms through ascent; purges old projectiles and ignores queued attacks", () => {
     const m = fight(); m.fighters[0].omnitrix!.active = "echoEcho"; m.fighters[0].health = 700; m.fighters[1].health = 810; m.fighters[0].meter = 90;
     const before = m.fighters.map(f => ({ hp: f.health, meter: f.meter, active: f.omnitrix?.active, asta: f.asta?.equipped }));

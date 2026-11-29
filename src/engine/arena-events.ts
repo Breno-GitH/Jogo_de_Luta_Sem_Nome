@@ -5,6 +5,7 @@ import { dojoRoom, dojoRoomProfiles } from "./arena-rooms";
 import { benEventSpec, type BenArenaEventKind } from "./ben-arena";
 import { isArenaVehicle, vehicleCrosses, vehicleContactVolumes, vehicleMotion } from "./arena-vehicles";
 import { anteikuEventSpec } from "./anteiku-arena";
+import { cairoAwningContact } from "./cairo-event";
 
 export type ArenaEventKind = "buster-call" | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "canyon-shock" | "car-crash" | "column-collapse" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
 export type ArenaEventStage = "preparation" | "warning" | "action" | "impact" | "aftermath" | "cooldown";
@@ -32,8 +33,8 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
     sources: [{ x: 252, y: 355 }, { x: 1040, y: 355 }], lanes: [320, 975] },
   godvalley: { kind: "canyon-shock", label: "ABALO NA RAVINA", warningLabel: "PENHASCO CEDENDO", timing: timing(36, 84, 48, 14, 180, 780), radius: 75, damage: 14,
     sources: [{ x: 155, y: 390 }, { x: 1120, y: 390 }], lanes: [355, 925, 640] },
-  cairo: { kind: "car-crash", label: "COLISÃO NA RUA", warningLabel: "POSTE INSTÁVEL", timing: timing(24, 72, 54, 12, 240), radius: 65, damage: 10,
-    sources: [{ x: 285, y: 580 }, { x: 1020, y: 580 }], lanes: [395, 910] },
+  cairo: { kind: "car-crash", label: "PÂNICO NA RUA DO CAIRO", warningLabel: "TÁXI SEM CONTROLE · AFASTE-SE DO CAFÉ", timing: timing(36, 90, 64, 18, 240, 900), radius: 105, damage: 10,
+    sources: [{ x: 640, y: 388 }], lanes: [1050] },
   uchiha: { kind: "column-collapse", label: "COLAPSO DO SALÃO", warningLabel: "COLUNA FRATURADA", timing: timing(32, 84, 46, 14, 200, 780), radius: 72, damage: 12,
     sources: [{ x: 245, y: 255 }, { x: 1040, y: 255 }], lanes: [375, 915, 640] },
   dojo: { kind: "timber-break", label: "ESTRUTURA DE MADEIRA", warningLabel: "VIGA ENFRAQUECIDA", timing: timing(32, 78, 44, 12, 190), radius: 62, damage: 8,
@@ -124,8 +125,14 @@ export function eventVolumes(arena: ArenaState, event: ArenaEventState): Rect[] 
     [{ x: event.x - spec.radius, y: event.y - 88, w: spec.radius * 2, h: 98 }] : [];
 }
 export function residueVolume(arena: ArenaState, event: ArenaEventState): Rect | undefined {
-  if (!["storm", "car-crash", "alien-overload"].includes(event.kind) || event.stage !== "aftermath") return;
+  if (event.kind === "car-crash") return cairoAwningContact(event, eventTiming(arena, event));
+  if (!["storm", "alien-overload"].includes(event.kind) || event.stage !== "aftermath") return;
   return { x: event.x - 66, y: event.y - 13, w: 132, h: 17 };
+}
+/** Cairo's major accident transforms the frontage once per round. Ambient
+ * activity continues afterward, without resurrecting the wrecked awning. */
+export function canScheduleArenaEvent(arena: ArenaState) {
+  return arena.id !== "cairo" || !arena.terrain.some(item => item.kind === "cairo-frame");
 }
 /** One hit per actor and channel; iterable contact history can accommodate future FFA actors. */
 export function applyEventContacts(match: Match, event: ArenaEventState) {

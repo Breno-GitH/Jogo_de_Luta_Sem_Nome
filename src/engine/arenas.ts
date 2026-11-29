@@ -1,6 +1,6 @@
 import type { CombatHit, Match } from "./combat";
 import { arenaLayouts, descentProgress, descentTicks, lowerLevelOffset, openStage, hasMainFloor } from "./arena-layouts";
-import { advanceEventClock, applyEventContacts, eventSpec, eventTiming, impactAt, createArenaEvent, isArenaEvent, type ArenaEventState } from "./arena-events";
+import { advanceEventClock, applyEventContacts, canScheduleArenaEvent, eventSpec, eventTiming, impactAt, createArenaEvent, isArenaEvent, type ArenaEventState } from "./arena-events";
 import { isArenaVehicle, vehicleCargoAt } from "./arena-vehicles";
 import { applyCannonBreach, applyEventConsequence, ringBounds, stepArenaTerrain, type ArenaTerrain } from "./arena-terrain";
 import { createDojoRooms, stepDojoRooms, type DojoRooms } from "./arena-rooms";
@@ -222,11 +222,11 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
         a.phaseStart = a.tick;
       }
     }
-    if (a.mode === "classico" || a.hazard || a.integrity < 2 || paused) continue;
+    if (a.mode === "classico" || a.hazard || a.integrity < 2 || paused || !canScheduleArenaEvent(a)) continue;
     if (!a.falling.some(Boolean)) a.hazard = createArenaEvent(a);
   }
   if (paused) return;
-  if (!a.hazard && a.mode !== "classico" && a.eventClock >= a.nextEventAt && !a.falling.some(Boolean)) a.hazard = createArenaEvent(a);
+  if (!a.hazard && a.mode !== "classico" && a.eventClock >= a.nextEventAt && !a.falling.some(Boolean) && canScheduleArenaEvent(a)) a.hazard = createArenaEvent(a);
   if (a.collapsed.length && (!a.hazard || a.hazard.phase === "cooldown")) for (const f of match.fighters) {
     if (a.falling[f.id] || a.fallSafeUntil[f.id] > a.tick || f.y < 535 || f.health <= 0) continue;
     const hole = a.collapsed.find(x => Math.abs(f.x - x) <= 44);

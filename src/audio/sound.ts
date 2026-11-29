@@ -7,11 +7,13 @@ import { pandemoniumPrelude } from "../engine/xebec-pandemonium-acts";
 import { pandemoniumBeats } from "../engine/xebec-pandemonium";
 import { chainFinishes } from "../engine/kaneki-chain";
 import { eventStage, isArenaEvent } from "../engine/arena-events";
+import { cairoAwningDelay, cairoAwningLanded, cairoImpactAge } from "../engine/cairo-event";
+import { eventTiming } from "../engine/arena-events";
 export type Cue =
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
   | "arenaWarning" | "arenaImpact" | "arenaDescent"
   | "arenaHorn" | "arenaCannon" | "arenaThunder" | "arenaCliff" | "arenaTraffic" | "arenaColumn" | "arenaWood" | "arenaRing" | "arenaMachine" | "arenaMana"
-  | "arenaGlass" | "arenaCCG" | "arenaUkaku"
+  | "arenaGlass" | "arenaCCG" | "arenaUkaku" | "arenaBrake"
   | "swing"
   | "hit"
   | "heavy"
@@ -245,6 +247,8 @@ export class Sound {
       tone(81, 23, .65, "sawtooth", .18); tone(153, 42, .3, "triangle", .13);
     } else if (cue === "arenaTraffic") {
       tone(210, 490, .24, "sawtooth", .12); tone(760, 220, .11, "square", .13, .12);
+    } else if (cue === "arenaBrake") {
+      tone(1360, 380, .42, "sawtooth", .12); tone(167, 65, .27, "triangle", .13, .15);
     } else if (cue === "arenaColumn") {
       tone(231, 48, .3, "triangle", .2); tone(395, 98, .1, "square", .07);
     } else if (cue === "arenaWood") {
@@ -447,7 +451,7 @@ export class Sound {
       else if (match.arena.transition) this.play("arenaDescent");
       else if (environmental && ["preparation", "action", "impact"].includes(environmental.stage)) {
         const cues: Record<string, Cue> = { "buster-call": "arenaCannon", storm: "arenaThunder", "ccg-raid": "arenaCCG", "cafe-rattle": "arenaGlass", "cafe-intervention": "arenaUkaku", "canyon-shock": "arenaCliff", "car-crash": "arenaTraffic", "column-collapse": "arenaColumn", "timber-break": "arenaWood", "ring-fracture": "arenaRing", "alien-overload": "arenaMachine", "mana-fracture": "arenaMana", "alien-sign": "arenaMachine", "pressure-pipe": "arenaMachine", "cargo-cart": "arenaTraffic", "smoothie-spill": "arenaMana", "smoothy-sign": "arenaWood", "patio-collapse": "arenaWood", "delivery-cart": "arenaTraffic" };
-        this.play(environmental.stage === "preparation" && environmental.kind === "buster-call" ? "arenaHorn" : environmental.stage === "preparation" && environmental.kind === "ccg-raid" ? "arenaWarning" : cues[environmental.kind] ?? "arenaWarning");
+          this.play(environmental.kind === "car-crash" ? environmental.stage === "preparation" ? "arenaHorn" : environmental.stage === "action" ? "arenaBrake" : "arenaGlass" : environmental.stage === "preparation" && environmental.kind === "buster-call" ? "arenaHorn" : environmental.stage === "preparation" && environmental.kind === "ccg-raid" ? "arenaWarning" : cues[environmental.kind] ?? "arenaWarning");
       }
       else if (match.arena.hazard?.phase === "warning") this.play("arenaWarning");
       else if (match.arena.hazard?.phase === "active" || match.arena.level && this.arenaCue.startsWith("descent")) this.play("arenaImpact");
@@ -460,6 +464,12 @@ export class Sound {
       if (environmental && ["cargo-cart", "delivery-cart"].includes(environmental.kind) && !environmental.vehicleCross && environmental.stage === "aftermath") {
         const tick = eventStage(match.arena, environmental).tick, key = `${environmental.serial}:${environmental.age}`;
         if ([0, 24, 48, 72].includes(tick) && this.arenaShot !== key) { this.play("arenaWarning"); this.arenaShot = key; }
+      }
+      if (environmental?.kind === "car-crash") {
+        const age = cairoImpactAge(environmental, eventTiming(match.arena, environmental)), key = `cairo:${environmental.serial}:${age}`;
+        if ([cairoAwningDelay, cairoAwningLanded].includes(age) && this.arenaShot !== key) {
+          this.play(age === cairoAwningDelay ? "arenaWood" : "arenaImpact"); this.arenaShot = key;
+        }
       }
     if(this.owner!==match || match.intro.tick<this.introClock) this.introClock=match.intro.tick-1;
     if(match.phase==="intro" && match.intro.full && !match.intro.skipped) {

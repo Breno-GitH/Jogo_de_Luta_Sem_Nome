@@ -45,8 +45,8 @@
     },
     {
       "target": "public/arenas/anteiku.png",
-      "source": "exec-c80f5a8f-afd3-4b98-958f-0abd9bf6f5d3.png",
-      "directionSummary": "Fachada de dois pisos, escadaria, marquise vermelha e placa; café no segundo andar."
+      "source": "codex-clipboard-d568ddcb-0378-4130-a9b1-59baf3447ea8.png",
+      "directionSummary": "Cópia byte a byte do anexo aprovado, fachada no segundo andar; SHA256 6d7b2a2494f8b252c10295ebac2f11fb6b9f2325cff47c958fa190d601946044. Pixels RGB idênticos à codificação anterior; atualização por hash de conteúdo elimina cache antigo."
     },
     {
       "target": "public/arenas/anteiku-interior.png",
@@ -132,6 +132,24 @@
       "target": "public/sprites/arenas/events/budokai-public-motion.png",
       "source": "exec-ec98933e-18d9-4085-b75b-4c6a2ed46d91.png",
       "directionSummary": "Grupo de público e narrador; oito desenhos cada para torcida, aviso, proteção e recuperação."
+    },
+    {
+      "target": "public/arenas/cairo-scene.png",
+      "source": "exec-43ec04e9-fde9-4490-9010-3c0065ae4684.png",
+      "directionSummary": "Rua original com fachada preparada para toldo animado separado; conserva carro azul estacionado e arquitetura.",
+      "prompts": "cairo-street-event-prompts.json"
+    },
+    {
+      "target": "public/sprites/arenas/events/cairo-traffic.png",
+      "source": "exec-b7261e41-d335-4270-8eb5-c76818a2b8d6.png",
+      "directionSummary": "Táxi anos 1980 em oito células; freada, colisão, avaria, motorista e estilhaços.",
+      "prompts": "cairo-street-event-prompts.json"
+    },
+    {
+      "target": "public/sprites/arenas/events/cairo-cafe.png",
+      "source": "exec-b51ba721-c31e-45dc-8ef9-e04a8395ab2b.png",
+      "directionSummary": "Toldo verde/creme do próprio café: suportes, rasgo, queda, impacto e tecido persistente.",
+      "prompts": "cairo-street-event-prompts.json"
     }
   ],
   "rejected": [

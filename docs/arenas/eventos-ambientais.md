@@ -1,5 +1,7 @@
 # Eventos ambientais das nove arenas
 
+> Etapa mais recente: [Anteiku atualizada, acesso de Ben 10 e acidente do Cairo](correcao-acessos-e-cairo.md), com 1.649 testes. A [missão avançada](reformulacao-avancada-status.md) continua em implementação.
+
 > Revisão atual de 29/11: [continuidade de Clover, NPCs animados e fidelidade](revisao-fidelidade-e-npcs.md), incluindo a imagem grande aprovada, Anteiku no segundo andar, 1.641 testes e novas provas visuais. Os números de 28/11 abaixo são históricos.
 
 Continuação da branch `arenas-pr19`, sobre `838acdc`, sem descartar alterações locais. Esta revisão substitui perigos genéricos por acontecimentos próprios e integra as áreas conectadas. **Undertown agora é tradicional, com chão contínuo e sem KO por borda. Somente Clover mantém a estrutura de plataformas e queda fatal.** As duas arenas preservam a disputa em três vitórias na Arena viva. Enies/God Valley mantêm suas áreas inferiores; os sistemas de combate e Supers são preservados.

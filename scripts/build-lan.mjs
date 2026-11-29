@@ -90,6 +90,7 @@ function run(file, args) {
 try {
   clean(stage);
   mkdirSync(stage, { recursive: true });
+  run("scripts/arena-assets.mjs", []);
   run("scripts/net_version.mjs", []);
   run("node_modules/typescript/bin/tsc", ["--noEmit"]);
   run("node_modules/vite/bin/vite.js", ["build", "--outDir", client]);

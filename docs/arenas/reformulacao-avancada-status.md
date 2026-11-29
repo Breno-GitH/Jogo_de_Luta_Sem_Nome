@@ -1,0 +1,29 @@
+# Reformulação avançada — acompanhamento
+
+Pedido adicional recebido em 29/11/2026. Continuar sobre a implementação existente e publicar cada etapa funcional no XAMPP e na branch própria. Nenhum merge na main autorizado por este documento.
+
+## Etapa atual
+
+Anteiku exata, carregamento de artes por conteúdo, primeira chamada e retorno do elevador e acidente do Cairo: implementação e validação descritas em [correções de acesso e Cairo](correcao-acessos-e-cairo.md).
+
+## Requisitos novos em execução
+
+- **Imagens:** garantir arte aprovada única de Clover em todas as variantes e quedas; revisar barco novo e fontes dos canhões, incluindo nível inferior. Corrigir colisão/arte quando houver divergência, além do cache.
+- **Modos:** apresentar apenas Clássico e Caótico; migrar `interativo` legado mantendo snapshots/sessões compatíveis.
+- **Enies Lobby:** buracos físicos em 100% dos impactos sobre piso destrutível, suporte perdido, destroços e descida compartilhada sem dano pela altura; salvas e suportes com eventos distintos. Navios coerentes no mar, sem barcos suspensos.
+- **Clover:** manter arena horizontal central e abismos letais só nas laterais; magia perdida, encostas e cristais com avisos distintos; confrontos de fundo evoluindo por round; Exame Prolongado configurável, sem impor três vitórias no Arcade/LAN.
+- **Anteiku:** preservar exterior/interior aprovados, subir pelo acesso coerente ao segundo andar; entrada também por golpe forte; ampliar equipamentos e intervenção de funcionários sem destruir o café inteiro.
+- **Ben 10:** manter combate tradicional e acesso confiável nos dois sentidos; separar perigos de mercado e superfície; reavaliar infraestrutura do pedido novo sem ressuscitar os antigos objetos de energia provisórios.
+- **Cairo:** ampliar o acidente já criado com eventos independentes de bueiro e infraestrutura, origem física e congelamento com DIO.
+- **Uchiha:** pilares, paredes, escadas, teto e ornamentos com resistência própria; dano → colapso → ruínas persistentes; reação a Kirin respeitando a Super.
+- **God Valley:** continuação costeira, praia, navio atracado, convés e interior; passagem por interação/arremesso, persistência por área; canhões, carga e colapso naval. Não atribuir nome canônico sem referência.
+- **Budokai:** retirar buraco e animação provisória; perigos de ornamentos/onda, ring-out configurável; ambos abaixo de 25% ativam uma única viagem ao Caminho da Serpente com vida cheia. Pedido de jogador sempre acessível abre cena de Bulma/Kame/Oolong e Shenlong na Terra, ressuscita e retorna; sem retorno automático por tempo, sem reiniciar o round, sem loop.
+- **Dojo:** preservar salas e jardim por lançamento do inimigo; viga de madeira permanece; lanternas e objetos de jardim próprios, destruição por área.
+- **Provas:** Supers, câmera, KO, rematch, LAN e desempenho por etapa; capturas e vídeos de antes/aviso/impacto/dano/consequência. Verificar bytes servidos pelo Apache após build e reinício seguro.
+
+## Referências já verificadas
+
+- [Exame dos Cavaleiros Reais, episódio 73 — site oficial](https://bclover.jp/season1/story/detail.php?id=1000531).
+- [Enies Lobby e bombardeio da frota — ONE PIECE.com](https://one-piece.com/story/enies_lobby/index.html).
+
+As ligações entre áreas e a viagem/ressurreição especial são adaptações de gameplay. As novas artes devem seguir paleta, perspectiva, escala de pixels e contornos da arena correspondente.

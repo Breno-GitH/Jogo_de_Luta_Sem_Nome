@@ -3,8 +3,9 @@ import type { Fighter, Match } from "./combat";
 import type { ArenaEventState } from "./arena-events";
 import { shapeHitsRect } from "./geometry";
 import { dojoRoom } from "./arena-rooms";
+import { cairoAwning, cairoAwningLanded } from "./cairo-event";
 
-export type ArenaTerrainKind = "rubble" | "lamp" | "beam" | "wood-floor" | "ring-edge" | "crystal" | "roof" | "slick" | "market-wreck" | "patio-wreck" | "bridge-breach";
+export type ArenaTerrainKind = "rubble" | "lamp" | "beam" | "wood-floor" | "ring-edge" | "crystal" | "roof" | "slick" | "market-wreck" | "patio-wreck" | "bridge-breach" | "cairo-frame" | "cairo-wreck" | "awning-wreck";
 export interface ArenaTerrain {
   id: string; kind: ArenaTerrainKind; x: number; y: number; w: number; h: number;
   age: number; life: number; health: number; hitBy: string[];
@@ -20,7 +21,8 @@ export function ringBounds(arena: ArenaState): [number, number] {
 }
 export function resolveArenaObstacles(arena: ArenaState, actor: Fighter, previousX: number) {
   for (const item of arena.terrain) {
-    if (!["lamp", "beam", "rubble", "market-wreck", "patio-wreck"].includes(item.kind) || actor.y < item.y - item.h + 2 || actor.y > item.y + 15) continue;
+    if (item.kind === "awning-wreck" && item.age < cairoAwningLanded) continue;
+    if (!["lamp", "beam", "rubble", "market-wreck", "patio-wreck", "awning-wreck"].includes(item.kind) || actor.y < item.y - item.h + 2 || actor.y > item.y + 15) continue;
     const half = actor.pushbox().w / 2;
     if (actor.x + half <= item.x || actor.x - half >= item.x + item.w) continue;
     const left = previousX <= item.x + item.w / 2;
@@ -48,7 +50,11 @@ export function applyEventConsequence(arena: ArenaState, event: ArenaEventState)
     arena.terrain.push({ id, kind, x, y, w, h, life, health, hitBy: [], age: 0, eventKind: event.kind });
   };
   switch (event.kind) {
-    case "car-crash": add("lamp", event.x - 60, 580, 120, 34, 600, 45); break;
+    case "car-crash":
+      add("cairo-frame", cairoAwning.x, cairoAwning.y, 245, 0, 0);
+      add("cairo-wreck", event.x, 545, 330, 0, 0);
+      add("awning-wreck", event.x - 90, 580, 180, 35, 0, 70);
+      break;
     case "canyon-shock":
       if (event.variant !== "transformation" || arena.level) add("rubble", event.x - 55, 580, 110, 29, 780, 60);
       break;
@@ -74,7 +80,7 @@ export function stepArenaTerrain(match: Match) {
   const a = match.arena;
   for (const item of a.terrain) {
     item.age++;
-    if (item.health <= 0 || item.kind === "crystal" && item.age < 36) continue;
+    if (item.health <= 0 || item.kind === "crystal" && item.age < 36 || item.kind === "awning-wreck" && item.age < cairoAwningLanded) continue;
     const box = { x: item.x, y: item.y - item.h, w: item.w, h: item.h };
     for (const actor of match.fighters) {
       if (actor.state !== "attack" || !actor.move) continue;

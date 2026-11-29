@@ -93,7 +93,7 @@ describe("authored environmental events", () => {
     expect(m.fighters.map(f => f.health)).toEqual([1000, 1000]);
   });
   it("electrical residue is shallow, escapable and cannot repeatedly stun", () => {
-    for (const id of ["cairo", "anteiku"] as const) {
+    for (const id of ["anteiku"] as const) {
       const m = fight(id), h = createArenaEvent(m.arena); m.arena.hazard = h;
       h.age = impactAt(m.arena, h) + eventTiming(m.arena, h).impact; h.stage = "aftermath";
       const actor = m.fighters[1]; actor.x = h.x; actor.y = 520;

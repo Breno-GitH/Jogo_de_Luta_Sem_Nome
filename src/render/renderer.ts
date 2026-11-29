@@ -4,7 +4,7 @@ import { entranceHidden, drawEntranceBehind, drawEntranceFront, drawAstaEntrance
 import {equinoxCut} from "./asta-equinox-geometry";
 import { astaUnionConfig, astaUnionScene } from "../engine/asta-super";
 import { astaSuperSheets, drawAstaUnionBackdrop, drawLiebeManifestation, drawAstaUnionLocal, drawAstaUnionImpact, drawAstaUnionScreen } from "./asta-super-fx";
-import { assetBase } from "../asset-base";
+import { arenaAssetUrl, assetBase, withArenaRevision } from "../asset-base";
 import { drawArena } from "./arena";
 import { drawArenaLife } from "./arena-life";
 import { arenaLayouts, descentProgress, lowerLevelOffset, openStage } from "../engine/arena-layouts";
@@ -105,7 +105,7 @@ export class Renderer {
   paintArena(c: CanvasRenderingContext2D, arena: ArenaState, padding = 0) {
     if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites) || drawAnteikuBackground(c, arena, this.arenaImages)) return;
     const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? "uchiha-ruin" : "";
-    drawArena(c, arena, this.arenaImages.get(openStage(arena) ? `${arena.id}-open` : arena.id), padding,
+    drawArena(c, arena, this.arenaImages.get(arena.id === "cairo" ? "cairo-scene" : openStage(arena) ? `${arena.id}-open` : arena.id), padding,
       this.arenaImages.get(variant), this.arenaImages.get(`${arena.id}-lower`), this.arenaImages.get(`${arena.id}-world`));
   }
   effects = true;
@@ -173,13 +173,13 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     for (const sheet of arenaEventSheets) sheets.add(sheet);
-    for (const id of [...arenaIds, "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
+    for (const id of [...arenaIds, "cairo-scene", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
       loads.push(new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();
         image.onerror = () => reject(new Error(`Não foi possível carregar a arena ${id}`));
       }));
-      image.src = `${assetBase}arenas/${id}.png`;
+      image.src = arenaAssetUrl(`arenas/${id}.png`);
       this.arenaImages.set(id, image);
     }
     for (const sheet of sheets) {
@@ -191,7 +191,7 @@ export class Renderer {
             reject(new Error(`Não foi possível carregar ${sheet}`));
         }),
       );
-      image.src = `${spriteBase}${sheet}`;
+      image.src = withArenaRevision(`${spriteBase}${sheet}`, `sprites/${sheet}`);
       this.sprites.set(sheet, image);
     }
     this.loading = Promise.all(loads).then(() => {});

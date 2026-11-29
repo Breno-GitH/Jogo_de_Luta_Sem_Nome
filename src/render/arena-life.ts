@@ -358,7 +358,14 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
       break;
     }
     case "cairo":
-      spectators(c, a, [410, 1080], "#b28c69", "civilian", 496, 3.1, events);
+      if (isArenaEvent(a.hazard) && a.hazard.kind === "car-crash") {
+        const flee = Math.max(0, Math.min(1, (a.hazard.age - 24) / 90));
+        if (flee < 1) for (const [index, start] of [410, 1080].entries()) {
+          c.save(); c.globalAlpha *= Math.min(1, (1 - flee) * 5);
+          drawNpcFrame(c, events, "arena-human-motion", 1, flee ? 1 + Math.floor(a.hazard.age / 5) % 4 : 5,
+            start + flee * (index ? 115 : -240), 496 - flee * 8, 93, index === 0); c.restore();
+        }
+      } else if (!a.terrain.some(t => t.kind === "cairo-frame")) spectators(c, a, [410, 1080], "#b28c69", "civilian", 496, 3.1, events);
       motes(c, a, "#b8a182", 7, 402, 0.4);
       if (recent) px(c, "#ffd692", 914 + wave(t, 2, 2), 250, 8, 11);
       break;

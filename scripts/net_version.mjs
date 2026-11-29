@@ -9,6 +9,7 @@ const files = [
   "src/engine/ben-arena.ts",
   "src/engine/anteiku-arena.ts",
   "src/engine/arena-vehicles.ts",
+  "src/engine/cairo-event.ts",
   "src/engine/entrances.ts",
   "src/engine/asta.ts",
   "src/engine/asta-super.ts",

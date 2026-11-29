@@ -3,6 +3,7 @@ import { drawBenArenaEvents, benEventSheets } from "./ben-arena-fx";
 import { drawAnteikuEvents, anteikuSheets } from "./anteiku-fx";
 import { cloverExamSheets } from "./clover-exam-fx";
 import { npcMotionSheets } from "./npc-motion";
+import { cairoSheets, drawCairoStreet } from "./cairo-fx";
 import type { ArenaId, ArenaState } from "../engine/arenas";
 import { arenaIds } from "../engine/arenas";
 import { arenaEventSpecs, eventSpec, eventProjectile, eventStage, eventTiming, impactAt, isArenaEvent, type ArenaEventState } from "../engine/arena-events";
@@ -11,7 +12,7 @@ import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets];
+export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -121,7 +122,6 @@ function idleSource(c: CanvasRenderingContext2D, a: ArenaState, source: Point, i
     case "enies": sprite(c, images, a.id, 0, source.x, source.y + 38 + Math.round(Math.sin(a.tick / 37 + source.x) * 2), 120, 132, flip); break;
     case "anteiku": sprite(c, images, a.id, 0, source.x, 494, 150, 260); break;
     case "godvalley": sprite(c, images, a.id, 0, source.x, 580, 220, 420, flip); break;
-    case "cairo": sprite(c, images, a.id, 4, source.x, 580, 83, 210, flip); break;
     case "uchiha": sprite(c, images, a.id, 0, source.x, 573, 135, 310, flip); break;
     case "dojo": break; // Existing full-size room architecture is the source; no miniature shoji props.
     case "undertown": sprite(c, images, a.id, 0, source.x, 460, 112, 141); break;
@@ -133,6 +133,7 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
   const event = isArenaEvent(a.hazard) ? a.hazard : undefined;
   c.save(); c.imageSmoothingEnabled = false;
   eventTerrain(c, a, images);
+  if (a.id === "cairo") { drawCairoStreet(c, a, images); c.restore(); return; }
   if (a.id === "undertown") { drawBenArenaEvents(c, a, images, match); c.restore(); return; }
   if (a.id === "anteiku") {
     drawAnteikuEvents(c, a, images, match);
@@ -190,19 +191,6 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
         }
       }
       break;
-    case "car-crash": {
-      const direction = event.source.x < 640 ? 1 : -1;
-      const distance = event.stage === "preparation" ? 430 - beat.progress * 250 : event.stage === "warning" ? 180 - beat.progress * 60 : action ? 120 * (1 - progress) : 0;
-      const carX = event.source.x - direction * distance;
-      if (!calm) {
-        sprite(c, images, a.id, impact || after ? 3 : action ? progress < .85 ? 1 : 2 : 0, carX, 542, 188, 84, direction < 0, action ? Math.sin(progress * Math.PI) * .06 : 0);
-        if (!after && !impact) sprite(c, images, a.id, 4, event.source.x, 580, 83, 210, direction < 0, progress * direction * 1.35);
-        if (action) for (let n = 0; n < 8; n++) px(c, "#c7b69288", carX - direction * (n * 10 + 40), 540 - n % 3 * 4, 12, 4);
-        if (impact) debris(c, event, age, ["#b7a48b", "#667183", "#d4c298"]);
-        if (after) { lightning(c, { x: event.source.x, y: 565 }, { x: event.x, y: 584 }, event.seed + (event.age >> 2), ["#e2b76a", "#f7ecd0"], 1); }
-      }
-      break;
-    }
     case "column-collapse":
       if (!calm) {
         sprite(c, images, a.id, sourceFrame, event.source.x, 573, 135, 310, event.source.x > 640);

@@ -18,6 +18,8 @@ export interface BenArenaState {
 }
 export const createBenArena = (): BenArenaState => ({ area: "market", supports: 0, exposed: false, pending: false, used: false, liftSerial: 0, objects: {}, cooldown: 0, accessHold: 0, saved: {} });
 export const benLiftTicks = 156;
+export const benAccessHoldTicks = 36;
+export const atBenAccess = (x: number) => x >= 1000 && x <= 1280;
 export const benArea = (a: ArenaState): BenArea => a.ben?.area ?? "market";
 export const benVehicleX = (sourceX: number, targetX: number, progress: number) => {
   const origin = sourceX < 640 ? -240 : 1520;
@@ -48,12 +50,12 @@ export function benEventSpec(a: ArenaState, kind?: string, serial = a.eventSeria
   }
   return benEventSpecs[benArea(a) === "market" ? "cargo-cart" : "smoothie-spill"];
 }
-export function beginBenLift(match: Match): boolean {
+export function beginBenLift(match: Match, voluntary = false): boolean {
   const a = match.arena, state = a.ben;
-  if (!state || state.cooldown || state.lift || a.mode === "classico" || match.phase !== "fight" || match.cinematicActive || match.capture || match.temporal.active || match.hitstop || match.fighters.some(f => f.health <= 0)) return false;
+  if (!state || state.cooldown || state.lift || a.mode === "classico" && !voluntary || match.phase !== "fight" || match.cinematicActive || match.capture || match.temporal.active || match.hitstop || match.fighters.some(f => f.health <= 0)) return false;
   const from = state.area, to: BenArea = from === "market" ? "smoothy" : "market";
   state.saved[from] = { terrain: a.terrain, phase: a.phase, integrity: a.integrity };
-  state.used = true; state.pending = false; state.liftSerial++;
+  state.used = true; state.exposed = true; state.pending = false; state.liftSerial++;
   const count: number = Number(match.fighters.length), targets = match.fighters.map((_, i) => Math.round(350 + (count === 1 ? 290 : i * 580 / (count - 1))));
   const boarding = match.fighters.map((_, i) => Math.round(1070 + (count === 1 ? 85 : i * 170 / (count - 1))));
   state.lift = { tick: 0, origins: match.fighters.map(f => f.x), boarding, targets, from, to };
@@ -89,17 +91,16 @@ export function stepBenArena(match: Match, hits: readonly CombatHit[]): boolean 
     }
     return true;
   }
-  if (a.mode === "classico") return false;
   if (state.cooldown && !match.cinematicActive && !match.capture && !match.hitstop) state.cooldown--;
-  if (state.used) {
-    const ready = !state.cooldown && !match.cinematicActive && !match.capture && !match.hitstop && match.fighters.every(f => f.health > 0 && f.x >= 780 && f.y === 580 && ["idle", "walk", "crouch"].includes(f.state));
-    const holding = ready && match.fighters.some(f => Math.abs(f.x - 1140) <= 95 && f.input.down);
-    state.accessHold = holding ? state.accessHold + 1 : 0;
-    return state.accessHold >= 36 && beginBenLift(match);
-  }
-  if (state.area !== "market") return false;
+  // Calling the maintenance lift works on its FIRST use too. The corner at
+  // x1240 belongs to the doorway; it must not fall five pixels outside a gate.
+  const ready = !state.cooldown && !match.cinematicActive && !match.capture && !match.hitstop && match.fighters.every(f => f.health > 0 && f.x >= 780 && f.y === 580 && ["idle", "walk", "crouch"].includes(f.state));
+  const holding = ready && match.fighters.some(f => atBenAccess(f.x) && f.input.down);
+  state.accessHold = holding ? state.accessHold + 1 : 0;
+  if (state.accessHold >= benAccessHoldTicks && beginBenLift(match, true)) return true;
+  if (state.used || state.area !== "market" || a.mode === "classico") return false;
   for (const hit of hits) {
-    if (hit.blocked || hit.damage < 45 || Math.abs(match.fighters[hit.victim].x - 1050) > 185) continue;
+    if (hit.blocked || hit.damage < 45 || match.fighters[hit.victim].x < 900 || match.fighters[hit.victim].x > 1280) continue;
     if (state.exposed) state.pending = true;
     else { state.supports = Math.min(3, state.supports + 1); state.exposed = state.supports >= 3; }
   }

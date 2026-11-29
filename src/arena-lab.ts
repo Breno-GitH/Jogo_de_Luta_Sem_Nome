@@ -7,7 +7,7 @@ import { Renderer } from "./render/renderer";
 import { Sound } from "./audio/sound";
 import { cloverWorld, drawArena, visibleWorldBounds } from "./render/arena";
 import { createArena } from "./engine/arenas";
-import { assetBase } from "./asset-base";
+import { arenaAssetUrl } from "./asset-base";
 import { forceArenaEvent, eventTiming, impactAt, isArenaEvent } from "./engine/arena-events";
 import { beginDojoTravel, type DojoRoom } from "./engine/arena-rooms";
 import { beginBenLift, benEventOrder, benEventSpecs, type BenArea, type BenArenaEventKind } from "./engine/ben-arena";
@@ -23,8 +23,8 @@ arenaSelect.innerHTML = arenas.map(a => `<option value="${a.id}">${a.name}</opti
 fighterSelect.innerHTML = Object.values(characters).map(c => `<option value="${c.id}">${c.name}</option>`).join("");
 let match: Match, running = false, held = new Set<string>(), pressed: Button[] = [];
 const buttons: Record<string, Button> = { w: "jump", j: "light", k: "medium", l: "heavy", r: "ultimate" };
-function reset(id: ArenaId = arenaSelect.value as ArenaId, fighter: CharacterId = fighterSelect.value as CharacterId) {
-  match = new Match(characters[fighter], { training: true, arenaId: id, arenaMode: "interativo" }, characters.goku);
+function reset(id: ArenaId = arenaSelect.value as ArenaId, fighter: CharacterId = fighterSelect.value as CharacterId, opponent: CharacterId = "goku") {
+  match = new Match(characters[fighter], { training: true, arenaId: id, arenaMode: "interativo" }, characters[opponent]);
   match.phase = "fight"; match.message = "";
   match.fighters[0].meter = match.fighters[0].meterMaximum;
   arenaSelect.value = id; fighterSelect.value = fighter;
@@ -97,7 +97,7 @@ const lab = {
   },
   async upperPreservation(id: ArenaId) {
     const upper = new Image(), lower = new Image();
-    upper.src = `${assetBase}arenas/${id}-open.png`; lower.src = `${assetBase}arenas/${id}-world.png`;
+    upper.src = arenaAssetUrl(`arenas/${id}-open.png`); lower.src = arenaAssetUrl(`arenas/${id}-world.png`);
     await Promise.all([upper.decode(), lower.decode()]);
     const composite = document.createElement("canvas"), original = document.createElement("canvas");
     composite.width = original.width = 1280; composite.height = original.height = 720;
@@ -115,12 +115,12 @@ const lab = {
     proof.id = "coverage"; proof.width = 1280; proof.height = 720;
     if (!proof.isConnected) document.querySelector("main")!.append(proof);
     const c = proof.getContext("2d", { willReadFrequently: true })!;
-    const texture = new Image(); texture.src = `${assetBase}arenas/${openStage(createArena(id, "interativo")) ? id + "-open" : id}.png`; await texture.decode();
+    const texture = new Image(); texture.src = arenaAssetUrl(`arenas/${id === "cairo" ? "cairo-scene" : openStage(createArena(id, "interativo")) ? id + "-open" : id}.png`); await texture.decode();
     let lower: HTMLImageElement | undefined;
-    if (["enies", "godvalley"].includes(id)) { lower = new Image(); lower.src = `${assetBase}arenas/${id}-lower.png`; await lower.decode(); }
+    if (["enies", "godvalley"].includes(id)) { lower = new Image(); lower.src = arenaAssetUrl(`arenas/${id}-lower.png`); await lower.decode(); }
     const arena = createArena(id, "interativo"); arena.level = level;
     let world: HTMLImageElement | undefined;
-    if (openStage(arena)) { world = new Image(); world.src = `${assetBase}arenas/${id}-world.png`; await world.decode(); }
+    if (openStage(arena)) { world = new Image(); world.src = arenaAssetUrl(`arenas/${id}-world.png`); await world.decode(); }
     if (transition !== undefined) arena.transition = { tick: transition, x: 640, origins: [400, 880], targets: [400, 880] };
     c.clearRect(0, 0, 1280, 720); c.save(); c.translate(657, 347);
     c.rotate(camera.angle ?? 0); c.scale(camera.scale, camera.scale); c.translate(-camera.x, -camera.y);
