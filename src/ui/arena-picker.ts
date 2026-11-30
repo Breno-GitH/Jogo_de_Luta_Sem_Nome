@@ -4,7 +4,7 @@ import { arenaLayouts } from "../engine/arena-layouts";
 
 const modeNames: Record<ArenaMode, string> = { classico: "Clássico · sem eventos perigosos", interativo: "Arena viva · interações, perigos e níveis", caotico: "Caótico · interações, perigos e transições" };
 const structureNames = { traditional: "Tradicional", descent: "Queda para área inferior", platform: "Arena central · laterais abertas · queda = derrota · vença 3 rounds", hybrid: "Estruturas destrutíveis" };
-const preview = (id: ArenaId, mode: ArenaMode) => arenaAssetUrl(`arenas/${id}${mode !== "classico" && arenaLayouts[id].structure === "platform" ? "-open" : ""}.png`);
+const preview = (id: ArenaId, mode: ArenaMode) => arenaAssetUrl(`arenas/${id === "cairo" ? "cairo-stardust-street" : id}${mode !== "classico" && arenaLayouts[id].structure === "platform" ? "-open" : ""}.png`);
 export function arenaPicker(id: ArenaId, mode: ArenaMode, editable: boolean) {
   const selected = arenas.find(a => a.id === id)!;
   mode = normalizeArenaMode(mode);

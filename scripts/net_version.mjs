@@ -10,6 +10,8 @@ const files = [
   "src/engine/anteiku-arena.ts",
   "src/engine/arena-vehicles.ts",
   "src/engine/cairo-event.ts",
+  "src/engine/cairo-areas.ts",
+  "src/engine/arena-assists.ts",
   "src/engine/enies-bombardment.ts",
   "src/engine/uchiha-structure.ts",
   "src/engine/godvalley-areas.ts",

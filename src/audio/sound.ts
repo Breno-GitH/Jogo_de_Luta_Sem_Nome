@@ -10,6 +10,7 @@ import { eventStage, isArenaEvent } from "../engine/arena-events";
 import { cairoAwningDelay, cairoAwningLanded, cairoImpactAge } from "../engine/cairo-event";
 import { eniesShotCount, eniesShotDelay, isEniesBombardment } from "../engine/enies-bombardment";
 import { eventTiming } from "../engine/arena-events";
+import { assistBeat, assistSpecs } from "../engine/arena-assists";
 export type Cue =
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
   | "arenaWarning" | "arenaImpact" | "arenaDescent"
@@ -68,6 +69,7 @@ export function effectCue(event: HitEvent): Cue {
 /** Original short synthesized sounds. No downloaded samples or autoplay. */
 export class Sound {
   private budokaiCue = "";
+  private assistCue = "";
   private arenaCue = "";
   private arenaShot = "";
   private introClock = -1;
@@ -442,6 +444,8 @@ export class Sound {
     } else if (cue === "menu") tone(660, 880, 0.06, "sine", 0.15);
   }
   tick(match: Match, onlineRound?: string) {
+    const activeAssist=match.arena.assists?.active;
+    if(activeAssist&&!activeAssist.decorative&&!match.temporal.active){const phase=assistBeat(activeAssist).phase,key=`${match.round}:${activeAssist.serial}:${phase}`;if(key!==this.assistCue){this.assistCue=key;if(phase==="prepare")this.play("arenaWarning");else if(phase==="attack"){const cue=assistSpecs[activeAssist.id].cue;this.play(cue==="electric"?"feedbackSpark":cue==="ice"?"arenaGlass":cue==="void"?"introPresence":cue==="emerald"?"arenaMana":cue==="wind"?"chainWhoosh":"arenaImpact");}}}
     const tournament=match.arena.budokai?.sequence;
     if(tournament){
       const beats=tournament.kind==="wish"?[0,70,120,225,310,390]:tournament.kind==="departure"?[0,35,70,150]:[0,35,90],beat=beats.filter(n=>n<=tournament.tick).at(-1)??0,key=`${match.round}:${tournament.kind}:${beat}`;

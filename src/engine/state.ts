@@ -7,6 +7,8 @@ import { createUchihaStructure } from "./uchiha-structure";
 import { createGodValley, clearGodCannonResidue } from "./godvalley-areas";
 import { normalizeArenaMode } from "./arenas";
 import { clearOldTournamentHole, createBudokai, createBudokaiSeries } from "./budokai";
+import { createArenaAssists } from "./arena-assists";
+import { createCairo } from "./cairo-areas";
 const fighterKeys = [
   "x",
   "y",
@@ -137,6 +139,8 @@ export function restore(state: MatchState, match = new Match()): Match {
   if (state.temporal) match.temporal.s = clone(state.temporal);
   match.arena.mode = normalizeArenaMode(match.arena.mode);
   match.rules = { ...match.rules, arenaMode: match.arena.mode };
+  if (["budokai", "cairo"].includes(match.arena.id)) match.arena.assists ??= createArenaAssists();
+  if (match.arena.id === "cairo") match.arena.cairo ??= createCairo();
   if(match.arena.id === "budokai") { match.budokaiSeries ??= createBudokaiSeries(); match.arena.budokai ??= createBudokai(); clearOldTournamentHole(match.arena); }
   if (match.arena.id === "godvalley" && !match.arena.god) {
     match.arena.god = createGodValley();

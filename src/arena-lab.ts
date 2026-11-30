@@ -1,4 +1,6 @@
 import { Match } from "./engine/combat";
+import { forceArenaAssist, assistSpecs, assistBeat, assistProjectiles, assistAttackAt, assistDuration, type AssistId } from "./engine/arena-assists";
+import { beginCairoTravel, type CairoArea } from "./engine/cairo-areas";
 import { characters, type CharacterId } from "./engine/characters";
 import { arenas, type ArenaId } from "./engine/arenas";
 import { openStage } from "./engine/arena-layouts";
@@ -70,6 +72,10 @@ window.addEventListener("keyup", e => held.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => { held.clear(); pressed = []; });
 const lab = {
   reset, advance, event, renderer,
+  assist(id:AssistId){match.arena.hazard=undefined;match.hitstop=0;if(assistSpecs[id].actor==='urban'&&match.arena.cairo){const kind=id==='water-tower'?'tower':id==='street-lamp'?'lamp':'manhole',o=match.arena.cairo.objects.find(o=>o.area===match.arena.cairo!.area&&o.kind===kind);if(o){o.health=0;match.arena.cairo.pendingObject=o.id;}}const result=forceArenaAssist(match,id);render();return result;},
+  assistInfo(){const h=match.arena.assists?.active;return h?{...h,beat:assistBeat(h),spec:assistSpecs[h.id],attackAt:assistAttackAt(h.id),duration:assistDuration(h.id),volumes:assistProjectiles(h)}:undefined;},
+  cairoArea(area:CairoArea){if(!match.arena.cairo)return;match.arena.cairo.area=area;match.arena.cairo.travel=undefined;match.arena.terrain=[];match.arena.hazard=undefined;if(match.arena.assists)match.arena.assists.active=undefined;render();},
+  cairoTravel(to:CairoArea){return beginCairoTravel(match,to);},
   eventKind(kind: ArenaEventKind) { forceArenaEvent(match.arena, "primary", kind); render(); },
   get match() { return match; },
   godArea(area: "island" | "port" | "deck" | "hold") { if (!match.arena.god) return; match.arena.god.area = area; match.arena.god.lower = false; match.arena.level = area === "island" ? 0 : 1; match.arena.hazard = undefined; match.arena.terrain = []; render(); },

@@ -39,7 +39,7 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
     sources: [{ x: 252, y: 355 }, { x: 1040, y: 355 }], lanes: [320, 975] },
   godvalley: { kind: "canyon-shock", label: "ABALO NA RAVINA", warningLabel: "PENHASCO CEDENDO", timing: timing(36, 84, 48, 14, 180, 780), radius: 75, damage: 14,
     sources: [{ x: 155, y: 390 }, { x: 1120, y: 390 }], lanes: [355, 925, 640] },
-  cairo: { kind: "car-crash", label: "PÂNICO NA RUA DO CAIRO", warningLabel: "TÁXI SEM CONTROLE · AFASTE-SE DO CAFÉ", timing: timing(36, 90, 64, 18, 240, 900), radius: 105, damage: 10,
+  cairo: { kind: "car-crash", label: "PÂNICO NA RUA DO CAIRO", warningLabel: "TÁXI SEM CONTROLE · SAIA DA RUA", timing: timing(36, 90, 64, 18, 240, 900), radius: 105, damage: 10,
     sources: [{ x: 640, y: 388 }], lanes: [1050] },
   uchiha: { kind: "column-collapse", label: "COLAPSO DO SALÃO", warningLabel: "COLUNA FRATURADA", timing: timing(32, 84, 46, 14, 200, 780), radius: 72, damage: 12,
     sources: [{ x: 245, y: 255 }, { x: 1040, y: 255 }], lanes: [375, 915, 640] },
@@ -158,7 +158,7 @@ export function eventVolumes(arena: ArenaState, event: ArenaEventState): Rect[] 
     [{ x: event.x - spec.radius, y: event.y - 88, w: spec.radius * 2, h: 98 }] : [];
 }
 export function residueVolume(arena: ArenaState, event: ArenaEventState): Rect | undefined {
-  if (event.kind === "car-crash") return cairoAwningContact(event, eventTiming(arena, event));
+  if (event.kind === "car-crash") return arena.cairo?undefined:cairoAwningContact(event, eventTiming(arena, event));
   if (!["storm", "alien-overload"].includes(event.kind) || event.stage !== "aftermath") return;
   return { x: event.x - 66, y: event.y - 13, w: 132, h: 17 };
 }
@@ -167,7 +167,7 @@ export function residueVolume(arena: ArenaState, event: ArenaEventState): Rect |
 export function canScheduleArenaEvent(arena: ArenaState) {
   if(arena.budokai)return canScheduleTournamentEvent(arena);
   if (arena.uchiha?.roofBroken) return false;
-  return arena.id !== "cairo" || !arena.terrain.some(item => item.kind === "cairo-frame");
+  return arena.id !== "cairo" || ((!arena.cairo || arena.cairo.area === "street") && !arena.cairo?.travel && !arena.assists?.active && !arena.terrain.some(item => item.kind === "cairo-frame"));
 }
 /** One hit per actor and channel; iterable contact history can accommodate future FFA actors. */
 export function applyEventContacts(match: Match, event: ArenaEventState) {

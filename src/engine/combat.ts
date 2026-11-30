@@ -14,6 +14,8 @@ import { TemporalController, type DeferredReaction } from "./temporal";
 import { projectileHits, type KnifeProjectile } from "./projectiles";
 import { damageUchihaStructures } from "./uchiha-structure";
 import { damageGodStructures } from "./godvalley-areas";
+import { damageCairoObjects } from "./cairo-areas";
+import { applyAssistBindings } from "./arena-assists";
 import { recordTournamentRound, createBudokaiSeries, type BudokaiSeries } from "./budokai";
 import {
   gokuBalance,
@@ -1507,10 +1509,11 @@ export class Match {
     const anteikuWasTravelling = !!this.arena.anteiku?.travel;
     const godWasTravelling = !!this.arena.god?.transition;
     const tournamentWasTravelling = !!this.arena.budokai?.sequence;
+    const cairoWasTravelling = !!this.arena.cairo?.travel;
     stepArena(this, this.hits, inputs);
     this.hits = [];
     // A stage descent owns both actors and the timer until landing; no queued inputs leak out.
-    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling || this.arena.god?.transition || godWasTravelling || this.arena.budokai?.sequence || tournamentWasTravelling) return;
+    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling || this.arena.god?.transition || godWasTravelling || this.arena.budokai?.sequence || tournamentWasTravelling || this.arena.cairo?.travel || cairoWasTravelling) return;
     if (this.phase === "fight" && this.arena.ringOutSeat !== undefined) {
       this.checkRoundEnd();
       return;
@@ -1664,6 +1667,7 @@ export class Match {
     });
     for (const f of this.fighters)
       if (!this.temporal.isFrozen(f.id)) f.stand?.tick(f);
+    applyAssistBindings(this, beforeMovement);
     this.stepSpecialReleases();
     for (const f of this.fighters)
       if (
@@ -2447,6 +2451,7 @@ export class Match {
       if (pulse < move!.beam!.hits) {
         damageUchihaStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`, b.owner);
         damageGodStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`);
+        damageCairoObjects(this, [box], move!.damage, `beam:${b.id}:${pulse}`);
       }
       const walls = this.benWalls();
       const wall = walls.find(w => w.owner !== b.owner && this.benWallSolid(w) &&
@@ -2594,6 +2599,7 @@ export class Match {
   private damageBenWalls(shapes: AttackShape[], damage: number, walls: BenWall[], key: string, owner: number) {
     damageUchihaStructures(this, shapes, damage, key, owner);
     damageGodStructures(this, shapes, damage, key);
+    damageCairoObjects(this, shapes, damage, key);
     let stopped = false;
     for (const w of walls) {
       if (w.owner === owner || !this.benWallSolid(w) || !damage) continue;
@@ -2772,6 +2778,7 @@ export class Match {
         const damage = projectile.damage + (object.power === 50 ? 13 : object.power ? 8 : 0);
         damageUchihaStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`, owner.id);
         damageGodStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);
+        damageCairoObjects(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);
         const missile = benProjectile(field);
         if (missile && this.damageBenWalls([shape], damage, walls, `ben:${owner.id}:${object.cast}:${index}`, owner.id))
           return field.type === "car" ? crash() : false;

@@ -7,6 +7,7 @@ import { cairoSheets, drawCairoStreet } from "./cairo-fx";
 import { drawEniesBombardment } from "./enies-fx";
 import { drawUchihaStructure } from "./uchiha-fx";
 import { budokaiSheets } from "./budokai-fx";
+import { assistSheets } from "./arena-assists";
 import type { ArenaId, ArenaState } from "../engine/arenas";
 import { arenaIds } from "../engine/arenas";
 import { arenaEventSpecs, eventSpec, eventProjectile, eventStage, eventTiming, impactAt, isArenaEvent, type ArenaEventState } from "../engine/arena-events";
@@ -15,7 +16,7 @@ import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.filter(id=>id!=="budokai").map(id => `arenas/events/${id}.png`), ...budokaiSheets, ...npcMotionSheets.filter(path=>!path.includes("budokai-public-motion")), "arenas/events/godvalley-naval.png", "arenas/events/enies-breakage.png", "arenas/events/uchiha-structure.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
+export const arenaEventSheets = [...arenaIds.filter(id=>id!=="budokai").map(id => `arenas/events/${id}.png`), ...budokaiSheets, ...assistSheets, ...npcMotionSheets.filter(path=>!path.includes("budokai-public-motion")), "arenas/events/godvalley-naval.png", "arenas/events/enies-breakage.png", "arenas/events/uchiha-structure.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));

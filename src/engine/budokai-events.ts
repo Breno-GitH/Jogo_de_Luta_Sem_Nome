@@ -165,5 +165,5 @@ export function applyTournamentConsequence(a: ArenaState, h: ArenaEventState) {
   // These are transient energy hazards. They never create terrain or obstacles.
 }
 export function canScheduleTournamentEvent(a: ArenaState) {
-  return !a.budokai?.sequence;
+  return a.budokai?.area === "snake" && !a.budokai.sequence && !a.assists?.active;
 }

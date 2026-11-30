@@ -14,16 +14,18 @@ import {
 import { ringBounds } from "../engine/arena-terrain";
 import { visibleWorldBounds } from "./arena";
 import { drawArenaSprite as prop, type EventImages } from "./arena-sprites";
+import {
+  drawAssistBody,
+  drawSpiritAura,
+  drawSpiritBurst,
+} from "./arena-assists";
 
 export const budokaiSheets = [
   "budokai-crowd",
   "budokai-announcer",
   "budokai-earth-npcs",
   "budokai-shenlong",
-  "budokai-energy",
-  "budokai-serpent-fx",
   "budokai-balls",
-  "budokai-transit",
 ].map((s) => `arenas/events/${s}.png`);
 export const tournamentWorld = {
   left: -320,
@@ -310,101 +312,48 @@ export function drawBudokaiLife(
 export function drawBudokaiEvents(
   c: CanvasRenderingContext2D,
   a: ArenaState,
-  images?: EventImages,
+  _images?: EventImages,
 ) {
-  const b = a.budokai;
-  if (!b || b.sequence) return;
-  const h =
+  const b = a.budokai,
+    h =
       isArenaEvent(a.hazard) && isBudokaiEvent(a.hazard.kind)
         ? a.hazard
-        : undefined,
-    t = h && eventTiming(a, h),
-    warning = h && ["preparation", "warning"].includes(h.stage),
-    action = h?.stage === "action";
-  if (!h || !t) return;
-  const pieces = tournamentMovingPieces(h, t),
-    age = h.age - impactAt(a, h);
+        : undefined;
+  if (!b || b.sequence || b.area !== "snake" || !h) return;
+  const t = eventTiming(a, h),
+    warning = ["preparation", "warning"].includes(h.stage);
+  c.save();
   if (warning) {
-    const spec = eventSpec(a, h),
-      x = h.kind === "ki-crossfire" ? h.source.x : h.x;
-    c.save();
-    c.globalAlpha = 0.4 + 0.3 * Math.sin(a.tick * 0.25);
-    prop(
-      c,
-      images,
-      "budokai-energy",
-      h.kind === "ring-shockwave" ? 4 : 0,
-      x,
-      575,
-      55,
-      70,
-    );
-    c.restore();
-    c.save();
-    c.fillStyle = "#fff2bd";
+    c.fillStyle = "#fff2bf";
     c.font = "bold 11px monospace";
     c.textAlign = "center";
-    c.fillText(spec.warningLabel, 640, 475);
-    c.restore();
-    if (h.kind === "spirit-gust")
-      prop(c, images, "budokai-serpent-fx", 4, 160, 515, 100, 35);
-  }
-  if (action)
-    for (const p of pieces) {
-      if (h.kind === "spirit-gust") {
-        prop(
-          c,
-          images,
-          "budokai-serpent-fx",
-          4 + Math.min(3, Math.floor(p.p * 4)),
-          p.x,
-          p.y,
-          150,
-          40,
-        );
-        continue;
-      }
-      const wave = h.kind === "ring-shockwave",
-        cross = h.kind === "ki-crossfire",
-        frame = wave
-          ? 4 + Math.min(3, Math.floor(p.p * 4))
-          : cross
-            ? 2
-            : p.p < 0.6
-              ? 1
-              : 3;
-      prop(
-        c,
-        images,
-        "budokai-energy",
-        frame,
-        p.x,
-        p.y,
-        wave ? 90 : cross ? 110 : 140,
-        wave ? 44 : cross ? 70 : 130,
-        cross && h.source.x > 640,
-        0,
-        0.5,
-      );
-    }
-  if (age >= 0 && age < t.impact + t.aftermath && h.kind !== "spirit-gust") {
-    c.save();
-    c.globalAlpha *= 1 - clamp(age / (t.impact + t.aftermath));
-    prop(
+    c.fillText(eventSpec(a, h).warningLabel, 640, 470);
+    drawSpiritAura(
       c,
-      images,
-      "budokai-energy",
-      h.kind === "ring-shockwave" ? 7 : 3,
-      h.x,
-      560,
-      150 + age * 2,
-      130,
-      false,
-      0,
-      0.5,
+      h.kind === "spirit-gust" ? 160 : h.x,
+      578,
+      a.tick,
+      72,
+      true,
     );
-    c.restore();
   }
+  if (h.stage === "action")
+    for (const p of tournamentMovingPieces(h, t)) {
+      if (h.kind === "spirit-gust") {
+        for (let n = 0; n < 12; n++) {
+          c.fillStyle = n % 2 ? "#fff1bfaa" : "#d8c8e899";
+          const y = 490 + (n % 4) * 17;
+          c.fillRect(Math.round(p.x - 60 + n * 7), y, 24 + (n % 3) * 9, 2);
+        }
+      } else {
+        drawSpiritAura(c, p.x, 580, a.tick, 115, true);
+        drawSpiritBurst(c, p.x, 550, Math.max(0, (p.p - 0.6) * 75), true);
+      }
+    }
+  const age = h.age - impactAt(a, h);
+  if (age >= 0 && age < 40 && h.kind !== "spirit-gust")
+    drawSpiritBurst(c, h.x, 560, age, true);
+  c.restore();
 }
 export function drawBudokaiWorldFx(
   c: CanvasRenderingContext2D,
@@ -416,10 +365,37 @@ export function drawBudokaiWorldFx(
   if (!b || !s || s.kind === "wish") return;
   const departure = s.kind === "departure",
     tick = s.tick;
+  if (departure && tick < 85) {
+    const piccolo = m.budokaiSeries?.departureActor === "piccolo";
+    c.save();
+    c.globalAlpha = Math.min(1, (85 - tick) / 15);
+    drawAssistBody(
+      c,
+      images,
+      piccolo ? "demon" : "crane",
+      0,
+      tick < 25 ? 2 : 4,
+      640,
+      290,
+      piccolo ? 150 : 138,
+    );
+    if (tick >= 24) {
+      c.fillStyle = "#fff6c248";
+      for (const f of m.fighters) {
+        c.beginPath();
+        c.moveTo(628, 205);
+        c.lineTo(652, 205);
+        c.lineTo(f.x + 100, 580);
+        c.lineTo(f.x - 100, 580);
+        c.fill();
+      }
+    }
+    c.restore();
+  }
   if (departure && tick >= 15 && tick < 80) {
     c.save();
     c.globalAlpha *= Math.sin(((tick - 15) / 65) * Math.PI);
-    prop(c, images, "budokai-transit", 3, 640, 660, 650, 550);
+    drawSpiritBurst(c, 640, 560, (tick - 15) * 1.2);
     c.restore();
   }
   for (const f of m.fighters) {
@@ -431,7 +407,7 @@ export function drawBudokaiWorldFx(
     c.globalAlpha *= departure
       ? Math.min(1, (tick - 20) / 18)
       : Math.min(1, (150 - tick) / 18);
-    prop(c, images, "budokai-transit", frame, f.x, 605, 240, 420);
+    drawSpiritAura(c, f.x, 605, tick, departure ? 340 : 260, !departure);
     c.restore();
   }
 }
@@ -464,7 +440,7 @@ export function drawBudokaiCutscene(
         c.save();
         c.globalAlpha *= ballLight * 0.45;
         c.globalCompositeOperation = "lighter";
-        prop(c, images, "budokai-transit", 1, x, y + 3, 40, 100);
+        drawSpiritAura(c, x, y + 3, tick, 90);
         c.restore();
       }
     }

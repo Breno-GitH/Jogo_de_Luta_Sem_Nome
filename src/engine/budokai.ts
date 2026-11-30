@@ -34,6 +34,7 @@ export interface BudokaiSeries {
   returned: boolean;
   firstLoser?: number;
   pending?: "departure" | "wish";
+  departureActor?: "tien" | "piccolo";
 }
 export const createBudokaiSeries = (): BudokaiSeries => ({
   used: false,
@@ -112,6 +113,7 @@ export function clearOldTournamentHole(a: ArenaState) {
   )
     a.hazard = undefined;
   a.collapsed = [];
+  if(a.budokai?.area==="tournament"){if(["ki-flare","ki-crossfire","ring-shockwave"].includes(String(a.hazard?.kind)))a.hazard=undefined;a.budokai.pendingEvent=undefined;}
 }
 function resetActors(m: Match, state: "idle") {
   m.projectiles = [];
@@ -175,6 +177,7 @@ export function recordTournamentRound(m: Match, winner: number) {
     m.wins.reduce((sum, n) => sum + n, 0) === 1
   ) {
     series.firstLoser = 1 - winner;
+    series.departureActor=m.arena.assists?.lastMajor==='piccolo'?'piccolo':'tien';
     series.pending = "departure";
   } else if (
     series.otherworld &&
@@ -305,15 +308,10 @@ export function stepBudokai(m: Match, hits: readonly CombatHit[]): boolean {
       hit.combo >= 4 ? 100 : 60,
     );
     if (a.mode === "classico") continue;
-    if (hit.damage >= 90) {
+    if (hit.damage >= 90 && b.area === "snake") {
       const victim = m.fighters[hit.victim];
       b.waveX = clamp(victim?.x ?? 640, 280, 1000);
-      b.pendingEvent ??=
-        b.area === "snake"
-          ? "snake-pulse"
-          : hit.damage >= 120
-            ? "ki-flare"
-            : "ring-shockwave";
+      b.pendingEvent ??= "snake-pulse";
       a.nextEventAt = Math.min(a.nextEventAt, a.eventClock);
     }
   }

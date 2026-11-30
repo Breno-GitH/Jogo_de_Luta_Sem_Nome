@@ -44,7 +44,9 @@ describe("authored environmental events", () => {
       actor.health = 0; h.affected[1] = false; applyEventContacts(m, h); expect(actor.health).toBe(0);
     });
     it(`${id}: clocks visit all phases in order and snapshots replay identically`, () => {
-      const m = fight(id), h = createArenaEvent(m.arena); m.arena.hazard = h;
+      const m = fight(id);
+      if(m.arena.budokai){m.arena.budokai.area='snake';m.arena.budokai.pendingEvent='snake-pulse';}
+      const h = createArenaEvent(m.arena); m.arena.hazard = h;
       const mirror = restore(snapshot(m)), seen: string[] = [];
       // No combat inputs or target chasing affect event selection.
       for (let n = 0; n < 410; n++) {

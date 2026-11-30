@@ -13,8 +13,8 @@ export function drawCairoStreet(c: CanvasRenderingContext2D, a: ArenaState, imag
   const frame = h ? age >= cairoAwningDelay ? 3 : age >= 0 ? 2 : h.stage === "warning" || h.stage === "action" ? 1 : 0 : broken ? 3 : 0;
   // A canopy lies along a shallow facade plane; the detached, folded cloth
   // leaves that projection and gains its full depth as it falls.
-  c.save(); c.translate(cairoAwning.x, frame === 3 ? 344 : cairoAwning.y); c.scale(1, .45);
-  sprite(c, images, "cairo-cafe", frame, frame === 1 ? Math.round(Math.sin(a.tick * .8)) : 0, 0, cairoAwning.width, 160); c.restore();
+  if(!a.cairo){c.save(); c.translate(cairoAwning.x, frame === 3 ? 344 : cairoAwning.y); c.scale(1, .45);
+  sprite(c, images, "cairo-cafe", frame, frame === 1 ? Math.round(Math.sin(a.tick * .8)) : 0, 0, cairoAwning.width, 160); c.restore();}
   if (h && timing) {
     const car = cairoTaxi(h, timing);
     c.save(); c.fillStyle = "#101b2660"; c.beginPath(); c.ellipse(car.x, car.y + 2, car.width * .45, car.width * .025, 0, 0, Math.PI * 2); c.fill(); c.restore();
@@ -46,17 +46,17 @@ export function drawCairoStreet(c: CanvasRenderingContext2D, a: ArenaState, imag
     }
     if (["preparation", "warning", "action"].includes(h.stage)) {
       c.fillStyle = "#f7cf8f"; c.font = "bold 11px monospace"; c.textAlign = "center";
-      c.fillText("TÁXI SEM CONTROLE · AFASTE-SE DO CAFÉ", h.x - 25, 554);
+      c.fillText("TÁXI SEM CONTROLE · SAIA DA RUA", h.x - 25, 554);
       for (const dx of [-105, 105]) c.fillRect(h.x + dx, 567, 3, 13);
     }
-    if (age >= 0 && age < cairoAwningDelay) {
+    if (!a.cairo&&age >= 0 && age < cairoAwningDelay) {
       c.fillStyle = a.tick % 12 < 8 ? "#ffe8a9" : "#c78b56"; c.font = "bold 11px monospace"; c.textAlign = "center";
       c.fillText("TOLDO CEDENDO · SAIA DE BAIXO", h.x, 550);
       c.fillRect(h.x - 95, 578, 190, 3);
     }
     const fall = cairoFallingAwning(h, timing);
-    if (fall.visible) sprite(c, images, "cairo-cafe", 4, fall.x, fall.y, 220, 100, false, fall.progress * .32);
-    if (age >= cairoAwningLanded && age < cairoAwningLanded + 18)
+    if (!a.cairo&&fall.visible) sprite(c, images, "cairo-cafe", 4, fall.x, fall.y, 220, 100, false, fall.progress * .32);
+    if (!a.cairo&&age >= cairoAwningLanded && age < cairoAwningLanded + 18)
       sprite(c, images, "cairo-cafe", 6, h.x, 585, 215 + (age - cairoAwningLanded) * 3, 95);
   } else {
     const wreck = a.terrain.find(t => t.kind === "cairo-wreck");

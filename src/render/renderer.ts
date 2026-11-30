@@ -8,6 +8,9 @@ import { arenaAssetUrl, assetBase, withArenaRevision } from "../asset-base";
 import { drawArena } from "./arena";
 import { drawArenaLife } from "./arena-life";
 import { drawBudokaiBackground, drawBudokaiCutscene, drawBudokaiWorldFx } from "./budokai-fx";
+import { drawCairoBackground, drawCairoAccess } from "./cairo-world";
+import { drawAssistEffects } from "./arena-assists";
+import { assistBeat } from "../engine/arena-assists";
 import { arenaLayouts, descentProgress, lowerLevelOffset, openStage } from "../engine/arena-layouts";
 import { arenaIds, type ArenaState } from "../engine/arenas";
 import { arenaEventSheets } from "./arena-event-fx";
@@ -108,6 +111,7 @@ export class Renderer {
   debug = false;
   paintArena(c: CanvasRenderingContext2D, arena: ArenaState, padding = 0) {
     if (drawBudokaiBackground(c, arena, this.arenaImages)) return;
+    if (drawCairoBackground(c, arena, this.arenaImages)) return;
     if (drawGodBackground(c, arena, this.arenaImages)) return;
     if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites) || drawAnteikuBackground(c, arena, this.arenaImages)) return;
     const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? arena.uchiha ? "uchiha-structure-ruin" : "uchiha-ruin" : "";
@@ -182,7 +186,7 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     for (const sheet of arenaEventSheets) sheets.add(sheet);
-    for (const id of [...arenaIds, "budokai-world", "budokai-snake", "budokai-earth", "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
+    for (const id of [...arenaIds, "budokai-world", "budokai-snake", "budokai-earth", "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "cairo-stardust-street", "cairo-stardust-mansion", "cairo-stardust-viaduct", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
       loads.push(new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();
@@ -391,6 +395,11 @@ export class Renderer {
     this.canvas.dataset.hitstop = String(match.hitstop);
     this.canvas.dataset.arena = match.arena.id;
     this.canvas.dataset.arenaMode = match.arena.mode;
+    const assistance=match.arena.assists?.active;
+    this.canvas.dataset.assist=assistance?.id??"";
+    this.canvas.dataset.assistPhase=assistance?assistBeat(assistance).phase:"";
+    this.canvas.dataset.cairoArea=match.arena.cairo?.area??"";
+    this.canvas.dataset.cairoTravel=match.arena.cairo?.travel?.to??"";
     this.canvas.dataset.roundsToWin = String(match.roundsToWin);
     this.canvas.dataset.budokaiArea = match.arena.budokai?.area ?? "";
     this.canvas.dataset.budokaiSequence = match.arena.budokai?.sequence?.kind ?? "";
@@ -647,6 +656,7 @@ export class Renderer {
     drawArenaLife(c, match.arena, match, arenaImage, this.sprites);
     drawDojoExits(c, match.arena, match, this.sprites);
     drawGodAccess(c, match.arena, match, this.interactionKey);
+    drawCairoAccess(c, match, this.interactionKey);
     if (xebecEffects && conquerors.length)
       drawKingWillArena(c, conquerors, this.pressureStage, this.prefersReducedMotion.matches);
     if (union) {
@@ -957,6 +967,7 @@ export class Renderer {
     if (this.effects) drawFury(c, match, this.sprites, "front");
     if (union && this.effects && this.astaEffects) drawAstaUnionImpact(c,union);
     drawBudokaiWorldFx(c, match, this.sprites);
+    if (this.effects) drawAssistEffects(c, match);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {
       if (abyss.justiceTick === undefined) {

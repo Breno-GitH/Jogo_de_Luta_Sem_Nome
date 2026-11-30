@@ -902,6 +902,7 @@ export class GameApp {
     }
   }
   private bindTraining() {
+    this.el<HTMLSelectElement>("assist-frequency").onchange=e=>{const s=this.session,value=(e.target as HTMLSelectElement).value;if(s?.mode==="training"&&s.match.arena.assists&&["low","normal","high"].includes(value)){s.match.arena.assists.frequency=value as "low"|"normal"|"high";}this.canvas.focus({preventScroll:true});};
     for (const i of [0,1]) this.el<HTMLSelectElement>("asta-sword-"+i).onchange = event => {
       const s=this.session, field=event.target as HTMLSelectElement;
       if (s?.mode==="training" && isAstaSword(field.value)) {
@@ -1022,6 +1023,8 @@ export class GameApp {
     if (s.mode !== "training") return;
     this.el("asta-fx-label").hidden = !s.match.fighters.some(f=>f.asta);
     this.el<HTMLInputElement>("asta-fx").checked=true;
+    this.el("assist-frequency-label").hidden = !s.match.arena.assists;
+    this.el<HTMLSelectElement>("assist-frequency").value=s.match.arena.assists?.frequency??"normal";
     this.el("xebec-fx-label").hidden = !s.match.fighters.some(fighter => fighter.domination);
     this.el<HTMLInputElement>("xebec-fx").checked = true;
     this.el<HTMLInputElement>("infinite-health").checked =

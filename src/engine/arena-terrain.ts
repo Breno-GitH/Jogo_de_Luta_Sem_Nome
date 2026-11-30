@@ -60,7 +60,8 @@ export function applyEventConsequence(arena: ArenaState, event: ArenaEventState)
     case "car-crash":
       add("cairo-frame", cairoAwning.x, cairoAwning.y, 245, 0, 0);
       add("cairo-wreck", event.x, 545, 330, 0, 0);
-      add("awning-wreck", event.x - 90, 580, 180, 35, 0, 70);
+      if(!arena.cairo)add("awning-wreck", event.x - 90, 580, 180, 35, 0, 70);
+      else {const lamp=arena.cairo.objects.find(o=>o.id==='street-lamp');if(lamp&&!lamp.broken&&arena.assists){lamp.health=0;arena.cairo.pendingObject=lamp.id;arena.assists.pending='street-lamp';arena.assists.nextAt=arena.assists.clock;}}
       break;
     case "canyon-shock":
       if (event.variant !== "transformation" || arena.level) add("rubble", event.x - 55, 580, 110, 29, 780, 60);

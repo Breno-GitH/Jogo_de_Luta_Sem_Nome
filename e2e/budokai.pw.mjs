@@ -330,16 +330,13 @@ test("all nine Supers finish on both Budokai forms, ring-out still decides a rou
   await shot(page, "ring-out");
   await writeFile(`${out}/supers.json`, JSON.stringify(proof, null, 2));
 });
-test("five temporary energy hazards have real contact, leave no objects and keep Super cameras covered", async ({
+test("Snake Way currents have real contact, leave no objects and keep Super cameras covered", async ({
   page,
 }) => {
   test.setTimeout(420000);
   await open(page);
   const proof = [];
   for (const kind of [
-    "ki-flare",
-    "ki-crossfire",
-    "ring-shockwave",
     "snake-pulse",
     "spirit-gust",
   ]) {

@@ -1,5 +1,7 @@
 import { hazardRadius, type ArenaState } from "../engine/arenas";
 import { drawBudokaiLife, drawBudokaiEvents } from "./budokai-fx";
+import { drawArenaAssists } from "./arena-assists";
+import { drawCairoLife } from "./cairo-world";
 import { FLOOR, type Match } from "../engine/combat";
 import { lowerLevelOffset, openStage } from "../engine/arena-layouts";
 import { drawArenaPlatforms, drawDescentDebris, drawLowerArenaLife } from "./arena-structure";
@@ -319,7 +321,8 @@ function collapsedGround(c: CanvasRenderingContext2D, a: ArenaState, image?: HTM
 export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?: Match, image?: HTMLImageElement, events?: EventImages) {
   const t = a.tick, recent = t < a.reactionUntil;
   c.save(); c.imageSmoothingEnabled = false;
-  if (a.budokai) { drawBudokaiLife(c, a, match, events); drawBudokaiEvents(c, a, events); c.restore(); return; }
+  if (a.budokai) { drawBudokaiLife(c, a, match, events); drawBudokaiEvents(c, a, events); drawArenaAssists(c,a,match,events); c.restore(); return; }
+  if (a.cairo) { drawCairoLife(c,a,events); drawArenaAssists(c,a,match,events); c.restore(); return; }
   if (a.god) { drawGodLife(c, a, events); drawGodEvents(c, a, events); c.restore(); return; }
   if (a.dojo?.transition) { c.restore(); return; }
   if (a.ben?.lift) { drawArenaEvents(c, a, match, events); c.restore(); return; }
