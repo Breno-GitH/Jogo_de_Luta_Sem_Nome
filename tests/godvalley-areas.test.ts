@@ -23,14 +23,18 @@ describe("God Valley connected rocky port and ship", () => {
     const m = fight(); expect(godRoutes(m.arena)[0].to).toBe("port");
     expect(["island", "port", "deck", "hold"].map(area => godAreaImage(area as GodArea))).toEqual(["godvalley", "godvalley-port", "godvalley-deck", "godvalley-hold"]);
   });
-  it("normal deliberate interaction traverses the full route both ways, preserving resources and the round", () => {
+  it("combat recoil traverses the full route both ways, preserving resources and the round", () => {
     const m = fight(); m.fighters[0].health = 670; m.fighters[1].health = 430; m.fighters[0].meter = 57; m.round = 2; m.wins = [1, 0];
     const expected = m.fighters.map(f => [f.health, f.meter]), timer = m.timer;
     for (const [area, x] of [["port",1160], ["deck",1150], ["hold",1040], ["deck",1110], ["port",120], ["island",120]] as const) {
-      m.arena.god!.cooldown = 0; m.fighters[0].x = x;
+      m.arena.god!.cooldown = 0; m.fighters[1].x = x;
+      const direction = x < 640 ? -1 : 1;
+      m.fighters[0].x = x - direction * 85;
       // Crouching or taunting independently cannot trigger a scene transition.
       m.step([{ ...neutral(), down: true }, neutral()]); expect(m.arena.god!.transition).toBeUndefined();
-      m.step([{ ...neutral(), down: true, pressed: ["taunt"] }, neutral()]); expect(m.arena.god!.transition?.to).toBe(area);
+      m.step([{ ...neutral(), down: true, pressed: ["taunt"] }, neutral()]); expect(m.arena.god!.transition).toBeUndefined();
+      m.fighters[1].vx = direction * 8; m.fighters[1].stun = 20; m.fighters[1].setState("hitstun");
+      m.hits = [hit(++m.hitSerial)]; run(m, 1); expect(m.arena.god!.transition?.to).toBe(area);
       const beforeTimer = m.timer; run(m, 90); expect(m.timer).toBe(beforeTimer);
       expect(m.arena.god!.area).toBe(area); expect(m.arena.god!.transition).toBeUndefined();
       expect(m.fighters.map(f => [f.health, f.meter])).toEqual(expected); expect(m.wins).toEqual([1,0]); expect(m.round).toBe(2);
@@ -40,7 +44,8 @@ describe("God Valley connected rocky port and ship", () => {
   });
   it("an actual strong hit at the gangplank queues boarding through hitstop without duplication", () => {
     const m = fight("port"); m.fighters[1].x = 1160; m.hitstop = 8;
-    stepArena(m, [hit(1)]); expect(m.arena.god!.pending?.to).toBe("deck"); expect(m.arena.god!.transition).toBeUndefined();
+    m.fighters[1].stun = 20; m.fighters[1].vx = 8; m.fighters[1].setState("hitstun");
+    stepArena(m, [hit(1)]); expect(m.arena.access?.impacts[0]?.victim).toBe(1); expect(m.arena.god!.transition).toBeUndefined();
     m.hitstop = 0; stepArena(m, [hit(1)]); expect(m.arena.god!.transition?.to).toBe("deck");
     const copy = restore(snapshot(m));
     for (let n = 0; n < 95; n++) { run(m,1); run(copy,1); expect(hashState(snapshot(m))).toBe(hashState(snapshot(copy))); }

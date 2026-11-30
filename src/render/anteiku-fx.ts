@@ -46,8 +46,8 @@ export function drawAnteikuEvents(c: CanvasRenderingContext2D, a: ArenaState, im
   if (match && !match.cinematicActive && match.fighters.some(f => Math.abs(f.x - door) < 130)) {
     c.save(); c.fillStyle = "#171c29d0"; c.fillRect(hintX - 172, 285, 344, 33);
     c.fillStyle = "#e6c498"; c.font = "bold 10px monospace"; c.textAlign = "center";
-    c.fillText(a.mode === "classico" ? "ANTEIKU · CLÁSSICO" : a.anteiku?.cooldown ? "AGUARDE A PASSAGEM" : a.anteiku?.area === "cafe" ? "↓ SAÍDA LATERAL · ESCADAS →" : "↓ JUNTO À ESCADARIA · ENTRAR NO CAFÉ", hintX, 300);
-    if (a.mode !== "classico") c.fillText("APROXIME AMBOS OS LUTADORES", hintX, 313);
+    c.fillText(a.mode === "classico" ? "ANTEIKU · CLÁSSICO" : a.anteiku?.cooldown ? "AGUARDE A PASSAGEM" : a.anteiku?.area === "cafe" ? "SAÍDA LATERAL · ESCADAS →" : "ESCADARIA · ACESSO AO CAFÉ", hintX, 300);
+    if (a.mode !== "classico") c.fillText("ARREMESSE O RIVAL PARA A PASSAGEM", hintX, 313);
     c.restore();
   }
   const h = isArenaEvent(a.hazard) ? a.hazard : undefined;

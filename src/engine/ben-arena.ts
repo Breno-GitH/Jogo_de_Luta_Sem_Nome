@@ -3,11 +3,13 @@ import type { ArenaEventSpec } from "./arena-events";
 import type { CombatHit, Match } from "./combat";
 import { neutral } from "./types";
 import type { ArenaTerrain } from "./arena-terrain";
+import { accessImpact, clearArenaAccess } from "./arena-access";
 
 export type BenArea = "market" | "smoothy";
 export type BenArenaEventKind = "alien-sign" | "pressure-pipe" | "cargo-cart" | "alien-overload" | "smoothie-spill" | "smoothy-sign" | "patio-collapse" | "delivery-cart";
 export interface BenLift {
   tick: number; origins: number[]; boarding: number[]; targets: number[]; from: BenArea; to: BenArea;
+  victim?: number;
 }
 export interface BenArenaState {
   area: BenArea; supports: number; exposed: boolean; pending: boolean; used: boolean;
@@ -50,21 +52,25 @@ export function benEventSpec(a: ArenaState, kind?: string, serial = a.eventSeria
   }
   return benEventSpecs[benArea(a) === "market" ? "cargo-cart" : "smoothie-spill"];
 }
-export function beginBenLift(match: Match, voluntary = false): boolean {
+export function beginBenLift(match: Match, voluntary = false, victim?: number): boolean {
   const a = match.arena, state = a.ben;
   if (!state || state.cooldown || state.lift || a.mode === "classico" && !voluntary || match.phase !== "fight" || match.cinematicActive || match.capture || match.temporal.active || match.hitstop || match.fighters.some(f => f.health <= 0)) return false;
   const from = state.area, to: BenArea = from === "market" ? "smoothy" : "market";
   state.saved[from] = { terrain: a.terrain, phase: a.phase, integrity: a.integrity };
   state.used = true; state.exposed = true; state.pending = false; state.liftSerial++;
-  const count: number = Number(match.fighters.length), targets = match.fighters.map((_, i) => Math.round(350 + (count === 1 ? 290 : i * 580 / (count - 1))));
-  const boarding = match.fighters.map((_, i) => Math.round(1070 + (count === 1 ? 85 : i * 170 / (count - 1))));
-  state.lift = { tick: 0, origins: match.fighters.map(f => f.x), boarding, targets, from, to };
+  const count: number = Number(match.fighters.length), targets = Array<number>(count).fill(0), boarding = Array<number>(count).fill(0);
+  [...match.fighters].sort((a, b) => a.x - b.x).forEach((f, i) => {
+    targets[f.id] = Math.round(350 + (count === 1 ? 290 : i * 580 / (count - 1)));
+    boarding[f.id] = Math.round(1070 + (count === 1 ? 85 : i * 170 / (count - 1)));
+  });
+  state.lift = { tick: 0, origins: match.fighters.map(f => f.x), boarding, targets, from, to, victim };
+  clearArenaAccess(match);
   state.accessHold = 0;
   a.hazard = undefined; a.terrain = []; a.supports = [null, null];
   match.projectiles = []; match.kiProjectiles = []; match.beams = [];
   for (const f of match.fighters) {
     if (f.omnitrix) f.omnitrix.objects = [];
-    f.setState("walk"); f.vx = f.vy = 0; f.stun = 0; f.hitLaunch = false; f.knockedDown = false; f.buffer.clear();
+    f.setState(f.id === victim ? "hitstun" : "walk"); f.input = neutral(); f.vx = f.vy = 0; f.stun = 0; f.hitLaunch = f.id === victim; f.knockedDown = false; f.buffer.clear();
   }
   return true;
 }
@@ -81,28 +87,21 @@ export function stepBenArena(match: Match, hits: readonly CombatHit[]): boolean 
         lift.boarding[i] - 520 + (lift.targets[i] - lift.boarding[i] + 520) * ease((lift.tick - 132) / 24));
       const depth = lift.from === "market" ? 130 : 0;
       f.y = Math.round(lift.tick < 28 ? 580 - depth * ease(lift.tick / 28) : lift.tick < 44 ? 580 - depth + depth * ease((lift.tick - 28) / 16) : 580);
+      if (f.id === lift.victim && lift.tick < 28) f.y -= Math.round(Math.sin(lift.tick / 28 * Math.PI) * 70);
+      if (f.id === lift.victim && lift.tick === 28) { f.hitLaunch = false; f.setState("walk"); }
       f.vx = f.vy = 0; f.stateFrame++;
     });
     if (lift.tick >= benLiftTicks) {
       state.area = lift.to; state.lift = undefined; state.cooldown = 180;
       const saved = state.saved[state.area]; a.terrain = saved?.terrain ?? []; a.phase = saved?.phase ?? 0; a.integrity = saved?.integrity ?? 0;
       a.phaseStart = a.tick; a.nextEventAt = a.eventClock + 360;
-      for (const f of match.fighters) { f.setState("idle"); f.input = neutral(); f.buffer.clear(); }
+      for (const f of match.fighters) { f.hitLaunch = f.knockedDown = false; f.stun = 0; f.combo = f.comboAge = f.comboAirHits = f.airChaseTicks = 0; f.setState("idle"); f.input = neutral(); f.buffer.clear(); }
     }
     return true;
   }
   if (state.cooldown && !match.cinematicActive && !match.capture && !match.hitstop) state.cooldown--;
-  // Calling the maintenance lift works on its FIRST use too. The corner at
-  // x1240 belongs to the doorway; it must not fall five pixels outside a gate.
-  const ready = !state.cooldown && !match.cinematicActive && !match.capture && !match.hitstop && match.fighters.every(f => f.health > 0 && f.x >= 780 && f.y === 580 && ["idle", "walk", "crouch"].includes(f.state));
-  const holding = ready && match.fighters.some(f => atBenAccess(f.x) && f.input.down);
-  state.accessHold = holding ? state.accessHold + 1 : 0;
-  if (state.accessHold >= benAccessHoldTicks && beginBenLift(match, true)) return true;
-  if (state.used || state.area !== "market" || a.mode === "classico") return false;
-  for (const hit of hits) {
-    if (hit.blocked || hit.damage < 45 || match.fighters[hit.victim].x < 900 || match.fighters[hit.victim].x > 1280) continue;
-    if (state.exposed) state.pending = true;
-    else { state.supports = Math.min(3, state.supports + 1); state.exposed = state.supports >= 3; }
-  }
-  return state.pending && beginBenLift(match);
+  state.accessHold = 0;
+  const contact = !state.cooldown && accessImpact(match, [{ x: 1160, direction: 1, radius: 170 }]);
+  if (contact) return beginBenLift(match, false, contact.impact.victim);
+  return false;
 }

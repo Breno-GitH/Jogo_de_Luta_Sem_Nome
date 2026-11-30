@@ -249,10 +249,14 @@ describe("connected Cairo districts", () => {
       );
     }
   });
-  it("accepts down+interaction at a route entrance and rejects travel during unsafe states", () => {
+  it("ignores down+interaction, follows a combat recoil at the entrance and rejects unsafe states", () => {
     const m = fight("emerald-splash");
     m.fighters[0].x = 70;
     m.step([{ ...neutral(), down: true, pressed: ["taunt"] }, neutral()]);
+    expect(m.arena.cairo!.travel).toBeUndefined();
+    m.fighters[0].x = 170; m.fighters[1].x = 70; m.fighters[1].vx = -8; m.fighters[1].stun = 20; m.fighters[1].setState("hitstun");
+    m.hits = [{ serial: 1, frame: m.frame, attacker: 0, victim: 1, move: "heavy", damage: 40, blocked: false, combo: 1 }];
+    advance(m);
     expect(m.arena.cairo!.travel?.to).toBe("mansion");
     advance(m, 100);
     expect(m.fighters[0].buffer.snapshot()).toBeDefined();
@@ -285,4 +289,12 @@ describe("connected Cairo districts", () => {
     expect(gate.erased).toBe(true);
     expect(beginCairoTravel(m, "street")).toBe(true);
   });
+});
+
+it("Horus ice contact follows the inclined spear and ignores empty corners of its bounds", () => {
+  const m = fight("petshop-ice"); forceArenaAssist(m, "petshop-ice");
+  const h = m.arena.assists!.active!; h.age = assistAttackAt(h.id) + 5;
+  const p = assistProjectiles(h)[0];
+  expect(assistHitsBody(h, { x: p.x - 3, y: p.y - 3, w: 6, h: 6 })).toBe(true);
+  expect(assistHitsBody(h, { x: p.x + Math.sign(Math.sin(p.angle ?? 0)) * p.w * .46, y: p.y + Math.sign(Math.cos(p.angle ?? 0)) * p.h * .46, w: 2, h: 2 })).toBe(false);
 });

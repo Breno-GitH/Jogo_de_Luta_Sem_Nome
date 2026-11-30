@@ -1,3 +1,4 @@
+import { drawRegisteredPerson } from "./arena-registration";
 import type { ArenaState } from "../engine/arenas";
 import type { Match } from "../engine/combat";
 import { currentTournamentReaction } from "../engine/budokai";
@@ -108,100 +109,10 @@ export function drawBudokaiBackground(
   c.restore();
   return true;
 }
-interface Cel {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  center: number;
-  bottom: number;
-  top: number;
-}
-const registered = new WeakMap<
-  HTMLImageElement,
-  Map<string, { cels: Cel[]; scaleHeight: number }>
->();
-/** Register a stable body scale and foot pivot once; raised arms never shrink a person. */
-function person(
-  c: CanvasRenderingContext2D,
-  images: EventImages | undefined,
-  sheet: string,
-  row: number,
-  frame: number,
-  x: number,
-  y: number,
-  height: number,
-  flip = false,
-) {
+function person(c: CanvasRenderingContext2D, images: EventImages | undefined, sheet: string, row: number, frame: number, x: number, y: number, height: number, flip = false) {
   const image = images?.get(`arenas/events/${sheet}.png`);
-  if (!image?.complete || !image.naturalWidth) return;
-  let maps = registered.get(image);
-  if (!maps) {
-    maps = new Map();
-    registered.set(image, maps);
-  }
-  const key = String(row);
-  let data = maps.get(key);
-  const rows =
-    sheet === "budokai-crowd" ? 4 : sheet === "budokai-earth-npcs" ? 3 : 2;
-  if (!data) {
-    const canvas = document.createElement("canvas");
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-    ctx.drawImage(image, 0, 0);
-    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    const cuts =
-      sheet === "budokai-earth-npcs"
-        ? [0, 280 / 724, 555 / 724, 1]
-        : Array.from({ length: rows + 1 }, (_, i) => i / rows);
-    const cels = Array.from({ length: 8 }, (_, index) => {
-      const left = Math.round((index * canvas.width) / 8),
-        right = Math.round(((index + 1) * canvas.width) / 8),
-        top = Math.round(cuts[row] * canvas.height),
-        bottom = Math.round(cuts[row + 1] * canvas.height);
-      let x0 = right,
-        x1 = left,
-        y0 = bottom,
-        y1 = top;
-      for (let py = top; py < bottom; py++)
-        for (let px = left; px < right; px++) {
-          if (pixels[(py * canvas.width + px) * 4 + 3] < 128) continue;
-          x0 = Math.min(x0, px);
-          x1 = Math.max(x1, px);
-          y0 = Math.min(y0, py);
-          y1 = Math.max(y1, py);
-        }
-      return {
-        x: left,
-        y: top,
-        w: right - left,
-        h: bottom - top,
-        center: (x0 + x1) / 2 - left,
-        bottom: y1 + 1 - top,
-        top: y0 - top,
-      };
-    });
-    data = { cels, scaleHeight: Math.max(1, cels[0].bottom - cels[0].top) };
-    maps.set(key, data);
-  }
-  const cell = data.cels[Math.max(0, Math.min(7, frame))],
-    scale = height / data.scaleHeight;
-  c.save();
-  c.translate(Math.round(x), Math.round(y));
-  c.scale(flip ? -1 : 1, 1);
-  c.drawImage(
-    image,
-    cell.x,
-    cell.y,
-    cell.w,
-    cell.h,
-    -cell.center * scale,
-    -cell.bottom * scale,
-    cell.w * scale,
-    cell.h * scale,
-  );
-  c.restore();
+  if (!image) return;
+  drawRegisteredPerson(c, image, sheet === "budokai-crowd" ? 4 : sheet === "budokai-earth-npcs" ? 3 : 2, row, frame, x, y, height, flip, 0);
 }
 function crowdPose(a: ArenaState, index: number) {
   const b = a.budokai!,
@@ -228,16 +139,8 @@ export function drawBudokaiLife(
   const b = a.budokai;
   if (!b) return;
   if (b.area === "tournament") {
-    const positions = [
-      [-160, 420],
-      [25, 420],
-      [205, 420],
-      [1075, 420],
-      [1255, 420],
-      [1435, 420],
-      [-230, 378],
-      [1510, 378],
-    ];
+    // Waist-up groups belong behind the perimeter wall, not pasted over its facade.
+    const positions = [[-180, 380], [30, 384], [205, 384], [1075, 384], [1250, 384], [1460, 380], [-250, 337], [1530, 337]];
     positions.forEach(([x, y], i) =>
       person(
         c,
@@ -247,10 +150,20 @@ export function drawBudokaiLife(
         crowdPose(a, i),
         x,
         y,
-        63,
+        i >= 6 ? 55 : 64,
         i % 3 === 1,
       ),
     );
+    const backdrop = images?.get("budokai-world");
+    if (backdrop?.complete && backdrop.naturalWidth) {
+      c.save();
+      c.beginPath();
+      c.moveTo(-320, 409); c.lineTo(0, 358); c.lineTo(320, 349); c.lineTo(320, 432); c.lineTo(-320, 465); c.closePath();
+      c.moveTo(960, 349); c.lineTo(1280, 358); c.lineTo(1600, 409); c.lineTo(1600, 465); c.lineTo(960, 432); c.closePath();
+      c.clip();
+      c.drawImage(backdrop, tournamentWorld.left, tournamentWorld.top, tournamentWorld.width, tournamentWorld.height);
+      c.restore();
+    }
     const kind = currentTournamentReaction(a),
       age = a.tick - b.reactionAt;
     let frame =

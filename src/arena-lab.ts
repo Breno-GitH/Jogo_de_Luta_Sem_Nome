@@ -14,6 +14,7 @@ import { forceArenaEvent, eventTiming, impactAt, isArenaEvent } from "./engine/a
 import { beginDojoTravel, type DojoRoom } from "./engine/arena-rooms";
 import { beginBenLift, benEventOrder, benEventSpecs, type BenArea, type BenArenaEventKind } from "./engine/ben-arena";
 import { beginAnteikuTravel, type AnteikuArea } from "./engine/anteiku-arena";
+import { arenaRegistrationCost, drawRegisteredPerson, registerArenaSheet } from "./render/arena-registration";
 import type { ArenaEventKind } from "./engine/arena-events";
 
 const canvas = document.querySelector("canvas")!;
@@ -78,6 +79,22 @@ const lab = {
   cairoTravel(to:CairoArea){return beginCairoTravel(match,to);},
   eventKind(kind: ArenaEventKind) { forceArenaEvent(match.arena, "primary", kind); render(); },
   get match() { return match; },
+  npcAudit(sheet: string, rows = 2, selectedRows = Array.from({ length: rows }, (_, i) => i)) {
+    const image = renderer.arenaSheet(sheet);
+    if (!image?.complete) throw Error(`Missing atlas ${sheet}`);
+    const frames = registerArenaSheet(image, 8, rows), proof = document.createElement("canvas");
+    proof.width = 1760; proof.height = selectedRows.length * 210;
+    const c = proof.getContext("2d")!;
+    c.fillStyle = "#273344"; c.fillRect(0, 0, proof.width, proof.height);
+    selectedRows.forEach((row, displayRow) => frames[row].forEach((cel, frame) => {
+      const x = frame * 220 + 110, y = displayRow * 210 + 188;
+      c.strokeStyle = "#617081"; c.strokeRect(frame * 220 + 1, displayRow * 210 + 1, 218, 208);
+      c.fillStyle = "#ebd59f"; c.font = "13px monospace"; c.fillText(`${sheet} ${row}:${frame}`, frame * 220 + 8, displayRow * 210 + 18);
+      drawRegisteredPerson(c, image, rows, row, frame, x, y, sheet === "budokai-crowd" ? 75 : 137, false, sheet.startsWith("budokai") ? 0 : 1);
+    }));
+    return { image: proof.toDataURL(), width: image.naturalWidth, height: image.naturalHeight, registrationMs: arenaRegistrationCost(image),
+      frames: selectedRows.flatMap(row => frames[row].map((cel, frame) => ({ row, frame, ...cel.source }))) };
+  },
   godArea(area: "island" | "port" | "deck" | "hold") { if (!match.arena.god) return; match.arena.god.area = area; match.arena.god.lower = false; match.arena.level = area === "island" ? 0 : 1; match.arena.hazard = undefined; match.arena.terrain = []; render(); },
   pause() { running = false; },
   travel(room: DojoRoom, direction: -1 | 1 = 1, depth = false) { return beginDojoTravel(match, room, direction, depth); },

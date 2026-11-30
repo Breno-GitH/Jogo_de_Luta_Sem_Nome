@@ -7,6 +7,7 @@ import { astaSuperSheets, drawAstaUnionBackdrop, drawLiebeManifestation, drawAst
 import { arenaAssetUrl, assetBase, withArenaRevision } from "../asset-base";
 import { drawArena } from "./arena";
 import { drawArenaLife } from "./arena-life";
+import { registerArenaSheet } from "./arena-registration";
 import { drawBudokaiBackground, drawBudokaiCutscene, drawBudokaiWorldFx } from "./budokai-fx";
 import { drawCairoBackground, drawCairoAccess } from "./cairo-world";
 import { drawAssistEffects } from "./arena-assists";
@@ -212,10 +213,17 @@ export class Renderer {
     // rejection in the animation lab, which also loads its own manifest.
     void this.loading.catch(() => {});
   }
+  arenaSheet(name: string) { return this.sprites.get(`arenas/events/${name}.png`); }
   async preparePalette(palette: "cyan" | AlternatePalette) {
     const generation = ++this.preparation;
     await this.loading;
     if (generation !== this.preparation) return;
+    for (const [name, image] of this.sprites) {
+      if (name.startsWith("arenas/events/assist-") && !name.endsWith("urban.png")) registerArenaSheet(image, 8, 2);
+      if (name === "arenas/events/budokai-crowd.png") registerArenaSheet(image, 8, 4);
+      if (name === "arenas/events/budokai-announcer.png") registerArenaSheet(image, 8, 2);
+      if (name === "arenas/events/budokai-earth-npcs.png") registerArenaSheet(image, 8, 3);
+    }
     prepareNpcMotion(this.sprites);
     for (const key of this.variants.keys())
       if (!key.startsWith(`${palette}:`)) this.variants.delete(key);

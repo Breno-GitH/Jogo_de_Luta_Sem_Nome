@@ -315,7 +315,7 @@ export function drawCairoAccess(
       c.fillText(`${x < 640 ? "←" : "→"} ${cairoLabels[to]}`, x, 590);
       if (m.fighters.some((f) => Math.abs(f.x - x) < 120)) {
         c.fillStyle = "#f7ead1";
-        c.fillText(`↓ + ${key} · SEGUIR`, x, 608);
+        c.fillText("ARREMESSE O RIVAL PARA A PASSAGEM", x, 608);
       }
     }
   }

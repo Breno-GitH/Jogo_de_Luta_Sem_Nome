@@ -1,6 +1,7 @@
 import type { ArenaId, ArenaState } from "./arenas";
 import type { CombatHit, Match } from "./combat";
 import { overlaps, type InputFrame, type Rect } from "./types";
+import { shapeHitsRect } from "./geometry";
 
 export type AssistId =
   | "tien-kikoho"
@@ -378,9 +379,13 @@ export function assistPosition(h: ActiveAssist) {
   }
   return { x, y };
 }
+export function assistShotOrigin(h: ActiveAssist, shot: number) {
+  const pos = assistPosition(h), ice = h.id === "petshop-ice";
+  return { x: pos.x - h.side * (ice ? 90 + shot % 2 * 15 : 116), y: pos.y - (ice ? 84 - shot % 3 * 22 : 68) };
+}
 export function assistProjectiles(
   h: ActiveAssist,
-): { x: number; y: number; w: number; h: number; shot: number }[] {
+): { x: number; y: number; w: number; h: number; shot: number; angle?: number }[] {
   const beat = assistBeat(h);
   if (beat.phase !== "attack") return [];
   const p = beat.p,
@@ -443,20 +448,20 @@ export function assistProjectiles(
       },
     ];
   if (h.id === "petshop-ice" || h.id === "emerald-splash")
-    return Array.from({ length: h.id === "petshop-ice" ? 3 : 7 }, (_, shot) => {
-      const q = (ticks - shot * (h.id === "petshop-ice" ? 13 : 7)) / 48;
+    return Array.from({ length: h.id === "petshop-ice" ? 3 : 12 }, (_, shot) => {
+      const ice = h.id === "petshop-ice", origin = assistShotOrigin(h, shot),
+        q = (ticks - (ice ? shot * 13 : Math.floor(shot / 6) * 24 + shot % 6 * 2)) / 48,
+        target = h.lane + (ice ? shot - 1 : shot % 6 - 2.5) * (ice ? 40 : 44),
+        angle = Math.atan2(555 - origin.y, target - origin.x) + Math.PI / 2;
       return q >= 0 && q <= 1
         ? [
             {
-              x: lerp(
-                pos.x - h.side * 90,
-                h.lane + (shot - (h.id === "petshop-ice" ? 1 : 3)) * 40,
-                q,
-              ),
-              y: lerp(pos.y - 55, 555, q),
-              w: h.id === "petshop-ice" ? 42 : 26,
-              h: h.id === "petshop-ice" ? 115 : 34,
+              x: lerp(origin.x, target, q),
+              y: lerp(origin.y, 555, q),
+              w: ice ? Math.abs(Math.sin(angle)) * 90 + 30 : 26,
+              h: ice ? Math.abs(Math.cos(angle)) * 90 + 30 : 34,
               shot,
+              angle,
             },
           ]
         : [];
@@ -514,6 +519,10 @@ export const assistRects = (h: ActiveAssist): Rect[] =>
   }));
 export function assistHitsBody(h: ActiveAssist, body: Rect) {
   return assistProjectiles(h).some((p) => {
+    if (h.id === "petshop-ice") {
+      const dx = Math.sin(p.angle ?? 0) * 45, dy = -Math.cos(p.angle ?? 0) * 45;
+      return shapeHitsRect({ a: {x: p.x - dx, y: p.y - dy}, b: {x: p.x + dx, y: p.y + dy}, r: 15 }, body);
+    }
     if (!overlaps({ x: p.x - p.w / 2, y: p.y - p.h / 2, w: p.w, h: p.h }, body))
       return false;
     if (!h.id.startsWith("cream")) return true;

@@ -6,7 +6,7 @@ Continuação sobre `63efe7a`, preservando o restante das arenas. O pedido mais 
 
 Um único mapa selecionável contém quatro regiões: formações rochosas, porto junto à mesma ilha, convés e compartimento inferior. As duas agulhas altas, estreitas e douradas seguem a imagem enviada pelo usuário. O porto está preso à encosta, com escadaria de pedra, armazéns de madeira, cais sobre estacas e navio atracado na água. Não existe uma segunda God Valley do outro lado do mar.
 
-Perto das passagens, a HUD mostra a ação e o comando **↓ + provocação** — por padrão, **S + T**. O nome da tecla acompanha a configuração de controles. Crouch ou provocação isolados não acionam a passagem. Também há acesso por golpe não bloqueado de ao menos 55 de dano perto da saída, aguardando o fim de hitstop/captura/Super. Um relógio de 90 ticks controla todos os envolvidos, limpa projéteis da área anterior e preserva vida, barras, formas, placar e round. Há caminhos de retorno. A transição mostra os dois ambientes durante o movimento; não usa tela preta.
+Perto das passagens, a HUD indica a rota. Arremessar o adversário em direção ao acesso inicia a viagem; o sistema acompanha seu recuo, sem exigir baixo + provocação. O relógio de 90 ticks aguarda o fim de hitstop, captura, Super ou Time Stop e preserva vida e barras após o golpe, formas, placar e round. Há caminhos de retorno, com ambos os ambientes visíveis durante o movimento. Ver [auditoria das ligações](AUDITORIA-PASSAGENS-NPCS.md).
 
 A antiga queda compartilhada da região rochosa agora desemboca no porto, sem dano pela altura. Terrain, dano de objetos e abertura da escotilha persistem por região. Um novo round ou rematch recria o estado intacto.
 

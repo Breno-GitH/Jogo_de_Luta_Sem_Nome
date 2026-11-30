@@ -54,21 +54,23 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         match.arena.god!.area = stage === "god-port" ? "island" : stage === "god-board" || stage === "god-timber" ? "port" : stage === "god-hatch" ? "deck" : "hold";
         match.arena.level = stage === "god-port" ? 0 : 1;
         match.fighters[0].x = stage === "god-timber" ? 320 : stage === "god-hatch" ? 1040 : stage === "god-return" ? 1110 : 1160;
-        match.fighters[1].x = 800; match.arena.nextEventAt = 1e6; duration = stage === "god-timber" ? 190 : 130;
+        if (stage !== "god-timber") { match.fighters[1].x = match.fighters[0].x; match.fighters[0].x -= 85; }
+        else match.fighters[1].x = 800;
+        match.arena.nextEventAt = 1e6; duration = stage === "god-timber" ? 190 : 150;
       } else if (stage === "uchiha-attack") {
         match.fighters[0].x = 1090; match.fighters[1].x = 1240; match.arena.nextEventAt = 1e6; duration = 160;
       } else if (stage === "anteiku-entry" || stage === "anteiku-return") {
         match.arena.anteiku!.area = stage === "anteiku-entry" ? "street" : "cafe";
-        match.fighters[0].x = stage === "anteiku-entry" ? 425 : 1185;
-        match.fighters[1].x = stage === "anteiku-entry" ? 650 : 1000; duration = 145;
+        match.fighters[1].x = stage === "anteiku-entry" ? 425 : 1225;
+        match.fighters[0].x = match.fighters[1].x - 85; duration = 145;
       } else if (stage.startsWith("ben-first-call")) {
-        match.fighters[0].x = 1240; match.fighters[1].x = 1100; duration = 240;
+        match.fighters[0].x = 1150; match.fighters[1].x = 1240; duration = 240;
       } else if (stage === "ben-lift") {
         match.arena.ben!.supports = 3; match.arena.ben!.exposed = true;
         match.fighters[0].x = 1060; match.fighters[1].x = 1130; duration = 240;
       } else if (stage === "ben-return") {
         match.arena.ben!.area = "smoothy"; match.arena.ben!.used = true;
-        match.fighters[0].x = 1140; match.fighters[1].x = 940; duration = 230;
+        match.fighters[0].x = 1070; match.fighters[1].x = 1160; duration = 230;
       } else if (stage === "dojo-rooms") {
         match.fighters[0].x = 1060; match.fighters[1].x = 1140; duration = 130;
       } else if (stage === "cargo-cross") {
@@ -99,7 +101,8 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
           socket.once("match:step", packet => { clearTimeout(timer); resolve(packet); });
         }));
         const tick = room.tick + INPUT_DELAY + 1;
-        clients.forEach((socket, seat) => socket.emit("match:input", { matchId: room.matchId, tick, input: seat === 0 && stage.startsWith("god-") && stage !== "god-timber" && n === 0 ? { ...neutral(), down: true, pressed: ["taunt"] } : seat === 0 && (["ben-lift", "dojo-rooms"].includes(stage) && n === 0 || ["uchiha-attack","god-timber"].includes(stage) && n % 50 === 0) ? { ...neutral(), pressed: ["heavy"] } : seat === 0 && (["ben-return", "anteiku-entry", "anteiku-return"].includes(stage) || stage.startsWith("ben-first-call")) ? { ...neutral(), down: true } : neutral() }));
+        const recoilRoute = ["ben-lift", "ben-return", "dojo-rooms", "anteiku-entry", "anteiku-return"].includes(stage) || stage.startsWith("ben-first-call") || stage.startsWith("god-") && stage !== "god-timber";
+        clients.forEach((socket, seat) => socket.emit("match:input", { matchId: room.matchId, tick, input: seat === 0 && (recoilRoute && n === 0 || ["uchiha-attack","god-timber"].includes(stage) && n % 50 === 0) ? { ...neutral(), pressed: ["heavy"] } : neutral() }));
         await Promise.all(clients.map(socket => new Promise<void>(resolve => socket.emit("net:ping", resolve))));
         room.nextAt = performance.now() - 1; app.rooms.pump();
         const steps = await Promise.all(packets);
@@ -110,6 +113,7 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         if (stage === "clover-fall" && match.arena.ringOutSeat !== undefined) break;
       }
       if (stage === "enies-descent" || (extraEnies as readonly string[]).includes(stage)) expect(match.arena.level).toBe(1);
+      else if (stage === "ben-first-call-classic") expect(match.arena.ben!.area).toBe("market");
       else if (stage === "ben-lift" || stage.startsWith("ben-first-call")) expect(match.arena.ben!.area).toBe("smoothy");
       else if (stage === "ben-return") expect(match.arena.ben!.area).toBe("market");
       else if (stage === "dojo-rooms") expect(match.arena.dojo!.room).toBe("veranda");

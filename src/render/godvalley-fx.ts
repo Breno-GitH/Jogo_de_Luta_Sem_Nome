@@ -104,7 +104,7 @@ export function drawGodAccess(c: CanvasRenderingContext2D, a: ArenaState, m: Mat
   else for (const route of godRoutes(a)) {
     if (!m.fighters.some(f => Math.abs(f.x - route.x) < 220)) continue;
     const x = Math.max(150, Math.min(1130, route.x)); c.fillStyle = "#201b18dd"; c.fillRect(x - 130, 390, 260, 34); c.fillStyle = "#f0d29c";
-    c.fillText(route.label, x, 404); c.font = "10px monospace"; c.fillText(`↓ + ${interactionKey} · OU GOLPE FORTE NA PASSAGEM`, x, 419); c.font = "bold 11px monospace";
+    c.fillText(route.label, x, 404); c.font = "10px monospace"; c.fillText("ARREMESSE O RIVAL PARA A PASSAGEM", x, 419); c.font = "bold 11px monospace";
   }
   c.restore();
 }

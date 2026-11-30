@@ -3,6 +3,7 @@ import type { ArenaTerrain } from "./arena-terrain";
 import type { CombatHit, Match } from "./combat";
 import { shapeHitsRect } from "./geometry";
 import { neutral, type AttackShape, type InputFrame } from "./types";
+import { accessImpact, clearArenaAccess, type AccessImpact } from "./arena-access";
 export type CairoArea = "mansion" | "street" | "viaduct";
 export interface CairoObject {
   id: string;
@@ -25,6 +26,7 @@ export interface CairoTravel {
   direction: -1 | 1;
   origins: number[];
   targets: number[];
+  impact?: { victim: number; heights: number[] };
 }
 export interface CairoState {
   area: CairoArea;
@@ -129,7 +131,7 @@ export function damageCairoObjects(
     }
   }
 }
-export function beginCairoTravel(m: Match, to: CairoArea) {
+export function beginCairoTravel(m: Match, to: CairoArea, impact?: AccessImpact) {
   const a = m.arena,
     c = a.cairo;
   if (
@@ -142,8 +144,8 @@ export function beginCairoTravel(m: Match, to: CairoArea) {
     m.capture ||
     m.temporal.active ||
     m.hitstop ||
-    a.assists?.active ||
-    m.fighters.some((f) => f.health <= 0 || f.y !== 580)
+    a.assists?.active && !impact ||
+    m.fighters.some((f) => f.health <= 0 || !impact && f.y !== 580)
   )
     return false;
   const direction = Math.sign(
@@ -164,20 +166,28 @@ export function beginCairoTravel(m: Match, to: CairoArea) {
     tick: 0,
     origins: m.fighters.map((f) => f.x),
     targets: direction > 0 ? [260, 600] : [680, 1020],
+    impact: impact ? { victim: impact.victim, heights: m.fighters.map(f => f.y) } : undefined,
   };
+  if (impact) {
+    c.travel.targets[impact.attacker] = direction > 0 ? 300 : 980;
+    c.travel.targets[impact.victim] = direction > 0 ? 740 : 540;
+  }
+  clearArenaAccess(m);
   a.hazard = undefined;
   a.falling = [null, null];
   a.supports = [null, null];
   m.projectiles = [];
   m.kiProjectiles = [];
   m.beams = [];
-  if (a.assists) a.assists.bindings = [];
+  if (a.assists) { a.assists.bindings = []; a.assists.active = undefined; a.assists.pending = undefined; }
   for (const f of m.fighters) {
     if (f.omnitrix) f.omnitrix.objects = [];
     f.vx = f.vy = f.stun = 0;
     f.buffer.clear();
     f.input = neutral();
-    f.setState("walk");
+    f.hitLaunch = f.id === impact?.victim;
+    f.knockedDown = false;
+    f.setState(f.id === impact?.victim ? "hitstun" : "walk");
   }
   return true;
 }
@@ -201,9 +211,11 @@ export function stepCairo(
       f.x = Math.round(
         t.origins[f.id] + (t.targets[f.id] - t.origins[f.id]) * p,
       );
-      f.y = 580;
+      const flying = f.id === t.impact?.victim;
+      f.y = flying ? Math.round(t.impact!.heights[f.id] + (580 - t.impact!.heights[f.id]) * p - Math.sin(Math.PI * p) * 115) : 580;
       f.vx = f.vy = 0;
-      f.facing = t.direction;
+      f.facing = flying ? -t.direction as -1 | 1 : t.direction;
+      if (flying && t.tick === cairoTravelTicks - 12) { f.hitLaunch = false; f.setState("getup"); }
       f.stateFrame++;
     }
     if (t.tick >= cairoTravelTicks) {
@@ -221,6 +233,9 @@ export function stepCairo(
       for (const f of m.fighters) {
         f.x = t.targets[f.id];
         f.y = 580;
+        f.hitLaunch = f.knockedDown = false;
+        f.stun = 0;
+        f.combo = f.comboAge = f.comboAirHits = f.airChaseTicks = 0;
         f.setState("idle");
         f.buffer.clear();
         f.input = neutral();
@@ -234,20 +249,12 @@ export function stepCairo(
     c.cooldown--;
     return false;
   }
-  for (const f of m.fighters) {
-    const input = inputs[f.id];
-    if (!input?.down || !input.pressed.includes("taunt")) continue;
-    const d = f.x < 160 ? -1 : f.x > 1120 ? 1 : 0,
-      to = cairoAreas[cairoAreas.indexOf(c.area) + d];
-    if (d && to && beginCairoTravel(m, to)) return true;
-  }
-  // Powerful throws can take the same visible route, never a random teleport.
-  for (const hit of hits) {
-    if (hit.blocked || hit.damage < 90 || a.assists?.active) continue;
-    const f = m.fighters[hit.victim],
-      d = f.x < 110 ? -1 : f.x > 1170 ? 1 : 0,
-      to = cairoAreas[cairoAreas.indexOf(c.area) + d];
-    if (d && to && beginCairoTravel(m, to)) return true;
-  }
+  const index = cairoAreas.indexOf(c.area);
+  const routes = ([-1, 1] as const).flatMap(direction => {
+    const to = cairoAreas[index + direction];
+    return to ? [{ x: direction < 0 ? 95 : 1185, direction, to }] : [];
+  });
+  const contact = accessImpact(m, routes);
+  if (contact && beginCairoTravel(m, contact.route.to, contact.impact)) return true;
   return false;
 }

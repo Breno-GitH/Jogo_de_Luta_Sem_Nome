@@ -170,7 +170,11 @@ test("Cairo roads connect visibly, preserve resources, release movement and stay
         const l = window.arenaLab,
           m = l.match;
         m.arena.cairo.cooldown = 0;
-        m.fighters[0].x = left ? 75 : 1200;
+        m.fighters[0].x = left ? 180 : 1100;
+        m.fighters[1].x = left ? 95 : 1185;
+        m.fighters[0].setState("idle"); m.fighters[0].buffer.clear();
+        l.advance(1, {direction: 0, down: false, pressed: ["heavy"]});
+        for (let n = 0; n < 100 && !m.arena.cairo.travel; n++) l.advance(1);
         const before = {
           hp: m.fighters.map((f) => f.health),
           bars: m.fighters.map((f) => f.meter),
@@ -178,7 +182,6 @@ test("Cairo roads connect visibly, preserve resources, release movement and stay
           round: m.round,
           timer: m.timer,
         };
-        l.advance(1, { direction: 0, down: true, pressed: ["taunt"] });
         if (m.arena.cairo.travel?.to !== to) throw Error("Route did not start");
         l.advance(48);
         return before;
@@ -346,9 +349,9 @@ test("records actual Cream, Horus and Yamcha animation and the connected road ca
       }
     }
     l.reset("cairo", "goku", "samurai");
-    l.match.fighters[0].x = 75;
-    l.advance(1, { direction: 0, down: true, pressed: ["taunt"] });
-    for (let n = 0; n < 102; n += 2) {
+    l.match.fighters[0].x = 180; l.match.fighters[1].x = 95;
+    l.advance(1, { direction: 0, down: false, pressed: ["heavy"] });
+    for (let n = 0; n < 142; n += 2) {
       l.advance(2);
       await new Promise((r) => setTimeout(r, 25));
     }

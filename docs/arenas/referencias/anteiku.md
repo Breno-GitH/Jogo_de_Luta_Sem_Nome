@@ -20,7 +20,7 @@ Touka, Yoshimura, Irimi e Koma têm espera/reação próprias. Só Touka manifes
 
 - Rua: tempestade ramificada, cabo/poça energizada; operação curta da CCG com aviso e rota fixa.
 - Café: louça cai e quebra; Touka afasta o conflito dos clientes, com aviso antes dos projéteis.
-- Ambos perto da porta: manter baixo por 36 ticks. Golpe forte não bloqueado perto da entrada também solicita a passagem. Clássico não força transições/dano.
+- Um golpe que arremesse o adversário em direção à escadaria ou à saída lateral solicita a passagem. O recuo é acompanhado até o acesso; agachar não aciona a viagem. Clássico não força transições/dano.
 - HP, barras, formas e round preservados. Projéteis/objetos antigos são removidos. Destruição por área é salva/restaurada. Cinematográfica, captura, hitstop e time stop impedem avanço indevido.
 - Intervenções são uma regra original do crossover, não reprodução de uma cena canônica.
 

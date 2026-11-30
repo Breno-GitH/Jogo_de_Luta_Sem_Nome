@@ -6,7 +6,7 @@ Etapa de 30/11/2026, branch `arenas-pr19`. O sistema existente de combate, os no
 
 No Budokai Caótico, Tenshinhan, Chiaotzu, Jackie Chun, Nam, Yamcha e Piccolo Jr. alternam entradas, preparação, técnica, recuperação e saída. O aviso antecede o contato. A plateia e o apresentador reagem. Não há buraco ou destruição do templo sobreposta ao fundo.
 
-No Cairo, o combate começa na rua escolhida pelo usuário (anexo 7). Próximo à borda esquerda/direita, segure **baixo + interação** (padrão **S + T**) para percorrer o caminho indicado. Mansão, rua e viaduto possuem ligação visual e movimento da câmera. A passagem conserva HP, barras, placar, round e relógio. Os controles voltam na chegada.
+No Cairo, o combate começa na rua escolhida pelo usuário (anexo 7). **Arremesse o adversário em direção à passagem lateral** para alcançar a área vizinha. O recuo é acompanhado até a entrada; não é necessário baixo + interação. Mansão, rua e viaduto possuem ligação visual e movimento da câmera. A passagem conserva HP e barras após o golpe, placar, round e relógio. Os controles voltam na chegada. A [auditoria posterior das 20 ligações e dos recortes](AUDITORIA-PASSAGENS-NPCS.md) registra a revisão das cinco arenas conectadas.
 
 - Mansão: Pet Shop com Horus, Iggy/The Fool e Cream; Polnareff/Silver Chariot participam da reação a Cream.
 - Rua e viaduto: Kakyoin/Hierophant Green e Joseph; Jotaro/Star Platinum é raro no viaduto.

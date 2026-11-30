@@ -54,17 +54,18 @@ describe("Anteiku street and cafe", () => {
   it("only a strong unblocked impact near the actual entrance requests travel", () => {
     const m = fight(); const hit = { serial: 1, frame: 1, attacker: 0 as const, victim: 1 as const, move: "proof", damage: 60, blocked: false, combo: 1 };
     m.fighters[1].x = 1000; stepArena(m, [hit]); expect(m.arena.anteiku!.travel).toBeUndefined();
-    m.fighters[1].x = anteikuDoor(m.arena); stepArena(m, [{ ...hit, blocked: true }]); expect(m.arena.anteiku!.travel).toBeUndefined();
-    stepArena(m, [{ ...hit, damage: 20 }]); expect(m.arena.anteiku!.travel).toBeUndefined();
-    m.hitstop = 7; stepArena(m, [hit]); expect(m.arena.anteiku!.pending).toBe(true); expect(m.arena.anteiku!.travel).toBeUndefined();
+    m.fighters[1].x = anteikuDoor(m.arena); stepArena(m, [{ ...hit, serial: 2, blocked: true }]); expect(m.arena.anteiku!.travel).toBeUndefined();
+    stepArena(m, [{ ...hit, serial: 3, damage: 20 }]); expect(m.arena.anteiku!.travel).toBeUndefined();
+    m.fighters[1].stun = 20; m.fighters[1].vx = 8; m.fighters[1].setState("hitstun");
+    m.hitstop = 7; stepArena(m, [{ ...hit, serial: 4 }]); expect(m.arena.access?.impacts[0]?.victim).toBe(1); expect(m.arena.anteiku!.travel).toBeUndefined();
     m.hitstop = 0; stepArena(m, []); expect(m.arena.anteiku!.travel?.to).toBe("cafe");
   });
-  it("requires proximity from both actors and holding down rather than a single tap", () => {
+  it("crouching near the stair never changes areas without a combat recoil", () => {
     const m = fight(), f = m.fighters[0]; f.x = anteikuDoor(m.arena); m.fighters[1].x = 1100;
     for (let i = 0; i < 45; i++) m.step([{ ...neutral(), down: true }, neutral()]); expect(m.arena.anteiku!.travel).toBeUndefined();
     m.fighters[1].x = 650; m.step([neutral(), neutral()]); m.step([{ ...neutral(), down: true }, neutral()]); m.step([neutral(), neutral()]);
     expect(m.arena.anteiku!.travel).toBeUndefined();
-    for (let i = 0; i < 38; i++) m.step([{ ...neutral(), down: true }, neutral()]); expect(m.arena.anteiku!.travel?.to).toBe("cafe");
+    for (let i = 0; i < 38; i++) m.step([{ ...neutral(), down: true }, neutral()]); expect(m.arena.anteiku!.travel).toBeUndefined();
   });
   it("freezes travel during DIO time stop and replays every travel tick identically", () => {
     const m = fight(); beginAnteikuTravel(m); const mirror = restore(snapshot(m));

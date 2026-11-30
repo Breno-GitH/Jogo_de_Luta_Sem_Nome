@@ -1,14 +1,17 @@
 import { test, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 const out = "docs/arenas/evidencias/godvalley-porto";
-test("normal published training controls reach the rocky port, deck and ship interior",async({page})=>{
+test("normal training controls push the opponent through the rocky port, deck and ship interior",async({page})=>{
   test.setTimeout(240000);await mkdir(out,{recursive:true});const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("./",{waitUntil:"domcontentloaded"});await page.locator("#training").click();await page.locator("#character-xebec").check();await page.locator("#confirm-character").click();await page.locator("#opponent-goku").check();await page.locator("#confirm-character").click();
   await page.selectOption("#arena-select","godvalley");await page.selectOption("#arena-mode","caotico");await page.locator("#fight").click();await expect(page.locator("#app")).toHaveAttribute("data-screen","fight",{timeout:180000});
   const canvas=page.locator("canvas").first();await page.keyboard.press("Enter");await expect(canvas).toHaveAttribute("data-intro-stage","none",{timeout:30000});
   for(const area of ["port","deck","hold"]){
-    await page.keyboard.down("d");await expect.poll(async()=>Number(await canvas.getAttribute("data-root-x")),{timeout:15000,intervals:[50]}).toBeGreaterThanOrEqual(area==="hold"?1010:1100);await page.keyboard.up("d");
-    await page.keyboard.down("s");await page.keyboard.press("t");await page.keyboard.up("s");
+    for(let n=0;n<35 && await canvas.getAttribute("data-god-area")!==area;n++) {
+      const actor=Number(await canvas.getAttribute("data-root-x")), rival=Number(await canvas.getAttribute("data-rival-x"));
+      if(rival-actor>95) { await page.keyboard.down("d"); await page.waitForTimeout(230); await page.keyboard.up("d"); }
+      else { await page.keyboard.press("l"); await page.waitForTimeout(600); }
+    }
     await expect(canvas).toHaveAttribute("data-god-area",area,{timeout:8000});await expect(canvas).toHaveAttribute("data-god-travel","-1",{timeout:8000});await shot(page,`${area}-jogo-publicado`);
   }
   expect(errors).toEqual([]);
@@ -53,12 +56,12 @@ test("final art keeps the approved port, attached rock source and bare Uchiha fl
   await page.locator("canvas").first().screenshot({path:"docs/arenas/evidencias/uchiha-estrutura/ruinas-sem-entulho-sobreposto.png"});
   const resources=await page.evaluate(()=>window.performance.getEntriesByType("resource").map(r=>r.name));expect(resources.some(url=>/godvalley-(coast|underpier|collapse)\.png/.test(url))).toBe(false);
 });
-test("God Valley follows the rocky port, gangplank and hatch in both directions through actual interaction inputs",async({page})=>{
+test("God Valley follows the rocky port, gangplank and hatch in both directions through combat recoil",async({page})=>{
   test.setTimeout(360000); const errors=[];page.on("pageerror",e=>errors.push(e.message)); await open(page);
   await page.evaluate(()=>{const l=window.arenaLab;l.reset("godvalley","xebec");l.match.arena.nextEventAt=1e6;}); await shot(page,"ilha-intacta"); const proof=[];
   for(const [to,x,name] of [["port",1160,"descida-ao-porto"],["deck",1150,"embarque"],["hold",1040,"escotilha"],["deck",1110,"retorno-conves"],["port",120,"retorno-porto"],["island",120,"retorno-ilha"]]){
-    const before=await page.evaluate(x=>{const m=window.arenaLab.match;m.arena.god.cooldown=0;m.fighters[0].x=x;m.arena.nextEventAt=1e6;return{hp:m.fighters.map(f=>f.health),meter:m.fighters.map(f=>f.meter),timer:m.timer,round:m.round};},x);
-    await shot(page,`${name}-acesso`);await record(page,name,92,{direction:0,down:true,pressed:["taunt"]});
+    const before=await page.evaluate(x=>{const m=window.arenaLab.match;m.arena.god.cooldown=0;m.fighters[1].x=x;m.fighters[0].x=x-(x<640?-1:1)*85;m.fighters[0].setState("idle");m.fighters[0].buffer.clear();m.arena.nextEventAt=1e6;window.arenaLab.advance(1,{direction:0,down:false,pressed:["heavy"]});for(let n=0;n<100&&!m.arena.god.transition;n++)window.arenaLab.advance(1);return{hp:m.fighters.map(f=>f.health),meter:m.fighters.map(f=>f.meter),timer:m.timer,round:m.round};},x);
+    await shot(page,`${name}-acesso`);await record(page,name,90);
     const result=await page.evaluate(()=>{const m=window.arenaLab.match;return{area:m.arena.god.area,travel:!!m.arena.god.transition,hp:m.fighters.map(f=>f.health),meter:m.fighters.map(f=>f.meter),round:m.round,timer:m.timer};});
     expect(result.area).toBe(to);expect(result.travel).toBe(false);expect(result.hp).toEqual(before.hp);expect(result.meter).toEqual(before.meter);expect(result.round).toBe(before.round);expect(result.timer).toBe(before.timer);proof.push({to,...result}); await shot(page,`${name}-chegada`);
   }

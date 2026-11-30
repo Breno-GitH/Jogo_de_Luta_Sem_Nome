@@ -3,6 +3,7 @@ import type { ArenaTerrain } from "./arena-terrain";
 import type { CombatHit, Match } from "./combat";
 import { shapeHitsRect } from "./geometry";
 import { neutral, type AttackShape, type InputFrame } from "./types";
+import { accessImpact, clearArenaAccess } from "./arena-access";
 
 export type GodArea = "island" | "port" | "deck" | "hold";
 export type GodEventKind = "canyon-shock" | "cliff-rockfall" | "pier-collapse" | "cargo-roll" | "naval-cannon" | "deck-collapse" | "valley-collapse";
@@ -60,6 +61,7 @@ export function beginGodTravel(m: Match, to: GodArea, direction: -1 | 1, vertica
   ordered.forEach((f, i) => targets[f.id] = to === "island" ? 220 + i * 840 / Math.max(1, m.fighters.length - 1) : 320 + i * Math.min(380, 700 / Math.max(1, m.fighters.length - 1)));
   g.transition = { from: g.area, to, fromLower: g.lower, toLower: lower, direction, vertical, tick: 0, duration: 90, origins: m.fighters.map(f => f.x), targets, heights: m.fighters.map(f => f.y), victim };
   g.pending = undefined; a.hazard = undefined; a.supports = [null, null]; a.falling = [null, null];
+  clearArenaAccess(m);
   m.projectiles = []; m.kiProjectiles = []; m.beams = [];
   for (const f of m.fighters) { if (f.omnitrix) f.omnitrix.objects = []; f.buffer.clear(); f.input = neutral(); f.vx = f.vy = f.stun = 0; f.hitLaunch = f.id === victim; f.knockedDown = false; f.setState(f.id === victim ? "hitstun" : "walk"); }
   return true;
@@ -88,10 +90,6 @@ export function stepGodValley(m: Match, hits: readonly CombatHit[], inputs?: rea
     if (hit.blocked) continue;
     if (hit.damage >= 120) g.extraordinary += hit.damage;
     if (!g.catastrophe && g.extraordinary >= 600 && g.area === "island") { g.pendingEvent = "valley-collapse"; a.nextEventAt = Math.min(a.nextEventAt, a.eventClock); }
-    if (hit.damage < 55 || g.cooldown || g.transition) continue;
-    const victim = m.fighters[hit.victim]; if (!victim || victim.health <= 0 || victim.y < 420) continue;
-    const route = godRoutes(a).find(route => Math.abs(victim.x - route.x) < 125);
-    if (route) g.pending = { ...route, victim: hit.victim };
   }
   if (m.cinematicActive || m.capture || m.hitstop) return false;
   if (g.transition) {
@@ -99,21 +97,22 @@ export function stepGodValley(m: Match, hits: readonly CombatHit[], inputs?: rea
     m.fighters.forEach((f, i) => {
       f.x = Math.round(t.origins[i] + (t.targets[i] - t.origins[i]) * p);
       f.y = Math.round(t.heights[i] + (580 - t.heights[i]) * p - Math.sin(Math.PI * p) * (f.id === t.victim ? 120 : t.vertical ? 45 : 0));
-      f.vx = f.vy = 0; f.stateFrame++; f.facing = t.direction;
+      f.vx = f.vy = 0; f.stateFrame++; f.facing = f.id === t.victim ? -t.direction as -1 | 1 : t.direction;
+      if (f.id === t.victim && t.tick === t.duration - 12) { f.hitLaunch = false; f.setState("getup"); }
     });
     if (t.tick >= t.duration) {
       enter(a, t.to, t.toLower); g.transition = undefined; g.cooldown = 120;
-      for (const f of m.fighters) { f.x = t.targets[f.id]; f.y = 580; f.hitLaunch = f.knockedDown = false; f.stun = 0; f.setState("idle"); f.input = neutral(); f.buffer.clear(); a.fallSafeUntil[f.id] = a.tick + 120; }
+      for (const f of m.fighters) { f.x = t.targets[f.id]; f.y = 580; f.hitLaunch = f.knockedDown = false; f.stun = 0; f.combo = f.comboAge = f.comboAirHits = f.airChaseTicks = 0; f.setState("idle"); f.input = neutral(); f.buffer.clear(); a.fallSafeUntil[f.id] = a.tick + 120; }
     }
     return true;
   }
   if (g.pending) { const p = g.pending; return beginGodTravel(m, p.to, p.direction, p.vertical, p.lower, p.victim); }
   if (g.cooldown > 0) { g.cooldown--; return false; }
   if (g.pendingEvent && a.hazard && "age" in a.hazard && a.hazard.stage === "cooldown") { a.hazard = undefined; a.nextEventAt = a.eventClock; }
-  for (const f of m.fighters) {
-    const input = inputs?.[f.id]; if (!input?.down || !input.pressed.includes("taunt")) continue;
-    const route = godRoutes(a).find(route => Math.abs(f.x - route.x) <= 145);
-    if (route && beginGodTravel(m, route.to, route.direction, route.vertical, route.lower)) return true;
+  const contact = accessImpact(m, godRoutes(a));
+  if (contact) {
+    const r = contact.route;
+    return beginGodTravel(m, r.to, r.direction, r.vertical, r.lower, contact.impact.victim);
   }
   return false;
 }

@@ -50,7 +50,7 @@ it("two actual Socket.IO clients keep every NPC, physical attack, Time Stop and 
     await host.timeout(2000).emitWithAck("room:start", {});
     const room = app.rooms.rooms.get(made.data.room.code)!,
       m = room.match!;
-    async function replay(ticks: number, label: string) {
+    async function replay(ticks: number, label: string, strike = false) {
       const mirrors = clients.map(() => restore(snapshot(m)));
       for (let n = 0; n < ticks; n++) {
         await new Promise((r) => setTimeout(r, 10));
@@ -68,11 +68,11 @@ it("two actual Socket.IO clients keep every NPC, physical attack, Time Stop and 
             }),
         );
         const tick = room.tick + INPUT_DELAY + 1;
-        clients.forEach((s) =>
+        clients.forEach((s, seat) =>
           s.emit("match:input", {
             matchId: room.matchId,
             tick,
-            input: neutral(),
+            input: strike && seat === 0 && n === 0 ? { ...neutral(), pressed: ["heavy"] } : neutral(),
           }),
         );
         await Promise.all(
@@ -134,12 +134,16 @@ it("two actual Socket.IO clients keep every NPC, physical attack, Time Stop and 
       f.vx = f.vy = f.stun = 0;
       f.setState("idle");
     }
-    for (const to of ["mansion", "street", "viaduct"] as CairoArea[]) {
+    for (const to of ["mansion", "street", "viaduct", "street"] as CairoArea[]) {
       m.arena.cairo!.cooldown = 0;
-      expect(beginCairoTravel(m, to)).toBe(true);
-      await replay(100, "route " + to);
+      const direction = to === "mansion" || m.arena.cairo!.area === "viaduct" ? -1 : 1;
+      m.fighters[1].x = direction < 0 ? 95 : 1185;
+      m.fighters[0].x = m.fighters[1].x - direction * 85;
+      for (const f of m.fighters) { f.setState("idle"); f.vx = f.vy = f.stun = 0; f.buffer.clear(); }
+      await replay(145, "recoil route " + to, true);
       expect(m.arena.cairo!.area).toBe(to);
-      expect(m.fighters.map((f) => f.health)).toEqual([721, 721]);
+      expect(m.fighters[0].health).toBe(721);
+      expect(m.fighters[1].health).toBeLessThan(721);
     }
   } finally {
     clients.forEach((s) => s.disconnect());

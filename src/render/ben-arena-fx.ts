@@ -1,6 +1,6 @@
 import type { ArenaState } from "../engine/arenas";
 import type { Match } from "../engine/combat";
-import { atBenAccess, benAccessHoldTicks, benArea, benEventOrder, benEventSpecs, type BenArenaEventKind } from "../engine/ben-arena";
+import { benArea, benEventOrder, benEventSpecs, type BenArenaEventKind } from "../engine/ben-arena";
 import { isArenaVehicle, vehicleMotion, vehicleCargoAt, vehicleCargo } from "../engine/arena-vehicles";
 import { eventSpec, eventStage, eventTiming, impactAt, isArenaEvent } from "../engine/arena-events";
 import { drawArenaSprite as sprite, type EventImages } from "./arena-sprites";
@@ -67,11 +67,8 @@ export function drawBenArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, i
     if (!match?.cinematicActive && match?.fighters.some(f => f.x > 900)) {
       c.fillStyle = "#111b25cc"; c.fillRect(1000, 310, 250, 38);
       c.fillStyle = "#e8e1b9"; c.font = "bold 10px monospace"; c.textAlign = "center";
-      c.fillText(state.cooldown ? "ELEVADOR RETORNANDO…" : area === "smoothy" ? "↓ SEGURE NO ELEVADOR: CIDADE DE BAIXO" : "↓ SEGURE NO ELEVADOR: MR. SMOOTHY", 1125, 325);
-      const nearby = match?.fighters.every(f => f.x >= 780) && match?.fighters.some(f => atBenAccess(f.x));
-      c.font = "9px monospace"; c.fillText(nearby ? "SEGURE ↓ ATÉ COMPLETAR A BARRA" : "APROXIME OS LUTADORES DA PORTA", 1125, 339);
-      rect(c, "#344c50", 1010, 345, 230, 3);
-      rect(c, "#d3c17a", 1010, 345, state.accessHold / benAccessHoldTicks * 230, 3);
+      c.fillText(state.cooldown ? "ELEVADOR RETORNANDO…" : area === "smoothy" ? "ELEVADOR: CIDADE DE BAIXO" : "ELEVADOR: MR. SMOOTHY", 1125, 325);
+      c.font = "9px monospace"; c.fillText("ARREMESSE O RIVAL PARA A PORTA", 1125, 339);
     }
   }
   if (area === "market") {

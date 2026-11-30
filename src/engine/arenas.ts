@@ -13,6 +13,7 @@ import { neutral, type InputFrame } from "./types";
 import { createBudokai, stepBudokai, type BudokaiState } from "./budokai";
 import { createArenaAssists, stepArenaAssists, type ArenaAssists } from "./arena-assists";
 import { createCairo, stepCairo, type CairoState } from "./cairo-areas";
+import { observeArenaAccess, type ArenaAccess } from "./arena-access";
 
 /** Arena state is part of the deterministic match snapshot. Decoration is not. */
 export const arenaIds = ["dojo", "budokai", "cairo", "enies", "uchiha", "anteiku", "undertown", "godvalley", "clover"] as const;
@@ -81,6 +82,7 @@ export interface ArenaState {
   budokai?: BudokaiState;
   assists?: ArenaAssists;
   cairo?: CairoState;
+  access?: ArenaAccess;
 }
 export function createArena(id: ArenaId = "dojo", mode: ArenaMode = "classico"): ArenaState {
   return { id, mode: normalizeArenaMode(mode), tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(["budokai", "cairo"].includes(id) ? { assists: createArenaAssists() } : {}), ...(id === "cairo" ? { cairo: createCairo() } : {}), ...(id === "budokai" ? { budokai: createBudokai() } : id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
@@ -180,6 +182,7 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[], inpu
   const a = match.arena;
   if (match.temporal.active) return; // Dio's time stop freezes the environment too.
   a.tick++;
+  observeArenaAccess(match, previousHits);
   if (stepBudokai(match, previousHits)) return;
   const arenaInputs = inputs ?? [neutral(), neutral()];
   if (stepCairo(match, previousHits, arenaInputs)) return;

@@ -3,12 +3,13 @@ import type { CombatHit, Match } from "./combat";
 import type { ArenaEventKind, ArenaEventSpec } from "./arena-events";
 import type { ArenaTerrain } from "./arena-terrain";
 import { neutral } from "./types";
+import { accessImpact, clearArenaAccess } from "./arena-access";
 
 export type AnteikuArea = "street" | "cafe";
 export interface AnteikuState {
   area: AnteikuArea; cooldown: number; accessHold: number; pending: boolean;
   saved: Partial<Record<AnteikuArea, { terrain: ArenaTerrain[]; integrity: number; phase: number }>>;
-  travel?: { from: AnteikuArea; to: AnteikuArea; tick: number; actors: { id: number; x: number; target: number }[] };
+  travel?: { from: AnteikuArea; to: AnteikuArea; tick: number; victim?: number; actors: { id: number; x: number; target: number }[] };
 }
 export const anteikuTravelTicks = 84;
 // The cafe's right wall has no doorway. Its access is beyond the side framing;
@@ -29,17 +30,18 @@ export function anteikuEventSpec(a: ArenaState, fallback: ArenaEventSpec, kind?:
   const selected = kind && (order as readonly string[]).includes(kind) ? kind : order[Math.max(0, serial - 1) % order.length];
   return selected === "storm" ? fallback : anteikuSpecs[selected as keyof typeof anteikuSpecs];
 }
-export function beginAnteikuTravel(match: Match): boolean {
+export function beginAnteikuTravel(match: Match, victim?: number): boolean {
   const a = match.arena, state = a.anteiku;
   if (!state || state.travel || state.cooldown || a.mode === "classico" || match.phase !== "fight" || match.cinematicActive || match.capture || match.temporal.active || match.hitstop || match.fighters.some(f => f.health <= 0)) return false;
   const from = state.area, to = from === "street" ? "cafe" : "street";
   const ordered = [...match.fighters].sort((f, g) => f.x - g.x);
   state.saved[from] = { terrain: a.terrain, phase: a.phase, integrity: a.integrity };
-  state.travel = { from, to, tick: 0, actors: ordered.map((f, i) => ({ id: f.id, x: f.x, target: ordered.length === 1 ? 640 : Math.round(430 + i * 420 / (ordered.length - 1)) })) };
+  state.travel = { from, to, tick: 0, victim, actors: ordered.map((f, i) => ({ id: f.id, x: f.x, target: ordered.length === 1 ? 640 : Math.round(430 + i * 420 / (ordered.length - 1)) })) };
+  clearArenaAccess(match);
   state.pending = false; state.accessHold = 0;
   a.hazard = undefined; a.terrain = []; a.supports = [null, null];
   match.projectiles = []; match.kiProjectiles = []; match.beams = [];
-  for (const f of match.fighters) { if (f.omnitrix) f.omnitrix.objects = []; f.buffer.clear(); f.vx = f.vy = 0; f.stun = 0; f.hitLaunch = f.knockedDown = false; f.setState("walk"); }
+  for (const f of match.fighters) { if (f.omnitrix) f.omnitrix.objects = []; f.buffer.clear(); f.input = neutral(); f.vx = f.vy = 0; f.stun = 0; f.hitLaunch = f.id === victim; f.knockedDown = false; f.setState(f.id === victim ? "hitstun" : "walk"); }
   return true;
 }
 export function stepAnteiku(match: Match, hits: readonly CombatHit[]): boolean {
@@ -59,6 +61,8 @@ export function stepAnteiku(match: Match, hits: readonly CombatHit[]): boolean {
       // laterally in front of that wall, then use the exterior stair sequence.
       const fromRise = trip.from === "street" ? 150 : 0, toRise = trip.to === "street" ? 150 : 0;
       f.y = t < 48 ? 580 - Math.round(boarding * fromRise) : 580 - Math.round((1 - leaving) * toRise);
+      if (record.id === trip.victim && t < 30) f.y -= Math.round(Math.sin(boarding * Math.PI) * 65);
+      if (record.id === trip.victim && t === 30) { f.hitLaunch = false; f.setState("walk"); }
       f.vx = f.vy = 0; f.facing = f.x < (t < 48 ? fromDoor : toDoor) ? 1 : -1; f.stateFrame++;
     }
     if (t >= anteikuTravelTicks) {
@@ -70,11 +74,10 @@ export function stepAnteiku(match: Match, hits: readonly CombatHit[]): boolean {
     return true;
   }
   const door = anteikuDoor(a);
-  for (const h of hits) if (!h.blocked && h.damage >= 45 && Math.abs(match.fighters[h.victim].x - door) < 155) state.pending = true;
   if (paused) return false;
   if (state.cooldown) { state.cooldown--; state.accessHold = 0; state.pending = false; return false; }
-  const nearby = match.fighters.every(f => Math.abs(f.x - door) < 380 && f.y === 580 && ["idle", "walk", "crouch"].includes(f.state));
-  state.accessHold = nearby && match.fighters.some(f => Math.abs(f.x - door) < 100 && f.input.down) ? state.accessHold + 1 : 0;
-  if (state.pending || state.accessHold >= 36) return beginAnteikuTravel(match);
+  state.accessHold = 0;
+  const contact = accessImpact(match, [{ x: door, direction: state.area === "cafe" ? 1 : 0, radius: 145 }]);
+  if (contact) return beginAnteikuTravel(match, contact.impact.victim);
   return false;
 }

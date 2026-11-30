@@ -2,6 +2,7 @@ import type { ArenaState } from "./arenas";
 import type { ArenaTerrain } from "./arena-terrain";
 import type { CombatHit, Match } from "./combat";
 import { neutral } from "./types";
+import { accessImpact, clearArenaAccess } from "./arena-access";
 
 export type DojoRoom = "west" | "hall" | "veranda" | "garden";
 export interface DojoRoomTransition {
@@ -40,6 +41,7 @@ export function beginDojoTravel(match: Match, to: DojoRoom, direction: -1 | 1, d
   rooms.transition = { from: rooms.room, to, direction, depth, tick: 0, origins: match.fighters.map(f => f.x), targets,
     impact: impact ? { ...impact, heights: match.fighters.map(f => f.y) } : undefined };
   rooms.pending = undefined; rooms.serial++; a.hazard = undefined; a.supports = [null, null];
+  clearArenaAccess(match);
   match.projectiles = []; match.kiProjectiles = []; match.beams = [];
   for (const f of match.fighters) {
     if (f.omnitrix) f.omnitrix.objects = []; f.buffer.clear(); f.vx = f.vy = 0; f.stun = 0;
@@ -52,13 +54,14 @@ export function beginDojoTravel(match: Match, to: DojoRoom, direction: -1 | 1, d
 export function stepDojoRooms(match: Match, hits: readonly CombatHit[] = []): boolean {
   const a = match.arena, rooms = a.dojo; if (!rooms) return false;
   if (match.phase !== "fight" || a.mode === "classico" || match.temporal.active) return false;
-  if (!rooms.transition && !rooms.cooldown && !match.cinematicActive && !match.capture) for (const hit of hits) {
-    if (hit.blocked || hit.damage < 28) continue;
-    const victim = match.fighters[hit.victim], attacker = match.fighters[hit.attacker];
-    if (!victim || !attacker || victim.health <= 0 || victim.y < 420) continue;
-    const direction = victim.x >= 1120 && attacker.x < victim.x ? 1 : victim.x <= 160 && attacker.x > victim.x ? -1 : 0;
-    const to = dojoRoomOrder[dojoRoomOrder.indexOf(rooms.room) + direction];
-    if (direction && to) rooms.pending = { attacker: hit.attacker, victim: hit.victim, to, direction };
+  if (!rooms.transition && !rooms.cooldown) {
+    const index = dojoRoomOrder.indexOf(rooms.room);
+    const routes = ([-1, 1] as const).flatMap(direction => {
+      const to = dojoRoomOrder[index + direction];
+      return to ? [{ x: direction < 0 ? 80 : 1200, radius: 115, direction, to }] : [];
+    });
+    const contact = accessImpact(match, routes);
+    if (contact) rooms.pending = { ...contact.impact, to: contact.route.to, direction: contact.route.direction };
   }
   if (match.cinematicActive || match.capture || match.hitstop) return false;
   const travel = rooms.transition;
@@ -81,7 +84,7 @@ export function stepDojoRooms(match: Match, hits: readonly CombatHit[] = []): bo
       rooms.room = travel.to; rooms.transition = undefined; rooms.cooldown = 90;
       const saved = rooms.saved[rooms.room]; a.terrain = saved?.terrain ?? []; a.phase = saved?.phase ?? 0; a.integrity = saved?.integrity ?? 0;
       a.phaseStart = a.tick; a.nextEventAt = a.eventClock + 300;
-      for (const f of match.fighters) { f.x = travel.targets[f.id]; f.y = 580; f.hitLaunch = f.knockedDown = false; f.setState("idle"); f.input = neutral(); f.buffer.clear(); }
+      for (const f of match.fighters) { f.x = travel.targets[f.id]; f.y = 580; f.hitLaunch = f.knockedDown = false; f.stun = 0; f.combo = f.comboAge = f.comboAirHits = f.airChaseTicks = 0; f.setState("idle"); f.input = neutral(); f.buffer.clear(); }
     }
     return true;
   }

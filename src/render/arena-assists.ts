@@ -1,9 +1,11 @@
+import { drawRegisteredPerson } from "./arena-registration";
 import type { ArenaState } from "../engine/arenas";
 import type { Match } from "../engine/combat";
 import {
   assistBeat,
   assistPosition,
   assistProjectiles,
+  assistShotOrigin,
   assistSpecs,
   creamRoute,
   type ActiveAssist,
@@ -35,142 +37,10 @@ const bodies: Partial<Record<AssistActor, [string, number, number]>> = {
   kakyoin: ["emerald", 0, 112],
   jotaro: ["crusaders", 1, 155],
 };
-type Cel = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  cx: number;
-  foot: number;
-  top: number;
-};
-const registration = new WeakMap<
-  HTMLImageElement,
-  Map<number, { cells: Cel[]; height: number }>
->();
-function bodyBounds(
-  bytes: Uint8ClampedArray,
-  stride: number,
-  x: number,
-  y: number,
-  right: number,
-  bottom: number,
-) {
-  const w = right - x,
-    h = bottom - y,
-    visited = new Uint8Array(w * h),
-    queue = new Int32Array(w * h);
-  let best = { count: 0, left: x, top: y, right: x, bottom: y };
-  for (let start = 0; start < w * h; start++) {
-    if (visited[start]) continue;
-    visited[start] = 1;
-    const px = start % w,
-      py = Math.floor(start / w);
-    if (bytes[((y + py) * stride + x + px) * 4 + 3] < 160) continue;
-    let head = 0,
-      tail = 1,
-      count = 0,
-      l = px,
-      r = px,
-      t = py,
-      b = py;
-    queue[0] = start;
-    while (head < tail) {
-      const k = queue[head++],
-        xx = k % w,
-        yy = Math.floor(k / w);
-      count++;
-      l = Math.min(l, xx);
-      r = Math.max(r, xx);
-      t = Math.min(t, yy);
-      b = Math.max(b, yy);
-      for (const n of [
-        k - w,
-        k + w,
-        xx ? k - 1 : -1,
-        xx < w - 1 ? k + 1 : -1,
-      ]) {
-        if (n < 0 || n >= w * h || visited[n]) continue;
-        visited[n] = 1;
-        const nx = n % w,
-          ny = Math.floor(n / w);
-        if (bytes[((y + ny) * stride + x + nx) * 4 + 3] >= 160)
-          queue[tail++] = n;
-      }
-    }
-    if (count > best.count)
-      best = { count, left: x + l, top: y + t, right: x + r, bottom: y + b };
-  }
-  return best;
-}
-/** A single idle-body scale per row prevents pose-dependent shrinking. */
-export function drawAssistBody(
-  c: CanvasRenderingContext2D,
-  images: EventImages | undefined,
-  sheet: string,
-  row: number,
-  frame: number,
-  x: number,
-  y: number,
-  height: number,
-  flip = false,
-) {
-  const img = images?.get(`arenas/events/assist-${sheet}.png`);
-  if (!img?.complete || !img.naturalWidth) return;
-  let rows = registration.get(img);
-  if (!rows) {
-    rows = new Map();
-    registration.set(img, rows);
-  }
-  let data = rows.get(row);
-  if (!data) {
-    const probe = document.createElement("canvas");
-    probe.width = img.naturalWidth;
-    probe.height = img.naturalHeight;
-    const p = probe.getContext("2d", { willReadFrequently: true })!;
-    p.drawImage(img, 0, 0);
-    const bytes = p.getImageData(0, 0, probe.width, probe.height).data;
-    const cells = Array.from({ length: 8 }, (_, i) => {
-      const x = Math.round((i * probe.width) / 8),
-        right = Math.round(((i + 1) * probe.width) / 8),
-        y = Math.round((row * probe.height) / 2),
-        bottom = Math.round(((row + 1) * probe.height) / 2);
-      const bounds = bodyBounds(bytes, probe.width, x, y, right, bottom),
-        left = bounds.left,
-        top = bounds.top,
-        r = bounds.right,
-        b = bounds.bottom;
-      return {
-        x: left,
-        y: top,
-        w: r - left + 1,
-        h: b - top + 1,
-        cx: (r - left) / 2,
-        foot: b - top + 1,
-        top: 0,
-      };
-    });
-    data = { cells, height: Math.max(1, cells[1].foot - cells[1].top) };
-    rows.set(row, data);
-  }
-  const cel = data.cells[Math.min(7, Math.max(0, frame))],
-    scale = height / data.height;
-  c.save();
-  c.translate(Math.round(x), Math.round(y));
-  c.scale(flip ? -1 : 1, 1);
-  c.imageSmoothingEnabled = false;
-  c.drawImage(
-    img,
-    cel.x,
-    cel.y,
-    cel.w,
-    cel.h,
-    -cel.cx * scale,
-    -cel.foot * scale,
-    cel.w * scale,
-    cel.h * scale,
-  );
-  c.restore();
+/** Register complete silhouettes, including boots, hands and hats outside the nominal cell. */
+export function drawAssistBody(c: CanvasRenderingContext2D, images: EventImages | undefined, sheet: string, row: number, frame: number, x: number, y: number, height: number, flip = false) {
+  const image = images?.get(`arenas/events/assist-${sheet}.png`);
+  if (image) drawRegisteredPerson(c, image, 2, row, frame, x, y, height, flip);
 }
 const q = (n: number) => Math.round(n / 2) * 2;
 function poly(
@@ -426,7 +296,7 @@ export function drawArenaAssists(
   const h = s.active;
   if (!h) {
     if (a.budokai?.area === "tournament") {
-      drawAssistBody(c, images, "crane", 1, 1, 1210, 423, 48);
+      drawAssistBody(c, images, "crane", 1, 1, 1210, 470, 54);
       drawAssistBody(
         c,
         images,
@@ -434,8 +304,8 @@ export function drawArenaAssists(
         1,
         a.tick % 480 < 35 ? 2 : 1,
         76,
-        423,
-        76,
+        480,
+        92,
       );
     } else if (a.cairo?.area === "mansion") {
       drawAssistBody(c, images, "horus", 0, 1, 1070, 265, 58);
@@ -460,6 +330,10 @@ export function drawArenaAssists(
     b = assistBeat(h),
     pos = assistPosition(h);
   warning(c, h);
+  if (spec.actor !== "urban" && !h.id.startsWith("cream")) {
+    c.save(); c.fillStyle = "#17152538"; c.beginPath();
+    c.ellipse(pos.x, pos.y + 1, spec.actor === "petshop" ? 16 : 23, 5, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  }
   if (h.id.startsWith("cream")) creamPose(c, images, h);
   else if (spec.actor !== "urban") {
     const body = bodies[spec.actor];
@@ -519,13 +393,15 @@ export function drawArenaAssists(
     c.restore();
   }
   if (h.id.startsWith("petshop") && h.variant === 0) {
+    const approach = b.phase === "entry" ? b.p : b.phase === "exit" ? 1 - b.p : 1;
+    const dogX = h.side < 0 ? 1400 - approach * 350 : -120 + approach * 350;
     drawAssistBody(
       c,
       images,
       "fool",
       0,
       b.phase === "attack" ? 4 : 1,
-      620,
+      dogX,
       580,
       44,
     );
@@ -536,22 +412,24 @@ export function drawArenaAssists(
         "fool",
         1,
         b.phase === "attack" ? 4 : 2,
-        650,
+        dogX - h.side * 35,
         580,
         110,
       );
       for (let k = 0; k < 6; k++)
-        ring(c, 650, 570 - k * 10, 45 - k * 3, 5, "#ceb27d", h.age + k);
+        ring(c, dogX - h.side * 35, 570 - k * 10, 45 - k * 3, 5, "#ceb27d", h.age + k);
     }
   }
   if (h.id.startsWith("cream")) {
+    const approach = b.phase === "entry" ? b.p : b.phase === "exit" ? 1 - b.p : 1;
+    const allyX = h.side < 0 ? 1400 - approach * 310 : -120 + approach * 310;
     drawAssistBody(
       c,
       images,
       "chariot",
       0,
       b.phase === "attack" ? 4 : 1,
-      h.side < 0 ? 1090 : 190,
+      allyX,
       580,
       123,
       h.side < 0,
@@ -563,7 +441,7 @@ export function drawArenaAssists(
         "chariot",
         1,
         4,
-        h.side < 0 ? 1020 : 260,
+        allyX - (h.side < 0 ? 70 : -70),
         580,
         132,
         h.side < 0,
@@ -595,6 +473,14 @@ export function drawAssistEffects(c: CanvasRenderingContext2D, m: Match) {
       seed = h.serial * 73;
     const attack = b.phase === "attack";
     if (b.phase === "prepare") {
+      if (h.id === "petshop-ice" || h.id === "emerald-splash") {
+        for (let n = 0; n < (h.id === "petshop-ice" ? 3 : 6); n++) {
+          const origin = assistShotOrigin(h, n), ice = h.id === "petshop-ice";
+          crystal(c, origin.x + (ice ? 0 : Math.sin(n * 2 + h.age * .05) * 17), origin.y + (ice ? 0 : Math.cos(n * 2 + h.age * .05) * 13),
+            (ice ? 16 : 7) * b.p + 2, (ice ? 48 : 13) * b.p + 2, ice);
+          if (ice) for (let j = 0; j < 4; j++) line(c, origin.x + Math.sin(h.age * .07 + j) * 25, origin.y + j * 7, origin.x + Math.sin(h.age * .07 + j) * 25 + 8, origin.y + j * 7 - 4, "#d6f8ff70");
+        }
+      }
       if (h.id === "jackie-thunder" && b.p > 0.4)
         bolt(
           c,
@@ -727,9 +613,12 @@ export function drawAssistEffects(c: CanvasRenderingContext2D, m: Match) {
       }
       for (const p of assistProjectiles(h)) {
         if (h.id === "petshop-ice") {
-          crystal(c, p.x, p.y, p.w, p.h, true);
+          c.save(); c.translate(p.x, p.y); c.rotate(p.angle ?? 0);
+          crystal(c, 0, 0, 30, 115, true);
+          crystal(c, -8, 14, 12, 75, true);
           for (let n = 0; n < 4; n++)
-            crystal(c, p.x - dir * n * 4, p.y - n * 9, 4, 9, true);
+            crystal(c, (n % 2 ? -1 : 1) * (7 + n * 3), 34 + n * 9, 4, 9, true);
+          c.restore();
         } else if (h.id === "petshop-dive")
           for (let n = 0; n < 9; n++)
             crystal(c, p.x - dir * n * 9, p.y - 20 - n * 3, 8, 22, true);
