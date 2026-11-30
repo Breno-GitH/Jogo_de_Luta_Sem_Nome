@@ -22,7 +22,10 @@ function win(session: GameSession, side: 0 | 1) {
     session.step(neutral());
     expect(session.match.phase).toBe("roundEnd");
     advance(session, session.match.phaseFrames);
-    if(round + 1 < session.match.roundsToWin) advance(session, session.match.phaseFrames);
+    if(round + 1 < session.match.roundsToWin) {
+      for(let n=0;n<1200&&String(session.match.phase)==="intro";n++)advance(session,1);
+      expect(session.match.phase).toBe("fight");
+    }
   }
 }
 function training() {

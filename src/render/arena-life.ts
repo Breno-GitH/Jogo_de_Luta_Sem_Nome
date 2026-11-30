@@ -1,4 +1,5 @@
 import { hazardRadius, type ArenaState } from "../engine/arenas";
+import { drawBudokaiLife, drawBudokaiEvents } from "./budokai-fx";
 import { FLOOR, type Match } from "../engine/combat";
 import { lowerLevelOffset, openStage } from "../engine/arena-layouts";
 import { drawArenaPlatforms, drawDescentDebris, drawLowerArenaLife } from "./arena-structure";
@@ -318,6 +319,7 @@ function collapsedGround(c: CanvasRenderingContext2D, a: ArenaState, image?: HTM
 export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?: Match, image?: HTMLImageElement, events?: EventImages) {
   const t = a.tick, recent = t < a.reactionUntil;
   c.save(); c.imageSmoothingEnabled = false;
+  if (a.budokai) { drawBudokaiLife(c, a, match, events); drawBudokaiEvents(c, a, events); c.restore(); return; }
   if (a.god) { drawGodLife(c, a, events); drawGodEvents(c, a, events); c.restore(); return; }
   if (a.dojo?.transition) { c.restore(); return; }
   if (a.ben?.lift) { drawArenaEvents(c, a, match, events); c.restore(); return; }
@@ -338,25 +340,6 @@ export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?
       spectators(c, a, room === "garden" ? [130, 220] : room === "west" ? [330, 1000] : [180, 1120], "#e7e0c1", "kendo", room === "garden" ? 550 : room === "west" ? 495 : 515, 3.2, events);
       motes(c, a, dojoRoom(a) === "garden" ? "#759d43" : "#b96837", dojoRoom(a) === "garden" ? 24 : 12, 312, .6);
       if (recent) motes(c, a, "#c5a178", 8, 380, 1);
-      break;
-    }
-    case "budokai": {
-      // The authored background has empty spectator rails, so each visible
-      // group can cheer, duck, and recover without a second painted crowd.
-      for (const [index, x] of [112, 1168].entries()) {
-        const motion = npcMotion(a, index + 62, 0, false);
-        drawNpcFrame(c, events, "budokai-public-motion", 0, motion.frame, x, 410, 53, index > 0, 4, 200);
-      }
-      const announcer = npcMotion(a, 71, 44, false);
-      drawNpcFrame(c, events, "budokai-public-motion", 1, announcer.frame,
-        242 + (announcer.action === "react" ? Math.min(36, a.hazard && isArenaEvent(a.hazard) ? a.hazard.age / 3 : 18) : 0), 473, 92);
-      for (const x of [64, 1213]) px(c, "#d75843", x + wave(t, 12, 4), 132, 14, 7);
-      if (recent) motes(c, a, "#d9c6a8", 8, 501, 0.9);
-      if (a.mode !== "classico") for (const x of ringBounds(a)) {
-        px(c, "#422b23", x - 6, FLOOR - 15, 12, 31);
-        px(c, "#fff1b3", x - 3, FLOOR - 13, 6, 27);
-        px(c, "#c24631", x - 2, FLOOR - 1, 4, 8);
-      }
       break;
     }
     case "cairo":

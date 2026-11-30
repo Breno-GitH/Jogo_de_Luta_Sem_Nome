@@ -6,6 +6,7 @@ import { npcMotionSheets } from "./npc-motion";
 import { cairoSheets, drawCairoStreet } from "./cairo-fx";
 import { drawEniesBombardment } from "./enies-fx";
 import { drawUchihaStructure } from "./uchiha-fx";
+import { budokaiSheets } from "./budokai-fx";
 import type { ArenaId, ArenaState } from "../engine/arenas";
 import { arenaIds } from "../engine/arenas";
 import { arenaEventSpecs, eventSpec, eventProjectile, eventStage, eventTiming, impactAt, isArenaEvent, type ArenaEventState } from "../engine/arena-events";
@@ -14,7 +15,7 @@ import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/godvalley-naval.png", "arenas/events/enies-breakage.png", "arenas/events/uchiha-structure.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
+export const arenaEventSheets = [...arenaIds.filter(id=>id!=="budokai").map(id => `arenas/events/${id}.png`), ...budokaiSheets, ...npcMotionSheets.filter(path=>!path.includes("budokai-public-motion")), "arenas/events/godvalley-naval.png", "arenas/events/enies-breakage.png", "arenas/events/uchiha-structure.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -79,9 +80,6 @@ function eventTerrain(c: CanvasRenderingContext2D, a: ArenaState, images?: Event
       px(c, "#1a1917", item.x, item.y + 1, item.w, item.h + 5);
       sprite(c, images, "dojo", 5, item.x + item.w / 2, item.y + item.h + 4, item.w, 48);
       px(c, "#b47f46", item.x, item.y + item.h, item.w, 3);
-    } else if (item.kind === "ring-edge") {
-      px(c, "#263642", item.x, 583, item.w, 35);
-      sprite(c, images, "budokai", 7, item.x + item.w / 2, 623, item.w, 25);
     } else if (item.kind === "roof") sprite(c, images, "uchiha", 5, 640, 190, 520, 140);
     c.restore();
   }
@@ -180,10 +178,6 @@ export function drawArenaEvents(c: CanvasRenderingContext2D, a: ArenaState, matc
         if (action) { const timber = eventProjectile(a, event); sprite(c, images, a.id, 7, timber.x, timber.y, 150, 65, false, progress * .9, .5); }
         if (impact || after && age < 45) debris(c, event, age, ["#dba660", "#f0e1ba", "#6a3626"], true);
       }
-      break;
-    case "ring-fracture":
-      if (!calm && !after) sprite(c, images, a.id, action ? 2 : impact ? 3 : sourceFrame, event.x, 600 + (impact ? Math.min(85, age * age * .4) : 0), 130, 80, event.x > 640, action ? progress * .18 : 0);
-      if (impact) debris(c, event, age, ["#dcd8c6", "#8f95a6", "#bbb7a8"]);
       break;
     case "alien-overload":
       sprite(c, images, a.id, calm ? 3 : sourceFrame, event.source.x, 460, 112, 141);

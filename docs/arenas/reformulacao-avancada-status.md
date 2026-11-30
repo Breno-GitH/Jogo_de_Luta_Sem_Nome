@@ -12,6 +12,8 @@ Uchiha: estruturas individualmente atingíveis, três colapsos físicos, ruínas
 
 God Valley: região rochosa → porto contíguo à ilha → convés → interior, com retorno; sem praia, variante de pináculos quebrados ou porto inferior diferente. Passagens, estruturas atingíveis e perigos navais publicados no XAMPP, conferidos nos dois endereços Apache e pelos controles do jogo real. O entulho Uchiha sobreposto foi removido. [Relatório da etapa](godvalley-porto-navio.md).
 
+Budokai: arena, público e apresentador novos, perigos temporários de ki sem objetos ou resíduos, viagem dos dois lutadores após a primeira derrota e ressurreição por Shenlong após o empate em 1–1. Não usa os dois atlas de objetos rejeitados. A correção do canhão de God Valley também foi publicada: seus impactos não deixam resíduos. [Regras e validação atuais do Budokai](BUDOKAI-OUTRO-MUNDO.md). As demais expansões abaixo ficam preservadas no planejamento, fora do escopo exclusivo desta etapa.
+
 ## Requisitos novos em execução
 
 - **Imagens:** garantir arte aprovada única de Clover em todas as variantes e quedas; revisar barco novo e fontes dos canhões, incluindo nível inferior. Corrigir colisão/arte quando houver divergência, além do cache.
@@ -23,7 +25,7 @@ God Valley: região rochosa → porto contíguo à ilha → convés → interior
 - **Cairo:** ampliar o acidente já criado com eventos independentes de bueiro e infraestrutura, origem física e congelamento com DIO.
 - **Uchiha:** pilares, paredes, escadas, teto e ornamentos com resistência própria; dano → colapso → ruínas persistentes; reação a Kirin respeitando a Super.
 - **God Valley:** porto rochoso no lugar da praia descartada, navio atracado, convés e interior; passagem por interação/arremesso, persistência por área; canhões, carga e escotilha destrutível. Manter as artes aprovadas da ilha e do porto; não usar God Valley quebrado nem outro porto inferior. Não atribuir nome canônico sem referência.
-- **Budokai:** retirar buraco e animação provisória; perigos de ornamentos/onda, ring-out configurável; ambos abaixo de 25% ativam uma única viagem ao Caminho da Serpente com vida cheia. Pedido de jogador sempre acessível abre cena de Bulma/Kame/Oolong e Shenlong na Terra, ressuscita e retorna; sem retorno automático por tempo, sem reiniciar o round, sem loop.
+- **Budokai:** a regra anterior de HP baixo foi substituída pelo placar: primeira derrota leva ambos ao Caminho da Serpente; empate pelo primeiro perdedor chama Shenlong e devolve o round decisivo ao torneio. Os perigos de construção foram substituídos, a pedido do usuário, por energia temporária sem resíduos. Clássico e treino não iniciam a viagem.
 - **Dojo:** preservar salas e jardim por lançamento do inimigo; viga de madeira permanece; lanternas e objetos de jardim próprios, destruição por área.
 - **Provas:** Supers, câmera, KO, rematch, LAN e desempenho por etapa; capturas e vídeos de antes/aviso/impacto/dano/consequência. Verificar bytes servidos pelo Apache após build e reinício seguro.
 

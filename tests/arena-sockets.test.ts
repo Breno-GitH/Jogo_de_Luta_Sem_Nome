@@ -8,6 +8,7 @@ import { neutral } from "../src/engine/types";
 import { arenaIds, createArena } from "../src/engine/arenas";
 import { forceArenaEvent, impactAt, isArenaEvent, eventStage, type ArenaEventKind } from "../src/engine/arena-events";
 import { benEventOrder, type BenArenaEventKind } from "../src/engine/ben-arena";
+import { createBudokaiSeries } from "../src/engine/budokai";
 
 it("replays all nine authored events, terrain, a descent and a fatal ledge fall over two actual Socket.IO connections", async () => {
   const app = createGameServer({ autoTick: false });
@@ -43,6 +44,8 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
       // must not expire cumulatively while replaying many independent arenas.
       match.timer = 99 * 60; match.wins = [0, 0]; match.phaseFrames = 0;
       match.arena = createArena(id, stage === "ben-first-call-classic" ? "classico" : "interativo");
+      match.rules.arenaMode = match.arena.mode;
+      match.budokaiSeries = id === "budokai" ? createBudokaiSeries() : undefined;
       for (const f of match.fighters) { f.health = 1000; f.y = 580; f.vx = f.vy = 0; f.stun = 0; f.setState("idle"); }
       match.fighters[0].x = stage === "clover-fall" ? 90 : 400;
       match.fighters[1].x = 880;

@@ -10,6 +10,7 @@ import { eniesBreachDelay, eniesShotCount, isEniesBombardment } from "./enies-bo
 import { createUchihaStructure, stepUchihaStructure, type UchihaStructure } from "./uchiha-structure";
 import { createGodValley, stepGodValley, type GodValleyState } from "./godvalley-areas";
 import type { InputFrame } from "./types";
+import { createBudokai, stepBudokai, type BudokaiState } from "./budokai";
 
 /** Arena state is part of the deterministic match snapshot. Decoration is not. */
 export const arenaIds = ["dojo", "budokai", "cairo", "enies", "uchiha", "anteiku", "undertown", "godvalley", "clover"] as const;
@@ -75,9 +76,10 @@ export interface ArenaState {
   anteiku?: AnteikuState;
   uchiha?: UchihaStructure;
   god?: GodValleyState;
+  budokai?: BudokaiState;
 }
 export function createArena(id: ArenaId = "dojo", mode: ArenaMode = "classico"): ArenaState {
-  return { id, mode: normalizeArenaMode(mode), tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
+  return { id, mode: normalizeArenaMode(mode), tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "budokai" ? { budokai: createBudokai() } : id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
 }
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 
@@ -174,6 +176,7 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[], inpu
   const a = match.arena;
   if (match.temporal.active) return; // Dio's time stop freezes the environment too.
   a.tick++;
+  if (stepBudokai(match, previousHits)) return;
   if (match.phase !== "fight") {
     if (match.phase === "roundEnd" && a.reactionKind !== "ko") {
       a.reactionKind = "ko";
@@ -223,7 +226,7 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[], inpu
     a.reactionKind = hit.damage >= 90 ? "super" : "hit";
     a.reactionUntil = a.tick + (hit.damage >= 90 ? 42 : 24);
     const [ringLeft, ringRight] = ringBounds(a);
-    if (!paused && a.id === "budokai" && a.mode !== "classico" && !a.falling[victim.id] &&
+    if (!paused && a.id === "budokai" && a.budokai?.area !== "snake" && a.mode !== "classico" && !a.falling[victim.id] &&
         victim.stun > 0 && victim.y >= 535 && (victim.x <= ringLeft || victim.x >= ringRight)) {
       a.falling[victim.id] = { kind: "ringout", tick: 0, x: victim.x };
       a.reactionKind = "ko";

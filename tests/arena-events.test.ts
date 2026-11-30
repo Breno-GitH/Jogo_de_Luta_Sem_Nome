@@ -16,7 +16,9 @@ const tick = (m: Match, n = 1) => { for (let i = 0; i < n; i++) m.step([neutral(
 describe("authored environmental events", () => {
   for (const id of arenaIds) {
     it(`${id}: full warning, physical origin, one primary contact and deterministic consequence`, () => {
-      const m = fight(id), a = m.arena, h = createArenaEvent(a); a.hazard = h;
+      const m = fight(id), a = m.arena;
+      if (a.budokai) a.budokai.pendingEvent = "ki-flare";
+      const h = createArenaEvent(a); a.hazard = h;
       const t = eventTiming(a, h), impact = impactAt(a, h);
       expect(t.preparation + t.warning).toBeGreaterThanOrEqual(96);
       expect(eventVolumes(a, h)).toEqual([]);
@@ -25,7 +27,7 @@ describe("authored environmental events", () => {
       expect(eventProjectile(a, h).y).toBe(h.source.y);
       expect(eventVolumes(a, h)).toEqual([]);
       h.age = impact - 1;
-      if (id === "uchiha") expect(eventVolumes(a, h).length).toBeGreaterThan(0);
+      if (id === "uchiha" || id === "budokai") expect(eventVolumes(a, h).length).toBeGreaterThan(0);
       else expect(eventVolumes(a, h)).toEqual([]);
       h.age = impact; h.stage = "impact";
       const actor = m.fighters[1]; actor.x = h.x; actor.health = 100;
@@ -134,10 +136,10 @@ describe("authored environmental events", () => {
     debris.life = debris.age + 1; stepArenaTerrain(m); tick(m, 60);
     expect(m.fighters[0].y).toBe(580); expect(m.fighters[0].state).toBe("idle");
   });
-  it("wood depression, damaged ring boundary and open roof are actual persistent consequences", () => {
+  it("wood depression and open roof persist, while Budokai keeps its ring boundary", () => {
     const dojo = fight("dojo"), timber = createArenaEvent(dojo.arena, "transformation"); applyEventConsequence(dojo.arena, timber);
     expect(mainFloorHeight(dojo.arena, timber.x)).toBe(604); expect(mainFloorHeight(dojo.arena, 640)).toBe(580);
-    const ring = fight("budokai"); applyEventConsequence(ring.arena, createArenaEvent(ring.arena)); expect(ringBounds(ring.arena)).toEqual([150, 1212]);
+    const ring = fight("budokai"); applyEventConsequence(ring.arena, createArenaEvent(ring.arena)); expect(ringBounds(ring.arena)).toEqual([68, 1212]); expect(ring.arena.collapsed).toEqual([]);
     const hall = fight("uchiha"); forceArenaEvent(hall.arena, "primary", "roof-collapse"); applyEventConsequence(hall.arena, hall.arena.hazard as ReturnType<typeof createArenaEvent>);
     expect(hall.arena.terrain.some(t => t.kind === "roof" && !t.life)).toBe(true); expect(hall.arena.phase).toBe(4);
   });

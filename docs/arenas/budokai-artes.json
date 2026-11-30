@@ -1,0 +1,67 @@
+{
+  "tool": "image_gen.imagegen",
+  "notes": "Briefs de produção resumidos dos assets aprovados; não são transcrições dos prompts anteriores. Os originais nativos foram preservados. Nenhum painel oficial foi importado no jogo.",
+  "nativeDirectory": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04",
+  "assets": [
+    {
+      "asset": "arenas/budokai-world.png",
+      "native": "exec-e8c7faca-c3c0-4462-b6fe-e3744c426f56.png",
+      "brief": "Fundo amplo baseado no Budokai existente; templo dourado, letreiro, caras ornamentais, muretas creme e espaço de câmera. Manter ringue legível e não incorporar pessoas ao fundo."
+    },
+    {
+      "asset": "arenas/budokai-snake.png",
+      "native": "exec-f6303399-3154-4306-bae5-160a00899c05.png",
+      "brief": "Caminho da Serpente cinza azulado com escamas e espinhos, nuvens douradas, céu rosado e curvas ao horizonte; piso amplo de luta 2D."
+    },
+    {
+      "asset": "arenas/budokai-earth.png",
+      "native": "exec-4973ad37-c51e-4146-941b-5cf02b860672.png",
+      "brief": "Kame House rosa e telhado vermelho à esquerda, palmeiras, ilha com primeiro plano livre, oceano e céu para invocação."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-crowd.png",
+      "native": "exec-7245c928-cd1d-44b0-afc3-cba11dd9a525.png",
+      "brief": "Atlas transparente 8×4; quatro grupos distintos, oito poses de assistir, torcer, apontar, susto, recuo, pânico e comemoração."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-announcer.png",
+      "native": "exec-b05ef343-9535-4df9-acea-5a531f220f54.png",
+      "brief": "Atlas transparente 8×2, apresentador adulto loiro de topete, óculos escuros, terno roxo, microfone; dezesseis poses expressivas."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-earth-npcs.png",
+      "native": "exec-a8cf78c1-31de-4325-9cc5-d30110f6ccea.png",
+      "brief": "Atlas 8×3 de Bulma, Mestre Kame e Oolong; reunir esferas, olhar para cima, invocar, pedir, proteger os olhos e comemorar. Extração final com transparência real, sem fundo quadriculado."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-shenlong.png",
+      "native": "exec-5ae0f356-bab7-48c2-8661-5d9d844fa4ce.png",
+      "brief": "Atlas transparente 4×2; Shenlong verde de ventre bege, olhos vermelhos, chifres, bigodes e quatro membros: aparição progressiva, falar, conceder desejo e dispersão."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-balls.png",
+      "native": "exec-9430bfee-ab59-4814-82e8-14a28f7c4ef1.png",
+      "brief": "Atlas 4×2; sete Esferas do Dragão individuais com uma a sete estrelas vermelhas, laranja translúcido; oitavo cel agrupado não usado."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-transit.png",
+      "native": "exec-35c42b93-f45c-4ce4-96ca-fc96f331adc1.png",
+      "brief": "Atlas transparente 4×2; quatro estágios de aura espiritual dourada e quatro de ressurreição azul e branca."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-serpent-fx.png",
+      "native": "exec-3d247d8d-e727-48c3-9ca5-28ed3aa20d50.png",
+      "brief": "Extração transparente 4×2. Somente os quatro cels inferiores de vento dourado são usados; os cels de revestimento sólido não são carregados em cena."
+    },
+    {
+      "asset": "sprites/arenas/events/budokai-energy.png",
+      "native": "exec-7bba71ef-3cc0-4931-9d71-0cbd7f86e6fc.png",
+      "brief": "Atlas transparente 4×2 de ki ciano/azul/branco com detalhes dourados. Esfera, carga, rajada, explosão e onda em quatro estágios. Sem objetos ou resíduos; prompt exato em budokai-energia-prompt.json."
+    }
+  ],
+  "rejected": [
+    "exec-1c211247-b2a5-4124-96d3-f03e33fa8509.png",
+    "exec-d4f46910-54b1-4067-97e4-05f858c12e1d.png",
+    "exec-af283ae1-8a85-4530-89b7-02af10f6c6db.png"
+  ]
+}

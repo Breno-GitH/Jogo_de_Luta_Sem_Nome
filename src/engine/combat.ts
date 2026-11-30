@@ -14,6 +14,7 @@ import { TemporalController, type DeferredReaction } from "./temporal";
 import { projectileHits, type KnifeProjectile } from "./projectiles";
 import { damageUchihaStructures } from "./uchiha-structure";
 import { damageGodStructures } from "./godvalley-areas";
+import { recordTournamentRound, createBudokaiSeries, type BudokaiSeries } from "./budokai";
 import {
   gokuBalance,
   canStartGokuSpecial,
@@ -1420,6 +1421,7 @@ export interface MatchRules {
 }
 export class Match {
   arena: ArenaState;
+  budokaiSeries?: BudokaiSeries;
   roadRoller?: RoadRollerState;
   fury?: FuryState;
   jetGigant?: JetState;
@@ -1459,6 +1461,7 @@ export class Match {
   ) {
     this.arena = createArena(rules.arenaId ?? arenaForCharacter[opponentData.id] ?? "dojo", rules.arenaMode ?? "classico");
     this.rules = { ...rules, arenaMode: this.arena.mode };
+    if(this.arena.id === "budokai")this.budokaiSeries=createBudokaiSeries();
     this.fighters = [
       new Fighter(data, 0, 400),
       new Fighter(opponentData, 1, 880),
@@ -1503,10 +1506,11 @@ export class Match {
     const benWasTravelling = !!this.arena.ben?.lift;
     const anteikuWasTravelling = !!this.arena.anteiku?.travel;
     const godWasTravelling = !!this.arena.god?.transition;
+    const tournamentWasTravelling = !!this.arena.budokai?.sequence;
     stepArena(this, this.hits, inputs);
     this.hits = [];
     // A stage descent owns both actors and the timer until landing; no queued inputs leak out.
-    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling || this.arena.god?.transition || godWasTravelling) return;
+    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling || this.arena.god?.transition || godWasTravelling || this.arena.budokai?.sequence || tournamentWasTravelling) return;
     if (this.phase === "fight" && this.arena.ringOutSeat !== undefined) {
       this.checkRoundEnd();
       return;
@@ -1546,6 +1550,10 @@ export class Match {
           this.linkOpponents();
           this.timer = 99 * 60;
           this.arena = createArena(this.arena.id, this.arena.mode);
+          // A real finishing hit leaves hitstop behind. It cannot advance during
+          // an intro, so discard it before the round-linked Budokai sequence.
+          if (this.arena.budokai) this.hitstop = 0;
+          if(this.arena.budokai && this.budokaiSeries?.otherworld)this.arena.budokai.area="snake";
           this.phase = "intro";
           this.beginIntro(false);
           if (this.rules.training) {
@@ -3784,6 +3792,7 @@ export class Match {
         this.message = "EMPATE";
       } else {
         this.wins[winner]++;
+        recordTournamentRound(this,winner);
         this.message = this.arena.ringOutSeat !== undefined ? openStage(this.arena) ? "QUEDA · K.O." : "FORA DO RINGUE" : this.timer <= 0 ? "TEMPO ESGOTADO" : "K.O.";
       }
       if (winner === 0 || winner === 1) {
@@ -3794,7 +3803,7 @@ export class Match {
       this.fighters.forEach((f, i) => {
         f.vx = f.vy = 0;
         // An eliminated actor stays below the stage; never snap them back onto the ledge.
-        if (!(openStage(this.arena) && this.arena.ringOutSeat !== undefined)) f.y = FLOOR;
+        if (!((openStage(this.arena) || this.arena.id === "budokai") && this.arena.ringOutSeat !== undefined)) f.y = FLOOR;
         f.buffer.clear();
         f.sasukeCurse = undefined;
         f.chill = undefined;

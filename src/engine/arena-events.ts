@@ -10,8 +10,10 @@ import { eniesEventSpec, eniesEventSpecs, eniesShotCount, eniesShotDelay, eniesS
 import { isUchihaEvent, uchihaEventObject, uchihaEventSpec, uchihaEventVolumes, type UchihaEventKind } from "./uchiha-structure";
 import { godEventSpec, godEventVolumes, isGodEvent } from "./godvalley-events";
 import type { GodEventKind } from "./godvalley-areas";
+import type { BudokaiEventKind } from "./budokai";
+import { budokaiEventSpec, canScheduleTournamentEvent, isBudokaiEvent, tournamentEventVolumes } from "./budokai-events";
 
-export type ArenaEventKind = EniesEventKind | UchihaEventKind | GodEventKind | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "car-crash" | "timber-break" | "ring-fracture" | "mana-fracture" | BenArenaEventKind;
+export type ArenaEventKind = EniesEventKind | UchihaEventKind | GodEventKind | BudokaiEventKind | "storm" | "ccg-raid" | "cafe-rattle" | "cafe-intervention" | "car-crash" | "timber-break" | "mana-fracture" | BenArenaEventKind;
 export type ArenaEventStage = "preparation" | "warning" | "action" | "impact" | "aftermath" | "cooldown";
 export type ArenaEventVariant = "primary" | "transformation";
 export interface EventTiming { preparation: number; warning: number; action: number; impact: number; aftermath: number; cooldown: number }
@@ -43,8 +45,8 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
     sources: [{ x: 245, y: 255 }, { x: 1040, y: 255 }], lanes: [375, 915, 640] },
   dojo: { kind: "timber-break", label: "ESTRUTURA DE MADEIRA", warningLabel: "VIGA ENFRAQUECIDA", timing: timing(32, 78, 44, 12, 190), radius: 62, damage: 8,
     sources: [{ x: 220, y: 280 }, { x: 1060, y: 280 }], lanes: [350, 940] },
-  budokai: { kind: "ring-fracture", label: "BORDA DO TORNEIO", warningLabel: "LAJE SOLTANDO", timing: timing(24, 84, 34, 12, 180, 900), radius: 50, damage: 0,
-    sources: [{ x: 87, y: 580 }, { x: 1193, y: 580 }], lanes: [96, 1184] },
+  budokai: { kind: "ki-flare", label: "RESSONÂNCIA DE KI", warningLabel: "KI SE CONCENTRANDO", timing: timing(36, 90, 52, 16, 36, 780), radius: 65, damage: 12,
+    sources: [{ x: 360, y: 510 }, { x: 920, y: 510 }], lanes: [360, 920] },
   undertown: { kind: "alien-overload", label: "PANE NA REDE DE SERVIÇO", warningLabel: "PRESSÃO NA TUBULAÇÃO", timing: timing(30, 78, 22, 14, 300, 780), radius: 72, damage: 10,
     sources: [{ x: 240, y: 355 }, { x: 1010, y: 355 }], lanes: [350, 930, 640] },
   clover: { kind: "mana-fracture", label: "CRISTAL INSTÁVEL", warningLabel: "MANA EM RUPTURA", timing: timing(30, 84, 32, 14, 250, 780), radius: 72, damage: 10,
@@ -52,6 +54,7 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
 };
 export const eventStages: readonly ArenaEventStage[] = ["preparation", "warning", "action", "impact", "aftermath", "cooldown"];
 export function eventSpec(arena: ArenaState, event?: ArenaEventState): ArenaEventSpec {
+  if (arena.budokai) return budokaiEventSpec(arena, event?.kind);
   if (arena.god) return godEventSpec(arena, event?.kind);
   if (arena.id === "enies") return eniesEventSpec(arena, event?.kind, event?.serial ?? arena.eventSerial);
   if (arena.id === "uchiha") return uchihaEventSpec(arena, event?.kind);
@@ -104,6 +107,9 @@ export function createArenaEvent(arena: ArenaState, variant?: ArenaEventVariant)
 }
 export function forceArenaEvent(arena: ArenaState, variant: ArenaEventVariant = "primary", kind?: ArenaEventKind) {
   arena.hazard = createArenaEvent(arena, variant);
+  if(kind && arena.budokai && isBudokaiEvent(kind)) {
+    const h=arena.hazard,spec=budokaiEventSpec(arena,kind);h.kind=kind;h.source={...spec.sources[0]};h.x=spec.lanes[0];h.ticks=impactAt(arena,h);
+  }
   if (kind && arena.god && isGodEvent(kind)) {
     const h = arena.hazard, spec = godEventSpec(arena, kind);
     h.kind = spec.kind; h.source = { ...spec.sources[0] }; h.x = spec.lanes[0]; h.ticks = impactAt(arena, h);
@@ -139,6 +145,7 @@ export function eventProjectile(arena: ArenaState, event: ArenaEventState, shot 
     progress: p, visible: flight >= 0 && flight <= 1 };
 }
 export function eventVolumes(arena: ArenaState, event: ArenaEventState): Rect[] {
+  if(arena.budokai && isBudokaiEvent(event.kind))return tournamentEventVolumes(event,eventTiming(arena,event));
   const age = event.age - impactAt(arena, event), spec = eventSpec(arena, event);
   if (isArenaVehicle(event.kind)) return vehicleContactVolumes(event, eventTiming(arena, event), spec.radius);
   if (arena.uchiha && isUchihaEvent(event.kind)) return uchihaEventVolumes(arena, event, eventTiming(arena, event));
@@ -158,6 +165,7 @@ export function residueVolume(arena: ArenaState, event: ArenaEventState): Rect |
 /** Cairo's major accident transforms the frontage once per round. Ambient
  * activity continues afterward, without resurrecting the wrecked awning. */
 export function canScheduleArenaEvent(arena: ArenaState) {
+  if(arena.budokai)return canScheduleTournamentEvent(arena);
   if (arena.uchiha?.roofBroken) return false;
   return arena.id !== "cairo" || !arena.terrain.some(item => item.kind === "cairo-frame");
 }
@@ -174,7 +182,7 @@ export function applyEventContacts(match: Match, event: ArenaEventState) {
     (channel === "primary" ? event.affected : event.residueAffected)[actor.id] = true;
     actor.health = Math.max(1, actor.health - damage);
     actor.setState("hitstun"); actor.stun = Math.max(actor.stun, channel === "primary" ? 12 : 7);
-    actor.vx = (isArenaVehicle(event.kind) ? vehicleMotion(event, eventTiming(a, event)).direction : actor.x < event.x ? -1 : 1) * (channel === "primary" ? 3 : 1);
+    actor.vx = event.kind === "spirit-gust" ? 4 : (isArenaVehicle(event.kind) ? vehicleMotion(event, eventTiming(a, event)).direction : actor.x < event.x ? -1 : 1) * (channel === "primary" ? 3 : 1);
     a.reactionKind = "hit"; a.reactionX = event.x; a.reactionUntil = a.tick + 28;
   }
 }

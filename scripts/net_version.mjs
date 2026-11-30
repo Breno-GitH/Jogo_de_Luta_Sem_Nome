@@ -14,6 +14,8 @@ const files = [
   "src/engine/uchiha-structure.ts",
   "src/engine/godvalley-areas.ts",
   "src/engine/godvalley-events.ts",
+  "src/engine/budokai.ts",
+  "src/engine/budokai-events.ts",
   "src/engine/entrances.ts",
   "src/engine/asta.ts",
   "src/engine/asta-super.ts",

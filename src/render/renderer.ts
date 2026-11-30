@@ -7,6 +7,7 @@ import { astaSuperSheets, drawAstaUnionBackdrop, drawLiebeManifestation, drawAst
 import { arenaAssetUrl, assetBase, withArenaRevision } from "../asset-base";
 import { drawArena } from "./arena";
 import { drawArenaLife } from "./arena-life";
+import { drawBudokaiBackground, drawBudokaiCutscene, drawBudokaiWorldFx } from "./budokai-fx";
 import { arenaLayouts, descentProgress, lowerLevelOffset, openStage } from "../engine/arena-layouts";
 import { arenaIds, type ArenaState } from "../engine/arenas";
 import { arenaEventSheets } from "./arena-event-fx";
@@ -106,6 +107,7 @@ export class Renderer {
   ];
   debug = false;
   paintArena(c: CanvasRenderingContext2D, arena: ArenaState, padding = 0) {
+    if (drawBudokaiBackground(c, arena, this.arenaImages)) return;
     if (drawGodBackground(c, arena, this.arenaImages)) return;
     if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites) || drawAnteikuBackground(c, arena, this.arenaImages)) return;
     const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? arena.uchiha ? "uchiha-structure-ruin" : "uchiha-ruin" : "";
@@ -180,7 +182,7 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     for (const sheet of arenaEventSheets) sheets.add(sheet);
-    for (const id of [...arenaIds, "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
+    for (const id of [...arenaIds, "budokai-world", "budokai-snake", "budokai-earth", "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
       loads.push(new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();
@@ -389,7 +391,9 @@ export class Renderer {
     this.canvas.dataset.hitstop = String(match.hitstop);
     this.canvas.dataset.arena = match.arena.id;
     this.canvas.dataset.arenaMode = match.arena.mode;
-      this.canvas.dataset.roundsToWin = String(match.roundsToWin);
+    this.canvas.dataset.roundsToWin = String(match.roundsToWin);
+    this.canvas.dataset.budokaiArea = match.arena.budokai?.area ?? "";
+    this.canvas.dataset.budokaiSequence = match.arena.budokai?.sequence?.kind ?? "";
     this.canvas.dataset.arenaLevel = String(match.arena.level);
     this.canvas.dataset.arenaTransition = String(match.arena.transition?.tick ?? "none");
     this.canvas.dataset.arenaStructure = arenaLayouts[match.arena.id].structure;
@@ -627,6 +631,9 @@ export class Renderer {
       c.translate(640, FLOOR);
       c.scale(z, z);
       c.translate(-cx, -cy);
+    } else if (match.arena.budokai?.sequence) {
+      const sequence=match.arena.budokai.sequence,zoom=1-.16*Math.sin(Math.PI*sequence.tick/sequence.duration);
+      c.translate(640,360);c.scale(zoom,zoom);c.translate(-640,-360);
     } else if (!match.cinematicActive && !match.capture) {
       // Fit both feet and heads during high launches/platform play, without changing simulation.
       const top = Math.min(self.y, other.y) - 170, bottom = Math.max(FLOOR, self.y, other.y);
@@ -776,6 +783,7 @@ export class Renderer {
       if (this.effects && ghostDepth) drawBenGhostGround(c, f, match.frame);
       if (i === 1 && !kakujaActor && !sprite.player2Sheet && f.data.id !== benId && f.data.id !== "goku" && f.data.id !== xebecId && !f.asta && !sasukeWingedSheets.has(sprite.sheet))
         c.filter = "hue-rotate(145deg)";
+      if(match.arena.budokai?.area === "snake" || match.arena.budokai?.sequence?.kind === "departure" && match.arena.budokai.sequence.tick > 55) c.globalAlpha *= .86;
       const original = this.sprites.get(
         i === 1 ? (sprite.player2Sheet ?? sprite.sheet) : sprite.sheet,
       );
@@ -948,6 +956,7 @@ export class Renderer {
     if (this.effects && road) drawRoadEffects(c, this.sprites, road);
     if (this.effects) drawFury(c, match, this.sprites, "front");
     if (union && this.effects && this.astaEffects) drawAstaUnionImpact(c,union);
+    drawBudokaiWorldFx(c, match, this.sprites);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {
       if (abyss.justiceTick === undefined) {
@@ -986,9 +995,10 @@ export class Renderer {
     c.save();
     if(match.phase==="intro" && match.intro.full)
       c.globalAlpha=Math.max(0,Math.min(1,(match.intro.tick-match.intro.presentationEnd+18)/18));
-    this.hud(match);
+    drawBudokaiCutscene(c, match, this.arenaImages, this.sprites);
+    if (!match.arena.budokai?.sequence) this.hud(match);
     c.restore();
-    drawEntranceTitles(c,match,this.localSeat);
+    if(!match.arena.budokai?.sequence)drawEntranceTitles(c,match,this.localSeat);
     if (pandemonium && xebecEffects && pandemonium.tick >= pandemoniumBeats.cut &&
         pandemonium.tick < pandemoniumBeats.cut + 24) {
       c.save(); c.font = "bold 23px monospace"; c.textAlign = "center"; c.fillStyle = "#ffb6b0";
@@ -1067,7 +1077,7 @@ export class Renderer {
       c.fillText("MIL CORTES", 640, 185);
       c.textAlign = "left";
     }
-    if (match.message) {
+    if (match.message && !match.arena.budokai?.sequence) {
       c.fillStyle = "#0c1524bb";
       c.fillRect(0, 270, 1280, 115);
       c.textAlign = "center";

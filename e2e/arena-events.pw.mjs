@@ -22,7 +22,7 @@ test("nine real arena event sequences: source, warning, action, impact, conseque
     await page.evaluate(id => { const lab = window.arenaLab; lab.reset(id); lab.advance(12); }, id);
     await capture(page, `${out}/${id}/01-origem.png`);
     const asset = await page.evaluate(id => {
-      const image = window.arenaLab.renderer.sprites.get(`arenas/events/${id}.png`);
+      const image = window.arenaLab.renderer.sprites.get(`arenas/events/${id === "budokai" ? "budokai-energy" : id}.png`);
       const canvas = document.createElement("canvas"); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
       const c = canvas.getContext("2d"); c.drawImage(image, 0, 0);
       const alpha = c.getImageData(0, 0, canvas.width, canvas.height).data;
