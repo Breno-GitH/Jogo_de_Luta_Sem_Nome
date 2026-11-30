@@ -4,7 +4,7 @@
     "hp": 988,
     "readOnly": true,
     "frozen": true,
-    "renderP95": 0.6999999992549419,
+    "renderP95": 1.199999999254942,
     "terrain": [],
     "collapsed": []
   },
@@ -13,7 +13,7 @@
     "hp": 991,
     "readOnly": true,
     "frozen": true,
-    "renderP95": 0.8999999985098839,
+    "renderP95": 0.8000000007450581,
     "terrain": [],
     "collapsed": []
   },
@@ -22,7 +22,7 @@
     "hp": 992,
     "readOnly": true,
     "frozen": true,
-    "renderP95": 1,
+    "renderP95": 0.6999999992549419,
     "terrain": [],
     "collapsed": []
   },
@@ -40,7 +40,7 @@
     "hp": 1000,
     "readOnly": true,
     "frozen": true,
-    "renderP95": 1,
+    "renderP95": 0.8000000007450581,
     "terrain": [],
     "collapsed": []
   }

@@ -53,3 +53,14 @@ Os testes cobrem ambos os possíveis primeiros perdedores, 1–1, 2–0, empate,
 O navegador executa KO por ataque real, viagem, movimento no Caminho da Serpente, golpe de empate, Shenlong e retomada do round decisivo; também verifica os cinco perigos, as dezoito combinações de Super/área, ring-out e cobertura da câmera. Capturas e vídeos reais ficam em `evidencias/budokai-outro-mundo`.
 
 Uma sessão com dois computadores físicos não é substituída pelo teste com dois clientes locais. Resultados finais de build, publicação e verificações ficam no registro de entrega junto às evidências.
+
+## Entrega validada no XAMPP
+
+- Código publicado: `b9dc7894e7891bd060814e173135be9571b9c4da`; motor `9ee56138cab83e2b0c106de7`.
+- 1.706 testes Vitest em 79 arquivos passaram. TypeScript e build de produção passaram. A conferência de fluxo Arcade após o ajuste de tipagem do teste também passou (15 testes).
+- Quatro testes Playwright passaram diretamente no Apache: menu e controles, sequência completa de rounds/cutscenes, dezoito Supers e ring-out, cinco perigos sem resíduos com câmera e parada de tempo.
+- Dois clientes Socket.IO passaram por 1.480 ticks da viagem e do retorno, incluindo desconexão/retomada durante a cena e revanche nova. A suíte geral de transporte também percorreu as nove arenas.
+- Ambos os aliases `http://localhost/2025/M.S.F.D/` e `http://localhost/2025/Jogo_de_Luta_Sem_Nome/` serviram 230 arquivos com SHA-256 idêntico à build, com backend e Socket.IO verificados. O Apache estava desligado e foi iniciado após conferir sua configuração.
+- Capturas e vídeos nesta pasta foram produzidos pela build publicada. A medição sintética de renderização dos cinco eventos fica em `perigos.json`; não equivale a um perfil de 60 FPS em todos os computadores.
+
+Os registros ficam em [evidências de entrega](evidencias/budokai-outro-mundo/entrega.json). O commit posterior de provas acrescenta documentação e registros; não muda o código compilado. A PR permanece sem merge na main; o GitHub indica conflitos com a base a resolver antes de um eventual merge.

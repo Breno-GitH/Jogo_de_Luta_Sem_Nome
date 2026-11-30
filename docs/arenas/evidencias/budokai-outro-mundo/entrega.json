@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-30",
+  "sourceCommit": "b9dc7894e7891bd060814e173135be9571b9c4da",
+  "engine": "9ee56138cab83e2b0c106de7",
+  "vitest": {
+    "files": 79,
+    "passed": 1706,
+    "failed": 0
+  },
+  "typescript": "passed",
+  "build": "passed",
+  "playwrightProduction": {
+    "passed": 4,
+    "failed": 0,
+    "supers": 18,
+    "areas": 2,
+    "energyEvents": 5
+  },
+  "socketReplay": {
+    "clients": 2,
+    "ticks": 1480,
+    "reconnectDuringCutscene": true,
+    "rematch": true,
+    "hashDivergence": false
+  },
+  "publication": {
+    "aliases": [
+      "http://localhost/2025/M.S.F.D/",
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/"
+    ],
+    "verifiedFilesPerAlias": 230,
+    "identicalSha256": true,
+    "backend": true,
+    "socketIO": true
+  },
+  "limitations": [
+    "Sessão em dois computadores físicos não executada.",
+    "PR contém conflitos com main; sem merge realizado.",
+    "Perfil de renderização medido neste navegador não garante desempenho em todo hardware."
+  ],
+  "retiredAssets": [
+    "budokai-props.png",
+    "budokai-materials.png",
+    "arenas/events/budokai.png"
+  ],
+  "evidence": [
+    "jogo-publicado.png",
+    "morte-e-ida.webm",
+    "caminho-jogavel.png",
+    "shenlong-e-ressurreicao.webm",
+    "round-decisivo-budokai.png",
+    "perigos.json",
+    "supers.json",
+    "testes-vitest.txt",
+    "testes-apache.txt",
+    "apache-principal.txt",
+    "apache-alias.txt"
+  ]
+}
