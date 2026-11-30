@@ -1458,6 +1458,7 @@ export class Match {
     public opponentData: CharacterData = data,
   ) {
     this.arena = createArena(rules.arenaId ?? arenaForCharacter[opponentData.id] ?? "dojo", rules.arenaMode ?? "classico");
+    this.rules = { ...rules, arenaMode: this.arena.mode };
     this.fighters = [
       new Fighter(data, 0, 400),
       new Fighter(opponentData, 1, 880),

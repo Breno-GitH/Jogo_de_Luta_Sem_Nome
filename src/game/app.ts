@@ -84,7 +84,7 @@ export class GameApp {
   private selected: CharacterId = "samurai";
   private enemy: CharacterId = "dio";
   private selectedArena: ArenaId = "cairo";
-  private selectedArenaMode: ArenaMode = "interativo";
+  private selectedArenaMode: ArenaMode = "caotico";
   private selectStep: SelectStep = "player";
   private canvas: HTMLCanvasElement;
   private overlay: HTMLElement;
@@ -282,7 +282,7 @@ export class GameApp {
     this.footer();
   }
   private startTower(attempt?: TowerAttempt) {
-    this.session = new GameSession("arcade", "normal", this.selected, this.enemy, attempt);
+    this.session = new GameSession("arcade", "normal", this.selected, this.enemy, attempt, undefined, this.selectedArenaMode);
     saveTower(this.session.tower!);
     this.presentTower();
   }

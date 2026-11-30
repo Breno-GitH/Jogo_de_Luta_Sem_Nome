@@ -45,7 +45,7 @@ test("Anteiku exterior uses the approved attachment with a content-versioned URL
   await writeFile(`${out}/anteiku-cache.json`, JSON.stringify({ sha256: revision, url, cachedReload: true }, null, 2));
 });
 
-for (const mode of ["classico", "interativo"]) test(`first lift call and return at x1240 use held keyboard input in ${mode}`, async ({ page }) => {
+for (const mode of ["classico", "caotico"]) test(`first lift call and return at x1240 use held keyboard input in ${mode}`, async ({ page }) => {
   test.setTimeout(180000); await open(page);
   const before = await page.evaluate(mode => {
     const lab = window.arenaLab; lab.reset("undertown", "ben", "ben"); const m = lab.match; m.arena.mode = mode;

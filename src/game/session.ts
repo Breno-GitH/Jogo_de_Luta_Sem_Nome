@@ -30,7 +30,7 @@ export class GameSession {
     public opponentCharacterId: CharacterId = "samurai",
     attempt?: TowerAttempt,
     public arenaId?: ArenaId,
-    public arenaMode: ArenaMode = "interativo",
+    public arenaMode: ArenaMode = "caotico",
   ) {
     if (mode === "arcade") {
       this.tower = attempt ?? newTower(characterId);

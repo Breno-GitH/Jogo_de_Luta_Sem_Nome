@@ -14,9 +14,10 @@ import type { InputFrame } from "./types";
 /** Arena state is part of the deterministic match snapshot. Decoration is not. */
 export const arenaIds = ["dojo", "budokai", "cairo", "enies", "uchiha", "anteiku", "undertown", "godvalley", "clover"] as const;
 export type ArenaId = typeof arenaIds[number];
-export const arenaModes = ["classico", "interativo"] as const;
-/** caotico remains a wire/load alias for older room presets, never a separate ruleset. */
-export type ArenaMode = typeof arenaModes[number] | "caotico";
+export const arenaModes = ["classico", "caotico"] as const;
+/** Old saved games and room presets may still send interativo. */
+export type ArenaMode = typeof arenaModes[number] | "interativo";
+export const normalizeArenaMode = (mode: ArenaMode): typeof arenaModes[number] => mode === "classico" ? "classico" : "caotico";
 export interface ArenaInfo { id: ArenaId; name: string; origin: string; description: string; hazard: string; }
 export const arenas: ArenaInfo[] = [
   { id: "dojo", name: "Dojo do Samurai", origin: "M.S.F.D", description: "Salão, sala de treino, varanda e jardim conectados", hazard: "Passagens laterais e madeira quebrável" },
@@ -76,7 +77,7 @@ export interface ArenaState {
   god?: GodValleyState;
 }
 export function createArena(id: ArenaId = "dojo", mode: ArenaMode = "classico"): ArenaState {
-  return { id, mode: mode === "caotico" ? "interativo" : mode, tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
+  return { id, mode: normalizeArenaMode(mode), tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
 }
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 

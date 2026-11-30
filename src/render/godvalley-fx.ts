@@ -69,8 +69,9 @@ export function drawGodEvents(c: CanvasRenderingContext2D, a: ArenaState, images
   if (cargo && !cargo.broken && (!h || h.kind !== "cargo-roll" || warning)) sprite(c, images, "godvalley-naval", 3, cargo.x, 540, 90, 100, false, warning && h?.kind === "cargo-roll" ? Math.sin(a.tick / 3) * .03 : 0);
   if (g.area === "deck" || g.area === "hold") sprite(c, images, "godvalley-naval", action && h?.kind === "naval-cannon" && p!.p < .12 ? 1 : 0, 170, 530, 225, 135);
   for (const item of a.terrain) {
+    if (item.eventKind === "naval-cannon") continue;
     if (item.kind === "rubble") sprite(c, images, "godvalley", 7, item.x + item.w / 2, 585, item.w, 40);
-    if (item.kind === "naval-debris" || item.kind === "naval-scar") sprite(c, images, "godvalley-naval", 7, item.x + item.w / 2, 585, item.w, item.kind === "naval-scar" ? 18 : 40);
+    if (item.kind === "naval-debris") sprite(c, images, "godvalley-naval", 7, item.x + item.w / 2, 585, item.w, 40);
   }
   for (const o of g.objects[g.area].filter(o => ["pier", "hatch"].includes(o.kind) && o.health < o.maximum && !o.broken)) sprite(c, images, "godvalley-naval", 6, o.x, 590, o.w, 20);
   if (!h || !t || !p) return;

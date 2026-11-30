@@ -6,7 +6,7 @@ test("Clover has only its central arena, with real falls on both sides in both m
   await page.goto("./art/arenas.html", { waitUntil: "domcontentloaded" });
   await expect(page.locator("canvas").first()).toHaveAttribute("data-ready", "true", { timeout: 90000 });
   await page.evaluate(() => window.arenaLab.pause()); const proof = [];
-  for (const mode of ["classico", "interativo"]) {
+  for (const mode of ["classico", "caotico"]) {
     await page.evaluate(mode => {
       const lab = window.arenaLab; lab.reset("clover", "asta"); lab.match.arena.mode = mode;
       const f = lab.match.fighters[0]; f.x = 400; f.y = 570; f.vy = 8; f.setState("air"); lab.advance(15);

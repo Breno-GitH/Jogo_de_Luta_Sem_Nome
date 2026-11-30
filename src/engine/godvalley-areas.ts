@@ -32,6 +32,12 @@ export function createGodValley(): GodValleyState {
   } };
 }
 const saveKey = (area: GodArea, lower: boolean) => `${area}:${Number(lower)}`;
+export function clearGodCannonResidue(a: ArenaState) {
+  if (!a.god) return;
+  const keep = (item: ArenaTerrain) => item.kind !== "naval-scar" && item.eventKind !== "naval-cannon";
+  if (a.terrain.some(item => !keep(item))) a.terrain = a.terrain.filter(keep);
+  for (const saved of Object.values(a.god.saved)) if (saved.terrain.some(item => !keep(item))) saved.terrain = saved.terrain.filter(keep);
+}
 function save(a: ArenaState) { const g = a.god!; g.saved[saveKey(g.area, g.lower)] = { terrain: a.terrain, phase: a.phase, integrity: a.integrity, collapsed: a.collapsed }; }
 function enter(a: ArenaState, area: GodArea, lower: boolean) {
   const g = a.god!, saved = g.saved[saveKey(area, lower)]; g.area = area; g.lower = lower;
@@ -68,6 +74,7 @@ export function damageGodStructures(m: Match, shapes: readonly AttackShape[], da
   }
 }
 export function stepGodValley(m: Match, hits: readonly CombatHit[], inputs?: readonly InputFrame[]): boolean {
+  clearGodCannonResidue(m.arena);
   const a = m.arena, g = a.god; if (!g || a.mode === "classico" || m.phase !== "fight" || m.temporal.active) return false;
   // The existing shared ravine descent now reaches the actual lower coast.
   if (g.area === "island" && a.transition && !g.saved["island:0"]) save(a);

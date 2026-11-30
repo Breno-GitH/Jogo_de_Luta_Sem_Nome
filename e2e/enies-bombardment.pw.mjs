@@ -6,7 +6,7 @@ test("normal training menu reaches the lower bridge through a scheduled cannon i
   await page.goto("./", { waitUntil: "domcontentloaded" }); await page.locator("#training").click();
   await page.locator("#character-luffy").check(); await page.locator("#confirm-character").click();
   await page.locator("#opponent-goku").check(); await page.locator("#confirm-character").click();
-  await page.selectOption("#arena-select", "enies"); await page.selectOption("#arena-mode", "interativo"); await page.locator("#fight").click();
+  await page.selectOption("#arena-select", "enies"); await page.selectOption("#arena-mode", "caotico"); await page.locator("#fight").click();
   await expect(page.locator("#app")).toHaveAttribute("data-screen", "fight", { timeout: 180000 });
   const canvas = page.locator("canvas").first(); await page.keyboard.press("Enter"); await expect(canvas).toHaveAttribute("data-intro-stage", "none", { timeout: 30000 });
   await page.locator("#infinite-health").uncheck();

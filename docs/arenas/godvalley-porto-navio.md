@@ -17,7 +17,7 @@ Golpes e projéteis usam sua geometria existente para atingir rochas, sustentaç
 - Rochas: desprendimento de fonte visível, rachaduras, queda acelerada, sombra, dano moderado e fragmentos na paleta quente da ilha.
 - Cais: dano acumulado provoca aviso e desprendimento de madeira. O porto aprovado e as rotas essenciais são preservados; não há troca para o fundo inferior rejeitado nem KO por água.
 - Cargas: barril existe antes de perder a amarração, rola por uma rota fixa, causa um contato e termina em madeira quebrada. Carga já destruída não reaparece em eventos periódicos.
-- Canhões: fonte visível no navio/cenário, trajetória e setor marcado. Impactos deixam madeira alterada e podem danificar a resistência da escotilha/sustentação atingida. Alvos variam sem seguir o jogador.
+- Canhões: fonte visível no navio/cenário, trajetória e setor marcado. Conforme a correção mais recente, o impacto causa dano moderado e um efeito passageiro, sem deixar marcas, destroços, buracos ou dano estrutural no piso. Alvos variam sem seguir o jogador. A madeira e a escotilha continuam atingíveis pelos golpes dos lutadores.
 - Escotilha: destruição abre o acesso ao compartimento e transporta o combate de forma controlada. Ao voltar ao convés, entrar novamente na abertura volta ao interior sem dano de altura.
 - Abalo extraordinário: exige 600 pontos acumulados de impactos individuais de pelo menos 120 ou uma invocação explícita da variante no inspetor. Acontece uma vez, sinaliza ondas de choque e preserva as artes intactas e as saídas. Não afunda toda a ilha nem carrega o fundo quebrado rejeitado.
 
@@ -47,3 +47,7 @@ A cobertura de pixels foi verificada. A substituição global das extensões mod
 ## Publicação local
 
 O build `dc92bca983ddfdded3d9a52f8bb2959a98bb8d12`, motor `07de9d9e56ab4ec0157ccddf`, foi conferido nos dois endereços Apache: 220 arquivos servidos com SHA-256 idêntico ao `dist`, backend e handshake Socket.IO compatíveis. No jogo publicado, o teste entrou pelo menu de treinamento e alcançou porto, convés e interior usando apenas movimento e S + T (29,5 s). As capturas `port-jogo-publicado.png`, `deck-jogo-publicado.png` e `hold-jogo-publicado.png` registram o resultado. A consulta de posição do teste foi tornada mais frequente para parar diante da escotilha, sem ultrapassar o seu setor de interação.
+
+Correção posterior solicitada: o canhão não deixa mais nada no piso. A conferência executou disparos nas três regiões navais, confirmou 12 de dano uma única vez e nenhum terreno, marca, buraco ou dano em estruturas. Marcas antigas também são filtradas dos checkpoints e das regiões salvas. TypeScript e 48 testes relevantes passaram; as três sequências reais estão em `*-canhao-sem-residuos.webm` e `*-canhao-piso-limpo.png`.
+
+A seleção compartilhada agora apresenta apenas Clássico e Caótico. O nome legado `interativo` é aceito e normalizado ao carregar estados e salas; não cria um terceiro conjunto de regras. Os ajustes em preparação para Exame Prolongado foram preservados fora da implementação ativa quando o escopo passou a ser exclusivamente Budokai.

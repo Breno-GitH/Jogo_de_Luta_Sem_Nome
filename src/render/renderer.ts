@@ -389,6 +389,7 @@ export class Renderer {
     this.canvas.dataset.hitstop = String(match.hitstop);
     this.canvas.dataset.arena = match.arena.id;
     this.canvas.dataset.arenaMode = match.arena.mode;
+      this.canvas.dataset.roundsToWin = String(match.roundsToWin);
     this.canvas.dataset.arenaLevel = String(match.arena.level);
     this.canvas.dataset.arenaTransition = String(match.arena.transition?.tick ?? "none");
     this.canvas.dataset.arenaStructure = arenaLayouts[match.arena.id].structure;

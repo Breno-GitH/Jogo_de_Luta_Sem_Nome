@@ -54,7 +54,7 @@ describe("God Valley connected rocky port and ship", () => {
     run(m,90); expect(f.omnitrix!.active).toBe("bigChill"); expect(m.fighters.every(f => f.y === 580 && f.state === "idle")).toBe(true);
   });
   it("per-area terrain is restored on return rather than leaking onto the ship", () => {
-    const m = fight("port"); m.arena.terrain.push({ id: "pier-scar", kind: "naval-scar", x: 550, y: 580, w: 130, h: 12, age: 0, life: 0, health: 0, hitBy: [] });
+    const m = fight("port"); m.arena.terrain.push({ id: "pier-scar", kind: "naval-debris", x: 550, y: 580, w: 130, h: 12, age: 0, life: 0, health: 0, hitBy: [] });
     beginGodTravel(m,"deck",1,true); run(m,90); expect(m.arena.terrain).toEqual([]);
     m.arena.god!.cooldown = 0; beginGodTravel(m,"port",-1,true); run(m,90); expect(m.arena.terrain.map(t => t.id)).toEqual(["pier-scar"]);
   });
@@ -80,10 +80,19 @@ describe("God Valley connected rocky port and ship", () => {
     damageGodStructures(m,[box],120,"hit"); damageGodStructures(m,[box],120,"hit"); expect(o.health).toBe(o.maximum-120);
     damageGodStructures(m,[box],120,"second"); stepArena(m,[]); expect(event(m).kind).toBe("pier-collapse");
   });
-  it("naturally scheduled cannons vary their targets and can damage the real deck hatch", () => {
+  it("naturally scheduled cannons vary targets without leaving debris, damage or holes in the floor", () => {
     const m=fight("deck"), targets:number[]=[];
+    const objects=structuredClone(m.arena.god!.objects);
     for(let n=0;n<8;n++){const h=createArenaEvent(m.arena);if(h.kind==="naval-cannon"){targets.push(h.x);applyEventConsequence(m.arena,h);}}
-    expect(targets).toContain(930);expect(new Set(targets).size).toBeGreaterThan(1);expect(m.arena.god!.objects.deck.find(o=>o.kind==="hatch")!.health).toBeLessThan(250);
+    expect(targets).toContain(930);expect(new Set(targets).size).toBeGreaterThan(1);
+    expect(m.arena.god!.objects).toEqual(objects); expect(m.arena.terrain).toEqual([]); expect(m.arena.god!.deckBroken).toBe(false); expect(hasMainFloor(m.arena,930)).toBe(true);
+  });
+  it("discards old cannon marks from snapshots and saved regions while keeping other destruction", () => {
+    const m=fight("deck"), mark={id:"naval-scar:1",kind:"naval-scar" as const,x:500,y:580,w:130,h:12,age:0,life:0,health:0,hitBy:[]};
+    m.arena.terrain=[mark,{...mark,id:"cargo",kind:"naval-debris",eventKind:"cargo-roll"}];
+    m.arena.god!.saved["port:0"]={terrain:[mark],phase:0,integrity:0,collapsed:[]};
+    const copy=restore(snapshot(m)); expect(copy.arena.terrain.map(t=>t.id)).toEqual(["cargo"]); expect(copy.arena.god!.saved["port:0"].terrain).toEqual([]);
+    run(m,1); expect(m.arena.terrain.map(t=>t.id)).toEqual(["cargo"]);
   });
   it("pier damage preserves the approved port and a navigable floor; no rejected lower port is selected", () => {
     const m=fight("port"); forceArenaEvent(m.arena,"primary","pier-collapse"); applyEventConsequence(m.arena,event(m));

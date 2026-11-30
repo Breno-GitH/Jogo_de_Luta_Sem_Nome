@@ -20,8 +20,8 @@ describe("unified living arenas", () => {
   it("offers nine identities, four structures and one live ruleset with a legacy alias", () => {
     expect(arenaIds).toHaveLength(9);
     expect(new Set(Object.values(arenaForCharacter)).size).toBe(9);
-    expect(arenaModes).toEqual(["classico", "interativo"]);
-    expect(createArena("dojo", "caotico").mode).toBe("interativo");
+    expect(arenaModes).toEqual(["classico", "caotico"]);
+    expect(createArena("dojo", "interativo").mode).toBe("caotico");
     expect(new Set(Object.values(arenaLayouts).map(a => a.structure)).size).toBe(4);
   });
   it("keeps classic gameplay flat and decorative after repeated supers", () => {
@@ -123,7 +123,7 @@ describe("unified living arenas", () => {
     const rooms = new Rooms(() => {}), code = rooms.create("host").room.code; rooms.join("guest", code);
     expect(() => rooms.selectArena("guest", "cairo", "interativo")).toThrow();
     rooms.selectArena("host", "godvalley", "caotico");
-    expect(rooms.rooms.get(code)!.arenaMode).toBe("interativo");
+    expect(rooms.rooms.get(code)!.arenaMode).toBe("caotico");
     expect(rooms.rooms.get(code)!.players.every(p => !p?.ready)).toBe(true);
   });
 });

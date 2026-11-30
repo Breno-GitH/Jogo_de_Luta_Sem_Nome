@@ -17,7 +17,7 @@ test("nine arenas render in the real training match and keep animating", async (
     await page.check("#opponent-goku");
     await page.click("#confirm-character");
     await page.selectOption("#arena-select", id);
-    await page.selectOption("#arena-mode", "interativo");
+    await page.selectOption("#arena-mode", "caotico");
     await expect(page.locator("#arena-preview")).toHaveAttribute("src", new RegExp(`/arenas/${id}${id === "clover" ? "-open" : ""}\\.png\\?v=[a-f0-9]{16}$`));
     await page.click("#fight");
     const canvas = page.locator("canvas");
@@ -44,7 +44,7 @@ test("nine arenas render in the real training match and keep animating", async (
     });
     await writeFile(`${dir}/${id}-vivo.webm`, Buffer.from(video, "base64"));
     await canvas.screenshot({ path: `${dir}/${id}-vivo.png` });
-    expect(await canvas.getAttribute("data-arena-mode")).toBe("interativo");
+    expect(await canvas.getAttribute("data-arena-mode")).toBe("caotico");
   }
   expect(errors).toEqual([]);
 });

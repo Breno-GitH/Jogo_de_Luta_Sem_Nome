@@ -4,7 +4,7 @@ const out = "docs/arenas/evidencias/godvalley-porto";
 test("normal published training controls reach the rocky port, deck and ship interior",async({page})=>{
   test.setTimeout(240000);await mkdir(out,{recursive:true});const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("./",{waitUntil:"domcontentloaded"});await page.locator("#training").click();await page.locator("#character-xebec").check();await page.locator("#confirm-character").click();await page.locator("#opponent-goku").check();await page.locator("#confirm-character").click();
-  await page.selectOption("#arena-select","godvalley");await page.selectOption("#arena-mode","interativo");await page.locator("#fight").click();await expect(page.locator("#app")).toHaveAttribute("data-screen","fight",{timeout:180000});
+  await page.selectOption("#arena-select","godvalley");await page.selectOption("#arena-mode","caotico");await page.locator("#fight").click();await expect(page.locator("#app")).toHaveAttribute("data-screen","fight",{timeout:180000});
   const canvas=page.locator("canvas").first();await page.keyboard.press("Enter");await expect(canvas).toHaveAttribute("data-intro-stage","none",{timeout:30000});
   for(const area of ["port","deck","hold"]){
     await page.keyboard.down("d");await expect.poll(async()=>Number(await canvas.getAttribute("data-root-x")),{timeout:15000,intervals:[50]}).toBeGreaterThanOrEqual(area==="hold"?1010:1100);await page.keyboard.up("d");
@@ -27,6 +27,16 @@ async function record(page,name,ticks,input) {
     recorder.stop();return done;
   },{ticks,input}); await writeFile(`${out}/${name}.webm`,Buffer.from(data,"base64"));
 }
+
+test("naval cannon impacts disappear completely without leaving anything on the floor",async({page})=>{
+  test.setTimeout(240000);await open(page);
+  for(const area of ["port","deck","hold"]){
+    const before=await page.evaluate(area=>{const l=window.arenaLab;l.reset("godvalley","goku");l.godArea(area);l.eventKind("naval-cannon");const m=l.match;m.fighters[0].x=l.eventInfo().x;m.fighters[1].x=1200;return JSON.stringify(m.arena.god.objects);},area);
+    await shot(page,`${area}-canhao-antes`);await record(page,`${area}-canhao-sem-residuos`,330);await shot(page,`${area}-canhao-piso-limpo`);
+    const result=await page.evaluate(()=>{const m=window.arenaLab.match;return{terrain:m.arena.terrain,objects:JSON.stringify(m.arena.god.objects),hp:m.fighters[0].health,broken:m.arena.god.deckBroken};});
+    expect(result.terrain).toEqual([]);expect(result.objects).toBe(before);expect(result.hp).toBe(988);expect(result.broken).toBe(false);
+  }
+});
 test("final art keeps the approved port, attached rock source and bare Uchiha floor",async({page})=>{
   test.setTimeout(240000);await open(page);
   await page.evaluate(()=>{const l=window.arenaLab;l.reset("godvalley","xebec");l.godArea("port");});await shot(page,"porto-final-intacto");
