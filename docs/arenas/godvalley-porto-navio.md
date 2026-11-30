@@ -43,3 +43,7 @@ Validação desta etapa: TypeScript sem erros, 1.689 testes em 76 arquivos aprov
 [Capturas, vídeos e resultados reais](evidencias/godvalley-porto/) mostram as seis passagens de ida/volta, oito cenários de perigo, 36 combinações de Super, câmera, congelamento, preservação de recursos e desenho somente leitura. A conferência final corrige a origem da rocha do porto e remove a duplicação de canhões pintados. Os testes de transporte com dois clientes comparam hashes por atualização, incluindo madeira atingida, transições e novos eventos; não substituem uma sessão física com dois computadores.
 
 A cobertura de pixels foi verificada. A substituição global das extensões modulares extremas por arte autoral, a melhoria adicional das batalhas de NPCs e as etapas restantes das outras arenas continuam no acompanhamento; esta etapa não os declara concluídos.
+
+## Publicação local
+
+O build `dc92bca983ddfdded3d9a52f8bb2959a98bb8d12`, motor `07de9d9e56ab4ec0157ccddf`, foi conferido nos dois endereços Apache: 220 arquivos servidos com SHA-256 idêntico ao `dist`, backend e handshake Socket.IO compatíveis. No jogo publicado, o teste entrou pelo menu de treinamento e alcançou porto, convés e interior usando apenas movimento e S + T (29,5 s). As capturas `port-jogo-publicado.png`, `deck-jogo-publicado.png` e `hold-jogo-publicado.png` registram o resultado. A consulta de posição do teste foi tornada mais frequente para parar diante da escotilha, sem ultrapassar o seu setor de interação.

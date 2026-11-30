@@ -7,7 +7,7 @@ test("normal published training controls reach the rocky port, deck and ship int
   await page.selectOption("#arena-select","godvalley");await page.selectOption("#arena-mode","interativo");await page.locator("#fight").click();await expect(page.locator("#app")).toHaveAttribute("data-screen","fight",{timeout:180000});
   const canvas=page.locator("canvas").first();await page.keyboard.press("Enter");await expect(canvas).toHaveAttribute("data-intro-stage","none",{timeout:30000});
   for(const area of ["port","deck","hold"]){
-    await page.keyboard.down("d");await expect.poll(async()=>Number(await canvas.getAttribute("data-root-x")),{timeout:15000}).toBeGreaterThanOrEqual(1090);await page.keyboard.up("d");
+    await page.keyboard.down("d");await expect.poll(async()=>Number(await canvas.getAttribute("data-root-x")),{timeout:15000,intervals:[50]}).toBeGreaterThanOrEqual(area==="hold"?1010:1100);await page.keyboard.up("d");
     await page.keyboard.down("s");await page.keyboard.press("t");await page.keyboard.up("s");
     await expect(canvas).toHaveAttribute("data-god-area",area,{timeout:8000});await expect(canvas).toHaveAttribute("data-god-travel","-1",{timeout:8000});await shot(page,`${area}-jogo-publicado`);
   }

@@ -10,7 +10,7 @@ Enies Lobby: Buster Call e salva concentrada, suporte físico perdido, buracos p
 
 Uchiha: estruturas individualmente atingíveis, três colapsos físicos, ruínas persistentes e Kirin integrado e validado com 18 Supers, vídeos e replay por dois clientes Socket.IO. [Relatório da etapa](uchiha-estruturas.md).
 
-God Valley: região rochosa → porto contíguo à ilha → convés → interior, com retorno; sem praia, variante de pináculos quebrados ou porto inferior diferente. Passagens, estruturas atingíveis e perigos navais em validação/publicação. O entulho Uchiha sobreposto foi removido. [Relatório da etapa](godvalley-porto-navio.md).
+God Valley: região rochosa → porto contíguo à ilha → convés → interior, com retorno; sem praia, variante de pináculos quebrados ou porto inferior diferente. Passagens, estruturas atingíveis e perigos navais publicados no XAMPP, conferidos nos dois endereços Apache e pelos controles do jogo real. O entulho Uchiha sobreposto foi removido. [Relatório da etapa](godvalley-porto-navio.md).
 
 ## Requisitos novos em execução
 
