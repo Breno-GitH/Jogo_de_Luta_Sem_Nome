@@ -60,6 +60,8 @@ export function damageUchihaStructures(match: Match, shapes: readonly AttackShap
 }
 export function stepUchihaStructure(match: Match) {
   const a = match.arena, state = a.uchiha;
+  // Older checkpoints may contain the rejected pasted rubble obstacle.
+  if (state) a.terrain = a.terrain.filter(item => !item.id.startsWith("uchiha-rubble:"));
   if (!state || a.mode === "classico" || match.temporal.active) return;
   if (!match.kirin) state.kirinSeen = false;
   if (match.kirin && match.kirin.tick >= kirin.phases.impact && !state.kirinSeen && !state.roofBroken) {
@@ -98,8 +100,4 @@ export function applyUchihaConsequence(a: ArenaState, h: ArenaEventState) {
     a.phase = 4; a.phaseStart = a.tick;
     if (!a.terrain.some(t => t.kind === "roof")) a.terrain.push({ id: `roof:${h.serial}`, kind: "roof", x: 0, y: 0, w: 1280, h: 0, age: 0, life: 0, health: 0, hitBy: [] });
   } else { a.phase = Math.max(a.phase, 2); a.phaseStart = a.tick; }
-  const x = h.x, id = `uchiha-rubble:${h.serial}`;
-  a.terrain.push({ id, kind: "rubble", x: x - 60, y: 580, w: 120, h: 35, age: 0, life: 0, health: 65, hitBy: [], eventKind: h.kind });
-  const rubble = a.terrain.filter(t => t.kind === "rubble");
-  if (rubble.length > 3) a.terrain = a.terrain.filter(t => t.kind !== "rubble" || rubble.slice(-3).includes(t));
 }

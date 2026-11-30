@@ -14,7 +14,7 @@ import type { Point } from "../engine/types";
 import { ringBounds } from "../engine/arena-terrain";
 import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
 
-export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/enies-breakage.png", "arenas/events/uchiha-structure.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
+export const arenaEventSheets = [...arenaIds.map(id => `arenas/events/${id}.png`), ...npcMotionSheets, "arenas/events/godvalley-naval.png", "arenas/events/enies-breakage.png", "arenas/events/uchiha-structure.png", "arenas/events/arena-people.png", "arenas/events/arena-civilians.png", ...benEventSheets, ...anteikuSheets, ...cloverExamSheets, ...cairoSheets];
 export type { EventImages } from "./arena-sprites";
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
  c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));

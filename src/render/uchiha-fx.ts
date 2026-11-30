@@ -33,7 +33,6 @@ export function drawUchihaStructure(c: CanvasRenderingContext2D, a: ArenaState, 
       if (a.tick - state.damageTick < 18) sprite(c, images, "uchiha-structure", 6, o.x, o.y, 35, 40);
     }
   }
-  for (const item of a.terrain) if (item.kind === "rubble") sprite(c, images, "uchiha-structure", 7, item.x + item.w / 2, 584, item.w, 48);
   if (!h || !timing || !pose) return;
   const spec = eventSpec(a, h), warning = ["preparation", "warning"].includes(h.stage);
   const lanes = h.kind === "roof-collapse" ? [320, 640, 960] : [h.x];

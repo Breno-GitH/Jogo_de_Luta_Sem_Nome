@@ -1,0 +1,105 @@
+{
+  "proof": [
+    {
+      "area": "island",
+      "kind": "cliff-rockfall",
+      "hp": [
+        988,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": [
+        "rubble"
+      ]
+    },
+    {
+      "area": "port",
+      "kind": "cliff-rockfall",
+      "hp": [
+        988,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": [
+        "rubble"
+      ]
+    },
+    {
+      "area": "port",
+      "kind": "pier-collapse",
+      "hp": [
+        993,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": [
+        "naval-debris"
+      ]
+    },
+    {
+      "area": "port",
+      "kind": "cargo-roll",
+      "hp": [
+        991,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": [
+        "naval-debris"
+      ]
+    },
+    {
+      "area": "deck",
+      "kind": "naval-cannon",
+      "hp": [
+        988,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": [
+        "naval-scar"
+      ]
+    },
+    {
+      "area": "hold",
+      "kind": "deck-collapse",
+      "hp": [
+        993,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": []
+    },
+    {
+      "area": "hold",
+      "kind": "cargo-roll",
+      "hp": [
+        991,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": [
+        "naval-debris"
+      ]
+    },
+    {
+      "area": "island",
+      "kind": "valley-collapse",
+      "hp": [
+        1000,
+        1000
+      ],
+      "readOnly": true,
+      "frozen": true,
+      "terrain": []
+    }
+  ],
+  "errors": []
+}

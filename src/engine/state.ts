@@ -4,6 +4,7 @@ import { characterById } from "./characters";
 import type { StandState } from "./stand-combat";
 import type { OmnitrixState } from "./ben-omnitrix";
 import { createUchihaStructure } from "./uchiha-structure";
+import { createGodValley } from "./godvalley-areas";
 const fighterKeys = [
   "x",
   "y",
@@ -131,6 +132,10 @@ export function restore(state: MatchState, match = new Match()): Match {
     Object.fromEntries(matchKeys.map((key) => [key, clone(state[key])])),
   );
   if (state.temporal) match.temporal.s = clone(state.temporal);
+  if (match.arena.id === "godvalley" && !match.arena.god) {
+    match.arena.god = createGodValley();
+    if (match.arena.level) match.arena.god.area = "port";
+  }
   if (match.arena.id === "uchiha" && !match.arena.uchiha) {
     const structure = match.arena.uchiha = createUchihaStructure();
     if (match.arena.terrain.some(t => t.kind === "roof")) {

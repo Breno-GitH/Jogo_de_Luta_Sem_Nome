@@ -8,6 +8,8 @@ import { createBenArena, stepBenArena, type BenArenaState } from "./ben-arena";
 import { createAnteiku, stepAnteiku, type AnteikuState } from "./anteiku-arena";
 import { eniesBreachDelay, eniesShotCount, isEniesBombardment } from "./enies-bombardment";
 import { createUchihaStructure, stepUchihaStructure, type UchihaStructure } from "./uchiha-structure";
+import { createGodValley, stepGodValley, type GodValleyState } from "./godvalley-areas";
+import type { InputFrame } from "./types";
 
 /** Arena state is part of the deterministic match snapshot. Decoration is not. */
 export const arenaIds = ["dojo", "budokai", "cairo", "enies", "uchiha", "anteiku", "undertown", "godvalley", "clover"] as const;
@@ -24,7 +26,7 @@ export const arenas: ArenaInfo[] = [
   { id: "uchiha", name: "Esconderijo Uchiha", origin: "Naruto", description: "Salão do duelo entre irmãos", hazard: "Teto e colunas" },
   { id: "anteiku", name: "Anteiku · Distrito 20", origin: "Tokyo Ghoul", description: "Rua e interior do café antes da destruição", hazard: "Tempestade, CCG e intervenção do café" },
   { id: "undertown", name: "Undertown", origin: "Ben 10", description: "Cidade de Baixo → Mr. Smoothy · Arena viva: vença 3 rounds", hazard: "Mercado, tubulações, cargas e elevador" },
-  { id: "godvalley", name: "God Valley", origin: "One Piece", description: "Ravina do incidente lendário", hazard: "Colapso rochoso" },
+  { id: "godvalley", name: "God Valley", origin: "One Piece", description: "Formações rochosas, porto e navio com interior acessível", hazard: "Rochas, cais, cargas e artilharia naval" },
   { id: "clover", name: "Exame dos Cavaleiros Reais", origin: "Black Clover", description: "Campo de cristais · arena central e abismos laterais", hazard: "Cristais reativos" },
 ];
 export const arenaForCharacter: Record<string, ArenaId> = {
@@ -71,9 +73,10 @@ export interface ArenaState {
   ben?: BenArenaState;
   anteiku?: AnteikuState;
   uchiha?: UchihaStructure;
+  god?: GodValleyState;
 }
 export function createArena(id: ArenaId = "dojo", mode: ArenaMode = "classico"): ArenaState {
-  return { id, mode: mode === "caotico" ? "interativo" : mode, tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : {}) };
+  return { id, mode: mode === "caotico" ? "interativo" : mode, tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
 }
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 
@@ -166,7 +169,7 @@ function advanceFalls(match: Match) {
 }
 
 /** Advance once before clearing last tick's hits. No random decisions, no decorative particles. */
-export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
+export function stepArena(match: Match, previousHits: readonly CombatHit[], inputs?: readonly InputFrame[]) {
   const a = match.arena;
   if (match.temporal.active) return; // Dio's time stop freezes the environment too.
   a.tick++;
@@ -183,6 +186,7 @@ export function stepArena(match: Match, previousHits: readonly CombatHit[]) {
   if (stepBenArena(match, previousHits)) return;
   if (stepDojoRooms(match, previousHits)) return;
   if (stepAnteiku(match, previousHits)) return;
+  if (stepGodValley(match, previousHits, inputs)) return;
   stepUchihaStructure(match);
   if (!paused && a.transition) {
     // The already-fired salvo finishes above the falling fighters. Starting a

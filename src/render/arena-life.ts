@@ -11,6 +11,7 @@ import { drawArenaSprite } from "./arena-sprites";
 import { drawAnteikuResidents } from "./anteiku-fx";
 import { drawCloverExam } from "./clover-exam-fx";
 import { drawNpcFrame, npcMotion } from "./npc-motion";
+import { drawGodEvents, drawGodLife } from "./godvalley-fx";
 
 const px = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) => {
   c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
@@ -317,6 +318,7 @@ function collapsedGround(c: CanvasRenderingContext2D, a: ArenaState, image?: HTM
 export function drawArenaLife(c: CanvasRenderingContext2D, a: ArenaState, match?: Match, image?: HTMLImageElement, events?: EventImages) {
   const t = a.tick, recent = t < a.reactionUntil;
   c.save(); c.imageSmoothingEnabled = false;
+  if (a.god) { drawGodLife(c, a, events); drawGodEvents(c, a, events); c.restore(); return; }
   if (a.dojo?.transition) { c.restore(); return; }
   if (a.ben?.lift) { drawArenaEvents(c, a, match, events); c.restore(); return; }
   if (a.anteiku?.travel) { drawArenaEvents(c, a, match, events); c.restore(); return; }

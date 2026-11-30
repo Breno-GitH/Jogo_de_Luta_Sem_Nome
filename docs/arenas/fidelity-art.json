@@ -180,6 +180,42 @@
       "source": "exec-cd3cc8a2-587f-4770-8967-3592a78b2398.png",
       "directionSummary": "Quatro estados de pilar estreito, lajes, alvenaria e entulho na paleta do salão.",
       "prompts": "advanced-uchiha-prompts.json"
+    },
+    {
+      "target": "public/arenas/godvalley.png",
+      "source": "exec-ebf6341d-12bf-4cf7-91d9-3368549b03f8.png",
+      "directionSummary": "Dois pináculos estreitos, dourados e irregulares; piso e arena central preservados.",
+      "prompts": "advanced-godvalley-prompts.json"
+    },
+    {
+      "target": "public/arenas/godvalley-port.png",
+      "source": "exec-1405d496-4816-4386-89fd-f626d12db409.png",
+      "directionSummary": "Porto rochoso aprovado, ligado diretamente à ilha, sem praia nem ilha repetida além do mar.",
+      "prompts": "advanced-godvalley-prompts.json"
+    },
+    {
+      "target": "public/arenas/godvalley-deck.png",
+      "source": "exec-2857cf59-8d7b-47c1-8927-c22c85657997.png",
+      "directionSummary": "Convés com cais rochoso adjacente; canhão pintado retirado para animação independente.",
+      "prompts": "advanced-godvalley-prompts.json"
+    },
+    {
+      "target": "public/arenas/godvalley-hold.png",
+      "source": "exec-bdb6e453-5fc4-4b04-9173-d493fec7c773.png",
+      "directionSummary": "Compartimento conectado ao convés por escada; canhões separados do fundo.",
+      "prompts": "advanced-godvalley-prompts.json"
+    },
+    {
+      "target": "public/sprites/arenas/events/godvalley.png",
+      "source": "exec-9a547a7a-4661-4eb7-bf3e-a48b7e1d1412.png",
+      "directionSummary": "Rochas de arenito dourado/alaranjado e vegetação escassa na paleta corrigida da ilha.",
+      "prompts": "advanced-godvalley-prompts.json"
+    },
+    {
+      "target": "public/sprites/arenas/events/godvalley-naval.png",
+      "source": "exec-bbdd470a-1798-46ba-8aee-8b0bb3932e84.png",
+      "directionSummary": "Canhões, bala metálica, barril, carga, madeira danificada e fragmentos.",
+      "prompts": "advanced-godvalley-prompts.json"
     }
   ],
   "rejected": [
@@ -212,6 +248,21 @@
       "source": "exec-dafcd751-341b-41de-8f66-2b8b36886ffd.png",
       "directionSummary": "Duas saliências diferentes com pedras, raízes e vegetação na paleta do mundo; substituem o recorte retangular de cenário.",
       "reason": "Usuário pediu apenas a arena central com laterais vazias; apoios retirados da arte, colisão e pré-carregamento."
+    },
+    {
+      "target": "public/arenas/godvalley-coast.png",
+      "source": "exec-54f735ca-8d84-4344-9e6a-8eafaa5681e4.png",
+      "reason": "Praia descartada pelo usuário em favor do porto rochoso."
+    },
+    {
+      "target": "public/arenas/godvalley-underpier.png",
+      "source": "exec-db6bfba1-8856-4cb8-b1a8-cbf1ad2eabbc.png",
+      "reason": "Usuário rejeitou o porto inferior diferente; não carregar/publicar."
+    },
+    {
+      "target": "public/arenas/godvalley-collapse.png",
+      "source": "exec-70112282-943e-4e6c-b849-a6e7c7baadcb.png",
+      "reason": "Usuário rejeitou God Valley quebrado; manter pináculos intactos."
     }
   ]
 }

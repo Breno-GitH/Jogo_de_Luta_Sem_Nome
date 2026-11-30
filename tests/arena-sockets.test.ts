@@ -35,8 +35,9 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
     const extraEnies = ["concentrated-salvo"] as const;
     const extraCafe = ["ccg-raid", "cafe-rattle", "cafe-intervention"] as const;
     const extraUchiha = ["roof-collapse", "masonry-fall"] as const;
-    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "ben-first-call", "ben-first-call-classic", "dojo-rooms", "cargo-cross", "anteiku-entry", "anteiku-return", "uchiha-attack", ...extraUchiha, ...extraBen, ...extraCafe, ...extraEnies] as const) {
-      const id = stage === "uchiha-attack" || (extraUchiha as readonly string[]).includes(stage) ? "uchiha" : stage.startsWith("anteiku-") || (extraCafe as readonly string[]).includes(stage) ? "anteiku" : stage === "enies-descent" || (extraEnies as readonly string[]).includes(stage) ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage.startsWith("ben-") || stage === "cargo-cross" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
+    const extraGod = ["cliff-rockfall", "pier-collapse", "naval-cannon", "cargo-roll", "deck-collapse", "valley-collapse"] as const;
+    for (const stage of [...arenaIds, "enies-descent", "clover-fall", "ben-lift", "ben-return", "ben-first-call", "ben-first-call-classic", "dojo-rooms", "cargo-cross", "anteiku-entry", "anteiku-return", "uchiha-attack", "god-port", "god-board", "god-hatch", "god-return", "god-timber", ...extraGod, ...extraUchiha, ...extraBen, ...extraCafe, ...extraEnies] as const) {
+      const id = stage.startsWith("god-") || (extraGod as readonly string[]).includes(stage) ? "godvalley" : stage === "uchiha-attack" || (extraUchiha as readonly string[]).includes(stage) ? "uchiha" : stage.startsWith("anteiku-") || (extraCafe as readonly string[]).includes(stage) ? "anteiku" : stage === "enies-descent" || (extraEnies as readonly string[]).includes(stage) ? "enies" : stage === "clover-fall" ? "clover" : stage === "dojo-rooms" ? "dojo" : stage.startsWith("ben-") || stage === "cargo-cross" || extraBen.includes(stage as BenArenaEventKind) ? "undertown" : stage as typeof arenaIds[number];
       match.phase = "fight";
       // Each scenario starts a fresh round checkpoint; the shared 99-second clock
       // must not expire cumulatively while replaying many independent arenas.
@@ -46,7 +47,12 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
       match.fighters[0].x = stage === "clover-fall" ? 90 : 400;
       match.fighters[1].x = 880;
       let duration = 135;
-      if (stage === "uchiha-attack") {
+      if (stage.startsWith("god-")) {
+        match.arena.god!.area = stage === "god-port" ? "island" : stage === "god-board" || stage === "god-timber" ? "port" : stage === "god-hatch" ? "deck" : "hold";
+        match.arena.level = stage === "god-port" ? 0 : 1;
+        match.fighters[0].x = stage === "god-timber" ? 320 : stage === "god-hatch" ? 1040 : stage === "god-return" ? 1110 : 1160;
+        match.fighters[1].x = 800; match.arena.nextEventAt = 1e6; duration = stage === "god-timber" ? 190 : 130;
+      } else if (stage === "uchiha-attack") {
         match.fighters[0].x = 1090; match.fighters[1].x = 1240; match.arena.nextEventAt = 1e6; duration = 160;
       } else if (stage === "anteiku-entry" || stage === "anteiku-return") {
         match.arena.anteiku!.area = stage === "anteiku-entry" ? "street" : "cafe";
@@ -66,13 +72,15 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         forceArenaEvent(match.arena, "primary", "cargo-cart");
         if (!isArenaEvent(match.arena.hazard)) throw Error("vehicle"); match.arena.hazard.vehicleCross = true; duration = 370;
       } else if (stage !== "clover-fall") {
+        if ((extraGod as readonly string[]).includes(stage)) { match.arena.god!.area = stage === "valley-collapse" ? "island" : stage === "naval-cannon" || stage === "deck-collapse" ? "deck" : "port"; match.arena.level = match.arena.god!.area === "island" ? 0 : 1; }
         if (extraBen.includes(stage as BenArenaEventKind)) match.arena.ben!.area = benEventOrder.smoothy.includes(stage as BenArenaEventKind) ? "smoothy" : "market";
         if ((extraCafe as readonly string[]).includes(stage)) match.arena.anteiku!.area = stage === "ccg-raid" ? "street" : "cafe";
-        forceArenaEvent(match.arena, stage === "enies-descent" ? "transformation" : "primary", extraBen.includes(stage as BenArenaEventKind) || (extraCafe as readonly string[]).includes(stage) || (extraEnies as readonly string[]).includes(stage) || (extraUchiha as readonly string[]).includes(stage) ? stage as ArenaEventKind : undefined);
+        forceArenaEvent(match.arena, stage === "enies-descent" ? "transformation" : "primary", extraBen.includes(stage as BenArenaEventKind) || (extraCafe as readonly string[]).includes(stage) || (extraEnies as readonly string[]).includes(stage) || (extraUchiha as readonly string[]).includes(stage) || (extraGod as readonly string[]).includes(stage) ? stage as ArenaEventKind : undefined);
         const event = match.arena.hazard;
         if (!isArenaEvent(event)) throw Error("Missing event");
         match.fighters[0].x = event.x;
         duration = impactAt(match.arena, event) + (stage === "enies-descent" ? 160 : 270);
+        if ((extraGod as readonly string[]).includes(stage)) duration = impactAt(match.arena, event) + 110;
         if (extraBen.includes(stage as BenArenaEventKind)) {
           event.vehicleCross = false;
           event.age = impactAt(match.arena, event) - 8; event.stage = eventStage(match.arena, event).stage; event.ticks = 8; duration = 64;
@@ -88,7 +96,7 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
           socket.once("match:step", packet => { clearTimeout(timer); resolve(packet); });
         }));
         const tick = room.tick + INPUT_DELAY + 1;
-        clients.forEach((socket, seat) => socket.emit("match:input", { matchId: room.matchId, tick, input: seat === 0 && (["ben-lift", "dojo-rooms"].includes(stage) && n === 0 || stage === "uchiha-attack" && n % 50 === 0) ? { ...neutral(), pressed: ["heavy"] } : seat === 0 && (["ben-return", "anteiku-entry", "anteiku-return"].includes(stage) || stage.startsWith("ben-first-call")) ? { ...neutral(), down: true } : neutral() }));
+        clients.forEach((socket, seat) => socket.emit("match:input", { matchId: room.matchId, tick, input: seat === 0 && stage.startsWith("god-") && stage !== "god-timber" && n === 0 ? { ...neutral(), down: true, pressed: ["taunt"] } : seat === 0 && (["ben-lift", "dojo-rooms"].includes(stage) && n === 0 || ["uchiha-attack","god-timber"].includes(stage) && n % 50 === 0) ? { ...neutral(), pressed: ["heavy"] } : seat === 0 && (["ben-return", "anteiku-entry", "anteiku-return"].includes(stage) || stage.startsWith("ben-first-call")) ? { ...neutral(), down: true } : neutral() }));
         await Promise.all(clients.map(socket => new Promise<void>(resolve => socket.emit("net:ping", resolve))));
         room.nextAt = performance.now() - 1; app.rooms.pump();
         const steps = await Promise.all(packets);
@@ -106,6 +114,11 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
       else if (stage === "anteiku-return") expect(match.arena.anteiku!.area).toBe("street");
       else if (stage === "uchiha-attack") expect(match.arena.uchiha!.objects.some(o => o.health < o.maximum)).toBe(true);
       else if (stage === "roof-collapse") expect(match.arena.uchiha!.roofBroken).toBe(true);
+      else if (stage === "god-port" || stage === "pier-collapse") expect(match.arena.god!.area).toBe("port");
+      else if (stage === "god-board" || stage === "god-return") expect(match.arena.god!.area).toBe("deck");
+      else if (stage === "god-hatch" || stage === "deck-collapse") expect(match.arena.god!.area).toBe("hold");
+      else if (stage === "god-timber") expect(match.arena.god!.objects.port.some(o => o.kind === "pier" && o.health < o.maximum)).toBe(true);
+      else if (stage === "valley-collapse") expect(match.arena.god!.catastrophe).toBe(true);
       else if (stage === "clover-fall") {
         expect(match.fighters[0].health).toBe(0); expect(match.phase).toBe("roundEnd");
         expect(match.arena.ringOutSeat).toBe(0); expect(match.fighters[0].y).toBeGreaterThan(920);
@@ -115,4 +128,4 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
   } finally {
     clients.forEach(socket => socket.disconnect()); await app.close();
   }
-}, 210000);
+}, 270000);

@@ -72,6 +72,7 @@ const lab = {
   reset, advance, event, renderer,
   eventKind(kind: ArenaEventKind) { forceArenaEvent(match.arena, "primary", kind); render(); },
   get match() { return match; },
+  godArea(area: "island" | "port" | "deck" | "hold") { if (!match.arena.god) return; match.arena.god.area = area; match.arena.god.lower = false; match.arena.level = area === "island" ? 0 : 1; match.arena.hazard = undefined; match.arena.terrain = []; render(); },
   pause() { running = false; },
   travel(room: DojoRoom, direction: -1 | 1 = 1, depth = false) { return beginDojoTravel(match, room, direction, depth); },
   launchRoom(room: DojoRoom, direction: -1 | 1 = 1) {

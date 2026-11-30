@@ -16,7 +16,7 @@ export const arenaLayouts: Record<ArenaId, ArenaLayout> = {
   uchiha: { structure: "hybrid", platforms: [] },
   anteiku: { structure: "traditional", platforms: [] },
   undertown: { structure: "traditional", platforms: [] },
-  godvalley: { structure: "descent", lowerName: "Leito da ravina", platforms: [] },
+  godvalley: { structure: "descent", lowerName: "Porto entre os paredões", platforms: [] },
   clover: { structure: "platform", platforms: [] },
 };
 export const arenaPlatforms = (a: ArenaState): readonly ArenaPlatform[] => {
@@ -30,6 +30,7 @@ export const arenaPlatforms = (a: ArenaState): readonly ArenaPlatform[] => {
 };
 export function openStage(a: ArenaState): boolean { return arenaLayouts[a.id].structure === "platform"; }
 export function hasMainFloor(a: ArenaState, x: number): boolean {
+  if (a.god?.area === "deck" && a.god.deckBroken && x > 850 && x < 1010) return false;
   if (a.id === "enies" && !a.level && a.mode !== "classico" && a.terrain.some(t => t.kind === "bridge-breach" && x > t.x && x < t.x + t.w)) return false;
   const left = a.id === "clover" ? 150 : 245, right = a.id === "clover" ? 1130 : 1035;
   return !openStage(a) || x >= left && x <= right;

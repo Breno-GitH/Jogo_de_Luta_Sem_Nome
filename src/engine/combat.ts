@@ -13,6 +13,7 @@ import { CombatStand } from "./stand-combat";
 import { TemporalController, type DeferredReaction } from "./temporal";
 import { projectileHits, type KnifeProjectile } from "./projectiles";
 import { damageUchihaStructures } from "./uchiha-structure";
+import { damageGodStructures } from "./godvalley-areas";
 import {
   gokuBalance,
   canStartGokuSpecial,
@@ -1500,10 +1501,11 @@ export class Match {
     const dojoWasTravelling = !!this.arena.dojo?.transition;
     const benWasTravelling = !!this.arena.ben?.lift;
     const anteikuWasTravelling = !!this.arena.anteiku?.travel;
-    stepArena(this, this.hits);
+    const godWasTravelling = !!this.arena.god?.transition;
+    stepArena(this, this.hits, inputs);
     this.hits = [];
     // A stage descent owns both actors and the timer until landing; no queued inputs leak out.
-    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling) return;
+    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling || this.arena.god?.transition || godWasTravelling) return;
     if (this.phase === "fight" && this.arena.ringOutSeat !== undefined) {
       this.checkRoundEnd();
       return;
@@ -2433,7 +2435,10 @@ export class Match {
       );
       const pulse = Math.floor(b.age / move!.beam!.interval);
       const box = beamBox(b);
-      if (pulse < move!.beam!.hits) damageUchihaStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`, b.owner);
+      if (pulse < move!.beam!.hits) {
+        damageUchihaStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`, b.owner);
+        damageGodStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`);
+      }
       const walls = this.benWalls();
       const wall = walls.find(w => w.owner !== b.owner && this.benWallSolid(w) &&
         (w.object.x - b.x) * b.facing > 0 && (target.x - w.object.x) * b.facing > 0 &&
@@ -2579,6 +2584,7 @@ export class Match {
 
   private damageBenWalls(shapes: AttackShape[], damage: number, walls: BenWall[], key: string, owner: number) {
     damageUchihaStructures(this, shapes, damage, key, owner);
+    damageGodStructures(this, shapes, damage, key);
     let stopped = false;
     for (const w of walls) {
       if (w.owner === owner || !this.benWallSolid(w) || !damage) continue;
@@ -2756,6 +2762,7 @@ export class Match {
         const shape = benObjectShape(object, field, before.x, before.y);
         const damage = projectile.damage + (object.power === 50 ? 13 : object.power ? 8 : 0);
         damageUchihaStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`, owner.id);
+        damageGodStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);
         const missile = benProjectile(field);
         if (missile && this.damageBenWalls([shape], damage, walls, `ben:${owner.id}:${object.cast}:${index}`, owner.id))
           return field.type === "car" ? crash() : false;

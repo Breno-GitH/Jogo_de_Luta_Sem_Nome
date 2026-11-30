@@ -442,16 +442,19 @@ export class Sound {
   }
   tick(match: Match, onlineRound?: string) {
     const environmental = isArenaEvent(match.arena.hazard) ? match.arena.hazard : undefined;
-    const arenaCue = match.arena.ben?.lift ? `ben-lift:${match.arena.ben.liftSerial}` : match.arena.dojo?.transition ? `dojo:${match.arena.dojo.serial}` : match.arena.transition ? `descent:${match.arena.level}` : environmental ? `${environmental.serial}:${environmental.stage}:${match.arena.level}` :
+    const arenaCue = match.arena.god?.transition ? `god:${match.arena.god.transition.from}:${match.arena.god.transition.to}` : match.arena.ben?.lift ? `ben-lift:${match.arena.ben.liftSerial}` : match.arena.dojo?.transition ? `dojo:${match.arena.dojo.serial}` : match.arena.transition ? `descent:${match.arena.level}` : environmental ? `${environmental.serial}:${environmental.stage}:${match.arena.level}` :
       `${match.arena.eventSerial}:${match.arena.hazard?.phase ?? "none"}:${match.arena.level}`;
     if (arenaCue !== this.arenaCue) {
-      if (match.arena.ben?.lift) this.play("arenaMachine");
+      if (match.arena.god?.transition) this.play("arenaDescent");
+      else if (this.arenaCue.startsWith("god:")) this.play("arenaImpact");
+      else if (match.arena.ben?.lift) this.play("arenaMachine");
       else if (this.arenaCue.startsWith("ben-lift") && match.arena.ben) this.play("introPresence");
       else if (match.arena.dojo?.transition) this.play(match.arena.dojo.transition.impact ? "arenaWood" : "introCloth");
       else if (this.arenaCue.startsWith("dojo:")) this.play("arenaImpact");
       else if (match.arena.transition) this.play("arenaDescent");
       else if (environmental && ["preparation", "action", "impact"].includes(environmental.stage)) {
         const cues: Record<string, Cue> = { "buster-call": "arenaCannon", "concentrated-salvo": "arenaCannon", storm: "arenaThunder", "ccg-raid": "arenaCCG", "cafe-rattle": "arenaGlass", "cafe-intervention": "arenaUkaku", "canyon-shock": "arenaCliff", "car-crash": "arenaTraffic", "column-collapse": "arenaColumn", "roof-collapse": "arenaCliff", "masonry-fall": "arenaColumn", "timber-break": "arenaWood", "ring-fracture": "arenaRing", "alien-overload": "arenaMachine", "mana-fracture": "arenaMana", "alien-sign": "arenaMachine", "pressure-pipe": "arenaMachine", "cargo-cart": "arenaTraffic", "smoothie-spill": "arenaMana", "smoothy-sign": "arenaWood", "patio-collapse": "arenaWood", "delivery-cart": "arenaTraffic" };
+          Object.assign(cues, { "naval-cannon": "arenaCannon", "cliff-rockfall": "arenaCliff", "pier-collapse": "arenaWood", "deck-collapse": "arenaWood", "cargo-roll": "arenaWood", "valley-collapse": "arenaCliff" });
           this.play(environmental.kind === "car-crash" ? environmental.stage === "preparation" ? "arenaHorn" : environmental.stage === "action" ? "arenaBrake" : "arenaGlass" : environmental.stage === "preparation" && isEniesBombardment(environmental.kind) ? "arenaHorn" : environmental.stage === "preparation" && environmental.kind === "ccg-raid" ? "arenaWarning" : cues[environmental.kind] ?? "arenaWarning");
       }
       else if (match.arena.hazard?.phase === "warning") this.play("arenaWarning");

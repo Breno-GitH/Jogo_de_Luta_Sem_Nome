@@ -17,6 +17,7 @@ import { drawBenArenaBackground } from "./ben-arena-fx";
 import { drawAnteikuBackground } from "./anteiku-fx";
 import { drawEniesBreaches } from "./enies-fx";
 import { drawUchihaWallDamage } from "./uchiha-fx";
+import { drawGodAccess, drawGodBackground } from "./godvalley-fx";
 import { prepareNpcMotion } from "./npc-motion";
 import benArt from "../data/ben-art.json";
 import { alienXScene } from "../engine/ben-alien-x";
@@ -105,6 +106,7 @@ export class Renderer {
   ];
   debug = false;
   paintArena(c: CanvasRenderingContext2D, arena: ArenaState, padding = 0) {
+    if (drawGodBackground(c, arena, this.arenaImages)) return;
     if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites) || drawAnteikuBackground(c, arena, this.arenaImages)) return;
     const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? arena.uchiha ? "uchiha-structure-ruin" : "uchiha-ruin" : "";
     drawArena(c, arena, this.arenaImages.get(arena.id === "cairo" ? "cairo-scene" : arena.id === "uchiha" && arena.uchiha ? "uchiha-structure" : openStage(arena) ? `${arena.id}-open` : arena.id), padding,
@@ -118,6 +120,7 @@ export class Renderer {
   private readonly prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   cameraShake = true;
   superKey = "R";
+  interactionKey = "T";
   chainKeys: readonly string[] = ["J", "K", "L"];
   inspectionZoom = 1;
   inspectionTarget?: 0 | 1;
@@ -177,7 +180,7 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     for (const sheet of arenaEventSheets) sheets.add(sheet);
-    for (const id of [...arenaIds, "cairo-scene", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
+    for (const id of [...arenaIds, "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
       loads.push(new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();
@@ -397,6 +400,8 @@ export class Renderer {
     this.canvas.dataset.benLift = String(match.arena.ben?.lift?.tick ?? -1);
     this.canvas.dataset.anteikuArea = match.arena.anteiku?.area ?? "";
     this.canvas.dataset.anteikuTravel = String(match.arena.anteiku?.travel?.tick ?? -1);
+    this.canvas.dataset.godArea = match.arena.god?.area ?? "";
+    this.canvas.dataset.godTravel = String(match.arena.god?.transition?.tick ?? -1);
     this.canvas.dataset.arenaEventStage = isArenaEvent(match.arena.hazard) ? match.arena.hazard.stage : "none";
     this.canvas.dataset.centipedePhase = kakuja?.phase ?? "";
     this.canvas.dataset.centipedeArmor = String(kakuja?.armor ?? 0);
@@ -633,6 +638,7 @@ export class Renderer {
     this.paintArena(c, match.arena, benPadding);
     drawArenaLife(c, match.arena, match, arenaImage, this.sprites);
     drawDojoExits(c, match.arena, match, this.sprites);
+    drawGodAccess(c, match.arena, match, this.interactionKey);
     if (xebecEffects && conquerors.length)
       drawKingWillArena(c, conquerors, this.pressureStage, this.prefersReducedMotion.matches);
     if (union) {

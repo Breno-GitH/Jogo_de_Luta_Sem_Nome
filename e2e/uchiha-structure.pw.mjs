@@ -1,6 +1,19 @@
 import { test, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 const out = "docs/arenas/evidencias/uchiha-estrutura";
+test("normal training controls damage the side masonry and trigger its collapse", async ({ page }) => {
+  test.setTimeout(240000); await mkdir(out, { recursive: true }); const errors = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto("./", { waitUntil: "domcontentloaded" }); await page.locator("#training").click();
+  await page.locator("#character-samurai").check(); await page.locator("#confirm-character").click();
+  await page.locator("#opponent-goku").check(); await page.locator("#confirm-character").click();
+  await page.selectOption("#arena-select", "uchiha"); await page.selectOption("#arena-mode", "interativo"); await page.locator("#fight").click();
+  await expect(page.locator("#app")).toHaveAttribute("data-screen", "fight", { timeout: 180000 });
+  const canvas = page.locator("canvas").first(); await page.keyboard.press("Enter"); await expect(canvas).toHaveAttribute("data-intro-stage", "none", { timeout: 30000 });
+  await page.keyboard.down("a"); await expect.poll(async () => Number(await canvas.getAttribute("data-root-x")), { timeout: 10000 }).toBeLessThanOrEqual(145); await page.keyboard.up("a");
+  for (let n = 0; n < 3; n++) { await page.keyboard.press("l"); await page.waitForTimeout(650); }
+  await expect(canvas).toHaveAttribute("data-arena-event", "masonry-fall", { timeout: 5000 }); await shot(page, "uchiha-golpes-no-jogo-publicado");
+  expect(errors).toEqual([]);
+});
 async function open(page) {
   await mkdir(out, { recursive: true }); await page.goto("./art/arenas.html", { waitUntil: "domcontentloaded" });
   await expect(page.locator("canvas").first()).toHaveAttribute("data-ready", "true", { timeout: 180000 });

@@ -1,0 +1,162 @@
+{
+  "tool": "image_gen.imagegen (ferramenta integrada)",
+  "direction": "Porto rochoso contíguo à ilha, sem praia; região central e porto aprovados intactos; nenhuma variante de ilha quebrada ou porto inferior diferente. Originais preservados; apenas jobs marcados integrado são arte final.",
+  "jobs": [
+    {
+      "id": "godvalley-coast",
+      "target": "public/arenas/godvalley-coast.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Create a production pixel-art M.U.G.E.N. 2D fighting arena for the God Valley incident period of One Piece, matching the attached current M.S.F.D. God Valley map: crisp pixel clusters, dark clean contours, warm ochre rocks/wood, azure sea and bright sky, consistent midday upper-left lighting. No UI, fighters, watermarks, floating platforms or text. Wide horizontal fight composition 16:9, 2048x1152. Ground contact baseline at 80.5% image height with a broad unobstructed playable foreground, floor continues downward to the bottom edge. Complete architecture beyond both sides and overhead for camera movement. The ship is an unnamed period pirate galleon, a gameplay adaptation, NOT a named canon vessel and NOT Thousand Sunny/Merry. New connected coastal beach below the existing twin split peaks: keep those distinctive cliffs visible far behind on LEFT, tropical palms, eroded rocks, warm sand and small surf behind the playable beach. On RIGHT a huge docked dark timber pirate galleon with cream furled square sails, rigging and weathered side cannons, hull anchored in water behind the play plane. A clearly visible broad timber gangplank rises from the right beach to its boarding opening at right edge, coherent enough for fighters to board. Mooring ropes, bollards, a few secured crates outside play lane. Ship should be realistically enormous beside human-size barrel reference, no miniature toy boat. Very distant smoke from the island conflict; no invented banners or named emblems. Do not place crates or rocks in central fighting lane. Broad beach, depth, shoreline, readable boarding route.",
+      "status": "retirado"
+    },
+    {
+      "id": "godvalley-deck",
+      "target": "public/arenas/godvalley-deck.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Create a production pixel-art M.U.G.E.N. 2D fighting arena for the God Valley incident period of One Piece, matching the attached current M.S.F.D. God Valley map: crisp pixel clusters, dark clean contours, warm ochre rocks/wood, azure sea and bright sky, consistent midday upper-left lighting. No UI, fighters, watermarks, floating platforms or text. Wide horizontal fight composition 16:9, 2048x1152. Ground contact baseline at 80.5% image height with a broad unobstructed playable foreground, floor continues downward to the bottom edge. Complete architecture beyond both sides and overhead for camera movement. The ship is an unnamed period pirate galleon, a gameplay adaptation, NOT a named canon vessel and NOT Thousand Sunny/Merry. New playable deck aboard the same unnamed weathered dark-timber pirate galleon. Broad level wooden deck fighting lane in the bottom foreground; ocean and split-peaked God Valley island beyond the rail. Massive central mast is set BEHIND the fighting plane, coherent ropes, rigging and cream sails overhead, no mast blocking the foreground lane. Side-view broadside cannon emplacement on left background edge, secured barrels/crates at far edges. A large recognizable hinged hatch and wooden stairs at RIGHT leads below deck; left edge shows boarding gangplank descent toward the beach. Stern rail, ship's wheel raised in back, weathered iron fittings, warm wood vs blue sea palette. Leave left and right physical event cannon/crate sprites separate: do not bake a giant loose rolling barrel into the fighting floor. No logos/names. Strong continuity to a giant sailing vessel, full floor and overhead rigging, no cutout black void.",
+      "status": "substituído"
+    },
+    {
+      "id": "godvalley-hold",
+      "target": "public/arenas/godvalley-hold.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Create a production pixel-art M.U.G.E.N. 2D fighting arena for the God Valley incident period of One Piece, matching the attached current M.S.F.D. God Valley map: crisp pixel clusters, dark clean contours, warm ochre rocks/wood, azure sea and bright sky, consistent midday upper-left lighting. No UI, fighters, watermarks, floating platforms or text. Wide horizontal fight composition 16:9, 2048x1152. Ground contact baseline at 80.5% image height with a broad unobstructed playable foreground, floor continues downward to the bottom edge. Complete architecture beyond both sides and overhead for camera movement. The ship is an unnamed period pirate galleon, a gameplay adaptation, NOT a named canon vessel and NOT Thousand Sunny/Merry. New playable lower gun deck / cargo hold of that same unnamed period galleon. Broad empty wooden plank fighting lane foreground at specified baseline. Curved dark wooden hull ribs, stout beams and iron straps, cool blue shafts through cannon ports showing sea, warm enclosed oil lanterns. Two fixed side-view cannons at far left and right BACK of the fighting lane, rope tackle, secured barrels, hammocks, coils, bound crates, cargo nets behind plane. At RIGHT, a broad wooden staircase clearly rises to an open deck hatch with daylight above. At left a corridor continues deeper into ship. Show material detail and lower interior perspective suitable for two adult fighters 120px tall in 1280x720 world. No people baked in, no skull sigils invented, no burning interior, no floor gaps initially. Maintain lively One Piece feel and controlled reading.",
+      "status": "substituído"
+    },
+    {
+      "id": "godvalley-naval",
+      "target": "public/sprites/arenas/events/godvalley-naval.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png",
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/sprites/arenas/events/godvalley.png"
+      ],
+      "transparent_background": true,
+      "prompt": "Create an exclusive game-ready transparent pixel-art spritesheet matching these exact God Valley stage colors and pixel scale. 4 columns x 2 rows, EIGHT isolated cells, generous transparent padding, no overlap, full silhouettes never cropped. Fixed registration where object variants share pose. Dark outlines, warm timber, worn iron, realistic fighting-game prop proportions and upper-left lighting with contact shadows. Cell0 row1: large old iron broadside ship cannon on wooden wheeled carriage, pointing RIGHT in side view. Cell1: SAME cannon recoil firing pose, short muzzle blast and smoke, barrel remains recognizable. Cell2: heavy dark iron cannonball with highlight and small smoke wisps, NOT a rock. Cell3: heavy timber cargo barrel with iron hoops, cylindrical side view, recognizable full body. Row2 cell4: bound wooden cargo crate intact, canvas lashings; cell5 SAME crate splintering apart with wood shards, ground shadow. Cell6: wide section of the wooden deck starting to split along grain, attached nails and fraying rope, shallow horizontal silhouette, NOT stone. Cell7: aftermath broken plank fragments and timber splinters, horizontal pile. True transparent background, no labels, no checkerboard baked in, no humans, no giant rectangles as stand-ins.",
+      "status": "substituído"
+    },
+    {
+      "id": "godvalley-coast-geography",
+      "target": "public/arenas/godvalley-coast.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley-coast.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Use case: precise-object-edit. Correct ONLY the background geography of this pixel-art fighting arena. This beach is ON God Valley, reached by walking from the previous island arena, not on a separate island facing God Valley across the sea. REMOVE the entire distant central twin-peak island, all its surrounding mountainous land and island smoke from across the water. Replace that region naturally with open azure ocean horizon, bright blue sky and clouds, preserving the sea/sun perspective. Keep the connected near shoreline rocky headland and palm vegetation at far LEFT attached directly to the playable sand: this near land is where the fighters walked from, it continues off the LEFT edge behind the camera, no water gap separating their island from their current beach. Do NOT put the twin peaks anywhere else; they are inland behind/left outside this camera. Keep the big docked unnamed timber galleon at RIGHT, sails, mooring ropes, broad gangplank, foreground sand fighting lane, baseline, every ship detail, lighting, palette, outlines, pixel scale and overall composition unchanged. No mountains or separate island across the water. No new boats, text or people. Surgical geographic correction, same dimensions.",
+      "status": "retirado"
+    },
+    {
+      "id": "godvalley-deck-geography",
+      "target": "public/arenas/godvalley-deck.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley-deck.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Use case: precise-object-edit. Correct ONLY the background geography of this pixel-art fighting arena aboard a galleon docked at God Valley's beach. This ship is physically NEXT TO that beach, reached from the beach by the LEFT gangplank. It cannot face the entire God Valley island across a sea gap. REMOVE the distant twin-peak island and its smoke behind the deck rail. Replace naturally with open azure ocean horizon and bright blue sky/clouds, keeping the existing sails, ropes and mast in front intact. At the very far LEFT beyond the gangplank only, a small near strip of the connected sandy shore and palms may remain, visually adjacent to this docked ship, not a full distant island. The inland peaks are behind/left OUTSIDE the shot, do not redraw them. Preserve exactly the full deck floor, rail, cannons, hatch, stairs, rigging, sails, mast, wheel, crates, lighting/pixel style and composition. Same framing and dimensions; no other changes, no people, no text.",
+      "status": "substituído"
+    },
+    {
+      "id": "godvalley-rocky-port",
+      "target": "public/arenas/godvalley-port.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png",
+        "C:/Users/Usuario/AppData/Local/Temp/codex-clipboard-f92508f9-c312-4d7f-be09-bb50b044aa02.png",
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley-deck.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Create original production pixel art for M.S.F.D. God Valley ROCKY PORT fighting arena. First image gives exact game's pixel style/contours/light, SECOND is authoritative One Piece geography: TWO incredibly tall narrow irregular GOLD/ORANGE rock pinnacles, deep vertical cleft, steep mostly bare rock descending straight to ocean, tiny old wooden waterfront structures. Third gives the unnamed dark-timber galleon for continuity. IMPORTANT this port is ON the SAME God Valley island, reached by descending stairs between its cliffs at LEFT. No island across a sea gap, no beach, no sand, no tropical resort, no excessive vegetation, no modern port. Compose wide 16:9 MUGEN fighting stage, 2048x1152, unobstructed main fighting lane across foreground: aged horizontal timber quay supported by piles over blue seawater, top play plane extends around y80.5% image. The giant rock formation rises directly from the near shore in left/background, identifiable twin narrow pinnacles reaching above frame, steep irregular ochre rock, attached carved zigzag stone staircase descends into the dock at left edge; narrow wooden warehouses/tiny huts set against the rock, ropes, mooring posts and port equipment. Right background is open navigable ocean with a HUGE docked period pirate galleon in blue water, furled cream sails and broadside cannon ports. A broad gangplank at right joins the quay visibly to the ship, credible human-size route. Small old moored boats in water behind distant platforms, never on rocks. Under main quay show crossbeams/piles and water gaps without an initial hole in the main fighting floor. Rich warm orange rock and brown wood against blue waves, midday light, matching pixels. No people baked in, no HUD/text, no invented named ship emblems. Clear playable surface and natural continuity from rocky path at left to ship at right.",
+      "status": "integrado"
+    },
+    {
+      "id": "godvalley-pinacle-fidelity",
+      "target": "public/arenas/godvalley.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png",
+        "C:/Users/Usuario/AppData/Local/Temp/codex-clipboard-f92508f9-c312-4d7f-be09-bb50b044aa02.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Precise art-direction correction of image1, an existing MUGEN pixel-art God Valley arena. Image2 is the authoritative God Valley silhouette. KEEP image1's exact playable foreground, ground contact height, camera/framing, rocks along foreground, combat space and pixel-art rendering. Correct ONLY the main background rock formation and excessive vegetation: replace broad lush mesa-like twin mountains with the extremely tall NARROW irregular orange/gold sandstone twin PINNACLES of image2, a deep straight cleft between them, thin jagged subsidiary rocky needles at their bases. Sparse patches of low greenery only, not layered forests/green terraces. Steep rock feet descend toward sea at the far sides but the foreground fight path belongs to this SAME island, no water gap behind it separating it as another island. Keep existing distant conflict smoke/fire tasteful, warm rock lighting, azure sky/clouds and the current path level. At far RIGHT of the foreground-side rock, show a subtle carved stone stair/path descending offscreen between coastal walls, a plausible route toward the rocky port. Preserve the rest of the arena, do not recreate everything, no beach/palm forest, no extra floating islands or UI, same dimensions.",
+      "status": "integrado"
+    },
+    {
+      "id": "godvalley-deck-rocky-port",
+      "target": "public/arenas/godvalley-deck.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley-deck.png",
+        "C:/Users/Usuario/AppData/Local/Temp/codex-clipboard-f92508f9-c312-4d7f-be09-bb50b044aa02.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Precise geographic correction of image1 deck, matching the God Valley rock reference image2. Keep the entire ship deck, floor, hatch, rigging, cannons, stairs, sails, mast, wheel, light and pixel style unchanged. Replace ONLY the tropical sandy/palm shore sliver at far LEFT beyond the boarding gangplank with the adjacent narrow ROCKY PORT: warm gold/orange steep rock wall attached to a small old timber quay on piles, ropes and a carved staircase rising between cliffs offscreen left. A very narrow portion of the tall rocky pinnacles may rise into the far LEFT upper background, attached continuously to that near shore. Do NOT put the whole island across the sea: the ship is moored directly beside God Valley, open ocean still fills center background. No beach, no sand, no tropical trees, no modern port. Preserve all other pixels/composition as closely as possible.",
+      "status": "substituído"
+    },
+    {
+      "id": "godvalley-naval-padding",
+      "target": "public/sprites/arenas/events/godvalley-naval.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/sprites/arenas/events/godvalley-naval.png"
+      ],
+      "transparent_background": true,
+      "prompt": "Repair sprite registration ONLY. Keep these EXACT eight pixel-art nautical objects, colors, proportions and materials on a true transparent background. Layout MUST be 4 equal columns and 2 equal rows, eight cells, NO object or smoke crossing its cell boundary. Each object has at least 35 pixels transparent padding on ALL sides. Reduce smoke in firing cannon so ALL smoke stays INSIDE second cell, never overlaps third cannonball cell. Cannon in cell0 and cell1 MUST have identical cannon body size and pivot; cell1 may include SHORT muzzle flash/smoke but no overflowing cloud. Keep isolated cannonball cell2, barrel cell3, crate cell4, broken crate cell5, cracked deck cell6, splinter pile cell7. Do not crop tops, sides or bottoms. No labels/checkerboard, real transparent alpha. Same pixel-art silhouettes. This is a production spritesheet with strict equal-cell boundaries.",
+      "status": "integrado"
+    },
+    {
+      "id": "godvalley-underpier",
+      "target": "public/arenas/godvalley-underpier.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley-port.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Derive a LOWER CONTINUATION of this exact God Valley rocky timber port, same pixel-art palette/materials and geography. Camera is now one level BELOW the main quay, under its large timber pilings and crossbeams. Foreground is a broad intact lower maintenance walkway along the orange ROCK face, horizontal fighting surface baseline at80.5% height, complete timber/stone floor to bottom, NO death-water gap in fighting floor. The broken upper quay is overhead near top frame, splintered boards and crooked braces, daylight/blue waves visible between supports BEHIND the fighting floor. Left shows rock face and robust stone stairs back up to the main port, far RIGHT an intact stair/passage toward the ship gangplank above. Large moored ship hull is visible through the right pilings, floating in water, not on rock. Two golden pinnacles appear through distant gaps only where physically possible, belonging to attached cliff on LEFT, not an island across the water. No sand or tropical trees. Original 16:9 pixel-art MUGEN arena, no people/UI, sufficient open space and safe traversable lower platform, readable route to climb back. Not a generic cave, not a sinking entire port.",
+      "status": "retirado"
+    },
+    {
+      "id": "godvalley-local-collapse",
+      "target": "public/arenas/godvalley-collapse.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Create a controlled catastrophic AFTERMATH variant of this exact God Valley MUGEN pixel-art background. Preserve the playable foreground ground and stairs on right, all fight space and exact contact baseline, sky palette and TWO tall narrow orange/golden pinnacles still recognizable. The upper left shoulder of the LEFT rock pinnacle has split and a huge partial section has collapsed into the side ocean, leaving a jagged scar and fractured ledges, large rock fragments at its foot and a tall distant plume of dust/spray. The RIGHT pinnacle and central cleft remain visible; do not flatten or sink the whole island. Add long structural fissures and tasteful distant smoke of a major historical clash. No arbitrary extra island across sea, no beach, no people, no UI. This is ONE major permanent partial rock collapse, not dozens of identical stones. Keep current foreground mostly intact and all exit paths usable, warm ochre/orange rock and blue ocean, matching pixel size/outline.",
+      "status": "retirado"
+    },
+    {
+      "id": "godvalley-deck-gun-layer",
+      "target": "public/arenas/godvalley-deck.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley-deck.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Surgical precise-object-edit of this pixel-art ship deck game background. REMOVE ONLY the single iron cannon, its wheeled wooden carriage and associated short ropes at lower LEFT beside the rail. Reconstruct the matching deck planks and rail behind it with identical perspective and lighting. It will be a separately animated sprite. Keep ALL other architecture, wood, floor, mast, sails, rigging, hatch, stairs, wheel, crates, ocean and the attached rocky God Valley port at far left EXACTLY. No beach or palms. Do not alter scene framing/colors/scale. No new objects/people/UI, same dimensions.",
+      "status": "integrado"
+    },
+    {
+      "id": "godvalley-hold-gun-layer",
+      "target": "public/arenas/godvalley-hold.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley-hold.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Surgical precise-object-edit of this existing pixel-art lower ship hold arena. Remove ONLY the two iron cannons and their wheeled carriages, one beside the left cannon port and the partly cropped one at the extreme right. Keep their cannon ports, blue daylight, hull ribs, floor, ropes, barrels/crates, hammocks, lanterns and staircase EXACTLY. Reconstruct the wood/floor behind cannons; separately animated cannon sprites will be placed there. No added objects or changed composition, same pixel scale and warm timber palette, identical framing and proportions.",
+      "status": "integrado"
+    },
+    {
+      "id": "godvalley-rock-palette",
+      "target": "public/sprites/arenas/events/godvalley.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/sprites/arenas/events/godvalley.png",
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/godvalley.png"
+      ],
+      "transparent_background": true,
+      "prompt": "Palette/material correction ONLY of image1 spritesheet to match the newly corrected God Valley rocks in image2. Keep the EXACT eight silhouettes, equal 4x2 cells, animation states and transparent background of image1. Replace pink/purple terraced jungle rock colors by warm GOLD/ORANGE/OCHRE fractured sandstone with deep burnt-orange shadows, crisp dark outlines matching image2's narrow pinnacles. Greatly reduce the green vegetation to sparse small dry shrubs, no lush terraces. Preserve each frame's positions and sizes, no overlap or cropping; true alpha not a checkerboard. The small dust cloud and fragment palette also warm sandstone. This is not new scenery, only an exact game spritesheet material/palette correction.",
+      "status": "integrado"
+    }
+  ]
+}

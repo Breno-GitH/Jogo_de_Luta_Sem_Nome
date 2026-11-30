@@ -44,7 +44,7 @@ describe("individually destructible Uchiha architecture", () => {
     expect(h.kind).toBe(id === "ceiling" ? "roof-collapse" : "masonry-fall");
     expect(o.broken).toBe(false); expect(h.stage).toBe("preparation");
     h.age = impactAt(m.arena, h) - 1; stepArena(m, []);
-    expect(o.broken).toBe(true); expect(m.arena.terrain.some(t => t.kind === "rubble")).toBe(true);
+    expect(o.broken).toBe(true); expect(m.arena.terrain.some(t => t.kind === "rubble")).toBe(false);
   });
   it("falling stone has moving contact geometry after the warning, with only one nonlethal hit", () => {
     const m = fight(); forceArenaEvent(m.arena, "primary", "column-collapse"); const h = event(m), t = eventTiming(m.arena, h);
@@ -54,7 +54,7 @@ describe("individually destructible Uchiha architecture", () => {
     applyEventContacts(m, h); applyEventContacts(m, h); expect(f.health).toBe(88);
     f.health = 1; h.affected[1] = false; applyEventContacts(m, h); expect(f.health).toBe(1);
   });
-  it("two broken columns schedule the roof; final ruins and breakable debris persist", () => {
+  it("two broken columns schedule the roof; final ruins persist without a pasted floor obstacle", () => {
     const m = fight();
     for (const id of ["pillar-left", "pillar-right"]) {
       m.arena.hazard = undefined; const o = object(m, id);
@@ -66,8 +66,7 @@ describe("individually destructible Uchiha architecture", () => {
     m.arena.hazard = undefined; run(m, 1200);
     expect(m.arena.hazard).toBeUndefined(); expect(m.arena.phase).toBe(4);
     expect(m.arena.terrain.some(t => t.kind === "roof" && t.life === 0)).toBe(true);
-    expect(m.arena.terrain.filter(t => t.kind === "rubble").length).toBeLessThanOrEqual(3);
-    const debris = m.arena.terrain.find(t => t.kind === "rubble")!; expect(debris.health).toBe(65);
+    expect(m.arena.terrain.filter(t => t.kind === "rubble")).toEqual([]);
   });
   it("Kirin queues the final collapse at its actual impact and releases it after the Super", () => {
     const m = fight("sasuke"), f = m.fighters[0]; f.x = 530; m.fighters[1].x = 587; f.meter = f.meterMaximum;
@@ -108,5 +107,9 @@ describe("individually destructible Uchiha architecture", () => {
     const old = snapshot(m); delete old.arena.uchiha; const loaded = restore(old);
     expect(loaded.arena.uchiha!.roofBroken).toBe(true);
     expect(loaded.arena.uchiha!.objects.every(o => o.broken && o.health === 0)).toBe(true);
+  });
+  it("an old checkpoint cannot restore the rejected rubble prop or its collision", () => {
+    const m = fight(); m.arena.terrain.push({ id: "uchiha-rubble:1", kind: "rubble", x: 580, y: 580, w: 120, h: 35, age: 0, life: 0, health: 65, hitBy: [] });
+    const loaded = restore(snapshot(m)); run(loaded, 1); expect(loaded.arena.terrain).toEqual([]);
   });
 });

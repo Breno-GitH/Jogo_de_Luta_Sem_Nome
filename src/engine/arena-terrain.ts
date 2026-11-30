@@ -6,8 +6,9 @@ import { dojoRoom } from "./arena-rooms";
 import { cairoAwning, cairoAwningLanded } from "./cairo-event";
 import { eniesShotX, isEniesBombardment } from "./enies-bombardment";
 import { applyUchihaConsequence, isUchihaEvent } from "./uchiha-structure";
+import { applyGodConsequence, isGodEvent } from "./godvalley-events";
 
-export type ArenaTerrainKind = "rubble" | "lamp" | "beam" | "wood-floor" | "ring-edge" | "crystal" | "roof" | "slick" | "market-wreck" | "patio-wreck" | "bridge-breach" | "bridge-chip" | "cairo-frame" | "cairo-wreck" | "awning-wreck";
+export type ArenaTerrainKind = "rubble" | "lamp" | "beam" | "wood-floor" | "ring-edge" | "crystal" | "roof" | "slick" | "market-wreck" | "patio-wreck" | "bridge-breach" | "bridge-chip" | "cairo-frame" | "cairo-wreck" | "awning-wreck" | "naval-debris" | "naval-scar";
 export interface ArenaTerrain {
   id: string; kind: ArenaTerrainKind; x: number; y: number; w: number; h: number;
   age: number; life: number; health: number; hitBy: string[];
@@ -24,7 +25,7 @@ export function ringBounds(arena: ArenaState): [number, number] {
 export function resolveArenaObstacles(arena: ArenaState, actor: Fighter, previousX: number) {
   for (const item of arena.terrain) {
     if (item.kind === "awning-wreck" && item.age < cairoAwningLanded) continue;
-    if (!["lamp", "beam", "rubble", "market-wreck", "patio-wreck", "awning-wreck"].includes(item.kind) || actor.y < item.y - item.h + 2 || actor.y > item.y + 15) continue;
+    if (!["lamp", "beam", "rubble", "market-wreck", "patio-wreck", "awning-wreck", "naval-debris"].includes(item.kind) || actor.y < item.y - item.h + 2 || actor.y > item.y + 15) continue;
     const half = actor.pushbox().w / 2;
     if (actor.x + half <= item.x || actor.x - half >= item.x + item.w) continue;
     const left = previousX <= item.x + item.w / 2;
@@ -46,6 +47,7 @@ export function applyEventConsequence(arena: ArenaState, event: ArenaEventState)
   if (event.consequence) return;
   event.consequence = true;
   if (arena.uchiha && isUchihaEvent(event.kind)) { applyUchihaConsequence(arena, event); return; }
+  if (arena.god && isGodEvent(event.kind)) { applyGodConsequence(arena, event); return; }
   if (arena.ben && ["alien-sign", "smoothy-sign", "patio-collapse"].includes(event.kind)) arena.ben.objects[`${event.kind}:${event.source.x}`] = true;
   const add = (kind: ArenaTerrainKind, x: number, y: number, w: number, h: number, life: number, health = 0) => {
     const id = `${kind}:${event.serial}`;

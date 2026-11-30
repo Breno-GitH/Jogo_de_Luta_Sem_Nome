@@ -10,6 +10,8 @@ Enies Lobby: Buster Call e salva concentrada, suporte físico perdido, buracos p
 
 Uchiha: estruturas individualmente atingíveis, três colapsos físicos, ruínas persistentes e Kirin integrado e validado com 18 Supers, vídeos e replay por dois clientes Socket.IO. [Relatório da etapa](uchiha-estruturas.md).
 
+God Valley: região rochosa → porto contíguo à ilha → convés → interior, com retorno; sem praia, variante de pináculos quebrados ou porto inferior diferente. Passagens, estruturas atingíveis e perigos navais em validação/publicação. O entulho Uchiha sobreposto foi removido. [Relatório da etapa](godvalley-porto-navio.md).
+
 ## Requisitos novos em execução
 
 - **Imagens:** garantir arte aprovada única de Clover em todas as variantes e quedas; revisar barco novo e fontes dos canhões, incluindo nível inferior. Corrigir colisão/arte quando houver divergência, além do cache.
@@ -20,7 +22,7 @@ Uchiha: estruturas individualmente atingíveis, três colapsos físicos, ruínas
 - **Ben 10:** manter combate tradicional e acesso confiável nos dois sentidos; separar perigos de mercado e superfície; reavaliar infraestrutura do pedido novo sem ressuscitar os antigos objetos de energia provisórios.
 - **Cairo:** ampliar o acidente já criado com eventos independentes de bueiro e infraestrutura, origem física e congelamento com DIO.
 - **Uchiha:** pilares, paredes, escadas, teto e ornamentos com resistência própria; dano → colapso → ruínas persistentes; reação a Kirin respeitando a Super.
-- **God Valley:** continuação costeira, praia, navio atracado, convés e interior; passagem por interação/arremesso, persistência por área; canhões, carga e colapso naval. Não atribuir nome canônico sem referência.
+- **God Valley:** porto rochoso no lugar da praia descartada, navio atracado, convés e interior; passagem por interação/arremesso, persistência por área; canhões, carga e escotilha destrutível. Manter as artes aprovadas da ilha e do porto; não usar God Valley quebrado nem outro porto inferior. Não atribuir nome canônico sem referência.
 - **Budokai:** retirar buraco e animação provisória; perigos de ornamentos/onda, ring-out configurável; ambos abaixo de 25% ativam uma única viagem ao Caminho da Serpente com vida cheia. Pedido de jogador sempre acessível abre cena de Bulma/Kame/Oolong e Shenlong na Terra, ressuscita e retorna; sem retorno automático por tempo, sem reiniciar o round, sem loop.
 - **Dojo:** preservar salas e jardim por lançamento do inimigo; viga de madeira permanece; lanternas e objetos de jardim próprios, destruição por área.
 - **Provas:** Supers, câmera, KO, rematch, LAN e desempenho por etapa; capturas e vídeos de antes/aviso/impacto/dano/consequência. Verificar bytes servidos pelo Apache após build e reinício seguro.

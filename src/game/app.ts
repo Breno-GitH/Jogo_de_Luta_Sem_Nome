@@ -575,6 +575,7 @@ export class GameApp {
     this.sound.configure(p.master, p.effects, p.music, p.muted);
     this.renderer.cameraShake = p.shake;
     this.renderer.superKey = keyLabel(p.bindings.ultimate);
+    this.renderer.interactionKey = keyLabel(p.bindings.taunt);
     this.el("sound").textContent = this.sound.available
       ? `Som: ${p.muted ? "desligado" : "ligado"}`
       : "Áudio indisponível";
