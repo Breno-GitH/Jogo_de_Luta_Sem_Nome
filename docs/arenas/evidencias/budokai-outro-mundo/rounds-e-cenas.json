@@ -26,7 +26,8 @@
       "used": true,
       "otherworld": false,
       "returned": true,
-      "firstLoser": 1
+      "firstLoser": 1,
+      "departureActor": "tien"
     }
   },
   "errors": []

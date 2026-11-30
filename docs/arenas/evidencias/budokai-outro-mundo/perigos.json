@@ -1,37 +1,10 @@
 [
   {
-    "kind": "ki-flare",
-    "hp": 988,
-    "readOnly": true,
-    "frozen": true,
-    "renderP95": 1.199999999254942,
-    "terrain": [],
-    "collapsed": []
-  },
-  {
-    "kind": "ki-crossfire",
-    "hp": 991,
-    "readOnly": true,
-    "frozen": true,
-    "renderP95": 0.8000000007450581,
-    "terrain": [],
-    "collapsed": []
-  },
-  {
-    "kind": "ring-shockwave",
-    "hp": 992,
-    "readOnly": true,
-    "frozen": true,
-    "renderP95": 0.6999999992549419,
-    "terrain": [],
-    "collapsed": []
-  },
-  {
     "kind": "snake-pulse",
     "hp": 994,
     "readOnly": true,
     "frozen": true,
-    "renderP95": 0.6999999992549419,
+    "renderP95": 1.2000000029802322,
     "terrain": [],
     "collapsed": []
   },
@@ -40,7 +13,7 @@
     "hp": 1000,
     "readOnly": true,
     "frozen": true,
-    "renderP95": 0.8000000007450581,
+    "renderP95": 0.9000000059604645,
     "terrain": [],
     "collapsed": []
   }

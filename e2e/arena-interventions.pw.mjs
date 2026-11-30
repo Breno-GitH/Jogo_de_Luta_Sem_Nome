@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
-const out = "docs/arenas/evidencias/intervencoes-budokai-cairo";
+const out = process.env.MSFD_EVIDENCE_DIR ?? "docs/arenas/evidencias/intervencoes-budokai-cairo";
 async function open(page) {
   await mkdir(out, { recursive: true });
   await page.goto("./art/arenas.html", { waitUntil: "domcontentloaded" });

@@ -50,8 +50,16 @@ As técnicas têm referência nas obras; frequência, dano neutro, condições d
 
 ## Validação
 
-Os testes exercitam entrada/aviso/ataque/saída de todas as intervenções, dano único, guarda/esquiva, saída da temas, Classic, Time Stop, snapshots, transições, preservação de recursos e destruição. Dois clientes Socket.IO reais comparam hashes de cada ataque e rota; a sequência de rounds também testa desconexão/retomada e revanche.
+Os testes exercitam entrada/aviso/ataque/saída de todas as intervenções, dano único, guarda/esquiva, saída das imobilizações, Clássico, Time Stop, snapshots, transições, preservação de recursos e destruição. Dois clientes Socket.IO reais comparam hashes de cada ataque e rota; a sequência de rounds também testa desconexão/retomada e revanche.
 
 O navegador verifica 16 intervenções, o menu normal, as três áreas do Cairo, 27 combinações de Super no Cairo, 18 no Budokai/Serpente, ring-out, Shenlong e devolução dos controles. Capturas e vídeos reais estão em `evidencias/intervencoes-budokai-cairo` e `evidencias/budokai-outro-mundo`.
 
-O registro final de entrega informa o código publicado, contagem dos testes, build, comparação dos arquivos nos dois aliases do Apache e verificação do backend. A medição de renderização é sintética, não uma garantia de FPS em qualquer computador. O teste de rede usa duas instâncias locais; não foi realizada uma sessão em dois computadores físicos nesta etapa.
+## Publicação validada em 30/11/2026
+
+O código `ad0ac50e5dcb8e9267a0d71bf4707e1365ece651`, motor `3d2a6139777e5071cc9f4352`, está publicado nos dois endereços locais: `http://localhost/2025/Jogo_de_Luta_Sem_Nome/` e `http://localhost/2025/M.S.F.D/`. A verificação comparou os 244 arquivos de cada endereço com a build por SHA-256 e confirmou backend e Socket.IO.
+
+Passaram 1.737 testes Vitest em 81 arquivos, a checagem TypeScript, a build e oito fluxos de navegador diretamente no Apache. A primeira execução passou em sete fluxos; o oitavo parou ao salvar um PNG bloqueado pelo Windows. A repetição em uma pasta nova passou, incluindo as três regiões e 27 combinações de Super. As 18 combinações Budokai/Serpente também passaram. Giran e sua intervenção foram descartados por solicitação do usuário.
+
+O [registro final de entrega](evidencias/intervencoes-budokai-cairo/entrega.json) reúne versões, resultados e logs. O [vídeo das intervenções e passagens](evidencias/intervencoes-budokai-cairo/personagens-e-passagens.webm) mostra Yamcha, Horus, Cream, Kakyoin e a câmera entre regiões. A [verificação final das ligações do Cairo](evidencias/cairo-ligacoes-final/cairo-supers-e-ligacoes.json) acompanha capturas novas das três áreas. Os vídeos de viagem, Shenlong e ressurreição em `evidencias/budokai-outro-mundo` também foram gravados novamente na produção.
+
+A medição de renderização é sintética, não uma garantia de FPS em qualquer computador. O teste de rede usa duas instâncias locais; não foi realizada uma sessão em dois computadores físicos nesta etapa. O commit posterior de documentação e provas não muda o código compilado indicado acima.
