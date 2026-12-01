@@ -1,0 +1,20 @@
+
+Running 11 tests using 1 worker
+
+(node:12836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\arena-access-audit.pw.mjs:43:1 › all twenty directed connections use actual combat recoil with no interaction chord (28.6s)
+  ok  2 e2e\arena-access-audit.pw.mjs:132:1 › audits full atlas silhouettes, crowd occlusion and all six Budokai intervention poses (22.7s)
+  ok  3 e2e\arena-interventions.pw.mjs:38:1 › all interventions enter, warn, attack physically and leave; procedural effects freeze with The World (27.1s)
+  ok  4 e2e\arena-interventions.pw.mjs:149:1 › Cairo roads connect visibly, preserve resources, release movement and stay covered in all nine Supers (22.4s)
+  ok  5 e2e\arena-interventions.pw.mjs:285:1 › the actual game menu opens the approved Cairo and exposes intervention frequency in training (15.3s)
+  ok  6 e2e\arena-interventions.pw.mjs:312:1 › records actual Cream, Horus and Yamcha animation and the connected road camera (37.8s)
+  ok  7 e2e\budokai.pw.mjs:60:1 › normal game menu loads the new Budokai and preserves player movement and Super controls (24.8s)
+  ok  8 e2e\budokai.pw.mjs:104:1 › first round loss, spirit departure, playable Snake Way, equalizer and animated Shenlong resurrection (32.8s)
+  ok  9 e2e\budokai.pw.mjs:235:1 › all nine Supers finish on both Budokai forms, ring-out still decides a round (16.3s)
+  ok 10 e2e\budokai.pw.mjs:333:1 › Snake Way currents have real contact, leave no objects and keep Super cameras covered (28.1s)
+  ok 11 e2e\godvalley-areas.pw.mjs:4:1 › normal training controls push the opponent through the rocky port, deck and ship interior (55.4s)
+
+  11 passed (5.4m)

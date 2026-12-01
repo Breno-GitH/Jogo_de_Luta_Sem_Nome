@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
-const out = "docs/arenas/evidencias/godvalley-porto";
+const out = process.env.MSFD_GOD_EVIDENCE_DIR ?? "docs/arenas/evidencias/godvalley-porto";
 test("normal training controls push the opponent through the rocky port, deck and ship interior",async({page})=>{
   test.setTimeout(240000);await mkdir(out,{recursive:true});const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("./",{waitUntil:"domcontentloaded"});await page.locator("#training").click();await page.locator("#character-xebec").check();await page.locator("#confirm-character").click();await page.locator("#opponent-goku").check();await page.locator("#confirm-character").click();

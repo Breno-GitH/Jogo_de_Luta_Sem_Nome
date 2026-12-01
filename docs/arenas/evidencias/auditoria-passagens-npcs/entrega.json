@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-30",
+  "repository": "Breno-GitH/Jogo_de_Luta_Sem_Nome",
+  "branch": "arenas-pr19",
+  "pullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/20",
+  "codeCommit": "45a0e3ad7ff2ddc5a350d93edcd060b846d9a0b6",
+  "engineVersion": "f3242d7112b43b11a43d3378",
+  "builtAt": "2026-12-01T00:29:53.682Z",
+  "changes": {
+    "budokaiFraming": "Full approved composition, normal camera fits the entire authored arena without the previous crop.",
+    "crowd": "12 groups on three stone terraces on each side; depth scaling and seat occlusion.",
+    "npcAudit": {
+      "atlasSheets": 13,
+      "poses": 216,
+      "identityEffects": "Specific character/Stand sprites; attack effects drawn by code.",
+      "giranRemoved": true
+    },
+    "connections": {
+      "directedRoutes": 20,
+      "arenas": [
+        "dojo",
+        "cairo",
+        "godvalley",
+        "anteiku",
+        "undertown"
+      ],
+      "trigger": "Combat recoil toward the visible passage; no down+taunt input.",
+      "bothPlayerSeatsTested": true,
+      "lowBrokenProps": "Stepped over without sealing the route; large structure collision retained."
+    },
+    "story": "First round loss sends both fighters to Snake Way; equalizer triggers Shenlong and return; ring-out and moves preserved."
+  },
+  "validation": {
+    "vitest": {
+      "files": 82,
+      "tests": 1789,
+      "passed": true,
+      "log": "vitest.txt"
+    },
+    "typescript": {
+      "passed": true,
+      "log": "typescript.txt"
+    },
+    "build": {
+      "passed": true,
+      "log": "build.txt"
+    },
+    "productionBrowser": {
+      "tests": 11,
+      "passed": true,
+      "log": "playwright.txt",
+      "routes": 20,
+      "offensiveInterventions": 16,
+      "cairoSuperCombinations": 27,
+      "budokaiSnakeSuperCombinations": 18,
+      "normalGodValleyControls": true,
+      "journeyShenlongReturn": true,
+      "browserErrors": []
+    },
+    "lan": {
+      "twoRealLocalSocketIOClients": true,
+      "matchingHashes": true,
+      "timeStop": true,
+      "disconnectResumeRematch": true,
+      "twoPhysicalComputers": false
+    },
+    "performance": {
+      "registrationTotalMs": 4073.6999999955297,
+      "maxStaticRenderP95Ms": 2,
+      "note": "Synthetic measurements on this machine; no universal FPS claim."
+    }
+  },
+  "publication": {
+    "verified": true,
+    "aliases": [
+      {
+        "url": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+        "sha256MatchingFiles": 244,
+        "log": "publication-main.txt"
+      },
+      {
+        "url": "http://localhost/2025/M.S.F.D/",
+        "sha256MatchingFiles": 244,
+        "log": "publication-alias.txt"
+      }
+    ],
+    "backendVerified": true,
+    "socketIOVerified": true,
+    "note": "The later evidence/documentation commit does not change compiled gameplay. No merge into main."
+  },
+  "evidence": {
+    "current": "final/",
+    "fullBudokai": "final/budokai-arquibancadas-enquadramento-completo.png",
+    "routes": "final/vinte-ligacoes.json",
+    "poses": "final/recortes.json",
+    "interventions": "final/intervencoes/intervencoes.json",
+    "videos": [
+      "final/intervencoes/personagens-e-passagens.webm",
+      "final/budokai/morte-e-ida.webm",
+      "final/budokai/shenlong-e-ressurreicao.webm"
+    ],
+    "previousWorkingCaptures": "Preserved separately; final/ is the current production reference."
+  }
+}

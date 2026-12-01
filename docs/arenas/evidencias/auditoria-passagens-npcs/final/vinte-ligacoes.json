@@ -1,0 +1,485 @@
+{
+  "proof": [
+    {
+      "id": "dojo",
+      "from": "west",
+      "to": "hall",
+      "area": "hall",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "dojo",
+      "from": "hall",
+      "to": "west",
+      "area": "west",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "dojo",
+      "from": "hall",
+      "to": "veranda",
+      "area": "veranda",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "dojo",
+      "from": "veranda",
+      "to": "hall",
+      "area": "hall",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "dojo",
+      "from": "veranda",
+      "to": "garden",
+      "area": "garden",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "dojo",
+      "from": "garden",
+      "to": "veranda",
+      "area": "veranda",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "cairo",
+      "from": "mansion",
+      "to": "street",
+      "area": "street",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "cairo",
+      "from": "street",
+      "to": "mansion",
+      "area": "mansion",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "cairo",
+      "from": "street",
+      "to": "viaduct",
+      "area": "viaduct",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "cairo",
+      "from": "viaduct",
+      "to": "street",
+      "area": "street",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "godvalley",
+      "from": "island",
+      "to": "port",
+      "area": "port",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "godvalley",
+      "from": "port",
+      "to": "island",
+      "area": "island",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "godvalley",
+      "from": "port",
+      "to": "deck",
+      "area": "deck",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "godvalley",
+      "from": "deck",
+      "to": "port",
+      "area": "port",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "godvalley",
+      "from": "deck",
+      "to": "hold",
+      "area": "hold",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "godvalley",
+      "from": "hold",
+      "to": "deck",
+      "area": "deck",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "anteiku",
+      "from": "street",
+      "to": "cafe",
+      "area": "cafe",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "anteiku",
+      "from": "cafe",
+      "to": "street",
+      "area": "street",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "undertown",
+      "from": "market",
+      "to": "smoothy",
+      "area": "smoothy",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    },
+    {
+      "id": "undertown",
+      "from": "smoothy",
+      "to": "market",
+      "area": "market",
+      "hp": [
+        1000,
+        885
+      ],
+      "bars": [
+        100,
+        1.75
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "round": 1,
+      "timer": 5940,
+      "released": true,
+      "coverage": {
+        "transparent": 0
+      }
+    }
+  ],
+  "errors": []
+}
