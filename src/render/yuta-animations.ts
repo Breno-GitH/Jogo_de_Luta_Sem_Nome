@@ -41,6 +41,8 @@ export const yutaAnimations: AnimationData = {
   pivot: { x: 128, y: 224 },
   scale: 1,
   clips: {
+    yutaRikaPunch: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
+    yutaRikaGrab: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
     idle: movement(frames(0, 6), 9),
     walkForward: movement(frames(6, 6), 5),
     walkBack: movement(frames(12, 6), 5),
@@ -98,6 +100,7 @@ export const yutaSheetLayout: Record<
   string,
   { rows: number; reference: number; airborne?: boolean }
 > = {
+  "yuta/call-v3.png": { rows: 2, reference: 426 },
   "yuta/movement-v3.png": { rows: 4, reference: 235 },
   "yuta/reactions-v3.png": { rows: 6, reference: 171 },
   "yuta/standing-v3.png": { rows: 3, reference: 283 },

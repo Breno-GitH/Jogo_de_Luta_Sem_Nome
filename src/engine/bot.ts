@@ -304,6 +304,10 @@ export class Bot {
           ) {
             if (self.data.id === "sasuke")
               return this.sasukeTechnique(self, ["chidori", "eiso", "gokakyu", "serpents"]) ?? neutral();
+            if (self.yuta && self.canStartSpecial("yutaRikaPunch")) {
+              this.lastDecision="coordenar com Rika";
+              return this.command([2,5,2],"light",self);
+            }
             if(self.asta){const id:AstaSpecialId=self.asta.equipped==="slayer"?"astaIaiSlash":self.asta.equipped==="slasher"?"astaBlackRush":"astaDualBreak";
               if(self.canStartSpecial(id)){const s=astaTechniques[id];this.lastDecision=s.name;return this.command(s.family===0?[2,6]:s.family===1?[2,4]:[2,5,2],s.button,self);}}
             this.lastDecision = "cancelar em especial";
@@ -401,6 +405,13 @@ export class Bot {
         }
         this.lastDecision = "punir com saque";
         return this.command([2, 3, 6], "light", self);
+      }
+    }
+    if (self.yuta && distance >= 95 && distance < 200 && this.chance(this.profile.special)) {
+      const grab = !enemy.airborne && distance < 145 && ["idle","crouch","blockstun"].includes(enemy.state);
+      if (self.canStartSpecial(grab ? "yutaRikaGrab" : "yutaRikaPunch")) {
+        this.lastDecision=grab?"capturar com Rika":"chamar soco de Rika";
+        return this.command([2,5,2],grab?"medium":"light",self);
       }
     }
     if(self.asta && distance < 330 && !enemy.airborne && self.canStartSuper() &&

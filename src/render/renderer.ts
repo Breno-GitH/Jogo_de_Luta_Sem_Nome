@@ -95,7 +95,7 @@ import { drawAstaAntimagic,drawAstaWaves,astaWeaponHidden } from "./asta-antimag
 import { astaAnimations } from "./asta-animations";
 import { yutaAnimations } from "./yuta-animations";
 import { prepareYutaSheet } from "./yuta-art";
-import { drawYutaEntrance } from "./yuta-fx";
+import { drawYutaEntrance, drawRika, drawYutaImpacts } from "./yuta-fx";
 import { drawAstaWeapon,drawAstaSwordHud } from "./asta-weapon";
 import { astaDrawPhase } from "./asta-grimoire";
 import { kingWill } from "../engine/xebec-specials";
@@ -411,6 +411,9 @@ export class Renderer {
     this.canvas.dataset.phase = self.attackPhase ?? "none";
     this.canvas.dataset.combo = String(other.combo);
     this.canvas.dataset.targetHealth = String(other.health);
+    this.canvas.dataset.rikaState = self.yuta?.rika.phase ?? "";
+    this.canvas.dataset.rikaCooldown = String(self.yuta?.rika.cooldown ?? "");
+    this.canvas.dataset.rikaIntercept = String(self.yuta?.rika.intercept ?? false);
     this.canvas.dataset.hitstop = String(match.hitstop);
     this.canvas.dataset.arena = match.arena.id;
     this.canvas.dataset.arenaMode = match.arena.mode;
@@ -809,6 +812,7 @@ export class Renderer {
       const kagunes = this.presentations[i].kagunes(f);
       drawEntranceBehind(c,f,this.effects);
       drawYutaEntrance(c, f, this.sprites.get("yuta/rika-v3.png"));
+      if (!match.cinematicActive) drawRika(c, f, this.sprites.get("yuta/rika-v3.png"));
       const kakujaActor = centipede?.attacker === i;
       for (const pose of kagunes)
         if (pose.layer === "behind" || kakujaActor) drawKagune(c, pose, f.facing as 1 | -1);
@@ -979,6 +983,7 @@ export class Renderer {
     }
     if (this.effects && !fury && !jet && !kirin && !reality && !abyss) {
       drawEffects(c, match.events, this.fxImage);
+      drawYutaImpacts(c, match);
       drawBenContact(c, match);
       for (const fighter of match.fighters) drawBenChill(c, fighter);
       paintLuffyImpacts(c, match.events);
@@ -1246,6 +1251,10 @@ export class Renderer {
       }
       if (f.domination) drawDomination(c, f.domination, x, m.frame);
       if (f.asta) drawAstaSwordHud(c,f,x);
+      if (f.yuta) {
+        const r=f.yuta.rika;c.font="11px monospace";c.fillStyle="#d5c8f2";
+        c.fillText(r.cooldown ? `RIKA · RECUPERANDO ${(r.cooldown/60).toFixed(1)}s` : "RIKA · ↓ ↓ + J SOCAR / K CAPTURAR", x, 658);
+      }
       if (f.omnitrix)
         drawOmnitrixHud(c, f.omnitrix, i, this.chainKeys[2],
           !omnitrixCanBrowse(f.state) || f.knockedDown || Boolean(m.capture) || m.cinematicActive || m.temporal.isFrozen(i),

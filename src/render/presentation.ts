@@ -282,6 +282,7 @@ export class FighterPresentation {
           this.previousState !== fighter.state));
     this.animator.update(clip, restart);
     if (sync !== undefined) this.animator.seekTick(sync);
+    else if (fighter.yuta && fighter.state === "attack") this.animator.seekTick(fighter.stateFrame);
     else if (fighter.state === "attack" && fighter.move?.poses)
       this.animator.seekTick(animationTick(fighter.move, fighter.stateFrame));
     this.previousMove = fighter.moveId;

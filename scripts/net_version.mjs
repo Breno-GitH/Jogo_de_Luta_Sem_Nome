@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const files = [
   "src/engine/yuta.ts",
   "src/engine/yuta-normals.ts",
+  "src/engine/yuta-rika.ts",
   "src/engine/arenas.ts",
   "src/engine/arena-access.ts",
   "src/engine/arena-layouts.ts",

@@ -55,6 +55,7 @@ const fighterKeys = [
   "kirinCursed",
   "domination",
   "asta",
+  "yuta",
   "statusEffects",
   "hakiReaction",
   "homeX",

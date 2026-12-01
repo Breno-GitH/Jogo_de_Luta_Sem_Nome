@@ -41,7 +41,7 @@ try {
     const { prepareYutaSheet, yutaSheetLayout } = window.YutaArt;
     const proof = document.createElement("canvas");
     proof.width = 1536;
-    proof.height = 1280;
+    proof.height = 256 * Object.keys(yutaSheetLayout).length;
     const c = proof.getContext("2d");
     c.fillStyle = "#233447";
     c.fillRect(0, 0, proof.width, proof.height);

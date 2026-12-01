@@ -16,7 +16,7 @@ export const roster: {
   {
     id: "yuta", name: "Yuta Okkotsu",
     style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
-    status: "Em desenvolvimento · base com nove normais, mobilidade, defesa e agarrão",
+    status: "Em desenvolvimento · katana e assistências comandadas de Rika",
   },
   {
     id: "samurai",
@@ -132,7 +132,9 @@ export function movesContent(id: CharacterId, b: Bindings) {
       `Em pé|${light} Corte Curto · ${medium} Corte Diagonal · ${heavy} Corte Reforçado`,
       `Agachado|${light} Corte Baixo · ${medium} Varredura · ${heavy} Corte Ascendente`,
       `No ar|${light} Corte Aéreo Rápido · ${medium} Corte Diagonal Descendente · ${heavy} Corte Pesado Aéreo`,
-      `Cooperação|Base em desenvolvimento. Rika, técnicas copiadas, Manifestação e Domínio serão integrados nas próximas etapas.`,
+      `Rika|↓ ↓ + ${light} Punho de Rika · ↓ ↓ + ${medium} Captura de Rika. Consomem energia e têm recuperação própria.`,
+      `Interceptação|Confirme Corte Ascendente e chame Rika enquanto o adversário estiver lançado. A posição fica definida na chamada: o soco pode errar.`,
+      `Em desenvolvimento|Técnicas copiadas, Sincronia, Manifestação e Domínio serão integrados nas próximas etapas.`,
       `Combos|Leve → Médio → Forte. Corte Ascendente agachado permite cancelar em salto após acerto.`,
       `Agarrão|${keyLabel(b.throw)} em curta distância · defesa segurando para trás`,
     ],
