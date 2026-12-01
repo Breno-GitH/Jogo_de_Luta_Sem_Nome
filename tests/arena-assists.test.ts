@@ -9,6 +9,9 @@ import {
   assistDuration,
   assistProjectiles,
   assistHitsBody,
+  assistPosition,
+  assistStaging,
+  iggyShieldX,
   forceArenaAssist,
   stepArenaAssists,
   applyAssistBindings,
@@ -192,7 +195,7 @@ describe("environmental character interventions", () => {
     expect(Math.abs(turn.x - h.source.x)).toBeLessThan(550);
     expect(exit.y).toBeLessThan(100);
     h.variant = 0;
-    expect(Math.abs(assistProjectiles(h)[0].x - h.source.x)).toBeLessThan(10);
+    expect(assistProjectiles(h)[0].x).toBeLessThan(-50);
   });
 });
 describe("connected Cairo districts", () => {
@@ -254,8 +257,23 @@ describe("connected Cairo districts", () => {
     m.fighters[0].x = 70;
     m.step([{ ...neutral(), down: true, pressed: ["taunt"] }, neutral()]);
     expect(m.arena.cairo!.travel).toBeUndefined();
-    m.fighters[0].x = 170; m.fighters[1].x = 70; m.fighters[1].vx = -8; m.fighters[1].stun = 20; m.fighters[1].setState("hitstun");
-    m.hits = [{ serial: 1, frame: m.frame, attacker: 0, victim: 1, move: "heavy", damage: 40, blocked: false, combo: 1 }];
+    m.fighters[0].x = 170;
+    m.fighters[1].x = 70;
+    m.fighters[1].vx = -8;
+    m.fighters[1].stun = 20;
+    m.fighters[1].setState("hitstun");
+    m.hits = [
+      {
+        serial: 1,
+        frame: m.frame,
+        attacker: 0,
+        victim: 1,
+        move: "heavy",
+        damage: 40,
+        blocked: false,
+        combo: 1,
+      },
+    ];
     advance(m);
     expect(m.arena.cairo!.travel?.to).toBe("mansion");
     advance(m, 100);
@@ -286,15 +304,161 @@ describe("connected Cairo districts", () => {
       gate = m.arena.cairo!.objects[0];
     h.lane = gate.x;
     for (let i = 0; i < assistDuration(h.id); i++) advance(m);
-    expect(gate.erased).toBe(true);
+    expect(gate.erased).toBe(false);
+    expect(gate.broken).toBe(false);
+    expect(gate.health).toBe(gate.maximum);
     expect(beginCairoTravel(m, "street")).toBe(true);
   });
 });
 
+describe("Cairo NPC placement and temporary effects", () => {
+  const ids = Object.values(assistSpecs)
+    .filter((s) => s.arena === "cairo" && s.actor !== "urban")
+    .map((s) => s.id);
+  for (const id of ids)
+    for (const region of assistSpecs[id].regions)
+      for (const serial of [0, 1, 2])
+        it(`${id} in ${region}, entry ${serial}: no objects, marks, holes or bindings remain after departure`, () => {
+          const m = fight(id),
+            s = m.arena.assists!;
+          m.arena.cairo!.area = region as CairoArea;
+          s.serial = serial;
+          const before = structuredClone({
+            objects: m.arena.cairo!.objects,
+            terrain: m.arena.terrain,
+            saved: m.arena.cairo!.saved,
+          });
+          forceArenaAssist(m, id);
+          const h = s.active!;
+          for (let n = 0; n < assistDuration(id) + 1; n++) {
+            // Exercise contact and both players, while preserving the authored map.
+            const volume = assistProjectiles(h)[0];
+            if (volume) {
+              const f = m.fighters[n % 2];
+              f.x = volume.x;
+              f.y = Math.max(480, Math.min(580, volume.y + 45));
+              f.vx = f.vy = 0;
+            }
+            if (id === "emerald-net") m.fighters[n % 2].x = h.lane - 75;
+            stepArenaAssists(m, [], [neutral(), neutral()]);
+          }
+          expect(s.active).toBeUndefined();
+          expect(s.bindings).toEqual([]);
+          expect({
+            objects: m.arena.cairo!.objects,
+            terrain: m.arena.terrain,
+            saved: m.arena.cairo!.saved,
+          }).toEqual(before);
+          expect(m.arena.collapsed).toEqual([]);
+        });
+  it("uses actual parapets/bridge walkway for Kakyoin, never the opposite building facade", () => {
+    for (const region of ["street", "viaduct"] as const)
+      for (const serial of [0, 1]) {
+        const m = fight("emerald-splash");
+        m.arena.cairo!.area = region;
+        m.arena.assists!.serial = serial;
+        forceArenaAssist(m, "emerald-splash");
+        const h = m.arena.assists!.active!;
+        expect(h.side).toBe(-1);
+        h.age = assistSpecs[h.id].phases[0];
+        expect(assistPosition(h)).toEqual(
+          region === "street" ? { x: 220, y: 315 } : { x: 545, y: 326 },
+        );
+        expect(assistStaging(h).height).toBe(region === "street" ? 104 : 88);
+        h.age = 0;
+        expect(assistPosition(h)).toEqual(
+          region === "street" ? { x: -120, y: 253.8 } : { x: 190, y: 382 },
+        );
+      }
+  });
+  it("Pet Shop's visible dive and damage use the same flight; recovery never teleports back to its perch", () => {
+    for (const serial of [0, 1]) {
+      const m = fight("petshop-dive");
+      m.arena.assists!.serial = serial;
+      forceArenaAssist(m, "petshop-dive");
+      const h = m.arena.assists!.active!;
+      expect(assistPosition(h).y).toBeLessThan(h.source.y);
+      h.age = assistAttackAt(h.id) + 51;
+      const pos = assistPosition(h),
+        hit = assistProjectiles(h)[0];
+      expect(hit.x).toBe(pos.x);
+      expect(hit.y).toBe(pos.y - 28);
+      expect(pos.y).toBeCloseTo(555);
+      h.age = assistAttackAt(h.id) + assistSpecs[h.id].phases[3];
+      expect(assistPosition(h).y).toBeLessThan(-62);
+      expect(assistPosition(h).x < 0 || assistPosition(h).x > 1280).toBe(true);
+    }
+  });
+  it("Jotaro's warning matches Star Platinum's actual short-range strike", () => {
+    const m = fight("star-strike");
+    forceArenaAssist(m, "star-strike");
+    const h = m.arena.assists!.active!;
+    h.age = assistAttackAt(h.id) + 15;
+    expect(assistProjectiles(h)[0].x).toBe(h.lane);
+    expect(assistStaging(h).height).toBe(142);
+  });
+  it("Iggy protects the region occupied by The Fool, without a hidden centre-lane shield", () => {
+    const m = fight("petshop-ice");
+    m.arena.assists!.serial = 2;
+    forceArenaAssist(m, "petshop-ice");
+    const h = m.arena.assists!.active!;
+    h.lane = iggyShieldX(h);
+    h.age = assistAttackAt(h.id) + 47;
+    m.fighters[0].x = iggyShieldX(h);
+    stepArenaAssists(m, [], [neutral(), neutral()]);
+    expect(m.fighters[0].health).toBe(1000);
+    h.lane = 640;
+    h.age = assistAttackAt(h.id) + 47;
+    m.fighters[0].x = 640;
+    stepArenaAssists(m, [], [neutral(), neutral()]);
+    expect(m.fighters[0].health).toBeLessThan(1000);
+  });
+  it("cancels every character intervention cleanly on round end or recoil travel, retaining player-caused damage", () => {
+    for (const id of ids)
+      for (const reason of ["round", "travel"]) {
+        const m = fight(id),
+          s = m.arena.assists!;
+        m.arena.cairo!.objects[0].health = 120;
+        const before = structuredClone(m.arena.cairo!.objects);
+        forceArenaAssist(m, id);
+        s.active!.age = assistAttackAt(id) + 30;
+        s.bindings = [{ seat: 0, kind: "frost", remaining: 45, escape: 0 }];
+        if (reason === "round") {
+          m.phase = "roundEnd";
+          stepArenaAssists(m, [], [neutral(), neutral()]);
+        } else {
+          const to = m.arena.cairo!.area === "street" ? "mansion" : "street";
+          expect(
+            beginCairoTravel(m, to, {
+              victim: 1,
+              attacker: 0,
+              direction: m.arena.cairo!.area === "mansion" ? 1 : -1,
+              serial: 1,
+              origin: 1185,
+              ticks: 60,
+            }),
+          ).toBe(true);
+        }
+        expect(s.active).toBeUndefined();
+        expect(s.bindings).toEqual([]);
+        expect(m.arena.cairo!.objects).toEqual(before);
+      }
+  });
+});
+
 it("Horus ice contact follows the inclined spear and ignores empty corners of its bounds", () => {
-  const m = fight("petshop-ice"); forceArenaAssist(m, "petshop-ice");
-  const h = m.arena.assists!.active!; h.age = assistAttackAt(h.id) + 5;
+  const m = fight("petshop-ice");
+  forceArenaAssist(m, "petshop-ice");
+  const h = m.arena.assists!.active!;
+  h.age = assistAttackAt(h.id) + 5;
   const p = assistProjectiles(h)[0];
   expect(assistHitsBody(h, { x: p.x - 3, y: p.y - 3, w: 6, h: 6 })).toBe(true);
-  expect(assistHitsBody(h, { x: p.x + Math.sign(Math.sin(p.angle ?? 0)) * p.w * .46, y: p.y + Math.sign(Math.cos(p.angle ?? 0)) * p.h * .46, w: 2, h: 2 })).toBe(false);
+  expect(
+    assistHitsBody(h, {
+      x: p.x + Math.sign(Math.sin(p.angle ?? 0)) * p.w * 0.46,
+      y: p.y + Math.sign(Math.cos(p.angle ?? 0)) * p.h * 0.46,
+      w: 2,
+      h: 2,
+    }),
+  ).toBe(false);
 });

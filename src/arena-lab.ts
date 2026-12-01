@@ -1,5 +1,6 @@
 import { Match } from "./engine/combat";
-import { forceArenaAssist, assistSpecs, assistBeat, assistProjectiles, assistAttackAt, assistDuration, type AssistId } from "./engine/arena-assists";
+import { forceArenaAssist, assistSpecs, assistBeat, assistPosition, assistStaging, assistProjectiles, assistAttackAt, assistDuration, type AssistId } from "./engine/arena-assists";
+import { assistSheets, drawArenaAssists, drawAssistEffects } from "./render/arena-assists";
 import { beginCairoTravel, type CairoArea } from "./engine/cairo-areas";
 import { characters, type CharacterId } from "./engine/characters";
 import { arenas, type ArenaId } from "./engine/arenas";
@@ -74,7 +75,17 @@ window.addEventListener("blur", () => { held.clear(); pressed = []; });
 const lab = {
   reset, advance, event, renderer,
   assist(id:AssistId){match.arena.hazard=undefined;match.hitstop=0;if(assistSpecs[id].actor==='urban'&&match.arena.cairo){const kind=id==='water-tower'?'tower':id==='street-lamp'?'lamp':'manhole',o=match.arena.cairo.objects.find(o=>o.area===match.arena.cairo!.area&&o.kind===kind);if(o){o.health=0;match.arena.cairo.pendingObject=o.id;}}const result=forceArenaAssist(match,id);render();return result;},
-  assistInfo(){const h=match.arena.assists?.active;return h?{...h,beat:assistBeat(h),spec:assistSpecs[h.id],attackAt:assistAttackAt(h.id),duration:assistDuration(h.id),volumes:assistProjectiles(h)}:undefined;},
+  assistInfo(){const h=match.arena.assists?.active;return h?{...h,beat:assistBeat(h),position:assistPosition(h),staging:assistStaging(h),spec:assistSpecs[h.id],attackAt:assistAttackAt(h.id),duration:assistDuration(h.id),volumes:assistProjectiles(h)}:undefined;},
+  assistLayerAudit(){
+    const proof=document.createElement("canvas");proof.width=1280;proof.height=720;
+    const c=proof.getContext("2d",{willReadFrequently:true})!;
+    const images=new Map<string,HTMLImageElement>();
+    for(const key of assistSheets){const img=renderer.arenaSheet(key.replace(/^arenas\/events\//,"").replace(/\.png$/,""));if(img)images.set(key,img);}
+    drawArenaAssists(c,match.arena,match,images);drawAssistEffects(c,match);
+    const pixels=c.getImageData(0,0,1280,720).data;
+    let painted=0;for(let n=3;n<pixels.length;n+=4)if(pixels[n])painted++;
+    return {painted};
+  },
   cairoArea(area:CairoArea){if(!match.arena.cairo)return;match.arena.cairo.area=area;match.arena.cairo.travel=undefined;match.arena.terrain=[];match.arena.hazard=undefined;if(match.arena.assists)match.arena.assists.active=undefined;render();},
   cairoTravel(to:CairoArea){return beginCairoTravel(match,to);},
   eventKind(kind: ArenaEventKind) { forceArenaEvent(match.arena, "primary", kind); render(); },

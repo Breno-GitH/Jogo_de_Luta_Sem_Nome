@@ -250,6 +250,7 @@ export interface ActiveAssist {
   side: -1 | 1;
   lane: number;
   source: { x: number; y: number };
+  region?: AssistRegion;
   affected: boolean[];
   triggered?: { seat: number; age: number; x: number }[];
   decorative: boolean;
@@ -297,12 +298,12 @@ export function assistAnchor(
   region: AssistRegion,
   side: -1 | 1,
 ) {
-  if (actor === "petshop") return { x: side < 0 ? 235 : 1045, y: 275 };
+  if (actor === "petshop") return { x: side < 0 ? 225 : 1070, y: 265 };
   if (actor === "kakyoin")
-    return {
-      x: side < 0 ? 175 : 1040,
-      y: region === "viaduct" ? 330 : side < 0 ? 315 : 335,
-    };
+    // Authored surfaces: the street's sloped parapet and the upper bridge walkway.
+    return region === "viaduct" ? { x: 545, y: 326 } : { x: 220, y: 315 };
+  if (actor === "vanilla") return { x: side < 0 ? 95 : 1185, y: 580 };
+  if (actor === "jotaro") return { x: side < 0 ? 155 : 1125, y: 580 };
   if (actor === "tien") return { x: side < 0 ? 260 : 1020, y: 315 };
   return { x: side < 0 ? 175 : 1105, y: 580 };
 }
@@ -329,8 +330,33 @@ export const assistAttackAt = (id: AssistId) =>
 export const assistDuration = (id: AssistId) =>
   assistSpecs[id].phases.reduce((a, b) => a + b, 0);
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+/** Visual scale follows depth; origins and collisions share these same placements. */
+export function assistStaging(h: ActiveAssist) {
+  const actor = assistSpecs[h.id].actor;
+  if (actor === "petshop")
+    return { height: 62, standHeight: 136, standOffset: 75 };
+  if (actor === "kakyoin")
+    return h.region === "viaduct"
+      ? { height: 88, standHeight: 106, standOffset: 47 }
+      : { height: 104, standHeight: 126, standOffset: 56 };
+  if (actor === "jotaro")
+    return { height: 142, standHeight: 0, standOffset: 0 };
+  return { height: 142, standHeight: 0, standOffset: 0 };
+}
+export const iggyShieldX = (h: ActiveAssist) => (h.side < 0 ? 810 : 470);
+export function assistPresence(h: ActiveAssist) {
+  const b = assistBeat(h);
+  // The staircase enters from behind the foreground parapet, not through a facade.
+  return assistSpecs[h.id].actor === "kakyoin" && h.region === "viaduct"
+    ? b.phase === "entry"
+      ? Math.min(1, b.p * 5)
+      : b.phase === "exit"
+        ? Math.min(1, (1 - b.p) * 5)
+        : 1
+    : 1;
+}
 export function creamRoute(h: ActiveAssist) {
-  const start = h.side < 0 ? 175 : 1105,
+  const start = h.source.x,
     dir = -h.side;
   return {
     start,
@@ -350,9 +376,42 @@ export function assistPosition(h: ActiveAssist) {
           ? lerp(stop, start, p)
           : stop,
     y = h.source.y;
-  if (["tien", "petshop", "kakyoin"].includes(assistSpecs[h.id].actor)) {
-    y = h.source.y;
-    if (beat.phase === "entry") y = lerp(470, y, p);
+  const actor = assistSpecs[h.id].actor;
+  if (actor === "kakyoin") {
+    const approach =
+      beat.phase === "entry" ? p : beat.phase === "exit" ? 1 - p : 1;
+    if (h.region === "viaduct") {
+      x =
+        approach < 0.4
+          ? lerp(190, 320, approach / 0.4)
+          : lerp(320, stop, (approach - 0.4) / 0.6);
+      y = approach < 0.4 ? lerp(382, h.source.y, approach / 0.4) : h.source.y;
+    } else {
+      x = lerp(-120, stop, approach);
+      y = h.source.y + (x - stop) * 0.18;
+    }
+  } else if (actor === "petshop") {
+    if (beat.phase === "entry" || beat.phase === "exit") {
+      const approach = beat.phase === "entry" ? p : 1 - p;
+      y = lerp(h.source.y - 95, h.source.y, approach);
+    }
+    if (h.id === "petshop-dive") {
+      if (beat.phase === "attack") {
+        const dive = Math.min(1, p / 0.6),
+          climb = Math.max(0, (p - 0.6) / 0.4);
+        x =
+          p < 0.6
+            ? lerp(stop, h.lane, dive)
+            : lerp(h.lane, -start + 1280, climb);
+        y =
+          p < 0.6 ? lerp(h.source.y, 555, dive * dive) : lerp(555, -100, climb);
+      } else if (beat.phase === "recover" || beat.phase === "exit") {
+        x = -start + 1280;
+        y = -100;
+      }
+    }
+  } else if (actor === "tien" && beat.phase === "entry") {
+    y = lerp(470, y, p);
   }
   if (h.id === "nam-dive") {
     if (beat.phase === "prepare") {
@@ -380,12 +439,29 @@ export function assistPosition(h: ActiveAssist) {
   return { x, y };
 }
 export function assistShotOrigin(h: ActiveAssist, shot: number) {
-  const pos = assistPosition(h), ice = h.id === "petshop-ice";
-  return { x: pos.x - h.side * (ice ? 90 + shot % 2 * 15 : 116), y: pos.y - (ice ? 84 - shot % 3 * 22 : 68) };
+  const pos = assistPosition(h),
+    ice = h.id === "petshop-ice",
+    stage = assistStaging(h);
+  return {
+    x:
+      pos.x -
+      h.side *
+        (ice
+          ? 90 + (shot % 2) * 15
+          : stage.standOffset + stage.standHeight * 0.32),
+    y: pos.y - (ice ? 84 - (shot % 3) * 22 : stage.standHeight * 0.55),
+  };
 }
 export function assistProjectiles(
   h: ActiveAssist,
-): { x: number; y: number; w: number; h: number; shot: number; angle?: number }[] {
+): {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  shot: number;
+  angle?: number;
+}[] {
   const beat = assistBeat(h);
   if (beat.phase !== "attack") return [];
   const p = beat.p,
@@ -429,8 +505,8 @@ export function assistProjectiles(
         x:
           lerp(route.start, route.end, forward) +
           (h.id === "cream-spiral" ? Math.sin(forward * Math.PI * 3) * 65 : 0) +
-          (returning ? (route.start - route.end) * out : 0),
-        y: 520 - (returning ? 0 : out * 480),
+          (returning ? ((h.side < 0 ? -120 : 1400) - route.end) * out : 0),
+        y: 520 - (returning ? 0 : out * 660),
         w: 120,
         h: 120,
         shot: 0,
@@ -440,32 +516,40 @@ export function assistProjectiles(
   if (h.id === "petshop-dive")
     return [
       {
-        x: lerp(h.side < 0 ? 160 : 1120, h.side < 0 ? 1120 : 160, p),
-        y: 300 + Math.sin(p * Math.PI) * 240,
-        w: 90,
-        h: 85,
+        x: pos.x,
+        y: pos.y - 28,
+        w: 74,
+        h: 62,
         shot: 0,
       },
     ];
   if (h.id === "petshop-ice" || h.id === "emerald-splash")
-    return Array.from({ length: h.id === "petshop-ice" ? 3 : 12 }, (_, shot) => {
-      const ice = h.id === "petshop-ice", origin = assistShotOrigin(h, shot),
-        q = (ticks - (ice ? shot * 13 : Math.floor(shot / 6) * 24 + shot % 6 * 2)) / 48,
-        target = h.lane + (ice ? shot - 1 : shot % 6 - 2.5) * (ice ? 40 : 44),
-        angle = Math.atan2(555 - origin.y, target - origin.x) + Math.PI / 2;
-      return q >= 0 && q <= 1
-        ? [
-            {
-              x: lerp(origin.x, target, q),
-              y: lerp(origin.y, 555, q),
-              w: ice ? Math.abs(Math.sin(angle)) * 90 + 30 : 26,
-              h: ice ? Math.abs(Math.cos(angle)) * 90 + 30 : 34,
-              shot,
-              angle,
-            },
-          ]
-        : [];
-    }).flat();
+    return Array.from(
+      { length: h.id === "petshop-ice" ? 3 : 12 },
+      (_, shot) => {
+        const ice = h.id === "petshop-ice",
+          origin = assistShotOrigin(h, shot),
+          q =
+            (ticks -
+              (ice ? shot * 13 : Math.floor(shot / 6) * 24 + (shot % 6) * 2)) /
+            48,
+          target =
+            h.lane + (ice ? shot - 1 : (shot % 6) - 2.5) * (ice ? 40 : 44),
+          angle = Math.atan2(555 - origin.y, target - origin.x) + Math.PI / 2;
+        return q >= 0 && q <= 1
+          ? [
+              {
+                x: lerp(origin.x, target, q),
+                y: lerp(origin.y, 555, q),
+                w: ice ? Math.abs(Math.sin(angle)) * 90 + 30 : 26,
+                h: ice ? Math.abs(Math.cos(angle)) * 90 + 30 : 34,
+                shot,
+                angle,
+              },
+            ]
+          : [];
+      },
+    ).flat();
   if (h.id === "emerald-net")
     return (h.triggered ?? [])
       .filter((t) => h.age - t.age >= 8 && h.age - t.age < 34)
@@ -520,8 +604,16 @@ export const assistRects = (h: ActiveAssist): Rect[] =>
 export function assistHitsBody(h: ActiveAssist, body: Rect) {
   return assistProjectiles(h).some((p) => {
     if (h.id === "petshop-ice") {
-      const dx = Math.sin(p.angle ?? 0) * 45, dy = -Math.cos(p.angle ?? 0) * 45;
-      return shapeHitsRect({ a: {x: p.x - dx, y: p.y - dy}, b: {x: p.x + dx, y: p.y + dy}, r: 15 }, body);
+      const dx = Math.sin(p.angle ?? 0) * 45,
+        dy = -Math.cos(p.angle ?? 0) * 45;
+      return shapeHitsRect(
+        {
+          a: { x: p.x - dx, y: p.y - dy },
+          b: { x: p.x + dx, y: p.y + dy },
+          r: 15,
+        },
+        body,
+      );
     }
     if (!overlaps({ x: p.x - p.w / 2, y: p.y - p.h / 2, w: p.w, h: p.h }, body))
       return false;
@@ -554,14 +646,20 @@ export function forceArenaAssist(
   )
     return false;
   const serial = ++system.serial,
-    side = serial % 2 ? -1 : 1,
-    lane = [400, 880, 640][(serial - 1) % 3];
+    region = assistRegion(a),
+    side = s.actor === "kakyoin" ? -1 : serial % 2 ? -1 : 1,
+    source = assistAnchor(s.actor, region, side),
+    lane =
+      id === "star-strike"
+        ? source.x - side * 55
+        : [400, 880, 640][(serial - 1) % 3];
   system.active = {
     id,
     serial,
     side,
     lane,
-    source: assistAnchor(s.actor, assistRegion(a), side),
+    source,
+    region,
     age: 0,
     affected: [],
     decorative,
@@ -672,7 +770,6 @@ export function stepArenaAssists(
             h.triggered.push({ seat: f.id, age: h.age, x: line });
         }
       }
-      const rects = assistRects(h);
       for (const f of m.fighters) {
         if (
           h.affected[f.id] ||
@@ -683,11 +780,11 @@ export function stepArenaAssists(
           !assistHitsBody(h, f.pushbox())
         )
           continue;
-        // Iggy's occasional sand shield intercepts the falcon's centre lane.
+        // The visible sand shield and its protected region must agree.
         if (
           h.id.startsWith("petshop") &&
           h.variant === 0 &&
-          Math.abs(f.x - 640) < 100
+          Math.abs(f.x - iggyShieldX(h)) < 65
         )
           continue;
         h.affected[f.id] = true;
@@ -723,20 +820,8 @@ export function stepArenaAssists(
           blocked: guard,
         });
       }
-      if (a.cairo && h.id.startsWith("cream"))
-        for (const o of a.cairo.objects) {
-          if (
-            o.area === a.cairo.area &&
-            !o.broken &&
-            rects.some((r) =>
-              overlaps(r, { x: o.x - o.w / 2, y: o.y - o.h, w: o.w, h: o.h }),
-            )
-          ) {
-            o.health = 0;
-            o.broken = true;
-            o.erased = true;
-          }
-        }
+      // Character interventions never write terrain, erased props or permanent debris.
+      // Urban objects damaged by the players keep their separate destruction rules.
       if (a.cairo && spec.actor === "urban" && beat.p > 0.65) {
         const o = a.cairo.objects.find((o) => o.id === h.objectId);
         if (o) o.broken = true;
@@ -744,6 +829,7 @@ export function stepArenaAssists(
     }
     if (h.age >= assistDuration(h.id)) {
       s.active = undefined;
+      if (a.cairo) s.bindings = [];
       const gap =
         s.frequency === "high" ? 720 : s.frequency === "low" ? 1800 : 1100;
       s.nextAt = s.clock + gap + (s.serial % 3) * 150;

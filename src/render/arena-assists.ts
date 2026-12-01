@@ -6,6 +6,9 @@ import {
   assistPosition,
   assistProjectiles,
   assistShotOrigin,
+  assistStaging,
+  assistPresence,
+  iggyShieldX,
   assistSpecs,
   creamRoute,
   type ActiveAssist,
@@ -38,7 +41,17 @@ const bodies: Partial<Record<AssistActor, [string, number, number]>> = {
   jotaro: ["crusaders", 1, 155],
 };
 /** Register complete silhouettes, including boots, hands and hats outside the nominal cell. */
-export function drawAssistBody(c: CanvasRenderingContext2D, images: EventImages | undefined, sheet: string, row: number, frame: number, x: number, y: number, height: number, flip = false) {
+export function drawAssistBody(
+  c: CanvasRenderingContext2D,
+  images: EventImages | undefined,
+  sheet: string,
+  row: number,
+  frame: number,
+  x: number,
+  y: number,
+  height: number,
+  flip = false,
+) {
   const image = images?.get(`arenas/events/assist-${sheet}.png`);
   if (image) drawRegisteredPerson(c, image, 2, row, frame, x, y, height, flip);
 }
@@ -282,7 +295,17 @@ function creamPose(
     row = f >= 8 ? 1 : 0;
     frame = f % 8;
   } else if (["attack", "recover", "exit"].includes(b.phase)) return;
-  drawAssistBody(c, images, "cream", row, frame, pos.x, pos.y, 158, h.side > 0);
+  drawAssistBody(
+    c,
+    images,
+    "cream",
+    row,
+    frame,
+    pos.x,
+    pos.y,
+    assistStaging(h).height,
+    h.side > 0,
+  );
 }
 /** NPC identity uses sprites; every attack, warning, trail and particle below is code. */
 export function drawArenaAssists(
@@ -307,41 +330,39 @@ export function drawArenaAssists(
         480,
         92,
       );
-    } else if (a.cairo?.area === "mansion") {
-      drawAssistBody(c, images, "horus", 0, 1, 1070, 265, 58);
-    } else if (a.cairo?.area === "street") {
-      drawAssistBody(c, images, "emerald", 0, 1, 1010, 332, 82);
-      drawAssistBody(
-        c,
-        images,
-        "crusaders",
-        0,
-        a.tick % 540 < 65 ? 2 : 1,
-        910,
-        338,
-        63,
-      );
-    } else if (a.cairo?.area === "viaduct") {
-      drawAssistBody(c, images, "crusaders", 0, 1, 245, 420, 75);
     }
     return;
   }
   const spec = assistSpecs[h.id],
     b = assistBeat(h),
-    pos = assistPosition(h);
+    pos = assistPosition(h),
+    stage = assistStaging(h);
   warning(c, h);
+  c.save();
+  c.globalAlpha = assistPresence(h);
   if (spec.actor !== "urban" && !h.id.startsWith("cream")) {
     const floor = spec.actor === "kakyoin" ? pos.y : 580;
     const height = Math.max(0, floor - pos.y);
-    c.save(); c.fillStyle = height > 50 ? "#1715251c" : "#17152538"; c.beginPath();
-    c.ellipse(pos.x, floor + 1, (spec.actor === "petshop" ? 16 : 23) / (1 + height / 500), 5, 0, 0, Math.PI * 2); c.fill(); c.restore();
+    c.save();
+    c.fillStyle = height > 50 ? "#1715251c" : "#17152538";
+    c.beginPath();
+    c.ellipse(
+      pos.x,
+      floor + 1,
+      (spec.actor === "petshop" ? 16 : 23) / (1 + height / 500),
+      5,
+      0,
+      0,
+      Math.PI * 2,
+    );
+    c.fill();
+    c.restore();
   }
   if (h.id.startsWith("cream")) creamPose(c, images, h);
   else if (spec.actor !== "urban") {
     const body = bodies[spec.actor];
     if (body) {
-      let frame = pose(h),
-        p = pos;
+      let frame = pose(h);
       if (h.id === "nam-dive")
         frame =
           b.phase === "prepare"
@@ -354,8 +375,6 @@ export function drawArenaAssists(
                 : 5
               : frame;
       if (h.id === "petshop-dive" && b.phase === "attack") {
-        const v = assistProjectiles(h)[0];
-        if (v) p = { x: v.x, y: v.y + 35 };
         frame = 5;
       }
       drawAssistBody(
@@ -363,9 +382,9 @@ export function drawArenaAssists(
         images,
         ...(body.slice(0, 2) as [string, number]),
         frame,
-        p.x,
-        p.y,
-        body[2],
+        pos.x,
+        pos.y,
+        a.cairo ? stage.height : body[2],
         h.side > 0,
       );
     }
@@ -375,8 +394,15 @@ export function drawArenaAssists(
     ["prepare", "attack", "recover"].includes(b.phase)
   ) {
     c.save();
-    c.globalAlpha =
-      b.phase === "recover" ? 1 - b.p : Math.min(1, b.p * 4 + 0.25);
+    c.globalAlpha *=
+      h.id === "petshop-dive" && b.phase !== "prepare"
+        ? b.phase === "attack"
+          ? Math.max(0, 1 - b.p * 4)
+          : 0
+        : b.phase === "recover"
+          ? 1 - b.p
+          : Math.min(1, b.p * 4 + 0.25);
+    const standPos = h.id === "petshop-dive" ? h.source : pos;
     drawAssistBody(
       c,
       images,
@@ -387,16 +413,18 @@ export function drawArenaAssists(
         : b.phase === "attack"
           ? 4 + Math.min(1, Math.floor(b.p * 2))
           : 6,
-      pos.x - h.side * 68,
-      pos.y - 8,
-      spec.actor === "petshop" ? 133 : 145,
+      standPos.x - h.side * stage.standOffset,
+      standPos.y - 8,
+      stage.standHeight,
       h.side > 0,
     );
     c.restore();
   }
   if (h.id.startsWith("petshop") && h.variant === 0) {
-    const approach = b.phase === "entry" ? b.p : b.phase === "exit" ? 1 - b.p : 1;
-    const dogX = h.side < 0 ? 1400 - approach * 350 : -120 + approach * 350;
+    const approach =
+      b.phase === "entry" ? b.p : b.phase === "exit" ? 1 - b.p : 1;
+    const stop = iggyShieldX(h) - h.side * 35;
+    const dogX = (h.side < 0 ? 1400 : -120) * (1 - approach) + stop * approach;
     drawAssistBody(
       c,
       images,
@@ -406,6 +434,7 @@ export function drawArenaAssists(
       dogX,
       580,
       44,
+      h.side < 0,
     );
     if (["prepare", "attack"].includes(b.phase)) {
       drawAssistBody(
@@ -414,16 +443,26 @@ export function drawArenaAssists(
         "fool",
         1,
         b.phase === "attack" ? 4 : 2,
-        dogX - h.side * 35,
+        iggyShieldX(h),
         580,
         110,
+        h.side < 0,
       );
       for (let k = 0; k < 6; k++)
-        ring(c, dogX - h.side * 35, 570 - k * 10, 45 - k * 3, 5, "#ceb27d", h.age + k);
+        ring(
+          c,
+          iggyShieldX(h),
+          570 - k * 10,
+          45 - k * 3,
+          5,
+          "#ceb27d",
+          h.age + k,
+        );
     }
   }
   if (h.id.startsWith("cream")) {
-    const approach = b.phase === "entry" ? b.p : b.phase === "exit" ? 1 - b.p : 1;
+    const approach =
+      b.phase === "entry" ? b.p : b.phase === "exit" ? 1 - b.p : 1;
     const allyX = h.side < 0 ? 1400 - approach * 310 : -120 + approach * 310;
     drawAssistBody(
       c,
@@ -460,6 +499,7 @@ export function drawArenaAssists(
     c.fillText(spec.label, 640, 175);
     c.restore();
   }
+  c.restore();
 }
 export function drawAssistEffects(c: CanvasRenderingContext2D, m: Match) {
   const a = m.arena,
@@ -477,10 +517,26 @@ export function drawAssistEffects(c: CanvasRenderingContext2D, m: Match) {
     if (b.phase === "prepare") {
       if (h.id === "petshop-ice" || h.id === "emerald-splash") {
         for (let n = 0; n < (h.id === "petshop-ice" ? 3 : 6); n++) {
-          const origin = assistShotOrigin(h, n), ice = h.id === "petshop-ice";
-          crystal(c, origin.x + (ice ? 0 : Math.sin(n * 2 + h.age * .05) * 17), origin.y + (ice ? 0 : Math.cos(n * 2 + h.age * .05) * 13),
-            (ice ? 16 : 7) * b.p + 2, (ice ? 48 : 13) * b.p + 2, ice);
-          if (ice) for (let j = 0; j < 4; j++) line(c, origin.x + Math.sin(h.age * .07 + j) * 25, origin.y + j * 7, origin.x + Math.sin(h.age * .07 + j) * 25 + 8, origin.y + j * 7 - 4, "#d6f8ff70");
+          const origin = assistShotOrigin(h, n),
+            ice = h.id === "petshop-ice";
+          crystal(
+            c,
+            origin.x + (ice ? 0 : Math.sin(n * 2 + h.age * 0.05) * 17),
+            origin.y + (ice ? 0 : Math.cos(n * 2 + h.age * 0.05) * 13),
+            (ice ? 16 : 7) * b.p + 2,
+            (ice ? 48 : 13) * b.p + 2,
+            ice,
+          );
+          if (ice)
+            for (let j = 0; j < 4; j++)
+              line(
+                c,
+                origin.x + Math.sin(h.age * 0.07 + j) * 25,
+                origin.y + j * 7,
+                origin.x + Math.sin(h.age * 0.07 + j) * 25 + 8,
+                origin.y + j * 7 - 4,
+                "#d6f8ff70",
+              );
         }
       }
       if (h.id === "jackie-thunder" && b.p > 0.4)
@@ -615,7 +671,9 @@ export function drawAssistEffects(c: CanvasRenderingContext2D, m: Match) {
       }
       for (const p of assistProjectiles(h)) {
         if (h.id === "petshop-ice") {
-          c.save(); c.translate(p.x, p.y); c.rotate(p.angle ?? 0);
+          c.save();
+          c.translate(p.x, p.y);
+          c.rotate(p.angle ?? 0);
           crystal(c, 0, 0, 30, 115, true);
           crystal(c, -8, 14, 12, 75, true);
           for (let n = 0; n < 4; n++)
@@ -638,7 +696,7 @@ export function drawAssistEffects(c: CanvasRenderingContext2D, m: Match) {
             );
         } else if (h.id.startsWith("cream")) {
           voidBall(c, p.x, p.y, p.w * 0.46, h.age);
-          dust(c, p.x, 580, b.tick % 55, seed, "#9c93ae", 15);
+          if (p.y > 460) dust(c, p.x, 580, b.tick % 55, seed, "#9c93ae", 15);
         }
       }
       if (h.id === "emerald-net")
