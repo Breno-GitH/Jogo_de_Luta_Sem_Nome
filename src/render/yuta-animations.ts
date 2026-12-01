@@ -1,4 +1,5 @@
 import type { AnimationClip, AnimationData } from "./animator";
+import { yutaTechniques, yutaSpecialHolds } from "../engine/yuta-specials";
 import {
   yutaNormalDurations,
   yutaNormalFrames,
@@ -41,6 +42,30 @@ export const yutaAnimations: AnimationData = {
   pivot: { x: 128, y: 224 },
   scale: 1,
   clips: {
+    ...Object.fromEntries(
+      Object.entries(yutaTechniques).map(([id, t]) => [
+        id,
+        {
+          ...cel(
+            "specials",
+            frames(
+              (t.row -
+                (["yutaCursedSpeech", "yutaThinIce", "yutaDhruv"].includes(id)
+                  ? 3
+                  : 0)) *
+                6,
+              6,
+            ),
+            1,
+            false,
+            yutaSpecialHolds(id),
+          ),
+          sheet: ["yutaCursedSpeech", "yutaThinIce", "yutaDhruv"].includes(id)
+            ? "yuta/copied-body-v4.png"
+            : "yuta/katana-v4.png",
+        },
+      ]),
+    ),
     yutaRikaPunch: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
     yutaRikaGrab: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
     idle: movement(frames(0, 6), 9),
@@ -100,6 +125,8 @@ export const yutaSheetLayout: Record<
   string,
   { rows: number; reference: number; airborne?: boolean }
 > = {
+  "yuta/katana-v4.png": { rows: 5, reference: 220 },
+  "yuta/copied-body-v4.png": { rows: 4, reference: 247 },
   "yuta/call-v3.png": { rows: 2, reference: 426 },
   "yuta/movement-v3.png": { rows: 4, reference: 235 },
   "yuta/reactions-v3.png": { rows: 6, reference: 171 },

@@ -1,6 +1,15 @@
 import type { Fighter, Match } from "./combat";
 import type { Move, Rect, Button } from "./types";
 import type { CommandBuffer } from "./input";
+import {
+  newYutaCopy,
+  memoryReady,
+  consumeMemory,
+  canYutaCooperate,
+  dhruvPoint,
+  type YutaCopyState,
+  type CopyTechnique,
+} from "./yuta-copy";
 
 export type RikaPhase =
   | "hidden"
@@ -28,9 +37,13 @@ export interface RikaState {
   targetX: number;
   targetY: number;
   facing: number;
+  context: CopyTechnique | null;
+  emergeTicks: number;
+  prepareTicks: number;
 }
 export interface YutaState {
   rika: RikaState;
+  copy: YutaCopyState;
 }
 export const rikaStageBusy = (m: Match) =>
   Boolean(
@@ -44,6 +57,7 @@ export const rikaStageBusy = (m: Match) =>
   );
 export function newYuta(x: number): YutaState {
   return {
+    copy: newYutaCopy(),
     rika: {
       phase: "hidden",
       tick: 0,
@@ -60,6 +74,9 @@ export function newYuta(x: number): YutaState {
       targetX: x,
       targetY: 570,
       facing: 1,
+      context: null,
+      emergeTicks: 12,
+      prepareTicks: 10,
     },
   };
 }
@@ -110,8 +127,11 @@ export function canCallRika(f: Fighter, id: string) {
     (["idle", "walk", "air", "crouch", "dash", "landing", "jumpStart"].includes(
       f.state,
     ) ||
-      f.canSpecialCancel()) &&
-    f.meter >= (yutaAssistMoves[id].cost ?? 0)
+      f.canSpecialCancel() ||
+      canYutaCooperate(f, id)) &&
+    f.meter >=
+      (yutaAssistMoves[id].cost ?? 0) +
+        (id === "yutaRikaPunch" && memoryReady(f) ? 6 : 0)
   );
 }
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
@@ -124,19 +144,22 @@ export function beginRika(f: Fighter, id: string) {
   const r = f.yuta.rika,
     target = f.opponent;
   r.serial++;
+  r.context = id === "yutaRikaPunch" ? consumeMemory(f) : null;
+  r.emergeTicks = r.context ? 8 : 12;
+  r.prepareTicks = r.context ? 8 : 10;
   r.command = id === "yutaRikaGrab" ? "grab" : "punch";
   r.intercept =
     r.command === "punch" &&
     target.airborne &&
     target.combo > 0 &&
-    target.hitLaunch &&
+    (target.hitLaunch || r.context === "sky") &&
     Math.abs(f.x - target.x) <= 260;
   r.struck = r.holding = false;
   r.facing = f.facing;
   r.originX = r.x = f.x - f.facing * 36;
   r.originY = r.y = f.y - 10;
   // Commit one ballistic interception point at the command, then never home onto later movement.
-  const lead = 22,
+  const lead = r.emergeTicks + r.prepareTicks,
     predictedX = target.x + target.vx * lead,
     predictedY =
       target.y +
@@ -152,12 +175,26 @@ export function beginRika(f: Fighter, id: string) {
   r.targetY = r.intercept
     ? clamp(predictedY - 10, f.y - 220, f.y - 10)
     : f.y - 10;
+  if (r.context === "dhruv") {
+    const route = f.yuta.copy.routes.find(
+      (route) => route.age >= 0 && route.age < 70,
+    );
+    if (route) {
+      const p = dhruvPoint(route, route.age + lead);
+      r.targetX = clamp(p.x - f.facing * 82, f.x - 230, f.x + 230);
+      r.targetY = clamp(p.y + 85, f.y - 220, f.y - 10);
+    }
+  }
   r.cooldown = r.command === "grab" ? 210 : 150;
   phase(r, "emerging");
 }
 export function clearRika(f: Fighter) {
   const r = f.yuta?.rika;
   if (!r) return;
+  if (f.yuta) {
+    f.yuta.copy.routes = [];
+    f.yuta.copy.ready = 0;
+  }
   if (r.holding && f.opponent?.state === "grabbed") {
     const target = f.opponent;
     target.setState(target.health > 0 ? "hitstun" : "ko");
@@ -202,7 +239,7 @@ const punch = (r: RikaState): Move => ({
   startup: 0,
   active: 1,
   recovery: 0,
-  damage: r.intercept ? 62 : 70,
+  damage: (r.intercept ? 62 : 70) + (r.context ? 10 : 0),
   stun: r.intercept ? 23 : 26,
   blockstun: 11,
   push: r.intercept ? 3.8 : 5,
@@ -247,12 +284,12 @@ export function stepRika(match: Match, f: Fighter) {
   if (r.phase === "hidden") return;
   r.tick++;
   if (r.phase === "emerging") {
-    const p = clamp(r.tick / 12, 0, 1);
+    const p = clamp(r.tick / r.emergeTicks, 0, 1);
     r.x = r.originX + (r.targetX - r.originX) * p;
     r.y = r.originY + (r.targetY - r.originY) * p;
-    if (r.tick >= 12) phase(r, "preparing");
+    if (r.tick >= r.emergeTicks) phase(r, "preparing");
   } else if (r.phase === "preparing") {
-    if (r.tick >= 10)
+    if (r.tick >= r.prepareTicks)
       phase(
         r,
         r.command === "grab"

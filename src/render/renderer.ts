@@ -95,7 +95,9 @@ import { drawAstaAntimagic,drawAstaWaves,astaWeaponHidden } from "./asta-antimag
 import { astaAnimations } from "./asta-animations";
 import { yutaAnimations } from "./yuta-animations";
 import { prepareYutaSheet } from "./yuta-art";
-import { drawYutaEntrance, drawRika, drawYutaImpacts } from "./yuta-fx";
+import { drawYutaTechniques, yutaTechniqueCamera } from "./yuta-copy-fx";
+import { drawYutaEntrance, drawRika } from "./yuta-fx";
+import { drawYutaSpriteImpacts, prepareYutaEffects } from "./yuta-sprite-fx";
 import { drawAstaWeapon,drawAstaSwordHud } from "./asta-weapon";
 import { astaDrawPhase } from "./asta-grimoire";
 import { kingWill } from "../engine/xebec-specials";
@@ -162,6 +164,9 @@ export class Renderer {
     sheets.add("fx/dio-specials.png");
     sheets.add("asta/arsenal.png");
     sheets.add("yuta/rika-v3.png");
+    sheets.add("yuta/slashes-v4.png");
+    sheets.add("yuta/copied-fx-v4.png");
+    sheets.add("yuta/dhruv-v4.png");
     astaSuperSheets.forEach(sheet=>sheets.add(sheet));
     sheets.add(sasukeEffectsSheet);
     sheets.add(goryukaHeadSheet);
@@ -229,6 +234,9 @@ export class Renderer {
         const prepared = prepareYutaSheet(name, image);
         if (prepared) this.yutaSheets.set(name, prepared);
         if (name === "yuta/rika-v3.png") registerArenaSheet(image, 6, 4);
+        if (name === "yuta/slashes-v4.png") prepareYutaEffects(image);
+        if (name === "yuta/copied-fx-v4.png") prepareYutaEffects(image, 3);
+        if (name === "yuta/dhruv-v4.png") registerArenaSheet(image, 6, 2);
       }
       if (name.startsWith("arenas/events/assist-") && !name.endsWith("urban.png")) registerArenaSheet(image, 8, 2);
       if (name === "arenas/events/budokai-crowd.png") registerArenaSheet(image, 8, 4);
@@ -383,7 +391,7 @@ export class Renderer {
       return tick >= 0 && tick < 96 ? [{ x: f.x, y: f.y, facing: f.facing, tick }] : [];
     });
     const stagedCamera = unionStage?.camera ?? abyss?.camera ?? cosmicCamera ?? openingCamera ?? kakuja?.camera ?? kirinStage?.camera ?? (jet && jetStage ? jetCamera(jetStage, jet) : furyStage?.camera)
-      ?? chainCamera ?? (this.effects ? chidoriCamera(match) ?? benCamera : undefined);
+      ?? chainCamera ?? (this.effects ? chidoriCamera(match) ?? benCamera ?? yutaTechniqueCamera(match) : undefined);
     const self = match.fighters[this.localSeat],
       other = match.fighters[1 - this.localSeat];
     this.canvas.dataset.animation =
@@ -974,6 +982,7 @@ export class Renderer {
       for (const fighter of match.fighters) if (fighter.hakiReaction) drawKingWillReaction(c, fighter);
     }
     if (!match.cinematicActive) {
+      drawYutaTechniques(c, match, this.effects, { slashes: this.sprites.get("yuta/slashes-v4.png"), copied: this.sprites.get("yuta/copied-fx-v4.png"), shikigami: this.sprites.get("yuta/dhruv-v4.png"), bodies: this.sprites.get("yuta/copied-body-v4.png") });
       drawAstaWaves(c,match,this.effects && this.astaEffects);
       drawGokuSpecials(c, match, this.sprites, this.debug);
       if (this.effects) for (const f of match.fighters) drawAlienXOpener(c, f);
@@ -983,7 +992,7 @@ export class Renderer {
     }
     if (this.effects && !fury && !jet && !kirin && !reality && !abyss) {
       drawEffects(c, match.events, this.fxImage);
-      drawYutaImpacts(c, match);
+      drawYutaSpriteImpacts(c, match, this.sprites.get("yuta/slashes-v4.png"));
       drawBenContact(c, match);
       for (const fighter of match.fighters) drawBenChill(c, fighter);
       paintLuffyImpacts(c, match.events);
@@ -1254,6 +1263,9 @@ export class Renderer {
       if (f.yuta) {
         const r=f.yuta.rika;c.font="11px monospace";c.fillStyle="#d5c8f2";
         c.fillText(r.cooldown ? `RIKA · RECUPERANDO ${(r.cooldown/60).toFixed(1)}s` : "RIKA · ↓ ↓ + J SOCAR / K CAPTURAR", x, 658);
+        const memory=f.yuta.copy,last=memory.last==="speech"?"FALA":memory.last==="sky"?"CÉU":memory.last==="dhruv"?"SHIKIGAMIS":"—";
+        c.fillStyle="#09121bc0";c.fillRect(x-3,665,306,20);c.fillStyle="#dfd4ee";c.font="10px monospace";
+        c.fillText(`MEMÓRIA · ${last}${memory.ready&&!memory.spent&&!r.cooldown?" · ↓↓+J (+6)":""}`,x,679);
       }
       if (f.omnitrix)
         drawOmnitrixHud(c, f.omnitrix, i, this.chainKeys[2],

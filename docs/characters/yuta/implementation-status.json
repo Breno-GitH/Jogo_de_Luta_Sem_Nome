@@ -1,13 +1,13 @@
 {
   "branch": "yuta-okkotsu",
   "scope": "Yuta Okkotsu e Rika jogáveis; seis etapas com validação em jogo e publicação local",
-  "currentStage": "Etapa 2 publicada e validada no XAMPP; avançando para técnicas copiadas e memória",
+  "currentStage": "Etapa 3 validada: katana reformulada e técnicas copiadas com sprites próprios; aguardando publicação desta revisão",
   "identityModel": "modelos-v2.png",
   "identityStatus": "Refinado após pedido de maior fidelidade; não reutilizar os primeiros atlas genéricos",
   "stages": [
     {"id": 1, "name": "Base, nove normais, movimento, defesa, agarrão e ciclo de vida", "status": "validado e publicado no XAMPP e GitHub"},
     {"id": 2, "name": "Rika com estados, posicionamento e comandos manuais", "status": "validado e publicado no XAMPP e GitHub"},
-    {"id": 3, "name": "Técnicas copiadas e memória contextual", "status": "pendente"},
+    {"id": 3, "name": "Técnicas copiadas, memória contextual e reformulação da katana", "status": "validado em combate, navegador e dois clientes Socket.IO locais; publicação em andamento"},
     {"id": 4, "name": "Sincronia e manifestação por 720 ticks de combate ativo", "status": "pendente"},
     {"id": 5, "name": "Amor Mútuo Autêntico com confirmação e Jacob's Ladder", "status": "pendente"},
     {"id": 6, "name": "Combos, anti-infinito, LAN, arte, navegador, performance e publicação", "status": "pendente"}
@@ -23,8 +23,9 @@
     "https://www.youtube.com/watch?v=FFiGqm1RDgw",
     "https://www.youtube.com/watch?v=mf5likdk210"
   ],
-  "researchLimits": "Os capítulos completos na VIZ exigem assinatura; os vídeos foram localizados e as descrições consultadas, mas o acesso ao player por ferramenta de pesquisa falhou. Imagens oficiais e frames públicos foram inspecionados. Não afirmar leitura ou exibição completa.",
+  "researchLimits": "Os capítulos completos na VIZ exigem assinatura. Foram inspecionados recortes públicos do capítulo 178 e quadros de Sendai. No player do YouTube foram comparados trechos selecionados de SoulFire (24–49 s) e Dr Animation (30–60 s); não afirmar leitura ou exibição completa. A arte é uma adaptação original para pixel art, não há promessa de reprodução idêntica de cada pixel.",
   "validation": {"baseTests": 26, "previousRegressionAndLanTests": 137, "browserTests": 4, "publishedBrowserTests": 4, "registeredYutaCels": 114, "clippedCels": 0, "evidence": "evidence/base-xampp", "publication": "evidence/base-xampp/publication.json"},
   "stage2Validation": {"ownTests": 39, "regressionAndLanTests": 137, "browserTests": 2, "publishedBrowserTests": 2, "registeredYutaCels": 126, "clippedCels": 0, "evidence": "evidence/rika-xampp", "video": "evidence/rika-xampp/rika-commands.webm", "publication": "evidence/rika-xampp/publication.json"},
-  "art": {"method": "image_gen.imagegen integrado", "original": true, "thirdPartySpritesUsed": false, "effects": "por código", "prompts": ["prompts-v3.json", "prompts-cooperation.json"], "bodySheets": "public/sprites/yuta/*-v3.png", "rejectedSheets": ["deployment/audit/yuta/rejected/movement.png"], "rikaStage2": "Punho e captura manuais, interceptação balística com ponto fixado na chamada, estados e recarga próprios, Time Stop compartilhado"}
+  "stage3Validation": {"ownCombatTests": 77, "twoActualSocketClients": true, "socketTicks": 420, "networkAndSharedCombatTests": 42, "browserTests": 4, "registeredYutaCels": 180, "clippedCels": 0, "evidence": ["evidence/copy-v4", "evidence/katana-v4"], "published": false},
+  "art": {"method": "image_gen.imagegen integrado", "original": true, "thirdPartySpritesUsed": false, "effects": "sprites animados próprios para cortes, impactos, defesa, Fala Amaldiçoada e Thin Ice Breaker; deformação do cenário e trajetórias complementares por código", "prompts": ["prompts-v3.json", "prompts-cooperation.json", "katana-v4-prompts.json", "copy-v4-prompts.json"], "bodySheets": "public/sprites/yuta/*-v3.png e *-v4.png", "rejectedSheets": ["deployment/audit/yuta/rejected/movement.png", "deployment/audit/yuta/rejected/specials-v3.png"], "rikaStage2": "Punho e captura manuais, interceptação balística com ponto fixado na chamada, estados e recarga próprios, Time Stop compartilhado"}
 }

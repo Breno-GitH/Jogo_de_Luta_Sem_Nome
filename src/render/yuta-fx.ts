@@ -1,4 +1,4 @@
-import type { Fighter, Match } from "../engine/combat";
+import type { Fighter } from "../engine/combat";
 import { registerArenaSheet } from "./arena-registration";
 import { rikaStageBusy } from "../engine/yuta-rika";
 
@@ -47,7 +47,8 @@ export function drawRika(
   if (
     !r ||
     r.phase === "hidden" ||
-    f.match?.phase !== "fight" || rikaStageBusy(f.match) ||
+    f.match?.phase !== "fight" ||
+    rikaStageBusy(f.match) ||
     !image?.complete ||
     !image.naturalWidth
   )
@@ -57,7 +58,7 @@ export function drawRika(
     opacity = 1;
   if (r.phase === "emerging") {
     row = 0;
-    frame = Math.min(5, Math.floor(r.tick / 2));
+    frame = Math.min(5, Math.floor((r.tick / r.emergeTicks) * 6));
     opacity = Math.min(1, r.tick / 5);
   } else if (r.phase === "preparing") {
     row = r.command === "grab" ? 3 : 2;
@@ -95,38 +96,4 @@ export function drawRika(
     Math.round(cel.height * scale),
   );
   c.restore();
-}
-
-/** Pixel-stepped cursed impact sparks; no energy or impact atlas is sampled. */
-export function drawYutaImpacts(c: CanvasRenderingContext2D, match: Match) {
-  for (const e of match.events) {
-    if (!e.yuta) continue;
-    const age = (e.total ?? 16) - e.life,
-      p = Math.min(1, age / 16),
-      size = e.yuta.kind === "rika" ? 38 : 26;
-    c.save();
-    c.translate(Math.round(e.x), Math.round(e.y));
-    c.globalAlpha = 1 - p;
-    c.strokeStyle = e.blocked ? "#e7dfb4" : "#c8b4ff";
-    c.lineWidth = 2;
-    c.beginPath();
-    for (let i = 0; i <= 12; i++) {
-      const a = (i * Math.PI) / 6,
-        r = size * (0.25 + p * 0.8) * (i % 2 ? 0.65 : 1),
-        x = Math.round((Math.cos(a) * r) / 2) * 2,
-        y = Math.round((Math.sin(a) * r) / 2) * 2;
-      i ? c.lineTo(x, y) : c.moveTo(x, y);
-    }
-    c.stroke();
-    if (!e.blocked)
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4 + (e.yuta.kind === "rika" ? 0.2 : 0),
-          r = size * (0.3 + p),
-          x = Math.round((Math.cos(a) * r) / 2) * 2,
-          y = Math.round((Math.sin(a) * r) / 2) * 2;
-        c.fillStyle = i % 2 ? "#eee8ff" : "#8e70dc";
-        c.fillRect(x, y, age < 7 ? 4 : 2, age < 7 ? 4 : 2);
-      }
-    c.restore();
-  }
 }

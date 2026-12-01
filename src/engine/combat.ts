@@ -2,7 +2,9 @@ import { createIntro, advanceIntro, entranceAge, entranceProfile, entranceRoot, 
 import {unionSwordChanges, unionContacts} from "./asta-super-acts";
 import type { KaguneId } from "./kagune";
 import { astaMoves } from "./asta";
-import { newYuta, canCallRika, beginRika, clearRika, interruptRika, stepRika, rikaStageBusy, yutaAssistCommand, type YutaState } from "./yuta-rika";
+import { canStartYutaSpecial, yutaSpecialCommand, yutaSpeechBox, yutaFollowUp } from "./yuta-specials";
+import { beginYutaCopy, releaseYutaCopy, stepYutaCopies, confirmYutaCopy, copiedIds, type CopyTechnique } from "./yuta-copy";
+import { newYuta, beginRika, clearRika, interruptRika, stepRika, rikaStageBusy, type YutaState } from "./yuta-rika";
 import { astaSpecialCommand,isAstaSpecial,isAstaAction,astaRuntimeMove,canStartAstaSpecial,spawnAstaSpecial,astaWaveVolume,astaProjectileMove } from "./asta-specials";
 import { beginAstaRelay,stepAstaRelay,confirmAstaRelay } from "./asta-relay";
 import { stepAstaAntimagic } from "./asta-antimagic";
@@ -255,7 +257,7 @@ export class Fighter {
     );
   }
   canStartSpecial(id: string) {
-    if (this.yuta) return canCallRika(this, id);
+    if (this.yuta) return canStartYutaSpecial(this, id);
     if(this.asta)return isAstaAction(id)&&canStartAstaSpecial(this,id);
     if (this.data.id === "goku") return canStartGokuSpecial(this, id);
     const move = (winged(this) ? sasukeCurseMoves[id] : undefined) ?? this.data.specialMoves?.[id];
@@ -613,6 +615,9 @@ export class Fighter {
     if (m.kind === pandemoniumId && this.domination && this.stateFrame >= m.startup) {
       return [worldCapsule({ a: { x: 29, y: -126 }, b: { x: 119, y: -118 }, r: 24 }, this.x, this.y, this.facing)];
     }
+    if(this.yuta && this.moveId==="yutaCursedSpeech") {
+      const volume=yutaSpeechBox(this.stateFrame);return volume?[worldRect(volume,this.x,this.y,this.facing)]:[];
+    }
     const body = pose?.hitboxes
       ? pose.hitboxes.map((shape) =>
           "a" in shape
@@ -747,6 +752,7 @@ export class Fighter {
     } else this.kanekiBurrowX = undefined;
     this.moveId = id;
     if (this.yuta) beginRika(this, id);
+    if (this.yuta) beginYutaCopy(this, id);
     beginAstaAttack(this, m.astaSword);
     if(this.asta && id==="astaDualBreak")beginAstaRelay(this);
     if (this.domination) {
@@ -980,10 +986,15 @@ export class Fighter {
       }
       if (this.yuta) {
         for (const button of ["heavy", "medium", "light"] as const) {
-          const id = yutaAssistCommand(this.buffer, button); if (!id) continue;
+          const id = yutaSpecialCommand(this.buffer, button); if (!id) continue;
           if (this.attack(id)) { this.buffer.consumeSpecial(button); return; }
           if (free || this.move?.special) this.buffer.consumeSpecial(button);
           break;
+        }
+        const follow = yutaFollowUp(this);
+        if (follow && this.buffer.actions.some(a => a.button === follow.button) && this.attack(follow.id)) {
+          this.buffer.consume(follow.button);
+          return;
         }
       }
       if (this.data.id === "kaneki") {
@@ -1107,7 +1118,7 @@ export class Fighter {
       if (
         (free || canCancel("jump")) &&
         this.state !== "jumpStart" &&
-        !this.airborne &&
+        (!this.airborne || this.yuta && this.moveId === "yutaRisingCut" && canCancel("jump")) &&
         this.buffer.consume("jump")
       ) {
         if (canCancel("jump")) {
@@ -1135,7 +1146,7 @@ export class Fighter {
         for (const b of ["throw", "light", "medium", "heavy"] as const) {
           if(astaRelayOwned)break;
           if (this.asta && !this.airborne && astaSpecialCommand(this.buffer,b)) continue;
-          if (this.yuta && yutaAssistCommand(this.buffer,b)) continue;
+          if (this.yuta && yutaSpecialCommand(this.buffer,b)) continue;
           if (this.bufferedBenSpecial(b)) continue;
           if (this.data.id === "kaneki" && kanekiSpecialCommand(this.buffer, b)) continue;
           if (this.data.id === "sasuke" && sasukeSpecialCommand(this.buffer, b)) continue;
@@ -1374,7 +1385,7 @@ export class Fighter {
   }
 }
 export interface HitEvent {
-  yuta?: { actor: number; kind: "katana" | "rika" };
+  yuta?: { actor: number; kind: "katana" | "rika" | CopyTechnique };
   xebec?: { rank: number; facing: number; move: string; powered: boolean };
   sasuke?: { kind: "chidori" | "goryuka"; cursed: boolean; facing: number };
   luffy?: { actor: number; move: string; direction: number; style: "kick" | "punch" | "rush" | "double" };
@@ -1842,7 +1853,7 @@ export class Match {
     stepAstaAntimagic(this);
     this.stepEnergy();
     if (!this.capture && !this.cinematicActive)
-      for (const f of this.fighters) if (f.yuta && !this.temporal.isFrozen(f.id)) stepRika(this, f);
+      for (const f of this.fighters) if (f.yuta && !this.temporal.isFrozen(f.id)) { stepYutaCopies(this,f); stepRika(this, f); }
     if (!this.capture) this.stepBenObjects();
     for (const f of this.fighters) f.syncReactionClock(false);
     if (this.capture) {
@@ -1868,7 +1879,9 @@ export class Match {
   /** Reuse guard, scaling, juggle limits, hitstop, stats and temporal deferral for companion contacts. */
   applyYutaContact(f: Fighter, move: Move, id: string, volume: Rect, direction: number) {
     const target = this.fighters[1-f.id];
+    const previous=this.hitSerial;
     if (this.yutaContactAllowed(f, volume)) this.resolveImpact(f, target, move, id, volume, direction);
+    const hit=this.hits.at(-1);return hit && hit.serial>previous?hit:undefined;
   }
   private resolveImpact(
     f: Fighter,
@@ -1959,6 +1972,7 @@ export class Match {
       f.vx = -direction * antiLightCombo.blockedPush;
     }
     if (!blocked) {
+      if(f.yuta && copiedIds[moveId])confirmYutaCopy(f,moveId);
       target.controlFrames = 0;
       if (f.state === "attack" && f.moveId === moveId) {
         if (!f.hitConfirmed && applied > 0 && m.ben?.chargeGain && f.omnitrix?.active === "feedback")
@@ -2075,7 +2089,7 @@ export class Match {
     );
     const event = this.events[eventCount];
     if (event) {
-      if (f.yuta) event.yuta = { actor: f.id, kind: moveId.startsWith("yutaRika") ? "rika" : "katana" };
+      if (f.yuta) event.yuta = { actor: f.id, kind: moveId.startsWith("yutaRika") ? "rika" : copiedIds[moveId] ?? (moveId==="yutaDhruvPath"?"dhruv":"katana") };
       if(f.asta)event.asta={kind:"hit",actor:f.id};
       if (f.domination) event.xebec = { rank: m.rank, facing: direction, move: moveId, powered: moveId === kingWill };
       if (m.ben && !blocked) event.ben = m.ben.effect;
@@ -2131,6 +2145,7 @@ export class Match {
     for (const f of this.fighters) {
       if (this.temporal.isFrozen(f.id) || f.state !== "attack") continue;
       const m = f.move!;
+      if(f.yuta){releaseYutaCopy(this,f);continue;}
       if(f.asta){spawnAstaSpecial(f,this);continue;}
       if (f.data.id === "goku") {
         this.spawnGokuSpecial(f);

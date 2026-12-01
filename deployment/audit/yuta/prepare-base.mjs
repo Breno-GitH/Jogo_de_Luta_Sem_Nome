@@ -55,7 +55,7 @@ try {
       const atlas = prepareYutaSheet(name, im);
       for (let n = 0; n < 6; n++)
         c.drawImage(atlas, n * 256, 0, 256, 256, n * 256, row * 256, 256, 256);
-      if (row === 0) {
+      if (name === "yuta/movement-v3.png") {
         const single = document.createElement("canvas");
         single.width = single.height = 256;
         single
