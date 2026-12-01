@@ -14,6 +14,7 @@ import {
   type AssistId,
 } from "../src/engine/arena-assists";
 import { beginCairoTravel, type CairoArea } from "../src/engine/cairo-areas";
+import { forceArenaEvent, impactAt, isArenaEvent } from "../src/engine/arena-events";
 
 it("two actual Socket.IO clients keep every NPC, physical attack, Time Stop and connected Cairo route identical", async () => {
   const app = createGameServer({ autoTick: false }),
@@ -124,6 +125,16 @@ it("two actual Socket.IO clients keep every NPC, physical attack, Time Stop and 
       );
       expect(m.arena.assists!.active).toBeUndefined();
     }
+    // The taxi's registered road curve, pole strike and falling lamp share the LAN clock.
+    m.arena = createArena("cairo", "caotico");m.budokaiSeries=undefined;m.phase="fight";
+    m.arena.nextEventAt=1e6;m.arena.assists!.nextAt=1e6;
+    for(const f of m.fighters){f.health=1000;f.x=f.id?850:400;f.y=580;f.vx=f.vy=f.stun=0;f.setState("idle");}
+    forceArenaEvent(m.arena);
+    const taxiEvent=m.arena.hazard;
+    if(!isArenaEvent(taxiEvent))throw Error('Taxi event missing');
+    await replay(impactAt(m.arena,taxiEvent)+80,"taxi curve and pole collision");
+    expect(m.arena.cairo!.objects.find(o=>o.id==='street-lamp')!.broken).toBe(true);
+    expect(m.arena.terrain.find(t=>t.kind==='cairo-wreck')).toMatchObject({x:1000,y:550,w:260});
     m.arena = createArena("cairo", "caotico");
     m.rules.arenaMode = "caotico";
     m.budokaiSeries = undefined;

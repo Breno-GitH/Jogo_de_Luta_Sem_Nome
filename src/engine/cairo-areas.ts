@@ -107,6 +107,8 @@ export function damageCairoObjects(
     if (
       o.area !== c.area ||
       o.broken ||
+      // The warned vehicle collision owns this prop until its bumper reaches it.
+      o.id === "street-lamp" && a.hazard?.kind === "car-crash" ||
       o.hitBy.includes(key) ||
       !shapes.some((s) =>
         shapeHitsRect(s, { x: o.x - o.w / 2, y: o.y - o.h, w: o.w, h: o.h }),

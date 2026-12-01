@@ -5,7 +5,7 @@ import { dojoRoom, dojoRoomProfiles } from "./arena-rooms";
 import { benEventSpec, type BenArenaEventKind } from "./ben-arena";
 import { isArenaVehicle, vehicleCrosses, vehicleContactVolumes, vehicleMotion } from "./arena-vehicles";
 import { anteikuEventSpec } from "./anteiku-arena";
-import { cairoAwningContact } from "./cairo-event";
+import { cairoAwningContact, cairoTaxiLamp } from "./cairo-event";
 import { eniesEventSpec, eniesEventSpecs, eniesShotCount, eniesShotDelay, eniesShotX, eniesShotY, isEniesBombardment, type EniesEventKind } from "./enies-bombardment";
 import { isUchihaEvent, uchihaEventObject, uchihaEventSpec, uchihaEventVolumes, type UchihaEventKind } from "./uchiha-structure";
 import { godEventSpec, godEventVolumes, isGodEvent } from "./godvalley-events";
@@ -39,8 +39,8 @@ export const arenaEventSpecs: Record<ArenaId, ArenaEventSpec> = {
     sources: [{ x: 252, y: 355 }, { x: 1040, y: 355 }], lanes: [320, 975] },
   godvalley: { kind: "canyon-shock", label: "ABALO NA RAVINA", warningLabel: "PENHASCO CEDENDO", timing: timing(36, 84, 48, 14, 180, 780), radius: 75, damage: 14,
     sources: [{ x: 155, y: 390 }, { x: 1120, y: 390 }], lanes: [355, 925, 640] },
-  cairo: { kind: "car-crash", label: "PÂNICO NA RUA DO CAIRO", warningLabel: "TÁXI SEM CONTROLE · SAIA DA RUA", timing: timing(36, 90, 64, 18, 240, 900), radius: 105, damage: 10,
-    sources: [{ x: 640, y: 388 }], lanes: [1050] },
+  cairo: { kind: "car-crash", label: "PÂNICO NA RUA DO CAIRO", warningLabel: "TÁXI SEM CONTROLE · SAIA DA RUA", timing: timing(36, 90, 156, 18, 240, 900), radius: 105, damage: 10,
+    sources: [{ x: 515, y: 455 }], lanes: [cairoTaxiLamp.x] },
   uchiha: { kind: "column-collapse", label: "COLAPSO DO SALÃO", warningLabel: "COLUNA FRATURADA", timing: timing(32, 84, 46, 14, 200, 780), radius: 72, damage: 12,
     sources: [{ x: 245, y: 255 }, { x: 1040, y: 255 }], lanes: [375, 915, 640] },
   dojo: { kind: "timber-break", label: "ESTRUTURA DE MADEIRA", warningLabel: "VIGA ENFRAQUECIDA", timing: timing(32, 78, 44, 12, 190), radius: 62, damage: 8,
@@ -167,7 +167,7 @@ export function residueVolume(arena: ArenaState, event: ArenaEventState): Rect |
 export function canScheduleArenaEvent(arena: ArenaState) {
   if(arena.budokai)return canScheduleTournamentEvent(arena);
   if (arena.uchiha?.roofBroken) return false;
-  return arena.id !== "cairo" || ((!arena.cairo || arena.cairo.area === "street") && !arena.cairo?.travel && !arena.assists?.active && !arena.terrain.some(item => item.kind === "cairo-frame"));
+  return arena.id !== "cairo" || ((!arena.cairo || arena.cairo.area === "street" && arena.cairo.objects.some(o=>o.id==='street-lamp'&&!o.broken&&!o.erased&&o.health>0)) && !arena.cairo?.travel && !arena.assists?.active && !arena.terrain.some(item => item.kind === "cairo-frame"));
 }
 /** One hit per actor and channel; iterable contact history can accommodate future FFA actors. */
 export function applyEventContacts(match: Match, event: ArenaEventState) {

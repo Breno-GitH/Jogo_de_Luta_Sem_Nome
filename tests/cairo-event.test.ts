@@ -20,7 +20,12 @@ import {
   cairoAwningLanded,
   cairoFallingAwning,
   cairoTaxi,
+  cairoTaxiFootprint,
+  cairoStreetIsland,
+  cairoTaxiLamp,
 } from "../src/engine/cairo-event";
+import { overlaps } from "../src/engine/types";
+import { damageCairoObjects } from "../src/engine/cairo-areas";
 import { hashState, restore, snapshot } from "../src/engine/state";
 
 function setup(fighter: "dio" | "samurai" = "dio") {
@@ -38,13 +43,55 @@ describe("Cairo's street accident", () => {
   it("uses a fixed depth approach and a full-size taxi, independent of fighter health or position", () => {
     const { m, h, t, impact } = setup(),
       original = structuredClone(h);
-    expect(cairoTaxi(h, t)).toMatchObject({ x: 640, y: 388, width: 58 });
+    expect(cairoTaxi(h, t)).toMatchObject({ x: 515, y: 455, width: 26 });
     h.age = impact;
-    expect(cairoTaxi(h, t)).toMatchObject({ x: 1050, y: 545, width: 330 });
+    expect(cairoTaxi(h, t)).toMatchObject({
+      x: 1000,
+      y: 550,
+      width: 260,
+      frontX: cairoTaxiLamp.x,
+    });
     m.fighters[0].health = 1;
     m.fighters[0].x = 40;
     original.age = impact;
     expect(cairoTaxi(h, t)).toEqual(cairoTaxi(original, t));
+  });
+  it("keeps tyres on the street around the island and stops at the lamp without crossing it", () => {
+    const { h, t, impact } = setup();
+    let last = cairoTaxi(h, t);
+    for (let age = 0; age <= impact + 60; age++) {
+      h.age = age;
+      const car = cairoTaxi(h, t),
+        foot = cairoTaxiFootprint(h, t);
+      expect(overlaps(foot, cairoStreetIsland), `island at tick ${age}`).toBe(
+        false,
+      );
+      expect(car.frontX).toBeLessThanOrEqual(cairoTaxiLamp.x);
+      // No discontinuities between the approach, bend, braking and stopped body.
+      expect(Math.hypot(car.x - last.x, car.y - last.y)).toBeLessThan(9);
+      if (age >= impact)
+        expect(car).toMatchObject({ x: 1000, y: 550, width: 260 });
+      last = car;
+    }
+  });
+  it("the physical strike starts the visible lamp fall on the next live tick", () => {
+    const { m, h, impact } = setup();
+    m.arena.assists!.nextAt = 1e6;
+    h.age = impact - 1;
+    stepArena(m, []);
+    expect(
+      m.arena.cairo!.objects.find((o) => o.id === "street-lamp")!.health,
+    ).toBe(0);
+    stepArena(m, []);
+    expect(m.arena.assists!.active?.id).toBe("street-lamp");
+    expect(m.arena.assists!.active && m.arena.assists!.active.age).toBe(140);
+  });
+  it("requires an intact target and reserves it during the warned road approach",()=>{
+    const {m}=setup(),lamp=m.arena.cairo!.objects.find(o=>o.id==='street-lamp')!;
+    damageCairoObjects(m,[{x:lamp.x-30,y:lamp.y-lamp.h,w:60,h:lamp.h}],999,'parallel-super');
+    expect(lamp.health).toBe(lamp.maximum);
+    m.arena.hazard=undefined;lamp.broken=true;
+    expect(canScheduleArenaEvent(m.arena)).toBe(false);
   });
   it("warns before the crash and again before the awning, with one nonlethal hit per contact", () => {
     const { m, h, t, impact } = setup(),

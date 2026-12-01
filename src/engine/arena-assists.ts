@@ -452,9 +452,7 @@ export function assistShotOrigin(h: ActiveAssist, shot: number) {
     y: pos.y - (ice ? 84 - (shot % 3) * 22 : stage.standHeight * 0.55),
   };
 }
-export function assistProjectiles(
-  h: ActiveAssist,
-): {
+export function assistProjectiles(h: ActiveAssist): {
   x: number;
   y: number;
   w: number;
@@ -839,10 +837,18 @@ export function stepArenaAssists(
   } else if (
     s.clock >= s.nextAt &&
     !a.cairo?.travel &&
-    (!a.hazard || a.hazard.phase === "cooldown")
+    (!a.hazard ||
+      a.hazard.phase === "cooldown" ||
+      (s.pending === "street-lamp" &&
+        a.hazard.kind === "car-crash" &&
+        "stage" in a.hazard &&
+        ["impact", "aftermath"].includes(a.hazard.stage)))
   ) {
     const id = s.pending ?? selectAssist(m);
     if (id && forceArenaAssist(m, id)) {
+      // The taxi already warned and physically reached this lamp. React to the hit now.
+      if (id === "street-lamp" && a.hazard?.kind === "car-crash" && s.active)
+        s.active.age = assistAttackAt(id);
       s.pending = undefined;
     } else s.nextAt = s.clock + 120;
   }

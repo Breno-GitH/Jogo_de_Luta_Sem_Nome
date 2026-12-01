@@ -152,7 +152,7 @@ function object(
         false,
         (active&&b?.phase==='attack'?p:o.broken?1:0) * Math.PI * 0.48,
         1,
-        0.4,
+        0.19,
       );
     else if (o.kind === "tower") {
       drawArenaSprite(

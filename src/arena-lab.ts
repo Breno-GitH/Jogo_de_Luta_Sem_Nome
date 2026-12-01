@@ -2,6 +2,7 @@ import { Match } from "./engine/combat";
 import { forceArenaAssist, assistSpecs, assistBeat, assistPosition, assistStaging, assistProjectiles, assistAttackAt, assistDuration, type AssistId } from "./engine/arena-assists";
 import { assistSheets, drawArenaAssists, drawAssistEffects } from "./render/arena-assists";
 import { beginCairoTravel, type CairoArea } from "./engine/cairo-areas";
+import { cairoTaxi, cairoTaxiFootprint } from "./engine/cairo-event";
 import { characters, type CharacterId } from "./engine/characters";
 import { arenas, type ArenaId } from "./engine/arenas";
 import { openStage } from "./engine/arena-layouts";
@@ -129,7 +130,8 @@ const lab = {
   },
   eventInfo() {
     const a = match.arena, h = a.hazard;
-    return isArenaEvent(h) ? { ...h, timing: eventTiming(a, h), impactAt: impactAt(a, h) } : undefined;
+    return isArenaEvent(h) ? { ...h, timing: eventTiming(a, h), impactAt: impactAt(a, h),
+      ...(h.kind==='car-crash'?{taxi:cairoTaxi(h,eventTiming(a,h)),tyres:cairoTaxiFootprint(h,eventTiming(a,h))}:{}) } : undefined;
   },
   async upperPreservation(id: ArenaId) {
     const upper = new Image(), lower = new Image();

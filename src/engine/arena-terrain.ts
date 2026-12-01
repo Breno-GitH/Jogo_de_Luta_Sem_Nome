@@ -3,7 +3,7 @@ import type { Fighter, Match } from "./combat";
 import type { ArenaEventState } from "./arena-events";
 import { shapeHitsRect } from "./geometry";
 import { dojoRoom } from "./arena-rooms";
-import { cairoAwning, cairoAwningLanded } from "./cairo-event";
+import { cairoAwning, cairoAwningLanded, cairoTaxiStop } from "./cairo-event";
 import { eniesShotX, isEniesBombardment } from "./enies-bombardment";
 import { applyUchihaConsequence, isUchihaEvent } from "./uchiha-structure";
 import { applyGodConsequence, isGodEvent } from "./godvalley-events";
@@ -61,7 +61,7 @@ export function applyEventConsequence(arena: ArenaState, event: ArenaEventState)
   switch (event.kind) {
     case "car-crash":
       add("cairo-frame", cairoAwning.x, cairoAwning.y, 245, 0, 0);
-      add("cairo-wreck", event.x, 545, 330, 0, 0);
+      { const stop = cairoTaxiStop(event); add("cairo-wreck", stop.x, stop.y, stop.width, 0, 0); }
       if(!arena.cairo)add("awning-wreck", event.x - 90, 580, 180, 35, 0, 70);
       else {const lamp=arena.cairo.objects.find(o=>o.id==='street-lamp');if(lamp&&!lamp.broken&&arena.assists){lamp.health=0;arena.cairo.pendingObject=lamp.id;arena.assists.pending='street-lamp';arena.assists.nextAt=arena.assists.clock;}}
       break;
