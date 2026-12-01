@@ -1,0 +1,12 @@
+{
+  "runtimeCommit": "959f74585ebf70f18c05947e18e555be08291446",
+  "engine": "b86aa252ce0dda48dbc684e1",
+  "builtAt": "2026-12-01T15:44:26.854Z",
+  "urls": ["http://localhost/2025/Jogo_de_Luta_Sem_Nome/", "http://localhost/2025/M.S.F.D/"],
+  "sha256FilesPerUrl": 251,
+  "backendHealthAndSocketHandshake": true,
+  "actualPublishedBrowserTests": 4,
+  "pullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/21",
+  "completeCharacter": false,
+  "deliveredStage": "Base com katana e entrada cosmética de Rika; demais cinco etapas em desenvolvimento"
+}
