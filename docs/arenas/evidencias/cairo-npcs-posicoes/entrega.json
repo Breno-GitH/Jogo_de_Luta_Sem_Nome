@@ -1,0 +1,16 @@
+{
+  "codeCommit": "6e370432f630c02b79895d76a4cdaeb9b2f31b82",
+  "engine": "e22c29098c1fbb0f9d060217",
+  "unitTests": 188,
+  "unitFiles": 7,
+  "browserTests": 6,
+  "npcCases": 14,
+  "npcResiduePixels": 0,
+  "taxiEvidence": "../cairo-carro-curva/final",
+  "publishedAliases": [
+    "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+    "http://localhost/2025/M.S.F.D/"
+  ],
+  "verifiedFilesPerAlias": 244,
+  "lan": "Dois clientes Socket.IO locais; dois computadores físicos não testados"
+}

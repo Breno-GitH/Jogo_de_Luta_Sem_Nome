@@ -1,0 +1,244 @@
+{
+  "samples": [
+    {
+      "name": "rua-distante",
+      "age": 30,
+      "car": {
+        "x": 506.41561386459347,
+        "y": 463.58438613540653,
+        "width": 36.0151171579743,
+        "frontX": 524.4231724435806,
+        "yaw": 0.58,
+        "frame": 0,
+        "progress": 0
+      },
+      "tyres": {
+        "x": 488.40805528560634,
+        "y": 447.58438613540653,
+        "w": 36.0151171579743,
+        "h": 18
+      },
+      "lamp": {
+        "id": "street-lamp",
+        "area": "street",
+        "kind": "lamp",
+        "x": 1130,
+        "y": 550,
+        "w": 55,
+        "h": 220,
+        "health": 140,
+        "maximum": 140,
+        "broken": false,
+        "erased": false,
+        "hitBy": []
+      },
+      "hp": 1000
+    },
+    {
+      "name": "aproximacao",
+      "age": 110,
+      "car": {
+        "x": 457.65678052526124,
+        "y": 512.3432194747387,
+        "width": 92.90042272052855,
+        "frontX": 504.10699188552553,
+        "yaw": 0.58,
+        "frame": 0,
+        "progress": 0
+      },
+      "tyres": {
+        "x": 411.20656916499695,
+        "y": 496.3432194747387,
+        "w": 92.90042272052855,
+        "h": 18
+      },
+      "lamp": {
+        "id": "street-lamp",
+        "area": "street",
+        "kind": "lamp",
+        "x": 1130,
+        "y": 550,
+        "w": 55,
+        "h": 220,
+        "health": 140,
+        "maximum": 140,
+        "broken": false,
+        "erased": false,
+        "hitBy": []
+      },
+      "hp": 1000
+    },
+    {
+      "name": "curva",
+      "age": 170,
+      "car": {
+        "x": 476.91158498438597,
+        "y": 555.7076049698305,
+        "width": 136.27364197981422,
+        "frontX": 545.048405974293,
+        "yaw": 0.72961445054429,
+        "frame": 0,
+        "progress": 0.28205128205128205
+      },
+      "tyres": {
+        "x": 408.77476399447886,
+        "y": 539.7076049698305,
+        "w": 136.27364197981422,
+        "h": 18
+      },
+      "lamp": {
+        "id": "street-lamp",
+        "area": "street",
+        "kind": "lamp",
+        "x": 1130,
+        "y": 550,
+        "w": 55,
+        "h": 220,
+        "health": 140,
+        "maximum": 140,
+        "broken": false,
+        "erased": false,
+        "hitBy": []
+      },
+      "hp": 1000
+    },
+    {
+      "name": "rua-aberta",
+      "age": 230,
+      "car": {
+        "x": 737.92327042516,
+        "y": 566.0169888061043,
+        "width": 188.81338308398023,
+        "frontX": 832.3299619671501,
+        "yaw": 0.997233560090703,
+        "frame": 0,
+        "progress": 0.6666666666666666
+      },
+      "tyres": {
+        "x": 643.5165788831699,
+        "y": 550.0169888061043,
+        "w": 188.81338308398023,
+        "h": 18
+      },
+      "lamp": {
+        "id": "street-lamp",
+        "area": "street",
+        "kind": "lamp",
+        "x": 1130,
+        "y": 550,
+        "w": 55,
+        "h": 220,
+        "health": 140,
+        "maximum": 140,
+        "broken": false,
+        "erased": false,
+        "hitBy": []
+      },
+      "hp": 1000
+    },
+    {
+      "name": "freada",
+      "age": 272,
+      "car": {
+        "x": 957.3224362176761,
+        "y": 551.129908196285,
+        "width": 254.9781857942887,
+        "frontX": 1084.8115291148204,
+        "yaw": 1,
+        "frame": 0,
+        "progress": 0.9358974358974359
+      },
+      "tyres": {
+        "x": 829.8333433205318,
+        "y": 535.129908196285,
+        "w": 254.9781857942887,
+        "h": 18
+      },
+      "lamp": {
+        "id": "street-lamp",
+        "area": "street",
+        "kind": "lamp",
+        "x": 1130,
+        "y": 550,
+        "w": 55,
+        "h": 220,
+        "health": 140,
+        "maximum": 140,
+        "broken": false,
+        "erased": false,
+        "hitBy": []
+      },
+      "hp": 1000
+    },
+    {
+      "name": "batida",
+      "age": 294,
+      "car": {
+        "x": 1000,
+        "y": 550,
+        "width": 260,
+        "frontX": 1130,
+        "yaw": 1,
+        "frame": 3,
+        "progress": 1
+      },
+      "tyres": {
+        "x": 870,
+        "y": 534,
+        "w": 260,
+        "h": 18
+      },
+      "lamp": {
+        "id": "street-lamp",
+        "area": "street",
+        "kind": "lamp",
+        "x": 1130,
+        "y": 550,
+        "w": 55,
+        "h": 220,
+        "health": 0,
+        "maximum": 140,
+        "broken": false,
+        "erased": false,
+        "hitBy": []
+      },
+      "hp": 990
+    },
+    {
+      "name": "poste-caido",
+      "age": 362,
+      "car": {
+        "x": 1000,
+        "y": 550,
+        "width": 260,
+        "frontX": 1130,
+        "yaw": 1,
+        "frame": 3,
+        "progress": 1
+      },
+      "tyres": {
+        "x": 870,
+        "y": 534,
+        "w": 260,
+        "h": 18
+      },
+      "lamp": {
+        "id": "street-lamp",
+        "area": "street",
+        "kind": "lamp",
+        "x": 1130,
+        "y": 550,
+        "w": 55,
+        "h": 220,
+        "health": 0,
+        "maximum": 140,
+        "broken": true,
+        "erased": false,
+        "hitBy": []
+      },
+      "hp": 981
+    }
+  ],
+  "frozen": true,
+  "errors": []
+}

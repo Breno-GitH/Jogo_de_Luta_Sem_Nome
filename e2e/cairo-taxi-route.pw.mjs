@@ -76,6 +76,17 @@ test("Cairo taxi follows the street, turns around the island and strikes the vis
   });
   expect(frozen).toBe(true);
   expect(errors).toEqual([]);
+  // Presentation proof leaves the bumper and pole unobscured by a fighter.
+  await page.evaluate(() => {
+    const l = window.arenaLab;
+    l.reset("cairo", "dio", "goku");
+    l.match.arena.assists.nextAt = l.match.arena.nextEventAt = 1e6;
+    l.match.fighters[0].x = 400; l.match.fighters[1].x = 740;
+    l.event(); l.advance(l.eventInfo().impactAt - l.eventInfo().age - 18);
+  });
+  await page.locator("canvas").first().screenshot({path:`${out}/freada-livre.png`});
+  await page.evaluate(() => window.arenaLab.advance(30));
+  await page.locator("canvas").first().screenshot({path:`${out}/batida-livre.png`});
   const video = await page.evaluate(async () => {
     const l = window.arenaLab;
     l.reset("cairo", "dio", "goku");
