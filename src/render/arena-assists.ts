@@ -460,6 +460,29 @@ export function drawArenaAssists(
         );
     }
   }
+  if (spec.actor === "kakyoin") {
+    // Joseph follows the same supported approach instead of floating at a window.
+    // His cameo belongs to this intervention and departs with Kakyoin.
+    const source =
+      h.region === "viaduct" ? { x: 425, y: 326 } : { x: 80, y: 289.8 };
+    const companion = assistPosition({ ...h, source });
+    drawAssistBody(
+      c,
+      images,
+      "crusaders",
+      0,
+      b.phase === "entry"
+        ? 0
+        : b.phase === "exit"
+          ? 7
+          : ["prepare", "attack"].includes(b.phase)
+            ? 5
+            : 1,
+      companion.x,
+      companion.y,
+      stage.height * 0.94,
+    );
+  }
   if (h.id.startsWith("cream")) {
     const approach =
       b.phase === "entry" ? b.p : b.phase === "exit" ? 1 - b.p : 1;
