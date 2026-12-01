@@ -1,5 +1,6 @@
 import art from "../data/entrance-art.json";
 import dio from "../data/dio-animations.json";
+import { yutaAnimations } from "./yuta-animations";
 import type { AnimationData, AnimationClip, Animator } from "./animator";
 
 /** Body cels only; the existing arsenal, Stand and code FX remain independent. */
@@ -29,6 +30,14 @@ entranceAnimationSets.dio = {
     ready: { ...dio.clips.idle, loop: true },
   },
 };
+entranceAnimationSets.yuta = {
+  ...yutaAnimations,
+  clips: {
+    entranceWalk: yutaAnimations.clips.walkForward,
+    entrance: yutaAnimations.clips.entrance,
+    ready: yutaAnimations.clips.idle,
+  },
+};
 const duration = (clip: AnimationClip) =>
   clip.frames.reduce(
     (sum, _, i) => sum + (clip.durations?.[i] ?? clip.ticks),
@@ -36,7 +45,7 @@ const duration = (clip: AnimationClip) =>
   );
 export function seekEntrance(animator: Animator, id: string, age: number) {
   const set = entranceAnimationSets[id];
-  const walk = id === "dio" ? 36 : 0;
+  const walk = id === "dio" || id === "yuta" ? 36 : 0;
   let clip = "entrance",
     tick = age - walk;
   if (age < walk) {

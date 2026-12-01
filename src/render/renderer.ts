@@ -93,6 +93,9 @@ import { xebecId } from "../engine/xebec";
 import { xebecAnimations } from "./xebec-animations";
 import { drawAstaAntimagic,drawAstaWaves,astaWeaponHidden } from "./asta-antimagic-fx";
 import { astaAnimations } from "./asta-animations";
+import { yutaAnimations } from "./yuta-animations";
+import { prepareYutaSheet } from "./yuta-art";
+import { drawYutaEntrance } from "./yuta-fx";
 import { drawAstaWeapon,drawAstaSwordHud } from "./asta-weapon";
 import { astaDrawPhase } from "./asta-grimoire";
 import { kingWill } from "../engine/xebec-specials";
@@ -104,6 +107,7 @@ import { pandemoniumBeats, pandemoniumConfig, pandemoniumName, pandemoniumScene 
 export class Renderer {
   private ctx: CanvasRenderingContext2D;
   private sprites = new Map<string, HTMLImageElement>();
+  private yutaSheets = new Map<string, HTMLCanvasElement>();
   private arenaImages = new Map<string, HTMLImageElement>();
   private presentations = [
     new FighterPresentation(),
@@ -157,6 +161,7 @@ export class Renderer {
     const sheets = new Set<string>();
     sheets.add("fx/dio-specials.png");
     sheets.add("asta/arsenal.png");
+    sheets.add("yuta/rika-v3.png");
     astaSuperSheets.forEach(sheet=>sheets.add(sheet));
     sheets.add(sasukeEffectsSheet);
     sheets.add(goryukaHeadSheet);
@@ -173,6 +178,7 @@ export class Renderer {
       kanekiAnimations,
       xebecAnimations,
       astaAnimations,
+      yutaAnimations,
       ...Object.values(entranceAnimationSets),
       ...benAnimationSets,
       ...previewAnimations,
@@ -219,6 +225,11 @@ export class Renderer {
     await this.loading;
     if (generation !== this.preparation) return;
     for (const [name, image] of this.sprites) {
+      if (name.startsWith("yuta/")) {
+        const prepared = prepareYutaSheet(name, image);
+        if (prepared) this.yutaSheets.set(name, prepared);
+        if (name === "yuta/rika-v3.png") registerArenaSheet(image, 6, 4);
+      }
       if (name.startsWith("arenas/events/assist-") && !name.endsWith("urban.png")) registerArenaSheet(image, 8, 2);
       if (name === "arenas/events/budokai-crowd.png") registerArenaSheet(image, 8, 4);
       if (name === "arenas/events/budokai-announcer.png") registerArenaSheet(image, 8, 2);
@@ -291,7 +302,7 @@ export class Renderer {
                 : f.data.id === "sasuke"
                   ? sasukeAnimations
                   : f.data.id === "kaneki" ? kanekiAnimations
-                    : f.data.id === benId ? benArt : f.data.id === xebecId ? xebecAnimations : f.asta ? astaAnimations : metadata,
+                    : f.data.id === benId ? benArt : f.data.id === xebecId ? xebecAnimations : f.asta ? astaAnimations : f.data.id === "yuta" ? yutaAnimations : metadata,
         );
         if (f.stand) this.standAnimations.set(f, new Animator(worldAnimations));
       }
@@ -797,6 +808,7 @@ export class Renderer {
       }
       const kagunes = this.presentations[i].kagunes(f);
       drawEntranceBehind(c,f,this.effects);
+      drawYutaEntrance(c, f, this.sprites.get("yuta/rika-v3.png"));
       const kakujaActor = centipede?.attacker === i;
       for (const pose of kagunes)
         if (pose.layer === "behind" || kakujaActor) drawKagune(c, pose, f.facing as 1 | -1);
@@ -806,10 +818,10 @@ export class Renderer {
       c.scale(f.facing * sprite.scale, sprite.scale);
       const ghostDepth = benGhostDepth(f);
       if (this.effects && ghostDepth) drawBenGhostGround(c, f, match.frame);
-      if (i === 1 && !kakujaActor && !sprite.player2Sheet && f.data.id !== benId && f.data.id !== "goku" && f.data.id !== xebecId && !f.asta && !sasukeWingedSheets.has(sprite.sheet))
+      if (i === 1 && !kakujaActor && !sprite.player2Sheet && f.data.id !== benId && f.data.id !== "goku" && f.data.id !== xebecId && f.data.id !== "yuta" && !f.asta && !sasukeWingedSheets.has(sprite.sheet))
         c.filter = "hue-rotate(145deg)";
       if(match.arena.budokai?.area === "snake" || match.arena.budokai?.sequence?.kind === "departure" && match.arena.budokai.sequence.tick > 55) c.globalAlpha *= .86;
-      const original = this.sprites.get(
+      const original = this.yutaSheets.get(sprite.sheet) ?? this.sprites.get(
         i === 1 ? (sprite.player2Sheet ?? sprite.sheet) : sprite.sheet,
       );
       const image =
@@ -1226,6 +1238,7 @@ export class Renderer {
                 ? `MIL CORTES ${f.meter}%${f.meter >= 100 ? ` · ${this.superKey}` : ""}`
                 : f.data.id === "sasuke"
                   ? `KIRIN · ${f.meter >= kirinConfig.cost ? `PRONTA · ${this.superKey}` : Math.floor(100 * f.meter / kirinConfig.cost) + "%"}`
+                  : f.data.id === "yuta" ? `ENERGIA AMALDIÇOADA · ${Math.floor(f.meter)}%`
                   : `SUPER ${(f.meter / 100).toFixed(2)} / 2 · ROAD ROLLER · ${this.superKey}`,
           x,
           617,

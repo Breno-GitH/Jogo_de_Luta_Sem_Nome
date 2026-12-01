@@ -1,0 +1,106 @@
+import type { AnimationClip, AnimationData } from "./animator";
+import {
+  yutaNormalDurations,
+  yutaNormalFrames,
+  yutaNormals,
+  type YutaNormalId,
+} from "../engine/yuta-normals";
+
+const frames = (start: number, count: number) =>
+  Array.from({ length: count }, (_, i) => start + i);
+const cel = (
+  sheet: string,
+  sequence: number[],
+  ticks = 5,
+  loop = false,
+  durations?: number[],
+): AnimationClip => ({
+  sheet: `yuta/${sheet}-v3.png`,
+  frames: sequence,
+  ticks,
+  loop,
+  durations,
+});
+const reaction = (
+  sequence: number[],
+  ticks = 5,
+  loop = false,
+  durations?: number[],
+) => cel("reactions", sequence, ticks, loop, durations);
+const movement = (
+  sequence: number[],
+  ticks = 5,
+  loop = true,
+  durations?: number[],
+) => cel("movement", sequence, ticks, loop, durations);
+export const yutaAnimations: AnimationData = {
+  sheet: "yuta/movement-v3.png",
+  frameWidth: 256,
+  frameHeight: 256,
+  columns: 6,
+  pivot: { x: 128, y: 224 },
+  scale: 1,
+  clips: {
+    idle: movement(frames(0, 6), 9),
+    walkForward: movement(frames(6, 6), 5),
+    walkBack: movement(frames(12, 6), 5),
+    dashForward: movement([18, 19, 20], 1, false, [3, 6, 3]),
+    backdash: movement([21, 22, 23], 1, false, [3, 5, 3]),
+    crouchStart: reaction([0, 1, 2], 2),
+    crouchIdle: reaction([2, 3], 10, true),
+    crouchEnd: reaction([4, 5], 2),
+    jumpStart: reaction([6], 5),
+    jumpRise: reaction([7, 8], 5),
+    jumpApex: reaction([9], 5, true),
+    jumpFall: reaction([10], 5, true),
+    landing: reaction([11, 4, 5], 1, false, [3, 2, 2]),
+    guardHigh: reaction([12, 13, 14], 3),
+    guardLow: reaction([15, 16, 17], 3),
+    hitHigh: reaction([18, 19], 5),
+    hitMedium: reaction([19, 20], 5),
+    hitHeavy: reaction([20, 24], 5),
+    hitLow: reaction([21], 6),
+    hitAir: reaction([22, 23], 6),
+    launched: reaction([22, 23], 6),
+    downed: reaction([26], 8),
+    ko: reaction([24, 25, 26], 1, false, [10, 10, 40]),
+    defeat: reaction([26], 60),
+    getup: reaction([27, 28, 29], 1, false, [8, 8, 7]),
+    throw: reaction([30, 31], 6),
+    grabbing: reaction([30, 31, 32, 33], 1, false, [8, 12, 10, 8]),
+    grabbed: reaction([19], 6),
+    throwRecover: reaction([32, 33, 29], 6),
+    taunt: reaction([33, 34, 33], 1, false, [14, 24, 14]),
+    victory: reaction([33, 34], 1, false, [14, 45]),
+    entrance: movement(frames(0, 6), 12, false),
+    ultimateRecover: movement([0], 12, false),
+    ...Object.fromEntries(
+      (Object.keys(yutaNormals) as YutaNormalId[]).map((id) => [
+        id,
+        cel(
+          id.startsWith("stand_")
+            ? "standing"
+            : id.startsWith("crouch_")
+              ? "crouch"
+              : "air",
+          yutaNormalFrames(id),
+          1,
+          false,
+          yutaNormalDurations(id),
+        ),
+      ]),
+    ),
+  },
+};
+
+/** One scale per atlas, referenced to an upright body; crouches are never stretched to 130px. */
+export const yutaSheetLayout: Record<
+  string,
+  { rows: number; reference: number; airborne?: boolean }
+> = {
+  "yuta/movement-v3.png": { rows: 4, reference: 235 },
+  "yuta/reactions-v3.png": { rows: 6, reference: 171 },
+  "yuta/standing-v3.png": { rows: 3, reference: 283 },
+  "yuta/crouch-v3.png": { rows: 3, reference: 291 },
+  "yuta/air-v3.png": { rows: 3, reference: 290, airborne: true },
+};

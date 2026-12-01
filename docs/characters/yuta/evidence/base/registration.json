@@ -1,0 +1,1142 @@
+[
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 0,
+    "count": 3809,
+    "x0": 102,
+    "y0": 92,
+    "x1": 175,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 1,
+    "count": 3826,
+    "x0": 103,
+    "y0": 91,
+    "x1": 174,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 2,
+    "count": 3817,
+    "x0": 103,
+    "y0": 91,
+    "x1": 173,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 3,
+    "count": 3780,
+    "x0": 103,
+    "y0": 92,
+    "x1": 174,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 4,
+    "count": 3792,
+    "x0": 102,
+    "y0": 93,
+    "x1": 174,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 5,
+    "count": 3774,
+    "x0": 103,
+    "y0": 93,
+    "x1": 175,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 6,
+    "count": 3719,
+    "x0": 103,
+    "y0": 95,
+    "x1": 176,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 7,
+    "count": 3527,
+    "x0": 102,
+    "y0": 95,
+    "x1": 176,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 8,
+    "count": 3405,
+    "x0": 109,
+    "y0": 94,
+    "x1": 178,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 9,
+    "count": 3387,
+    "x0": 111,
+    "y0": 94,
+    "x1": 179,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 10,
+    "count": 3454,
+    "x0": 103,
+    "y0": 95,
+    "x1": 175,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 11,
+    "count": 3296,
+    "x0": 114,
+    "y0": 95,
+    "x1": 182,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 12,
+    "count": 3762,
+    "x0": 103,
+    "y0": 93,
+    "x1": 172,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 13,
+    "count": 3706,
+    "x0": 105,
+    "y0": 95,
+    "x1": 174,
+    "y1": 222,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 14,
+    "count": 3370,
+    "x0": 112,
+    "y0": 94,
+    "x1": 182,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 15,
+    "count": 3184,
+    "x0": 115,
+    "y0": 95,
+    "x1": 181,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 16,
+    "count": 3283,
+    "x0": 112,
+    "y0": 95,
+    "x1": 182,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 17,
+    "count": 3961,
+    "x0": 104,
+    "y0": 93,
+    "x1": 179,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 18,
+    "count": 3861,
+    "x0": 96,
+    "y0": 112,
+    "x1": 191,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 19,
+    "count": 4064,
+    "x0": 109,
+    "y0": 108,
+    "x1": 223,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 20,
+    "count": 4068,
+    "x0": 89,
+    "y0": 98,
+    "x1": 184,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 21,
+    "count": 3528,
+    "x0": 102,
+    "y0": 104,
+    "x1": 172,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 22,
+    "count": 3944,
+    "x0": 70,
+    "y0": 104,
+    "x1": 161,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/movement-v3.png",
+    "frame": 23,
+    "count": 3937,
+    "x0": 97,
+    "y0": 97,
+    "x1": 166,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 0,
+    "count": 4419,
+    "x0": 96,
+    "y0": 95,
+    "x1": 200,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 1,
+    "count": 4326,
+    "x0": 97,
+    "y0": 110,
+    "x1": 207,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 2,
+    "count": 4117,
+    "x0": 99,
+    "y0": 127,
+    "x1": 214,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 3,
+    "count": 3831,
+    "x0": 99,
+    "y0": 140,
+    "x1": 215,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 4,
+    "count": 4248,
+    "x0": 99,
+    "y0": 121,
+    "x1": 211,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 5,
+    "count": 4368,
+    "x0": 95,
+    "y0": 100,
+    "x1": 207,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 6,
+    "count": 3904,
+    "x0": 103,
+    "y0": 137,
+    "x1": 221,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 7,
+    "count": 3460,
+    "x0": 113,
+    "y0": 109,
+    "x1": 222,
+    "y1": 211,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 8,
+    "count": 3775,
+    "x0": 114,
+    "y0": 106,
+    "x1": 225,
+    "y1": 211,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 9,
+    "count": 3633,
+    "x0": 112,
+    "y0": 121,
+    "x1": 220,
+    "y1": 211,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 10,
+    "count": 4156,
+    "x0": 103,
+    "y0": 103,
+    "x1": 211,
+    "y1": 211,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 11,
+    "count": 3814,
+    "x0": 105,
+    "y0": 141,
+    "x1": 219,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 12,
+    "count": 3548,
+    "x0": 97,
+    "y0": 106,
+    "x1": 182,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 13,
+    "count": 3669,
+    "x0": 98,
+    "y0": 107,
+    "x1": 184,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 14,
+    "count": 3800,
+    "x0": 96,
+    "y0": 115,
+    "x1": 187,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 15,
+    "count": 3616,
+    "x0": 96,
+    "y0": 127,
+    "x1": 203,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 16,
+    "count": 3641,
+    "x0": 100,
+    "y0": 137,
+    "x1": 211,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 17,
+    "count": 3444,
+    "x0": 101,
+    "y0": 144,
+    "x1": 211,
+    "y1": 222,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 18,
+    "count": 3667,
+    "x0": 97,
+    "y0": 109,
+    "x1": 191,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 19,
+    "count": 3916,
+    "x0": 80,
+    "y0": 113,
+    "x1": 178,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 20,
+    "count": 4032,
+    "x0": 68,
+    "y0": 128,
+    "x1": 176,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 21,
+    "count": 3281,
+    "x0": 82,
+    "y0": 151,
+    "x1": 193,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 22,
+    "count": 3671,
+    "x0": 63,
+    "y0": 130,
+    "x1": 171,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 23,
+    "count": 4170,
+    "x0": 20,
+    "y0": 128,
+    "x1": 144,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 24,
+    "count": 4009,
+    "x0": 57,
+    "y0": 124,
+    "x1": 162,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 25,
+    "count": 4704,
+    "x0": 62,
+    "y0": 149,
+    "x1": 189,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 26,
+    "count": 3884,
+    "x0": 45,
+    "y0": 188,
+    "x1": 200,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 27,
+    "count": 3446,
+    "x0": 70,
+    "y0": 159,
+    "x1": 204,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 28,
+    "count": 3484,
+    "x0": 89,
+    "y0": 142,
+    "x1": 189,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 29,
+    "count": 3444,
+    "x0": 95,
+    "y0": 113,
+    "x1": 187,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 30,
+    "count": 5047,
+    "x0": 65,
+    "y0": 98,
+    "x1": 199,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 31,
+    "count": 4919,
+    "x0": 60,
+    "y0": 102,
+    "x1": 197,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 32,
+    "count": 4915,
+    "x0": 54,
+    "y0": 102,
+    "x1": 194,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 33,
+    "count": 3986,
+    "x0": 98,
+    "y0": 92,
+    "x1": 162,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 34,
+    "count": 3931,
+    "x0": 101,
+    "y0": 92,
+    "x1": 165,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/reactions-v3.png",
+    "frame": 35,
+    "count": 3632,
+    "x0": 89,
+    "y0": 143,
+    "x1": 200,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 0,
+    "count": 3278,
+    "x0": 105,
+    "y0": 98,
+    "x1": 166,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 1,
+    "count": 3479,
+    "x0": 95,
+    "y0": 105,
+    "x1": 160,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 2,
+    "count": 3218,
+    "x0": 88,
+    "y0": 117,
+    "x1": 211,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 3,
+    "count": 3227,
+    "x0": 95,
+    "y0": 113,
+    "x1": 203,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 4,
+    "count": 3279,
+    "x0": 98,
+    "y0": 107,
+    "x1": 175,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 5,
+    "count": 3224,
+    "x0": 106,
+    "y0": 98,
+    "x1": 166,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 6,
+    "count": 3294,
+    "x0": 105,
+    "y0": 98,
+    "x1": 166,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 7,
+    "count": 3554,
+    "x0": 90,
+    "y0": 94,
+    "x1": 163,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 8,
+    "count": 3319,
+    "x0": 83,
+    "y0": 115,
+    "x1": 178,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 9,
+    "count": 3389,
+    "x0": 88,
+    "y0": 117,
+    "x1": 189,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 10,
+    "count": 3427,
+    "x0": 97,
+    "y0": 110,
+    "x1": 164,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 11,
+    "count": 3252,
+    "x0": 105,
+    "y0": 98,
+    "x1": 165,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 12,
+    "count": 3282,
+    "x0": 105,
+    "y0": 98,
+    "x1": 166,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 13,
+    "count": 3707,
+    "x0": 80,
+    "y0": 111,
+    "x1": 176,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 14,
+    "count": 3594,
+    "x0": 76,
+    "y0": 122,
+    "x1": 227,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 15,
+    "count": 3511,
+    "x0": 84,
+    "y0": 115,
+    "x1": 208,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 16,
+    "count": 3268,
+    "x0": 93,
+    "y0": 110,
+    "x1": 176,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/standing-v3.png",
+    "frame": 17,
+    "count": 3228,
+    "x0": 105,
+    "y0": 98,
+    "x1": 165,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 0,
+    "count": 3946,
+    "x0": 89,
+    "y0": 116,
+    "x1": 179,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 1,
+    "count": 4004,
+    "x0": 90,
+    "y0": 124,
+    "x1": 168,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 2,
+    "count": 3516,
+    "x0": 89,
+    "y0": 143,
+    "x1": 219,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 3,
+    "count": 3350,
+    "x0": 90,
+    "y0": 141,
+    "x1": 212,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 4,
+    "count": 3540,
+    "x0": 89,
+    "y0": 134,
+    "x1": 176,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 5,
+    "count": 3373,
+    "x0": 92,
+    "y0": 139,
+    "x1": 180,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 6,
+    "count": 3990,
+    "x0": 89,
+    "y0": 116,
+    "x1": 179,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 7,
+    "count": 4212,
+    "x0": 87,
+    "y0": 134,
+    "x1": 171,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 8,
+    "count": 3727,
+    "x0": 81,
+    "y0": 150,
+    "x1": 227,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 9,
+    "count": 3380,
+    "x0": 89,
+    "y0": 144,
+    "x1": 214,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 10,
+    "count": 3713,
+    "x0": 89,
+    "y0": 136,
+    "x1": 165,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 11,
+    "count": 3367,
+    "x0": 93,
+    "y0": 139,
+    "x1": 180,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 12,
+    "count": 3362,
+    "x0": 91,
+    "y0": 140,
+    "x1": 178,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 13,
+    "count": 3854,
+    "x0": 87,
+    "y0": 137,
+    "x1": 173,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 14,
+    "count": 3852,
+    "x0": 82,
+    "y0": 107,
+    "x1": 206,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 15,
+    "count": 4071,
+    "x0": 80,
+    "y0": 95,
+    "x1": 191,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 16,
+    "count": 3667,
+    "x0": 89,
+    "y0": 125,
+    "x1": 193,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/crouch-v3.png",
+    "frame": 17,
+    "count": 3389,
+    "x0": 92,
+    "y0": 139,
+    "x1": 180,
+    "y1": 223,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 0,
+    "count": 4075,
+    "x0": 99,
+    "y0": 102,
+    "x1": 176,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 1,
+    "count": 4284,
+    "x0": 82,
+    "y0": 106,
+    "x1": 174,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 2,
+    "count": 3765,
+    "x0": 107,
+    "y0": 105,
+    "x1": 210,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 3,
+    "count": 3634,
+    "x0": 111,
+    "y0": 104,
+    "x1": 202,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 4,
+    "count": 3775,
+    "x0": 104,
+    "y0": 101,
+    "x1": 171,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 5,
+    "count": 3726,
+    "x0": 104,
+    "y0": 100,
+    "x1": 168,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 6,
+    "count": 3915,
+    "x0": 96,
+    "y0": 99,
+    "x1": 172,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 7,
+    "count": 4125,
+    "x0": 92,
+    "y0": 94,
+    "x1": 175,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 8,
+    "count": 4541,
+    "x0": 58,
+    "y0": 96,
+    "x1": 170,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 9,
+    "count": 4246,
+    "x0": 59,
+    "y0": 95,
+    "x1": 167,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 10,
+    "count": 3560,
+    "x0": 102,
+    "y0": 102,
+    "x1": 165,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 11,
+    "count": 4063,
+    "x0": 101,
+    "y0": 98,
+    "x1": 175,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 12,
+    "count": 3750,
+    "x0": 116,
+    "y0": 96,
+    "x1": 189,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 13,
+    "count": 4313,
+    "x0": 79,
+    "y0": 86,
+    "x1": 169,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 14,
+    "count": 4190,
+    "x0": 60,
+    "y0": 100,
+    "x1": 167,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 15,
+    "count": 4007,
+    "x0": 91,
+    "y0": 97,
+    "x1": 188,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 16,
+    "count": 3726,
+    "x0": 104,
+    "y0": 97,
+    "x1": 175,
+    "y1": 209,
+    "edge": 0
+  },
+  {
+    "name": "yuta/air-v3.png",
+    "frame": 17,
+    "count": 3776,
+    "x0": 106,
+    "y0": 97,
+    "x1": 173,
+    "y1": 209,
+    "edge": 0
+  }
+]

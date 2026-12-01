@@ -247,7 +247,7 @@ export class Fighter {
       !this.airborne &&
       !this.move?.special &&
       !this.move?.super &&
-      (!["luffy", "sasuke", "kaneki", xebecId].includes(this.data.id) || this.hitConfirmed) &&
+      (!["luffy", "sasuke", "kaneki", "yuta", xebecId].includes(this.data.id) || this.hitConfirmed) &&
       this.canCancel("special")
     );
   }
@@ -476,6 +476,7 @@ export class Fighter {
       : !this.connected;
   }
   canCancel(name: string) {
+    if (this.data.id === "yuta" && (!this.hitConfirmed || name === "light")) return false;
     if (this.asta && (!this.hitConfirmed || name === "light")) return false;
     if (this.benForm && !this.hitConfirmed) return false;
     if (name === "jump" && this.moveId === "xebecDance" &&

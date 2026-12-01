@@ -14,6 +14,11 @@ export const roster: {
   prototype?: boolean;
 }[] = [
   {
+    id: "yuta", name: "Yuta Okkotsu",
+    style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
+    status: "Em desenvolvimento · base com nove normais, mobilidade, defesa e agarrão",
+  },
+  {
     id: "samurai",
     name: "Samurai",
     style: "Espadachim técnico, com cortes rápidos e contra-ataques.",
@@ -123,6 +128,14 @@ export function movesContent(id: CharacterId, b: Bindings) {
   const [light, medium, heavy] = [b.light, b.medium, b.heavy].map(keyLabel);
   const atk = `${light} / ${medium} / ${heavy}`;
   const moves: Record<CharacterId, string[]> = {
+    yuta: [
+      `Em pé|${light} Corte Curto · ${medium} Corte Diagonal · ${heavy} Corte Reforçado`,
+      `Agachado|${light} Corte Baixo · ${medium} Varredura · ${heavy} Corte Ascendente`,
+      `No ar|${light} Corte Aéreo Rápido · ${medium} Corte Diagonal Descendente · ${heavy} Corte Pesado Aéreo`,
+      `Cooperação|Base em desenvolvimento. Rika, técnicas copiadas, Manifestação e Domínio serão integrados nas próximas etapas.`,
+      `Combos|Leve → Médio → Forte. Corte Ascendente agachado permite cancelar em salto após acerto.`,
+      `Agarrão|${keyLabel(b.throw)} em curta distância · defesa segurando para trás`,
+    ],
     asta: [`Super R|Devil Union — Infinite Slash Equinox: Black Meteorite confirma a união com Liebe e uma ofensiva com quatro espadas. Asta recua para liberar o corte final remoto do céu ao chão. Exige barra cheia e acerto inicial; defesa ou erro encerram a investida.`, `Demon-Slayer|↓ → + ${light} Black Rush · ${medium} Meteor Break · ${heavy} Black Divider`, `Demon-Slasher|↓ ← + ${light} Iai Slash · ${medium} Black Flash Steps · ${heavy} Tempestade de Cortes`, `Antimagia|↓ ↓ + ${light} Black Slash (Dweller, preparação lenta) · ${medium} Causality Break (anulação e reversão limitada) · ${heavy} Anti-Magic Relay (espada atual)`, `Normais|${atk} em pé, agachado e no ar. A espada equipada determina alcance e ritmo.`, `Combos|Confirme J → K → L. Agachado + L permite perseguição com salto após acerto.`, `Relay|Após acerto, escolha uma das três espadas do grimório com novo J/K/L, conforme a HUD. Uma única escolha e finalização própria. Sem escolha, recupera com a espada inicial.`, `Mobilidade|Dash terrestre e um air dash por salto.`, `Espadas|Partidas começam com Demon-Slayer. No Treinamento, escolha as outras espadas no painel. Os especiais trocam a espada durante o ataque, inclusive ao errar. Interrompido antes do saque mantém a arma anterior.`],
     [xebecId]: [
       `Em pé|${light} Soco direto · ${medium} Golpe de Corpo · ${heavy} Corte horizontal`,

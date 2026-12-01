@@ -1,0 +1,29 @@
+{
+  "branch": "yuta-okkotsu",
+  "scope": "Yuta Okkotsu e Rika jogáveis; seis etapas com validação em jogo e publicação local",
+  "currentStage": "Etapa 1 validada no motor e no navegador; preparando publicação local e Rika controlável",
+  "identityModel": "modelos-v2.png",
+  "identityStatus": "Refinado após pedido de maior fidelidade; não reutilizar os primeiros atlas genéricos",
+  "stages": [
+    {"id": 1, "name": "Base, nove normais, movimento, defesa, agarrão e ciclo de vida", "status": "validado; publicação local em andamento"},
+    {"id": 2, "name": "Rika com estados, posicionamento e comandos manuais", "status": "pendente"},
+    {"id": 3, "name": "Técnicas copiadas e memória contextual", "status": "pendente"},
+    {"id": 4, "name": "Sincronia e manifestação por 720 ticks de combate ativo", "status": "pendente"},
+    {"id": 5, "name": "Amor Mútuo Autêntico com confirmação e Jacob's Ladder", "status": "pendente"},
+    {"id": 6, "name": "Combos, anti-infinito, LAN, arte, navegador, performance e publicação", "status": "pendente"}
+  ],
+  "references": [
+    "https://jujutsukaisen.jp/character/",
+    "https://www.viz.com/manga-books/manga/jujutsu-kaisen-volume-20-0/product/7532",
+    "https://www.viz.com/shonenjump/jujutsu-kaisen-chapter-178/chapter/24140",
+    "https://www.viz.com/manga-books/manga/jujutsu-kaisen-volume-28/product/8577",
+    "https://www.youtube.com/watch?v=nSNTOM_U_f0",
+    "https://www.youtube.com/watch?v=yy5LfZZXZdc",
+    "https://www.youtube.com/watch?v=9E6qYvQpxDI",
+    "https://www.youtube.com/watch?v=FFiGqm1RDgw",
+    "https://www.youtube.com/watch?v=mf5likdk210"
+  ],
+  "researchLimits": "Os capítulos completos na VIZ exigem assinatura; os vídeos foram localizados e as descrições consultadas, mas o acesso ao player por ferramenta de pesquisa falhou. Imagens oficiais e frames públicos foram inspecionados. Não afirmar leitura ou exibição completa.",
+  "validation": {"baseTests": 26, "previousRegressionAndLanTests": 137, "browserTests": 4, "registeredYutaCels": 114, "clippedCels": 0, "evidence": "evidence/base", "publication": "pendente de confirmação HTTP após build LAN"},
+  "art": {"method": "image_gen.imagegen integrado", "original": true, "thirdPartySpritesUsed": false, "effects": "por código", "prompts": "prompts-v3.json", "bodySheets": "public/sprites/yuta/*-v3.png", "rejectedSheets": ["public/sprites/yuta/movement.png"], "rikaStage1": "Surgimento cosmético na entrada; assistências de combate ainda não habilitadas"}
+}

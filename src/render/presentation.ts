@@ -248,7 +248,7 @@ export class FighterPresentation {
       const definition = metadata.clips[fighter.state];
       const ticks = definition.frames.length * definition.ticks;
       sync =
-        fighter.data.id === xebecId
+        fighter.data.id === xebecId || fighter.data.id === "yuta"
           ? fighter.stateFrame
           : (fighter.stateFrame * ticks) /
             (fighter.state === "jumpStart"

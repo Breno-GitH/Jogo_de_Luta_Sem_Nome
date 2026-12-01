@@ -1,0 +1,78 @@
+import type { CharacterData } from "./types";
+import { yutaHurtboxes, yutaNormalMoves } from "./yuta-normals";
+
+export const yutaId = "yuta";
+/** Katana is fully playable without a manifested companion. */
+export const yuta: CharacterData = {
+  id: yutaId,
+  name: "Yuta Okkotsu",
+  health: 1000,
+  speed: 4.6,
+  jump: -15.9,
+  gravity: 0.72,
+  meterMaximum: 100,
+  meterGainScale: 1,
+  locomotion: {
+    backSpeed: 3.55,
+    airSpeed: 4.25,
+    jumpStartup: 5,
+    landingTicks: 7,
+    dashForward: [5, 8, 11, 13, 13, 12, 11, 9, 7, 5, 3, 1],
+    backdash: [5, 8, 10, 12, 12, 11, 9, 7, 5, 3, 1],
+  },
+  hurtboxes: yutaHurtboxes,
+  combatLimits: { maxHits: 11, maxAirHits: 5, maxTicks: 210 },
+  lifecycle: {
+    entranceDistance: 58,
+    entranceWalkTicks: 36,
+    entranceSpeed: 1.65,
+    tauntTicks: 52,
+    getupTicks: 23,
+    koTicks: 60,
+  },
+  reactionClips: {
+    guardStand: "guardHigh",
+    guardImpactStand: "guardHigh",
+    guardCrouch: "guardLow",
+    guardImpactCrouch: "guardLow",
+    damageLight: "hitHigh",
+    damageMedium: "hitMedium",
+    damageHeavy: "hitHeavy",
+    damageCrouch: "hitLow",
+    damageAir: "hitAir",
+    falling: "hitAir",
+  },
+  moves: {
+    ...yutaNormalMoves,
+    throw: {
+      kind: "grab",
+      level: "throw",
+      startup: 8,
+      active: 4,
+      recovery: 25,
+      rank: 2,
+      damage: 0,
+      stun: 0,
+      blockstun: 0,
+      push: 0,
+      launch: 0,
+      box: { x: 19, y: -104, w: 48, h: 66 },
+      cancels: [],
+    },
+  },
+  grabSequence: {
+    startFromContact: true,
+    duration: 38,
+    hitTick: 24,
+    damage: 90,
+    recoveryTicks: 19,
+    victimTrack: [
+      { tick: 0, x: 47, y: 0, clip: "grabbed" },
+      { tick: 10, x: 40, y: -8, clip: "grabbed" },
+      { tick: 20, x: 55, y: -22, clip: "grabbed" },
+      { tick: 24, x: 83, y: -17, clip: "launched" },
+      { tick: 38, x: 124, y: -14, clip: "launched" },
+    ],
+    release: { vx: 10, vy: -6, stun: 22 },
+  },
+};

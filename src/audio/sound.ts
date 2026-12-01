@@ -491,6 +491,7 @@ export class Sound {
         samurai:[[44,"introSword"]],dio:[[64,"introPresence"]],goku:[[36,"introCloth"]],
         luffy:[[26,"introCloth"]],sasuke:[[45,"introCloth"]],kaneki:[[52,"introCloth"],[84,"introPresence"]],
         ben:[[45,"introWatch"]],xebec:[[36,"introPresence"],[66,"introSword"]],asta:[[28,"introPresence"],[48,"introSword"]],
+        yuta:[[36,"introCloth"],[58,"introPresence"]],
       };
       match.fighters.forEach((f,seat)=>{
         for(const [age,cue]of cues[f.data.id]??[]) {
