@@ -201,6 +201,7 @@ test("audits full atlas silhouettes, crowd occlusion and all six Budokai interve
     l.reset("budokai", "goku", "samurai");
     l.advance(1);
   });
-  await shot(page, "budokai-plateia-atras-do-muro");
+  await expect(page.locator("canvas").first()).toHaveAttribute("data-camera-zoom", String(2 / 3));
+  await shot(page, "budokai-arquibancadas-enquadramento-completo");
   await writeFile(`${out}/recortes.json`, JSON.stringify(proof, null, 2));
 });

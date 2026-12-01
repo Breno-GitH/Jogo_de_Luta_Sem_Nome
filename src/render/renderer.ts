@@ -8,7 +8,7 @@ import { arenaAssetUrl, assetBase, withArenaRevision } from "../asset-base";
 import { drawArena } from "./arena";
 import { drawArenaLife } from "./arena-life";
 import { registerArenaSheet } from "./arena-registration";
-import { drawBudokaiBackground, drawBudokaiCutscene, drawBudokaiWorldFx } from "./budokai-fx";
+import { drawBudokaiBackground, drawBudokaiCutscene, drawBudokaiWorldFx, tournamentWideScale } from "./budokai-fx";
 import { drawCairoBackground, drawCairoAccess } from "./cairo-world";
 import { drawAssistEffects } from "./arena-assists";
 import { assistBeat } from "../engine/arena-assists";
@@ -585,7 +585,7 @@ export class Renderer {
             self.stateFrame < 153),
       ),
       cameraZoom: String(
-        stagedCamera?.scale ?? scene?.camera.scale ?? this.inspectionZoom,
+        stagedCamera?.scale ?? scene?.camera.scale ?? (match.arena.budokai?.area === "tournament" && this.inspectionZoom <= 1 ? tournamentWideScale : this.inspectionZoom),
       ),
       cameraShake: String(
         stagedCamera?.shakeX ?? scene?.camera.shakeX ?? 0,
@@ -649,8 +649,15 @@ export class Renderer {
       c.scale(z, z);
       c.translate(-cx, -cy);
     } else if (match.arena.budokai?.sequence) {
-      const sequence=match.arena.budokai.sequence,zoom=1-.16*Math.sin(Math.PI*sequence.tick/sequence.duration);
+      const sequence=match.arena.budokai.sequence, p=sequence.tick/sequence.duration,
+        base=sequence.kind==="departure" ? tournamentWideScale+(1-tournamentWideScale)*p : sequence.kind==="return" ? 1-(1-tournamentWideScale)*p : 1,
+        zoom=base*(1-.16*Math.sin(Math.PI*p));
       c.translate(640,360);c.scale(zoom,zoom);c.translate(-640,-360);
+    } else if (match.arena.budokai?.area === "tournament" && !match.cinematicActive && !match.capture) {
+      const top = Math.min(self.y, other.y) - 170, bottom = Math.max(FLOOR, self.y, other.y);
+      const scale = Math.min(tournamentWideScale, 640 / (bottom - top + 60));
+      const cy = top < -150 || bottom > 900 ? (top + bottom) / 2 : 360;
+      c.translate(640,360); c.scale(scale,scale); c.translate(-640,-cy);
     } else if (!match.cinematicActive && !match.capture) {
       // Fit both feet and heads during high launches/platform play, without changing simulation.
       const top = Math.min(self.y, other.y) - 170, bottom = Math.max(FLOOR, self.y, other.y);

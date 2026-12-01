@@ -6,6 +6,7 @@ import { hashState, restore, snapshot } from "../src/engine/state";
 import type { ArenaId } from "../src/engine/arenas";
 import { stepArena } from "../src/engine/arenas";
 import { forceArenaAssist } from "../src/engine/arena-assists";
+import { resolveArenaObstacles, type ArenaTerrainKind } from "../src/engine/arena-terrain";
 
 const routes = [
   ["dojo", "west", "hall", 1200, 1, 66],
@@ -73,6 +74,14 @@ function area(m: Match) {
 }
 const tick = (m: Match) => m.step([neutral(), neutral()]);
 describe("combat-driven connections across every connected arena", () => {
+  for (const [id, from, kind] of [["godvalley", "port", "naval-debris"], ["undertown", "market", "market-wreck"], ["cairo", "street", "lamp"]] as const) {
+    it(`${id}: low broken props do not seal the route, while large structures retain collision`, () => {
+      const m = setup(id, from, 960, 1), f = m.fighters[1];
+      const prop = { id: "route-fragments", kind: kind as ArenaTerrainKind, x: 950, y: 580, w: 110, h: 30, age: 120, life: 0, health: 60, hitBy: [] };
+      m.arena.terrain = [prop]; resolveArenaObstacles(m.arena, f, 920); expect(f.x).toBe(960);
+      prop.h = 120; resolveArenaObstacles(m.arena, f, 920); expect(f.x).toBeLessThan(950);
+    });
+  }
   it("waits for a long cinematic without losing the recoil request", () => {
     const m = setup("cairo", "street", 1185, 1);
     m.fighters[1].stun = 20; m.fighters[1].vx = 8; m.fighters[1].setState("hitstun"); m.hitstop = 4;

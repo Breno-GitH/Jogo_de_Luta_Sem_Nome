@@ -10,7 +10,7 @@ test("normal training controls push the opponent through the rocky port, deck an
     for(let n=0;n<35 && await canvas.getAttribute("data-god-area")!==area;n++) {
       const actor=Number(await canvas.getAttribute("data-root-x")), rival=Number(await canvas.getAttribute("data-rival-x"));
       if(rival-actor>95) { await page.keyboard.down("d"); await page.waitForTimeout(230); await page.keyboard.up("d"); }
-      else { await page.keyboard.press("l"); await page.waitForTimeout(600); }
+      else { await page.keyboard.press("l"); await page.waitForTimeout(900); }
     }
     await expect(canvas).toHaveAttribute("data-god-area",area,{timeout:8000});await expect(canvas).toHaveAttribute("data-god-travel","-1",{timeout:8000});await shot(page,`${area}-jogo-publicado`);
   }

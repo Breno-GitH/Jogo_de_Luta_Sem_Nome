@@ -34,6 +34,13 @@ export const tournamentWorld = {
   width: 1920,
   height: 1080,
 };
+export const tournamentWideScale = 1280 / tournamentWorld.width;
+/** Seats are registered to the three stone terraces in the approved full composition. */
+export const tournamentSeats = [
+  { y: 425, xs: [38, 119], height: 34, edge: 165 },
+  { y: 465, xs: [42, 143], height: 40, edge: 210 },
+  { y: 505, xs: [52, 175], height: 46, edge: 270 },
+];
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => {
   const p = clamp(n);
@@ -139,30 +146,26 @@ export function drawBudokaiLife(
   const b = a.budokai;
   if (!b) return;
   if (b.area === "tournament") {
-    // Waist-up groups belong behind the perimeter wall, not pasted over its facade.
-    const positions = [[-180, 380], [30, 384], [205, 384], [1075, 384], [1250, 384], [1460, 380], [-250, 337], [1530, 337]];
-    positions.forEach(([x, y], i) =>
-      person(
-        c,
-        images,
-        "budokai-crowd",
-        i % 4,
-        crowdPose(a, i),
-        x,
-        y,
-        i >= 6 ? 55 : 64,
-        i % 3 === 1,
-      ),
-    );
     const backdrop = images?.get("budokai-world");
-    if (backdrop?.complete && backdrop.naturalWidth) {
-      c.save();
-      c.beginPath();
-      c.moveTo(-320, 409); c.lineTo(0, 358); c.lineTo(320, 349); c.lineTo(320, 432); c.lineTo(-320, 465); c.closePath();
-      c.moveTo(960, 349); c.lineTo(1280, 358); c.lineTo(1600, 409); c.lineTo(1600, 465); c.lineTo(960, 432); c.closePath();
-      c.clip();
-      c.drawImage(backdrop, tournamentWorld.left, tournamentWorld.top, tournamentWorld.width, tournamentWorld.height);
-      c.restore();
+    let index = 0;
+    for (const seat of tournamentSeats) {
+      for (const side of [-1, 1]) for (const sx of seat.xs) {
+        const x = side < 0 ? sx : 1672 - sx;
+        person(c, images, "budokai-crowd", index % 4, crowdPose(a, index),
+          tournamentWorld.left + x / 1672 * tournamentWorld.width,
+          tournamentWorld.top + seat.y / 941 * tournamentWorld.height,
+          seat.height, side > 0);
+        index++;
+      }
+      if (backdrop?.complete && backdrop.naturalWidth) {
+        // The stone front of each seat hides the flat waist edge of its own group.
+        c.save(); c.beginPath();
+        for (const left of [0, 1672 - seat.edge]) c.rect(
+          tournamentWorld.left + left / 1672 * tournamentWorld.width,
+          tournamentWorld.top + (seat.y - 2) / 941 * tournamentWorld.height,
+          seat.edge / 1672 * tournamentWorld.width, 5 / 941 * tournamentWorld.height);
+        c.clip(); c.drawImage(backdrop, tournamentWorld.left, tournamentWorld.top, tournamentWorld.width, tournamentWorld.height); c.restore();
+      }
     }
     const kind = currentTournamentReaction(a),
       age = a.tick - b.reactionAt;

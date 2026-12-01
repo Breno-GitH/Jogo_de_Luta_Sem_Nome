@@ -25,6 +25,8 @@ export function ringBounds(arena: ArenaState): [number, number] {
 }
 export function resolveArenaObstacles(arena: ArenaState, actor: Fighter, previousX: number) {
   for (const item of arena.terrain) {
+    // Loose fragments can be stepped over; a broken prop must not seal a route.
+    if (item.h <= 40 && ["rubble", "lamp", "beam", "market-wreck", "patio-wreck", "awning-wreck", "naval-debris"].includes(item.kind)) continue;
     if (item.kind === "awning-wreck" && item.age < cairoAwningLanded) continue;
     if (!["lamp", "beam", "rubble", "market-wreck", "patio-wreck", "awning-wreck", "naval-debris"].includes(item.kind) || actor.y < item.y - item.h + 2 || actor.y > item.y + 15) continue;
     const half = actor.pushbox().w / 2;

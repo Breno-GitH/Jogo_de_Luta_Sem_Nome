@@ -10,6 +10,8 @@ As 20 ligações dirigidas são: seis entre as quatro salas do Dojo; quatro entr
 
 O lutador atingido usa a animação de reação e o outro o acompanha pela rota existente. A viagem aguarda hitstop, captura, Time Stop e cinematográficas; não interrompe uma Super. Vida e barras após o golpe, formas, placar, round, relógio e destruição por região são preservados. Ataques pendentes e comandos da viagem são encerrados; o controle volta na chegada. Um golpe defendido, um golpe para longe da passagem, KO ou recuo expirado não inicia uma viagem.
 
+Fragmentos baixos de objetos quebrados podem ser transpostos sem salto. A auditoria pelos controles normais encontrou destroços de carga bloqueando o avanço antes da prancha de God Valley; o mesmo critério foi corrigido para os fragmentos pequenos das demais arenas. Estruturas altas preservam a colisão e a destruição próprias.
+
 As quedas autorais de Enies Lobby/God Valley e o evento do Budokai continuam automáticos nas suas condições próprias. A viagem do Budokai continua ligada à primeira derrota e ao empate em 1–1; não depende de interação. O Clássico preserva suas regras sem transições forçadas por dano.
 
 ## Recortes e posição dos personagens
@@ -18,7 +20,7 @@ As folhas de NPCs não têm fileiras perfeitamente iguais. O recorte antigo podi
 
 Foram examinadas 216 poses usadas em 13 folhas: participantes e Stands, 32 grupos/reações da plateia, 16 poses do apresentador e 24 dos personagens da cena da Terra. As fileiras descartadas de Giran e de efeitos não entram na auditoria visual nem no desenho da partida.
 
-A plateia fica atrás dos muros laterais, com escala ajustada à profundidade e o próprio cenário encobrindo a parte inferior dos grupos. Yamcha e Chiaotzu assistem a partir do piso lateral, sem ficar sobrepostos às cabeças do público. As entradas ofensivas continuam no ringue. Tenshinhan entra em voo; Nam salta e mergulha; Jackie Chun, Yamcha e Piccolo usam o piso. Os Stands acompanham seus usuários nas posições elevadas apropriadas do Cairo. Iggy e Polnareff entram pelas laterais da mansão.
+O enquadramento normal mostra a composição inteira do anexo aprovado, sem o recorte ampliado do templo. A câmera ajusta a apresentação sem mudar controles, colisões ou o espaço de combate. A plateia ocupa três níveis de cada arquibancada lateral; os 12 grupos têm escala por profundidade e os degraus encobrem sua base. Os muros atrás do ringue ficam livres. Yamcha e Chiaotzu assistem a partir do piso lateral, sem ficar sobrepostos às cabeças do público. As entradas ofensivas continuam no ringue. Tenshinhan entra em voo; Nam salta e mergulha; Jackie Chun, Yamcha e Piccolo usam o piso. Os Stands acompanham seus usuários nas posições elevadas apropriadas do Cairo. Iggy e Polnareff entram pelas laterais da mansão. As sombras de personagens no ar são projetadas no piso.
 
 ## Poderes
 

@@ -331,8 +331,10 @@ export function drawArenaAssists(
     pos = assistPosition(h);
   warning(c, h);
   if (spec.actor !== "urban" && !h.id.startsWith("cream")) {
-    c.save(); c.fillStyle = "#17152538"; c.beginPath();
-    c.ellipse(pos.x, pos.y + 1, spec.actor === "petshop" ? 16 : 23, 5, 0, 0, Math.PI * 2); c.fill(); c.restore();
+    const floor = spec.actor === "kakyoin" ? pos.y : 580;
+    const height = Math.max(0, floor - pos.y);
+    c.save(); c.fillStyle = height > 50 ? "#1715251c" : "#17152538"; c.beginPath();
+    c.ellipse(pos.x, floor + 1, (spec.actor === "petshop" ? 16 : 23) / (1 + height / 500), 5, 0, 0, Math.PI * 2); c.fill(); c.restore();
   }
   if (h.id.startsWith("cream")) creamPose(c, images, h);
   else if (spec.actor !== "urban") {
