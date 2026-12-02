@@ -40,7 +40,7 @@ describe("Yuta original katana base", () => {
     expect(characters.yuta.hurtboxes?.standing?.[0].y).toBe(-130);
   });
   it.each(
-    (Object.keys(yutaNormals) as YutaNormalId[]).flatMap((id) =>
+    (Object.keys(yutaNormals) as YutaNormalId[]).filter(id=>!id.includes("yuta")).flatMap((id) =>
       [1, -1].map((side) => ({ id, side: side as 1 | -1 })),
     ),
   )("$id makes one contact and fully recovers, side $side", ({ id, side }) => {

@@ -90,6 +90,8 @@ const matchKeys = [
   "alienX",
   "pandemonium",
   "astaUnion",
+  "yutaScene",
+  "yutaRelayScene",
   "hits",
   "hitSerial",
   "arena",

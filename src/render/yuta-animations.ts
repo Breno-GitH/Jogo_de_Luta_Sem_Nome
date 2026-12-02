@@ -68,6 +68,40 @@ export const yutaAnimations: AnimationData = {
     ),
     yutaRikaPunch: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
     yutaRikaGrab: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
+    yutaRikaBoost: cel("reactions", [6, 6, 7, 8, 9, 10], 3),
+    yutaManifest: cel("call", frames(6, 6), 1, false, [9, 9, 12, 12, 10, 8]),
+    yutaDomain: {
+      ...cel("call", frames(18, 6), 1, false, [6, 10, 10, 16, 3, 45]),
+      sheet: "yuta/relay-body-v5.png",
+    },
+    yutaMelee: {
+      ...cel("call", frames(0, 6), 1, false, [5, 5, 4, 4, 5, 5]),
+      sheet: "yuta/cinema-body-v6.png",
+    },
+    yutaAerialSpin: {
+      ...cel("call", frames(6, 6), 1, false, [5, 5, 5, 5, 5, 5]),
+      sheet: "yuta/cinema-body-v6.png",
+    },
+    yutaJointCut: {
+      ...cel("call", frames(12, 6), 1, false, [5, 5, 4, 4, 5, 5]),
+      sheet: "yuta/cinema-body-v6.png",
+    },
+    yutaDomainSeal: {
+      ...cel("call", frames(18, 6), 1, false, [8, 8, 8, 8, 12, 8]),
+      sheet: "yuta/relay-body-v5.png",
+    },
+    yutaDomainDraw: {
+      ...cel("call", frames(0, 6), 1, false, [6, 6, 6, 6, 6, 6]),
+      sheet: "yuta/domain-body-v5.png",
+    },
+    yutaDomainCuts: {
+      ...cel("call", frames(6, 6), 1, false, [5, 5, 5, 5, 5, 5]),
+      sheet: "yuta/domain-body-v5.png",
+    },
+    yutaJacob: {
+      ...cel("call", frames(12, 6), 1, false, [7, 7, 7, 9, 30, 12]),
+      sheet: "yuta/domain-body-v5.png",
+    },
     idle: movement(frames(0, 6), 9),
     walkForward: movement(frames(6, 6), 5),
     walkBack: movement(frames(12, 6), 5),
@@ -104,17 +138,33 @@ export const yutaAnimations: AnimationData = {
     ...Object.fromEntries(
       (Object.keys(yutaNormals) as YutaNormalId[]).map((id) => [
         id,
-        cel(
-          id.startsWith("stand_")
-            ? "standing"
-            : id.startsWith("crouch_")
-              ? "crouch"
-              : "air",
-          yutaNormalFrames(id),
-          1,
-          false,
-          yutaNormalDurations(id),
-        ),
+        id.includes("yuta")
+          ? {
+              ...cel(
+                "air",
+                frames(
+                  ["air_yutaLift", "air_yutaAdvance", "air_yutaDive"].indexOf(
+                    id,
+                  ) * 6,
+                  6,
+                ),
+                1,
+                false,
+                yutaNormalDurations(id),
+              ),
+              sheet: "yuta/relay-body-v5.png",
+            }
+          : cel(
+              id.startsWith("stand_")
+                ? "standing"
+                : id.startsWith("crouch_")
+                  ? "crouch"
+                  : "air",
+              yutaNormalFrames(id),
+              1,
+              false,
+              yutaNormalDurations(id),
+            ),
       ]),
     ),
   },
@@ -126,6 +176,9 @@ export const yutaSheetLayout: Record<
   { rows: number; reference: number; airborne?: boolean }
 > = {
   "yuta/katana-v4.png": { rows: 5, reference: 220 },
+  "yuta/relay-body-v5.png": { rows: 4, reference: 235, airborne: false },
+  "yuta/domain-body-v5.png": { rows: 3, reference: 296 },
+  "yuta/cinema-body-v6.png": { rows: 3, reference: 282 },
   "yuta/copied-body-v4.png": { rows: 4, reference: 247 },
   "yuta/call-v3.png": { rows: 2, reference: 426 },
   "yuta/movement-v3.png": { rows: 4, reference: 235 },

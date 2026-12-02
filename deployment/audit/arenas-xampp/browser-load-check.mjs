@@ -1,0 +1,3 @@
+import{chromium}from'@playwright/test';
+const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage();const failures=[],errors=[];p.on('requestfailed',r=>failures.push({url:r.url(),why:r.failure()}));p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)failures.push({url:r.url(),status:r.status()});});
+try{await p.goto('http://127.0.0.1:5173/art/arenas.html',{waitUntil:'domcontentloaded',timeout:20000});await p.waitForTimeout(10000);console.log(JSON.stringify({errors,failures,state:await p.evaluate(()=>({ready:document.querySelector('canvas')?.dataset.ready,status:document.querySelector('#status')?.textContent,resources:performance.getEntriesByType('resource').length}))},null,2));}finally{await b.close();}

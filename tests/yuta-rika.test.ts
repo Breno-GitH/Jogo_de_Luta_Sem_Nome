@@ -32,7 +32,7 @@ describe("Rika command-driven independent companion", () => {
       bot = new Bot("hard", 3417, 0);
     p.m.rules.infiniteHealth = [true, true];
     for (let t = 0; t < 1600; t++) {
-      p.a.meter = 100;
+      p.a.meter = 50;
       p.step(bot.sample(p.m));
     }
     expect(p.r.serial).toBeGreaterThan(0);
@@ -159,7 +159,9 @@ describe("Rika command-driven independent companion", () => {
     p.a.attack("crouch_heavy");
     for (let t = 0; t < 30 && !p.a.canSpecialCancel(); t++) p.step();
     expect(p.a.hitConfirmed).toBe(true);
+    p.a.yuta!.relay.resource=100;
     expect(p.a.attack("yutaRikaPunch")).toBe(true);
+    expect(p.a.yuta!.relay.resource).toBe(75);
     expect(p.r.intercept).toBe(true);
     for (let t = 0; t < 150; t++) p.step();
     expect(p.hits.map((h) => h.move)).toEqual([

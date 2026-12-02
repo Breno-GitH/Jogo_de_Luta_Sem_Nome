@@ -2,9 +2,9 @@ import type { Fighter, Match } from "../engine/combat";
 import { dhruvPoint } from "../engine/yuta-copy";
 import { registerArenaSheet } from "./arena-registration";
 import { drawYutaSlash, yutaEffectCel } from "./yuta-sprite-fx";
+import { drawYutaSpatialFold } from "./yuta-spatial-fold";
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
-let fold: HTMLCanvasElement | undefined;
 export interface YutaTechniqueArt {
   slashes?: HTMLImageElement;
   copied?: HTMLImageElement;
@@ -80,8 +80,8 @@ function speech(
     c.fillStyle = "#f0e4ff";
     c.strokeStyle = "#251735";
     c.lineWidth = 4;
-    c.strokeText("NÃO SE MOVA!", f.x, f.y - 164);
-    c.fillText("NÃO SE MOVA!", f.x, f.y - 164);
+    c.strokeText("DON’T MOVE!", f.x, f.y - 164);
+    c.fillText("DON’T MOVE!", f.x, f.y - 164);
     c.restore();
   }
 }
@@ -98,41 +98,17 @@ function thinIce(
     y = f.y - 132,
     w = 142,
     h = 118;
-  if (enabled && t < 27) {
-    if (!fold) {
-      fold = document.createElement("canvas");
-      fold.width = 160;
-      fold.height = 128;
-    }
-    const bc = fold.getContext("2d")!,
-      matrix = c.getTransform(),
-      left = f.facing > 0 ? x : x - w,
-      sx = Math.max(0, Math.round(matrix.a * left + matrix.e)),
-      sy = Math.max(0, Math.round(matrix.d * y + matrix.f)),
-      sw = Math.min(c.canvas.width - sx, Math.ceil(w * Math.abs(matrix.a))),
-      sh = Math.min(c.canvas.height - sy, Math.ceil(h * Math.abs(matrix.d)));
-    if (sw > 0 && sh > 0) {
-      bc.clearRect(0, 0, 160, 128);
-      bc.drawImage(c.canvas, sx, sy, sw, sh, 0, 0, 160, 128);
-      c.save();
-      c.translate(x, y);
-      c.scale(f.facing, 1);
-      c.globalAlpha = 0.65 * progress;
-      for (let band = 0; band < 6; band++)
-        c.drawImage(
-          fold,
-          0,
-          (band * 128) / 6,
-          160,
-          128 / 6,
-          Math.round(Math.sin(band * 0.8 + t * 0.15) * 10 * progress),
-          (band * h) / 6,
-          w,
-          h / 6 + 1,
-        );
-      c.restore();
-    }
-  }
+  if (enabled && t < 29)
+    drawYutaSpatialFold(
+      c,
+      f.facing > 0 ? x : x - w,
+      y,
+      w,
+      h,
+      progress,
+      t,
+      f.facing,
+    );
   const age = t - 22,
     row = age < 0 ? 1 : 2,
     frame =
@@ -210,6 +186,25 @@ export function drawYutaTechniques(
 ) {
   for (const f of m.fighters) {
     if (!f.yuta) continue;
+    const mark = f.yuta.copy.speechMark,
+      target = f.opponent;
+    if (mark > 0 && target?.state === "hitstun") {
+      c.save();
+      c.strokeStyle = "#a9c6e9";
+      c.globalAlpha = Math.min(1, mark / 8) * 0.75;
+      c.lineWidth = 1;
+      for (let i = 0; i < 5; i++) {
+        const angle = (i * Math.PI * 2) / 5 + f.yuta.copy.clock * 0.035,
+          x = target.x + Math.cos(angle) * 34,
+          y = target.y - 75 + Math.sin(angle) * 40;
+        c.beginPath();
+        c.moveTo(x - 3, y - 6);
+        c.lineTo(x + 2, y);
+        c.lineTo(x - 2, y + 6);
+        c.stroke();
+      }
+      c.restore();
+    }
     if (enabled) drawYutaSlash(c, f, art.slashes);
     if (f.state === "attack") {
       if (f.moveId === "yutaCursedSpeech") speech(c, f, art, enabled);

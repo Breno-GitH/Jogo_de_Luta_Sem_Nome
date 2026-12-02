@@ -12,6 +12,7 @@ import { eniesShotCount, eniesShotDelay, isEniesBombardment } from "../engine/en
 import { eventTiming } from "../engine/arena-events";
 import { assistBeat, assistSpecs } from "../engine/arena-assists";
 export type Cue =
+  | "yutaRing" | "yutaSeal" | "yutaSky" | "yutaSpeech" | "yutaRelay" | "yutaLadder" | "yutaRelease"
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
   | "arenaWarning" | "arenaImpact" | "arenaDescent"
   | "arenaHorn" | "arenaCannon" | "arenaThunder" | "arenaCliff" | "arenaTraffic" | "arenaColumn" | "arenaWood" | "arenaRing" | "arenaMachine" | "arenaMana"
@@ -75,6 +76,9 @@ export class Sound {
   private introClock = -1;
   private rocksTick = -1;
   private astaTick = -1;
+  private yutaTick=-1;
+  private relayCue="";
+  private yutaKind="";
   private hakiClocks = [-1, -1];
   enabled = true;
   volume = 0.25;
@@ -422,6 +426,20 @@ export class Sound {
       tone(680,920,.06,"square",.06);tone(1020,800,.07,"sine",.08,.07);
     } else if (cue === "introPresence") {
       tone(65,45,.22,"triangle",.14);tone(140,100,.18,"sine",.07,.04);
+    } else if(cue==="yutaRing"){
+      tone(1040,1560,.18,"sine",.09);tone(780,1040,.24,"triangle",.05,.08);
+    } else if(cue==="yutaSeal"){
+      tone(70,42,.46,"triangle",.18);tone(420,140,.3,"sawtooth",.04,.08);
+    } else if(cue==="yutaSky"){
+      tone(1450,320,.15,"sine",.09);tone(2400,700,.1,"triangle",.05,.06);
+    } else if(cue==="yutaSpeech"){
+      tone(130,95,.18,"sawtooth",.07);tone(260,190,.18,"triangle",.07);tone(520,380,.18,"sine",.04);
+    } else if(cue==="yutaRelay"){
+      tone(180,48,.16,"triangle",.17);tone(560,90,.08,"sawtooth",.05);
+    } else if(cue==="yutaLadder"){
+      tone(220,880,.62,"sine",.11);tone(660,1320,.7,"triangle",.07,.06);tone(990,1980,.8,"sine",.05,.12);
+    } else if(cue==="yutaRelease"){
+      tone(880,220,.4,"sine",.08);tone(110,55,.35,"triangle",.08);
     } else if (cue === "introCloth") {
       tone(200,110,.08,"triangle",.04);
     } else if (cue === "round") {
@@ -522,6 +540,21 @@ export class Sound {
       for(const [at,cue]of cues)if(at>this.astaTick&&at<=unionTick)this.play(cue);
     }
     this.astaTick=unionTick;
+    const yuta=match.yutaScene,yt=yuta?.tick??-1;
+    if(this.owner!==match||this.yutaKind!==(yuta?.kind??"")||yt<this.yutaTick)this.yutaTick=yt>0?yt-1:-1;
+    if(yuta&&yt>this.yutaTick){
+      const cues:[number,Cue][]=yuta.kind==="manifest"?[[12,"yutaRing"],[34,"yutaSeal"]]:[[0,"yutaSeal"],[32,"yutaRing"],[88,"yutaRelay"],[102,"swing"],[119,"swing"],[136,"swing"],[150,"yutaRelay"],[170,"yutaRelay"],[191,"yutaRelay"],[212,"yutaRelay"],[236,"swing"],[250,"yutaRelay"],[266,"swing"],[283,"swing"],[300,"yutaRelay"],[317,"yutaSky"],[337,"yutaRelay"],[362,"yutaSky"],[390,"yutaSpeech"],[414,"yutaSky"],[446,"yutaSeal"],[475,"yutaLadder"],[493,"yutaLadder"],[550,"yutaRelease"]];
+      for(const [at,cue]of cues)if(at>this.yutaTick&&at<=yt)this.play(cue);
+    }
+    this.yutaTick=yt;this.yutaKind=yuta?.kind??"";
+    const relay=match.yutaRelayScene,owner=relay&&match.fighters[relay.owner],q=owner?.yuta?.relay.qte;
+    const relayCue=relay&&q?`${relay.id}:${q.index}:${q.result}:${relay.impacts.length}:${relay.phase}`:"";
+    if(relayCue&&relayCue!==this.relayCue&&relay&&q){
+      if(relay.phase==='release')this.play('yutaRelease');
+      else if(relay.phase==='action'&&relay.hold)this.play(q.resolved?.action==='fold'?'yutaSky':q.resolved?.action==='speech'?'yutaSpeech':'yutaRelay');
+      else if(relay.phase==='action')this.play(q.result==='PERFECT'?'yutaRing':'swing');
+    }
+    this.relayCue=relayCue;
     if (this.owner !== match) {
       this.owner = match;
       this.moves = ["", ""];

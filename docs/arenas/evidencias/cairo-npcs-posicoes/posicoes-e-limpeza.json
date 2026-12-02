@@ -1,0 +1,285 @@
+{
+  "proof": [
+    {
+      "id": "petshop-ice",
+      "area": "mansion",
+      "serial": 0,
+      "placement": {
+        "x": 225,
+        "y": 265
+      },
+      "staging": {
+        "height": 62,
+        "standHeight": 136,
+        "standOffset": 75
+      },
+      "attackPosition": {
+        "x": 225,
+        "y": 265
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "petshop-ice",
+      "area": "mansion",
+      "serial": 1,
+      "placement": {
+        "x": 1070,
+        "y": 265
+      },
+      "staging": {
+        "height": 62,
+        "standHeight": 136,
+        "standOffset": 75
+      },
+      "attackPosition": {
+        "x": 1070,
+        "y": 265
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "petshop-ice",
+      "area": "mansion",
+      "serial": 2,
+      "placement": {
+        "x": 225,
+        "y": 265
+      },
+      "staging": {
+        "height": 62,
+        "standHeight": 136,
+        "standOffset": 75
+      },
+      "attackPosition": {
+        "x": 225,
+        "y": 265
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "petshop-dive",
+      "area": "mansion",
+      "serial": 0,
+      "placement": {
+        "x": 225,
+        "y": 265
+      },
+      "staging": {
+        "height": 62,
+        "standHeight": 136,
+        "standOffset": 75
+      },
+      "attackPosition": {
+        "x": 324.5098039215686,
+        "y": 358.76778162245296
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "petshop-dive",
+      "area": "mansion",
+      "serial": 1,
+      "placement": {
+        "x": 1070,
+        "y": 265
+      },
+      "staging": {
+        "height": 62,
+        "standHeight": 136,
+        "standOffset": 75
+      },
+      "attackPosition": {
+        "x": 961.9607843137255,
+        "y": 358.76778162245296
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "cream-void",
+      "area": "mansion",
+      "serial": 0,
+      "placement": {
+        "x": 95,
+        "y": 580
+      },
+      "staging": {
+        "height": 142,
+        "standHeight": 0,
+        "standOffset": 0
+      },
+      "attackPosition": {
+        "x": 95,
+        "y": 580
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "cream-void",
+      "area": "mansion",
+      "serial": 1,
+      "placement": {
+        "x": 1185,
+        "y": 580
+      },
+      "staging": {
+        "height": 142,
+        "standHeight": 0,
+        "standOffset": 0
+      },
+      "attackPosition": {
+        "x": 1185,
+        "y": 580
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "cream-spiral",
+      "area": "mansion",
+      "serial": 2,
+      "placement": {
+        "x": 95,
+        "y": 580
+      },
+      "staging": {
+        "height": 142,
+        "standHeight": 0,
+        "standOffset": 0
+      },
+      "attackPosition": {
+        "x": 95,
+        "y": 580
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "emerald-splash",
+      "area": "street",
+      "serial": 0,
+      "placement": {
+        "x": 220,
+        "y": 315
+      },
+      "staging": {
+        "height": 104,
+        "standHeight": 126,
+        "standOffset": 56
+      },
+      "attackPosition": {
+        "x": 220,
+        "y": 315
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "emerald-net",
+      "area": "street",
+      "serial": 1,
+      "placement": {
+        "x": 220,
+        "y": 315
+      },
+      "staging": {
+        "height": 104,
+        "standHeight": 126,
+        "standOffset": 56
+      },
+      "attackPosition": {
+        "x": 220,
+        "y": 315
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "emerald-splash",
+      "area": "viaduct",
+      "serial": 0,
+      "placement": {
+        "x": 545,
+        "y": 326
+      },
+      "staging": {
+        "height": 88,
+        "standHeight": 106,
+        "standOffset": 47
+      },
+      "attackPosition": {
+        "x": 545,
+        "y": 326
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "emerald-net",
+      "area": "viaduct",
+      "serial": 1,
+      "placement": {
+        "x": 545,
+        "y": 326
+      },
+      "staging": {
+        "height": 88,
+        "standHeight": 106,
+        "standOffset": 47
+      },
+      "attackPosition": {
+        "x": 545,
+        "y": 326
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "star-strike",
+      "area": "viaduct",
+      "serial": 0,
+      "placement": {
+        "x": 155,
+        "y": 580
+      },
+      "staging": {
+        "height": 142,
+        "standHeight": 0,
+        "standOffset": 0
+      },
+      "attackPosition": {
+        "x": 155,
+        "y": 580
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    },
+    {
+      "id": "star-strike",
+      "area": "viaduct",
+      "serial": 1,
+      "placement": {
+        "x": 1125,
+        "y": 580
+      },
+      "staging": {
+        "height": 142,
+        "standHeight": 0,
+        "standOffset": 0
+      },
+      "attackPosition": {
+        "x": 1125,
+        "y": 580
+      },
+      "cleanPixels": 0,
+      "unchangedMap": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,3 @@
+M.S.F.D. verificado em http://localhost/2025/Jogo_de_Luta_Sem_Nome/
+Commit f112687793bd48e5b684f53526bbb9b216cf9777 | Motor 7c79d3cd8dd69cc751047441 | Build 2026-12-01T02:38:19.625Z
+244 arquivos com SHA-256 identico a dist, backend e Socket.IO verificados.

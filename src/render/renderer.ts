@@ -97,6 +97,9 @@ import { yutaAnimations } from "./yuta-animations";
 import { prepareYutaSheet } from "./yuta-art";
 import { drawYutaTechniques, yutaTechniqueCamera } from "./yuta-copy-fx";
 import { drawYutaEntrance, drawRika } from "./yuta-fx";
+import {drawYutaQte,defaultRelayControls,type RelayControls} from "./yuta-qte-ui";
+import {yutaRelayCamera,drawYutaRelayCompanion,drawYutaRelayEffects} from "./yuta-relay-cinematic-fx";
+import { yutaSceneCamera, drawYutaSceneBackground, drawYutaSceneCompanion, drawYutaSceneEffects, drawYutaSceneScreen, drawYutaCollaboration } from "./yuta-domain-fx";
 import { drawYutaSpriteImpacts, prepareYutaEffects } from "./yuta-sprite-fx";
 import { drawAstaWeapon,drawAstaSwordHud } from "./asta-weapon";
 import { astaDrawPhase } from "./asta-grimoire";
@@ -135,6 +138,7 @@ export class Renderer {
   superKey = "R";
   interactionKey = "T";
   chainKeys: readonly string[] = ["J", "K", "L"];
+  relayControls:RelayControls={...defaultRelayControls};
   inspectionZoom = 1;
   inspectionTarget?: 0 | 1;
   opponentPalette: "cyan" | AlternatePalette = "cyan";
@@ -167,6 +171,10 @@ export class Renderer {
     sheets.add("yuta/slashes-v4.png");
     sheets.add("yuta/copied-fx-v4.png");
     sheets.add("yuta/dhruv-v4.png");
+    sheets.add("yuta/rika-relay-v5.png");
+    sheets.add("yuta/rika-combat-v7.png");
+    sheets.add("yuta/domain-v5.png");
+    sheets.add("yuta/ladder-v5.png");
     astaSuperSheets.forEach(sheet=>sheets.add(sheet));
     sheets.add(sasukeEffectsSheet);
     sheets.add(goryukaHeadSheet);
@@ -234,6 +242,9 @@ export class Renderer {
         const prepared = prepareYutaSheet(name, image);
         if (prepared) this.yutaSheets.set(name, prepared);
         if (name === "yuta/rika-v3.png") registerArenaSheet(image, 6, 4);
+        if(name==="yuta/rika-relay-v5.png")registerArenaSheet(image,6,4);
+        if(name==="yuta/rika-combat-v7.png")registerArenaSheet(image,6,4);
+        if(name==="yuta/ladder-v5.png")prepareYutaEffects(image,2);
         if (name === "yuta/slashes-v4.png") prepareYutaEffects(image);
         if (name === "yuta/copied-fx-v4.png") prepareYutaEffects(image, 3);
         if (name === "yuta/dhruv-v4.png") registerArenaSheet(image, 6, 2);
@@ -390,7 +401,7 @@ export class Renderer {
         f.state === "attack" && f.moveId === kingWill ? f.stateFrame : -1;
       return tick >= 0 && tick < 96 ? [{ x: f.x, y: f.y, facing: f.facing, tick }] : [];
     });
-    const stagedCamera = unionStage?.camera ?? abyss?.camera ?? cosmicCamera ?? openingCamera ?? kakuja?.camera ?? kirinStage?.camera ?? (jet && jetStage ? jetCamera(jetStage, jet) : furyStage?.camera)
+    const stagedCamera = yutaRelayCamera(match) ?? yutaSceneCamera(match) ?? unionStage?.camera ?? abyss?.camera ?? cosmicCamera ?? openingCamera ?? kakuja?.camera ?? kirinStage?.camera ?? (jet && jetStage ? jetCamera(jetStage, jet) : furyStage?.camera)
       ?? chainCamera ?? (this.effects ? chidoriCamera(match) ?? benCamera ?? yutaTechniqueCamera(match) : undefined);
     const self = match.fighters[this.localSeat],
       other = match.fighters[1 - this.localSeat];
@@ -422,6 +433,20 @@ export class Renderer {
     this.canvas.dataset.rikaState = self.yuta?.rika.phase ?? "";
     this.canvas.dataset.rikaCooldown = String(self.yuta?.rika.cooldown ?? "");
     this.canvas.dataset.rikaIntercept = String(self.yuta?.rika.intercept ?? false);
+    this.canvas.dataset.collaboration=String(self.yuta?.relay.resource??"");
+    this.canvas.dataset.relayPartner=self.yuta?.relay.offer?.partner??"";
+    this.canvas.dataset.relayCount=String(self.yuta?.relay.count??"");
+    this.canvas.dataset.qtePhase=self.yuta?.relay.qte?.phase??"";
+    this.canvas.dataset.qteAction=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.action??"";
+    this.canvas.dataset.qteAge=String(self.yuta?.relay.qte?.age??"");
+    this.canvas.dataset.qteButton=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.button??"";
+    this.canvas.dataset.qteDirection=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.direction??"";
+    this.canvas.dataset.qteResult=self.yuta?.relay.qte?.result??"";
+    this.canvas.dataset.relayScene=match.yutaRelayScene?.phase??"";
+    this.canvas.dataset.relayRoute=match.yutaRelayScene?.route??"";
+    this.canvas.dataset.yutaScene=match.yutaScene?.kind??"";
+    this.canvas.dataset.yutaSceneTick=String(match.yutaScene?.tick??"");
+    this.canvas.dataset.manifestRemaining=String(self.yuta?.manifest.remaining??"");
     this.canvas.dataset.hitstop = String(match.hitstop);
     this.canvas.dataset.arena = match.arena.id;
     this.canvas.dataset.arenaMode = match.arena.mode;
@@ -726,6 +751,9 @@ export class Renderer {
     if (!match.cinematicActive) drawTimeTint(c, match);
     if (road) drawRoadBackdrop(c, this.sprites, road);
     if (this.effects) drawFury(c, match, this.sprites, "behind");
+    drawYutaSceneBackground(c,match,this.sprites);
+    drawYutaSceneCompanion(c,match,this.sprites);
+    drawYutaRelayCompanion(c,match,this.sprites);
     if (match.capture?.kind === "ultimate") {
       c.fillStyle = "#06091388";
       c.fillRect(0, 140, 1280, 460);
@@ -820,7 +848,7 @@ export class Renderer {
       const kagunes = this.presentations[i].kagunes(f);
       drawEntranceBehind(c,f,this.effects);
       drawYutaEntrance(c, f, this.sprites.get("yuta/rika-v3.png"));
-      if (!match.cinematicActive) drawRika(c, f, this.sprites.get("yuta/rika-v3.png"));
+      if (!match.cinematicActive) drawRika(c, f, this.sprites.get("yuta/rika-v3.png"),this.sprites.get("yuta/rika-relay-v5.png"),this.sprites.get("yuta/rika-combat-v7.png"));
       const kakujaActor = centipede?.attacker === i;
       for (const pose of kagunes)
         if (pose.layer === "behind" || kakujaActor) drawKagune(c, pose, f.facing as 1 | -1);
@@ -1007,8 +1035,11 @@ export class Renderer {
     if (this.effects && road) drawRoadEffects(c, this.sprites, road);
     if (this.effects) drawFury(c, match, this.sprites, "front");
     if (union && this.effects && this.astaEffects) drawAstaUnionImpact(c,union);
-    drawBudokaiWorldFx(c, match, this.sprites);
-    if (this.effects) drawAssistEffects(c, match);
+    if(!match.yutaScene)drawBudokaiWorldFx(c, match, this.sprites);
+    drawYutaSceneEffects(c,match,this.sprites);
+    drawYutaRelayEffects(c,match,this.sprites);
+    drawYutaQte(c,match,this.relayControls);
+    if (this.effects && !match.yutaScene) drawAssistEffects(c, match);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {
       if (abyss.justiceTick === undefined) {
@@ -1021,6 +1052,7 @@ export class Renderer {
     c.restore();
     c.restore();
     if (jet && this.effects) drawJetScreen(c, jet);
+    drawYutaSceneScreen(c,match);
     if (kirin && this.effects) drawKirinFlash(c, kirin);
     if (kanekiScene?.flash && this.effects) {
       c.fillStyle = `rgba(238,75,108,${kanekiScene.flash})`;
@@ -1261,11 +1293,7 @@ export class Renderer {
       if (f.domination) drawDomination(c, f.domination, x, m.frame);
       if (f.asta) drawAstaSwordHud(c,f,x);
       if (f.yuta) {
-        const r=f.yuta.rika;c.font="11px monospace";c.fillStyle="#d5c8f2";
-        c.fillText(r.cooldown ? `RIKA · RECUPERANDO ${(r.cooldown/60).toFixed(1)}s` : "RIKA · ↓ ↓ + J SOCAR / K CAPTURAR", x, 658);
-        const memory=f.yuta.copy,last=memory.last==="speech"?"FALA":memory.last==="sky"?"CÉU":memory.last==="dhruv"?"SHIKIGAMIS":"—";
-        c.fillStyle="#09121bc0";c.fillRect(x-3,665,306,20);c.fillStyle="#dfd4ee";c.font="10px monospace";
-        c.fillText(`MEMÓRIA · ${last}${memory.ready&&!memory.spent&&!r.cooldown?" · ↓↓+J (+6)":""}`,x,679);
+        drawYutaCollaboration(c,f,x,this.chainKeys);
       }
       if (f.omnitrix)
         drawOmnitrixHud(c, f.omnitrix, i, this.chainKeys[2],

@@ -132,6 +132,7 @@ describe("Yuta katana, copied techniques and contextual memory", () => {
     p.a.attack("yutaCursedSpeech");
     for (let t = 0; t < 50 && !p.a.hitConfirmed; t++) p.step();
     const before = p.a.meter;
+    p.a.yuta!.relay.resource=100;
     expect(p.a.attack("yutaRikaPunch")).toBe(true);
     expect(p.a.meter).toBe(before - 14);
     expect(p.a.yuta!.rika.context).toBe("speech");
@@ -150,6 +151,7 @@ describe("Yuta katana, copied techniques and contextual memory", () => {
     const p = setup(1, 85);
     p.a.attack("yutaRisingCut");
     for (let t = 0; t < 45 && !p.a.hitConfirmed; t++) p.step();
+    p.a.yuta!.relay.resource=100;
     expect(p.a.attack("yutaRikaPunch")).toBe(true);
     expect(p.a.yuta!.rika.intercept).toBe(true);
     for (let t = 0; t < 160; t++) p.step();

@@ -1,6 +1,7 @@
 import type { CharacterData } from "./types";
 import { yutaHurtboxes, yutaNormalMoves } from "./yuta-normals";
 import { yutaSpecialMoves } from "./yuta-specials";
+import { yutaDomainMove, yutaDomainId } from "./yuta-super";
 
 export const yutaId = "yuta";
 /** Katana is fully playable without a manifested companion. */
@@ -24,7 +25,7 @@ export const yuta: CharacterData = {
     backdash: [5, 8, 10, 12, 12, 11, 9, 7, 5, 3, 1],
   },
   hurtboxes: yutaHurtboxes,
-  combatLimits: { maxHits: 11, maxAirHits: 5, maxTicks: 210 },
+  combatLimits: { maxHits: 13, maxAirHits: 8, maxTicks: 255 },
   lifecycle: {
     entranceDistance: 58,
     entranceWalkTicks: 36,
@@ -46,8 +47,23 @@ export const yuta: CharacterData = {
     falling: "hitAir",
   },
   specialMoves: yutaSpecialMoves,
+  superMoves: { [yutaDomainId]: yutaDomainMove },
   moves: {
     ...yutaNormalMoves,
+    yutaRikaBoost: {
+      startup: 18,
+      active: 1,
+      recovery: 1,
+      damage: 0,
+      stun: 0,
+      blockstun: 0,
+      push: 0,
+      launch: 0,
+      rank: 1,
+      level: "mid",
+      box: { x: 0, y: 0, w: 0, h: 0 },
+      cancels: [],
+    },
     throw: {
       kind: "grab",
       level: "throw",

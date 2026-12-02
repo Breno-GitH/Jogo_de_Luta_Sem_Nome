@@ -1,0 +1,6 @@
+import{readFileSync,writeFileSync}from'node:fs';
+function edit(f,old,next){const s=readFileSync(f,'utf8');if(!s.includes(old))throw Error('missing '+f);writeFileSync(f,s.replace(old,next));}
+edit('src/ui/screens.ts','<label>Parceiro<select id="dummy">','<label id="assist-frequency-label" hidden>Intervenções<select id="assist-frequency"><option value="low">Menos frequentes</option><option value="normal" selected>Normais</option><option value="high">Mais frequentes</option></select></label><label>Parceiro<select id="dummy">');
+edit('src/game/app.ts','  private bindTraining() {','  private bindTraining() {\n    this.el<HTMLSelectElement>("assist-frequency").onchange=e=>{const s=this.session,value=(e.target as HTMLSelectElement).value;if(s?.mode==="training"&&s.match.arena.assists&&["low","normal","high"].includes(value)){s.match.arena.assists.frequency=value as "low"|"normal"|"high";}this.canvas.focus({preventScroll:true});};');
+edit('src/game/app.ts','this.el("xebec-fx-label").hidden =','this.el("assist-frequency-label").hidden = !s.match.arena.assists;\n    this.el<HTMLSelectElement>("assist-frequency").value=s.match.arena.assists?.frequency??"normal";\n    this.el("xebec-fx-label").hidden =');
+edit('src/ui/arena-picker.ts','${id}${mode !== "classico"','${id === "cairo" ? "cairo-stardust-street" : id}${mode !== "classico"');

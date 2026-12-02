@@ -98,7 +98,7 @@ export function drawYutaSlash(
     start = f.move.startup,
     active = f.move.active;
   if (normal) {
-    if (f.moveId === "crouch_heavy") {
+    if (f.moveId === "crouch_heavy" || f.moveId==="air_yutaLift") {
       row = 2;
       x = 53;
       y = -85;

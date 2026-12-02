@@ -675,6 +675,8 @@ export class GameApp {
   private draw() {
     const bindings = this.preferences.bindings;
     this.renderer.chainKeys = this.keyboard.activeChainKeys ?? [bindings.light, bindings.medium, bindings.heavy].map(keyLabel);
+    const padKeys=this.keyboard.activeChainKeys;
+    this.renderer.relayControls={attack:this.renderer.chainKeys,enter:this.renderer.chainKeys.slice(0,2).join(" + "),up:padKeys?"↑":keyLabel(bindings.jump),down:padKeys?"↓":keyLabel(bindings.down),left:padKeys?"←":keyLabel(bindings.left),right:padKeys?"→":keyLabel(bindings.right)};
     this.renderer.draw(this.online?.match ?? this.session?.match ?? this.demo);
     this.el("training-panel").inert=this.session?.match.phase==="intro";
     if (this.online) {
@@ -976,6 +978,11 @@ export class GameApp {
       this.info("moves", () => this.resume());
     });
     this.bind("reset-positions", () => this.restart());
+    this.bind("fill-collaboration",()=>{
+      const s=this.session;if(!s||s.mode!=="training")return;
+      for(const f of s.match.fighters)if(f.yuta)f.yuta.relay.resource=100;
+      this.canvas.focus({preventScroll:true});
+    });
     this.bind("replay-entrances", () => {
       if(!this.session || this.session.mode!=="training")return;
       this.session.restart(true);this.keyboard.clear();void this.enter();
@@ -1021,6 +1028,7 @@ export class GameApp {
     this.renderer.xebecEffects = true;
     this.renderer.astaEffects = true;
     if (s.mode !== "training") return;
+    this.el("fill-collaboration").hidden=!s.match.fighters.some(f=>f.yuta);
     this.el("asta-fx-label").hidden = !s.match.fighters.some(f=>f.asta);
     this.el<HTMLInputElement>("asta-fx").checked=true;
     this.el("assist-frequency-label").hidden = !s.match.arena.assists;

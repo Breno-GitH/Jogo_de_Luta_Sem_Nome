@@ -9,6 +9,7 @@ import {
   rikaStageBusy,
 } from "./yuta-rika";
 import { copiedIds } from "./yuta-copy";
+import { canManifestYuta } from "./yuta-super";
 export const yutaSpecialIds = [
   "yutaCursedRush",
   "yutaRisingCut",
@@ -243,7 +244,17 @@ const coreMoves: Record<string, Move> = Object.fromEntries(
         rank: id === "yutaExecution" ? 3 : 2,
         level: "mid",
         box: { x: 0, y: 0, w: 0, h: 0 },
-        cancels: id === "yutaRisingCut" ? ["jump"] : [],
+        cancels:
+          id === "yutaRisingCut"
+            ? ["jump"]
+            : id === "yutaCursedSpeech"
+              ? ["light", "medium", "heavy"]
+              : [],
+        ...(id === "yutaCursedSpeech"
+          ? {
+              cancelWindow: { fromTick: t.startup + 1, toTick: t.startup + 14 },
+            }
+          : {}),
         cost: t.cost,
         meterGain:
           id === "yutaCursedSpeech"
@@ -282,7 +293,25 @@ const coreMoves: Record<string, Move> = Object.fromEntries(
     ];
   }),
 );
-export const yutaSpecialMoves = { ...coreMoves, ...yutaAssistMoves };
+export const yutaSpecialMoves: Record<string, Move> = {
+  ...coreMoves,
+  ...yutaAssistMoves,
+  yutaManifest: {
+    special: "yuta",
+    startup: 60,
+    active: 1,
+    recovery: 1,
+    damage: 0,
+    stun: 0,
+    blockstun: 0,
+    push: 0,
+    launch: 0,
+    rank: 2,
+    level: "mid",
+    box: { x: 0, y: 0, w: 0, h: 0 },
+    cancels: [],
+  },
+};
 /** A finite manual rekka: contact alone never executes the next attack. */
 export function yutaFollowUp(f: Fighter) {
   if (
@@ -325,6 +354,7 @@ export function yutaSpecialCommand(
   return index < 0 ? undefined : yutaSpecialIds[offset + index];
 }
 export function canStartYutaSpecial(f: Fighter, id: string) {
+  if (id === "yutaManifest") return canManifestYuta(f);
   if (isYutaAssist(id)) return canCallRika(f, id);
   const t = yutaTechniques[id];
   if (
@@ -339,6 +369,7 @@ export function canStartYutaSpecial(f: Fighter, id: string) {
   )
     return false;
   const copy = copiedIds[id];
+  if (id === "yutaCursedSpeech" && f.yuta.relay.speechUsed) return false;
   if (copy && f.yuta.copy.cooldowns[copy]) return false;
   if (id === "yutaRushReturn" || id === "yutaRushFinish")
     return f.meter >= t.cost && yutaFollowUp(f)?.id === id;

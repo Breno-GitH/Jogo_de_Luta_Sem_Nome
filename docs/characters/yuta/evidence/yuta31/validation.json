@@ -1,0 +1,330 @@
+{
+  "results": {
+    "capture": {
+      "report": {
+        "route": "capture",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "catchThrow"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "bladeLift"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 7,
+        "damage": 155
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        1000,
+        845
+      ],
+      "round": 1
+    },
+    "dance": {
+      "report": {
+        "route": "dance",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "catchThrow"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 6,
+        "damage": 122
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        1000,
+        806
+      ],
+      "round": 1
+    },
+    "catapult": {
+      "report": {
+        "route": "catapult",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "boost"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "airDouble"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "airDouble"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "airSpin"
+          },
+          {
+            "index": 4,
+            "grade": "PERFECT",
+            "action": "directional"
+          },
+          {
+            "index": 5,
+            "grade": "PERFECT",
+            "action": "downFinal"
+          }
+        ],
+        "hits": 7,
+        "damage": 163
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        1000,
+        837
+      ],
+      "round": 1
+    },
+    "speech": {
+      "report": {
+        "route": "speech",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "uppercut"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 5,
+        "damage": 115
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        994,
+        885
+      ],
+      "round": 1
+    },
+    "spatial": {
+      "report": {
+        "route": "spatial",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "fold"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "uppercut"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 4,
+        "damage": 109
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        1000,
+        809
+      ],
+      "round": 1
+    },
+    "total": {
+      "report": {
+        "route": "total",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "catchThrow"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "airDouble"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "grip"
+          },
+          {
+            "index": 4,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 9,
+        "damage": 149
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        1000,
+        779
+      ],
+      "round": 1
+    },
+    "aerial": {
+      "report": {
+        "route": "aerial",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "uppercut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "airDouble"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 5,
+        "damage": 117
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        1000,
+        811
+      ],
+      "round": 1
+    },
+    "rikaSpeech": {
+      "report": {
+        "route": "speech",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "speech"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "uppercut"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 5,
+        "damage": 123
+      },
+      "state": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "health": [
+        1000,
+        877
+      ],
+      "round": 1
+    }
+  },
+  "miss": {
+    "route": "capture",
+    "reason": "miss",
+    "results": [
+      {
+        "index": 0,
+        "grade": "MISS",
+        "action": "catchThrow"
+      }
+    ],
+    "hits": 0,
+    "damage": 0
+  },
+  "errors": [],
+  "renderMs": {
+    "median": 3.2000000029802322,
+    "p95": 5.299999997019768,
+    "max": 11.700000002980232
+  }
+}

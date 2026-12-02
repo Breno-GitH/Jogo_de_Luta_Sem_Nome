@@ -16,7 +16,7 @@ export const roster: {
   {
     id: "yuta", name: "Yuta Okkotsu",
     style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
-    status: "Em desenvolvimento · katana, técnicas copiadas e Rika",
+    status: "Katana · Colaboração · Rika · Amor Mútuo Autêntico",
   },
   {
     id: "samurai",
@@ -141,7 +141,12 @@ export function movesContent(id: CharacterId, b: Bindings) {
       `Memória|Uma técnica copiada bem-sucedida abre uma única cooperação com ↓↓ + ${light}, por +6 de energia. Shikigamis ativos também abrem essa oportunidade.`,
       `Fala Amaldiçoada|Preparação interrompível, alcance curto, recarga de 8 s e desgaste de vida crescente. A imobilização é breve e pode ser defendida.`,
       `Interceptação|Confirme Corte Ascendente e chame Rika enquanto o adversário estiver lançado. A posição fica definida na chamada: o soco pode errar.`,
-      `Em desenvolvimento|Sincronia, Manifestação Completa e Domínio serão integrados nas próximas etapas.`,
+      `Combo Relay QTE|Quando o anel aparecer, ${light} + ${medium} inicia a mini-cinemática confirmada. Neutro: dança/captura. Cima na captura: Rika lança Yuta. Trás com 100 de Colaboração: revezamento total. Siga um comando por vez no botão temático.`,
+      `Colaboração|Continuação 20, captura 25, impulso 30, segunda troca 35 e finalização conjunta 40. No máximo duas trocas por combo. Perfect dá um ponto de precisão; Good executa normalmente; Miss encerra sem tirar sua vida.`,
+      `Rika → Yuta|Na Captura, mantenha cima para lançar ou trás para devolver. ${light} + ${medium} aceita o Relay. O QTE de cima + ${medium} pede o impulso; depois siga os cortes indicados. Frente ao iniciar oferece a rota aérea avançada.`,
+      `Cortes direcionais no ar|Cima + ${medium} mantém o lançamento uma vez por combo; frente + ${heavy} avança; baixo + ${heavy} finaliza para o chão.`,
+      `Manifestação Completa|↓↓ + ${heavy} com 100% de Colaboração. Rika completa por 12 segundos ativos; alcance e preparação aprimorados, sem atacar sozinha.`,
+      `Amor Mútuo Autêntico|${keyLabel(b.ultimate)} começa o gesto do domínio. A expansão confirma após a preparação, em alcance limitado. O adversário pode sair ou interromper. Dentro: katana, corpo a corpo, Rika, cópias e Escada de Jacó.`,
       `Combos|Leve → Médio → Forte. Corte Ascendente agachado permite cancelar em salto após acerto.`,
       `Agarrão|${keyLabel(b.throw)} em curta distância · defesa segurando para trás`,
     ],

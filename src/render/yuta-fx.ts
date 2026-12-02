@@ -1,6 +1,7 @@
 import type { Fighter } from "../engine/combat";
 import { registerArenaSheet } from "./arena-registration";
 import { rikaStageBusy } from "../engine/yuta-rika";
+import { rikaCombatCel } from "./rika-art";
 
 /** Intro uses the same faithful companion body, independently of combat commands. */
 export function drawYutaEntrance(
@@ -42,6 +43,8 @@ export function drawRika(
   c: CanvasRenderingContext2D,
   f: Fighter,
   image?: HTMLImageElement,
+  relayImage?: HTMLImageElement,
+  combatImage?: HTMLImageElement,
 ) {
   const r = f.yuta?.rika;
   if (
@@ -80,9 +83,74 @@ export function drawRika(
     frame = Math.floor(r.tick / 3) % 6;
     opacity = Math.max(0, 0.4 - r.tick * 0.05);
   }
+  if (
+    relayImage?.complete &&
+    (r.relay || r.phase === "boostReady" || r.phase === "boosting")
+  ) {
+    image = relayImage;
+    row =
+      r.phase === "boostReady" || r.phase === "boosting"
+        ? 3
+        : r.relay === "medium"
+          ? 1
+          : r.relay === "heavy"
+            ? 2
+            : 0;
+    frame =
+      r.phase === "boostReady"
+        ? 0
+        : r.phase === "boosting"
+          ? Math.min(5, Math.floor(r.tick / 3))
+          : r.phase === "emerging"
+            ? 0
+            : r.phase === "preparing"
+              ? 1
+              : ["attacking", "intercepting", "grabbing"].includes(r.phase)
+                ? r.holding
+                  ? 3
+                  : 3
+                : 5;
+  }
+  if (r.phase === "following" && f.yuta!.manifest.remaining) opacity = 0.86;
+  if(combatImage?.complete&&combatImage.naturalWidth&&r.uppercut&&!["following","returning","hidden"].includes(r.phase)){
+    const frame=r.phase==="emerging"?0:r.phase==="preparing"?(r.tick<4?1:2):r.phase==="recovering"?5:3;
+    const chosen=rikaCombatCel(combatImage,0,frame,r.facing),cel=chosen.cel,scale=(f.yuta!.manifest.remaining?210:165)/chosen.reference;
+    c.save();c.translate(Math.round(r.x),Math.round(r.y));c.scale(chosen.facing,1);c.globalAlpha=opacity;c.imageSmoothingEnabled=false;c.drawImage(cel.image,-Math.round(cel.pivot*scale),-Math.round(cel.height*scale),Math.round(cel.width*scale),Math.round(cel.height*scale));c.restore();return;
+  }
+  if (
+    combatImage?.complete &&
+    combatImage.naturalWidth &&
+    r.command === "grab" &&
+    ((r.holding && r.tick >= 4) || r.phase === "recovering") &&
+    r.throwDirection !== "up"
+  ) {
+    const frame =
+      r.phase === "recovering" ? 5 : r.tick < 7 ? 2 : r.tick < 10 ? 3 : 4;
+    const chosen = rikaCombatCel(
+        combatImage,
+        r.throwDirection === "back" ? 1 : 2,
+        frame,
+        r.facing,
+      ),
+      cel = chosen.cel,
+      scale = (f.yuta!.manifest.remaining ? 210 : 165) / chosen.reference;
+    c.save();
+    c.translate(Math.round(r.x), Math.round(r.y));
+    c.scale(chosen.facing, 1);
+    c.imageSmoothingEnabled = false;
+    c.drawImage(
+      cel.image,
+      -Math.round(cel.pivot * scale),
+      -Math.round(cel.height * scale),
+      Math.round(cel.width * scale),
+      Math.round(cel.height * scale),
+    );
+    c.restore();
+    return;
+  }
   const cells = registerArenaSheet(image, 6, 4),
     cel = cells[row][frame],
-    scale = 165 / cells[1][0].height;
+    scale = (f.yuta!.manifest.remaining ? 210 : 165) / cells[1][0].height;
   c.save();
   c.translate(Math.round(r.x), Math.round(r.y));
   c.scale(r.facing, 1);

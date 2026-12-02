@@ -19,7 +19,8 @@ export const yutaHurtboxes: NonNullable<CharacterData["hurtboxes"]> = {
 };
 type Stance = "stand" | "crouch" | "air";
 type Button = "light" | "medium" | "heavy";
-export type YutaNormalId = `${Stance}_${Button}`;
+export type YutaNormalId =
+  `${Stance}_${Button}` | "air_yutaLift" | "air_yutaAdvance" | "air_yutaDive";
 interface Normal {
   timing: readonly [number, number, number];
   damage: number;
@@ -107,8 +108,35 @@ export const yutaNormals: Record<YutaNormalId, Normal> = {
     stun: 27,
     push: 5,
     blade: blade(29, -50, 94, 20, 9),
+    launch: -5,
+    airHold: -2,
+  },
+  air_yutaLift: {
+    timing: [10, 4, 24],
+    damage: 50,
+    stun: 24,
+    push: 1,
+    launch: -10,
+    airHold: -3,
+    blade: blade(22, -40, 82, -155, 10),
+  },
+  air_yutaAdvance: {
+    timing: [12, 5, 25],
+    damage: 70,
+    stun: 26,
+    push: 4,
+    launch: -3,
+    airHold: -1,
+    blade: blade(25, -84, 132, -80, 10),
+  },
+  air_yutaDive: {
+    timing: [16, 5, 30],
+    damage: 86,
+    stun: 28,
+    push: 7,
     launch: 7,
     knockdown: true,
+    blade: blade(25, -100, 110, 30, 12),
   },
 };
 export const yutaNormalFrames = (id: YutaNormalId) => {
@@ -131,14 +159,24 @@ export const yutaNormalDurations = (id: YutaNormalId) => {
 };
 export const yutaNormalMoves: Record<string, Move> = Object.fromEntries(
   (Object.entries(yutaNormals) as [YutaNormalId, Normal][]).map(([id, n]) => {
-    const [stance, strength] = id.split("_") as [Stance, Button];
-    const rank = ["light", "medium", "heavy"].indexOf(strength) + 1;
+    const [stance, strength] = id.split("_") as [
+      Stance,
+      Button | "yutaLift" | "yutaAdvance" | "yutaDive",
+    ];
+    const rank =
+      strength === "yutaLift"
+        ? 2
+        : strength.startsWith("yuta")
+          ? 3
+          : ["light", "medium", "heavy"].indexOf(strength) + 1;
     const next =
-      strength === "light"
-        ? "medium"
-        : strength === "medium"
-          ? "heavy"
-          : undefined;
+      strength === "yutaLift"
+        ? "heavy"
+        : strength === "light"
+          ? "medium"
+          : strength === "medium"
+            ? "heavy"
+            : undefined;
     const hurtboxes =
       stance === "stand"
         ? yutaHurtboxes.standing
@@ -174,7 +212,17 @@ export const yutaNormalMoves: Record<string, Move> = Object.fromEntries(
           ...(id === "crouch_heavy" ? ["jump"] : []),
           ...(stance !== "air" && rank >= 2 ? ["special"] : []),
         ],
-        cancelMoves: next ? [`${stance}_${next}`] : [],
+        cancelMoves: next
+          ? [
+              `${stance}_${next}`,
+              ...(stance === "air" && next === "heavy"
+                ? ["air_yutaAdvance", "air_yutaDive"]
+                : []),
+              ...(stance === "air" && next === "medium"
+                ? ["air_yutaLift"]
+                : []),
+            ]
+          : [],
         cancelWindow: { fromTick: startup, toTick: startup + active + 6 },
         poses: yutaNormalDurations(id).map((ticks, i) => ({
           ticks,
