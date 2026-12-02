@@ -1,6 +1,21 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const files = [
+  "src/engine/yuta.ts",
+  "src/engine/yuta-normals.ts",
+  "src/engine/yuta-rika.ts",
+  "src/engine/yuta-specials.ts",
+  "src/engine/yuta-copy.ts",
+  "src/engine/combo-relay.ts",
+  "src/engine/yuta-relay.ts",
+  "src/engine/yuta-super.ts",
+  "src/engine/yuta-capture.ts",
+  "src/engine/yuta-cleanup.ts",
+  "src/engine/yuta-super-acts.ts",
+  "src/engine/combo-relay-qte.ts",
+  "src/engine/yuta-relay-qte.ts",
+  "src/engine/yuta-relay-cinematic.ts",
+  "src/engine/yuta-relay-cinematic-data.ts",
   "src/engine/arenas.ts",
   "src/engine/arena-access.ts",
   "src/engine/arena-layouts.ts",

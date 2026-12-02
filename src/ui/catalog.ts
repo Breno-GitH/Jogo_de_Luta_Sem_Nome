@@ -14,6 +14,11 @@ export const roster: {
   prototype?: boolean;
 }[] = [
   {
+    id: "yuta", name: "Yuta Okkotsu",
+    style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
+    status: "Katana · Colaboração · Rika · Amor Mútuo Autêntico",
+  },
+  {
     id: "samurai",
     name: "Samurai",
     style: "Espadachim técnico, com cortes rápidos e contra-ataques.",
@@ -123,6 +128,28 @@ export function movesContent(id: CharacterId, b: Bindings) {
   const [light, medium, heavy] = [b.light, b.medium, b.heavy].map(keyLabel);
   const atk = `${light} / ${medium} / ${heavy}`;
   const moves: Record<CharacterId, string[]> = {
+    yuta: [
+      `Em pé|${light} Corte Curto · ${medium} Corte Diagonal · ${heavy} Corte Reforçado`,
+      `Agachado|${light} Corte Baixo · ${medium} Varredura · ${heavy} Corte Ascendente`,
+      `No ar|${light} Corte Aéreo Rápido · ${medium} Corte Diagonal Descendente · ${heavy} Corte Pesado Aéreo`,
+      `Rika|↓ ↓ + ${light} Punho de Rika · ↓ ↓ + ${medium} Captura de Rika. Consomem energia e têm recuperação própria.`,
+      `Katana|↓ → + ${light} Investida Amaldiçoada · ${medium} Corte Ascendente · ${heavy} Execução Amaldiçoada`,
+        `Investida|Fecha distância. Após acertar: novo ${light} executa o Corte de Retorno; novo ${medium} confirma o arremate. Cada etapa exige comando, alcance e energia.`,
+        `Ascendente|Avança, gira e lança. Após acertar, salte para perseguir com cortes aéreos ou use ↓↓ + ${light} para uma interceptação de Rika.`,
+        `Execução|Sequência comprometida de três cortes: diagonal, retorno e finalização. Só o terceiro derruba. Preparação e recuperação podem ser punidas.`,
+      `Técnicas copiadas|↓ ← + ${light} Fala Amaldiçoada · ${medium} Thin Ice Breaker · ${heavy} Shikigamis de Dhruv`,
+      `Memória|Uma técnica copiada bem-sucedida abre uma única cooperação com ↓↓ + ${light}, por +6 de energia. Shikigamis ativos também abrem essa oportunidade.`,
+      `Fala Amaldiçoada|Preparação interrompível, alcance curto, recarga de 8 s e desgaste de vida crescente. A imobilização é breve e pode ser defendida.`,
+      `Interceptação|Confirme Corte Ascendente e chame Rika enquanto o adversário estiver lançado. A posição fica definida na chamada: o soco pode errar.`,
+      `Combo Relay QTE|Quando o anel aparecer, ${light} + ${medium} inicia a mini-cinemática confirmada. Neutro: dança/captura. Cima na captura: Rika lança Yuta. Trás com 100 de Colaboração: revezamento total. Siga um comando por vez no botão temático.`,
+      `Colaboração|Continuação 20, captura 25, impulso 30, segunda troca 35 e finalização conjunta 40. No máximo duas trocas por combo. Perfect dá um ponto de precisão; Good executa normalmente; Miss encerra sem tirar sua vida.`,
+      `Rika → Yuta|Na Captura, mantenha cima para lançar ou trás para devolver. ${light} + ${medium} aceita o Relay. O QTE de cima + ${medium} pede o impulso; depois siga os cortes indicados. Frente ao iniciar oferece a rota aérea avançada.`,
+      `Cortes direcionais no ar|Cima + ${medium} mantém o lançamento uma vez por combo; frente + ${heavy} avança; baixo + ${heavy} finaliza para o chão.`,
+      `Manifestação Completa|↓↓ + ${heavy} com 100% de Colaboração. Rika completa por 12 segundos ativos; alcance e preparação aprimorados, sem atacar sozinha.`,
+      `Amor Mútuo Autêntico|${keyLabel(b.ultimate)} começa o gesto do domínio. A expansão confirma após a preparação, em alcance limitado. O adversário pode sair ou interromper. Dentro: katana, corpo a corpo, Rika, cópias e Escada de Jacó.`,
+      `Combos|Leve → Médio → Forte. Corte Ascendente agachado permite cancelar em salto após acerto.`,
+      `Agarrão|${keyLabel(b.throw)} em curta distância · defesa segurando para trás`,
+    ],
     asta: [`Super R|Devil Union — Infinite Slash Equinox: Black Meteorite confirma a união com Liebe e uma ofensiva com quatro espadas. Asta recua para liberar o corte final remoto do céu ao chão. Exige barra cheia e acerto inicial; defesa ou erro encerram a investida.`, `Demon-Slayer|↓ → + ${light} Black Rush · ${medium} Meteor Break · ${heavy} Black Divider`, `Demon-Slasher|↓ ← + ${light} Iai Slash · ${medium} Black Flash Steps · ${heavy} Tempestade de Cortes`, `Antimagia|↓ ↓ + ${light} Black Slash (Dweller, preparação lenta) · ${medium} Causality Break (anulação e reversão limitada) · ${heavy} Anti-Magic Relay (espada atual)`, `Normais|${atk} em pé, agachado e no ar. A espada equipada determina alcance e ritmo.`, `Combos|Confirme J → K → L. Agachado + L permite perseguição com salto após acerto.`, `Relay|Após acerto, escolha uma das três espadas do grimório com novo J/K/L, conforme a HUD. Uma única escolha e finalização própria. Sem escolha, recupera com a espada inicial.`, `Mobilidade|Dash terrestre e um air dash por salto.`, `Espadas|Partidas começam com Demon-Slayer. No Treinamento, escolha as outras espadas no painel. Os especiais trocam a espada durante o ataque, inclusive ao errar. Interrompido antes do saque mantém a arma anterior.`],
     [xebecId]: [
       `Em pé|${light} Soco direto · ${medium} Golpe de Corpo · ${heavy} Corte horizontal`,

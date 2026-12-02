@@ -1,0 +1,109 @@
+{
+  "rush": {
+    "x": 490,
+    "rival": 650,
+    "health": 952,
+    "hits": [
+      {
+        "serial": 1,
+        "frame": 10,
+        "attacker": 0,
+        "victim": 1,
+        "move": "yutaCursedRush",
+        "damage": 48,
+        "blocked": false,
+        "combo": 1
+      }
+    ]
+  },
+  "execution": [
+    {
+      "frame": 18,
+      "health": 966,
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 18,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaExecution",
+          "damage": 34,
+          "blocked": false,
+          "combo": 1
+        }
+      ],
+      "knockdown": false
+    },
+    {
+      "frame": 25,
+      "health": 935,
+      "hits": [
+        {
+          "serial": 2,
+          "frame": 25,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaExecution",
+          "damage": 31,
+          "blocked": false,
+          "combo": 2
+        }
+      ],
+      "knockdown": false
+    },
+    {
+      "frame": 39,
+      "health": 869,
+      "hits": [
+        {
+          "serial": 3,
+          "frame": 39,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaExecution",
+          "damage": 66,
+          "blocked": false,
+          "combo": 3
+        }
+      ],
+      "knockdown": true
+    }
+  ],
+  "air": {
+    "hits": [
+      {
+        "serial": 1,
+        "frame": 12,
+        "attacker": 0,
+        "victim": 1,
+        "move": "yutaRisingCut",
+        "damage": 72,
+        "blocked": false,
+        "combo": 1
+      },
+      {
+        "serial": 2,
+        "frame": 20,
+        "attacker": 0,
+        "victim": 1,
+        "move": "air_light",
+        "damage": 28,
+        "blocked": false,
+        "combo": 2
+      },
+      {
+        "serial": 3,
+        "frame": 30,
+        "attacker": 0,
+        "victim": 1,
+        "move": "air_medium",
+        "damage": 41,
+        "blocked": false,
+        "combo": 3
+      }
+    ],
+    "y": 486.4800000000002,
+    "rivalY": 494.69999999999993
+  },
+  "errors": []
+}

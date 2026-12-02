@@ -1,0 +1,142 @@
+{
+  "relay": {
+    "offer": {
+      "initiator": "yuta",
+      "partner": "rika",
+      "type": "intercept",
+      "duration": 36,
+      "source": "1:yutaRisingCut",
+      "choices": [
+        {
+          "choice": "light",
+          "command": "J + K",
+          "cost": 30
+        },
+        {
+          "choice": "medium",
+          "command": "K + L",
+          "cost": 35
+        },
+        {
+          "choice": "heavy",
+          "command": "J + L",
+          "cost": 45
+        }
+      ],
+      "id": 1,
+      "remaining": 35
+    },
+    "hits": [
+      {
+        "serial": 1,
+        "frame": 12,
+        "attacker": 0,
+        "victim": 1,
+        "move": "yutaRisingCut",
+        "damage": 72,
+        "blocked": false,
+        "combo": 1
+      }
+    ]
+  },
+  "impact": {
+    "hits": [
+      {
+        "serial": 2,
+        "frame": 23,
+        "attacker": 0,
+        "victim": 1,
+        "move": "yutaRikaImpact",
+        "damage": 57,
+        "blocked": false,
+        "combo": 2
+      }
+    ],
+    "state": {
+      "copy": {
+        "clock": 23,
+        "cast": 0,
+        "activeMove": "",
+        "released": false,
+        "last": null,
+        "ready": 0,
+        "spent": false,
+        "cooldowns": {
+          "speech": 0,
+          "sky": 0,
+          "dhruv": 0
+        },
+        "strain": 0,
+        "quiet": 23,
+        "routes": [],
+        "routeSerial": 0
+      },
+      "relay": {
+        "resource": 75,
+        "serial": 1,
+        "cast": 1,
+        "count": 1,
+        "neutral": 0,
+        "moves": {
+          "yutaRisingCut": 1,
+          "yutaRikaImpact": 1
+        },
+        "credited": [
+          "1:yutaRisingCut",
+          "r1:yutaRikaImpact"
+        ],
+        "offered": [
+          "1:yutaRisingCut"
+        ],
+        "offer": null,
+        "speechUsed": false,
+        "airLiftUsed": false,
+        "pending": null
+      },
+      "manifest": {
+        "remaining": 0,
+        "cooldown": 0
+      },
+      "rika": {
+        "phase": "intercepting",
+        "tick": 1,
+        "cooldown": 31,
+        "serial": 1,
+        "command": "punch",
+        "intercept": true,
+        "struck": true,
+        "holding": false,
+        "x": 592,
+        "y": 453.5,
+        "originX": 583,
+        "originY": 558.1600000000001,
+        "targetX": 592,
+        "targetY": 453.5,
+        "facing": 1,
+        "context": null,
+        "emergeTicks": 5,
+        "prepareTicks": 5,
+        "throwDirection": "forward",
+        "full": false,
+        "relay": "light"
+      }
+    }
+  },
+  "boost": {
+    "state": "boosting",
+    "x": 643,
+    "y": 580
+  },
+  "finished": {
+    "phase": "fight",
+    "health": [
+      1000,
+      629
+    ],
+    "states": [
+      "idle",
+      "hitstun"
+    ]
+  },
+  "errors": []
+}

@@ -69,6 +69,8 @@ function marker(c: CanvasRenderingContext2D, a: ArenaState, event: ArenaEventSta
 }
 function eventTerrain(c: CanvasRenderingContext2D, a: ArenaState, images?: EventImages) {
   for (const item of a.terrain) {
+    // The rejected wooden-hole overlay is not rendered; its terrain rules remain intact.
+    if(item.kind === "wood-floor")continue;
     c.save();
     if (item.life && item.life - item.age < 90) c.globalAlpha = .45 + Math.floor(item.age / 8) % 2 * .45;
     if (item.kind === "lamp") sprite(c, images, "cairo", 6, item.x + item.w / 2, item.y, item.w, 34);
@@ -77,10 +79,6 @@ function eventTerrain(c: CanvasRenderingContext2D, a: ArenaState, images?: Event
     else if (item.kind === "crystal") {
       const phase = Math.min(1, item.age / 36);
       c.globalAlpha *= phase; sprite(c, images, "clover", 5, item.x + item.w / 2, item.y + 7, item.w, 18);
-    } else if (item.kind === "wood-floor") {
-      px(c, "#1a1917", item.x, item.y + 1, item.w, item.h + 5);
-      sprite(c, images, "dojo", 5, item.x + item.w / 2, item.y + item.h + 4, item.w, 48);
-      px(c, "#b47f46", item.x, item.y + item.h, item.w, 3);
     } else if (item.kind === "roof") sprite(c, images, "uchiha", 5, 640, 190, 520, 140);
     c.restore();
   }

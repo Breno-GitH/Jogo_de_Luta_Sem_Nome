@@ -8,6 +8,8 @@ import { isSuperMove } from "./moves";
 import { canAwaken } from "./sasuke-curse";
 import type { SasukeSpecialId } from "./sasuke-specials";
 import { openStage } from "./arena-layouts";
+import { yutaRelayValid } from "./yuta-relay";
+import {currentQte} from "./combo-relay-qte";
 
 const sasukeCommands: Record<SasukeSpecialId, [number[], Button]> = {
   senbon: [[2, 6], "light"],
@@ -151,7 +153,7 @@ export class Bot {
     if (
       match.phase !== "fight" ||
       match.capture ||
-      match.cinematicActive
+      (match.cinematicActive && !match.yutaRelayScene)
     ) {
       this.queue = [];
       this.plan = neutral();
@@ -160,6 +162,17 @@ export class Bot {
       return match.capture ? this.chainInput(match, self) : neutral();
     }
     if (match.hitstop > 0) return neutral();
+    const qte=self.yuta?.relay.qte;
+    if(qte&&!["finished","miss"].includes(qte.phase)){
+      if(qte.phase==="prompt"&&qte.age>=Math.floor(currentQte(qte).duration/2)){
+        const s=currentQte(qte),frame:InputFrame={...neutral(),pressed:[s.button]};
+        if(s.direction==="up")frame.up=true;if(s.direction==="down")frame.down=true;if(s.direction==="forward")frame.direction=self.facing as 1|-1;if(s.direction==="back")frame.direction=-self.facing as 1|-1;
+        return this.choose(frame,"Combo Relay QTE");
+      }return neutral();
+    }
+    if(self.yuta&&yutaRelayValid(self)){this.queue=[];return this.choose({...neutral(),pressed:["light","medium"]},"iniciar Combo Relay");}
+    if(self.yuta && self.canStartSuper() && Math.abs(self.x-self.opponent!.x)<155 && this.chance(this.profile.ultimate))return this.choose({...neutral(),pressed:["ultimate"]},"Amor Mútuo Autêntico");
+    if(self.yuta && self.canStartSpecial("yutaManifest") && this.chance(this.profile.special))return this.command([2,5,2],"heavy",self);
     if (self.state === "blockstun") return { ...this.plan, pressed: [] };
     const relay=self.asta?.relay;
     if(relay){
@@ -304,6 +317,10 @@ export class Bot {
           ) {
             if (self.data.id === "sasuke")
               return this.sasukeTechnique(self, ["chidori", "eiso", "gokakyu", "serpents"]) ?? neutral();
+            if (self.yuta && self.canStartSpecial("yutaRikaPunch")) {
+              this.lastDecision="coordenar com Rika";
+              return this.command([2,5,2],"light",self);
+            }
             if(self.asta){const id:AstaSpecialId=self.asta.equipped==="slayer"?"astaIaiSlash":self.asta.equipped==="slasher"?"astaBlackRush":"astaDualBreak";
               if(self.canStartSpecial(id)){const s=astaTechniques[id];this.lastDecision=s.name;return this.command(s.family===0?[2,6]:s.family===1?[2,4]:[2,5,2],s.button,self);}}
             this.lastDecision = "cancelar em especial";
@@ -401,6 +418,13 @@ export class Bot {
         }
         this.lastDecision = "punir com saque";
         return this.command([2, 3, 6], "light", self);
+      }
+    }
+    if (self.yuta && distance >= 95 && distance < 200 && this.chance(this.profile.special)) {
+      const grab = !enemy.airborne && distance < 145 && ["idle","crouch","blockstun"].includes(enemy.state);
+      if (self.canStartSpecial(grab ? "yutaRikaGrab" : "yutaRikaPunch")) {
+        this.lastDecision=grab?"capturar com Rika":"chamar soco de Rika";
+        return this.command([2,5,2],grab?"medium":"light",self);
       }
     }
     if(self.asta && distance < 330 && !enemy.airborne && self.canStartSuper() &&

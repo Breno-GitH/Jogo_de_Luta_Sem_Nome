@@ -1,0 +1,3 @@
+M.S.F.D. verificado em http://localhost/2025/M.S.F.D/
+Commit 45a0e3ad7ff2ddc5a350d93edcd060b846d9a0b6 | Motor f3242d7112b43b11a43d3378 | Build 2026-12-01T00:29:53.682Z
+244 arquivos com SHA-256 identico a dist, backend e Socket.IO verificados.

@@ -1,0 +1,13 @@
+{
+  "method": "built-in imagegen, original bodies and FX",
+  "references": [
+    {"url":"https://www.youtube.com/watch?v=nSNTOM_U_f0","observed":"24–49s: body steps, close katana pressure, independent Rika strike and aerial separation"},
+    {"url":"https://www.youtube.com/watch?v=yy5LfZZXZdc","observed":"30–60s: ground and aerial sequences, white curved blade trails, distance-dependent attacks"}
+  ],
+  "gameplay": {
+    "236J":"Advancing drawn slash, manual J reverse cut, then manual K finisher; one finite chain per contact opportunity.",
+    "236K":"Rising spiral with meaningful anti-air coverage and manual jump pursuit or Rika interception.",
+    "236L":"Committed three-cut sequence with separate contact windows and knockdown only on the final hit. Whiff and guard remain punishable."
+  },
+  "scope":"Original choreography adapted to existing M.S.F.D. controls; study reference behavior without importing third-party character sprites."
+}

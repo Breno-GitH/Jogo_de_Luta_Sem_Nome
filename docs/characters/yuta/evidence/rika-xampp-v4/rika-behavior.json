@@ -1,0 +1,188 @@
+{
+  "proof": [
+    {
+      "scenario": "punch",
+      "rika": {
+        "phase": "attacking",
+        "tick": 1,
+        "cooldown": 127,
+        "serial": 1,
+        "command": "punch",
+        "intercept": false,
+        "struck": true,
+        "holding": false,
+        "x": 565,
+        "y": 570,
+        "originX": 464,
+        "originY": 570,
+        "targetX": 565,
+        "targetY": 570,
+        "facing": 1,
+        "context": null,
+        "emergeTicks": 12,
+        "prepareTicks": 10
+      },
+      "victim": {
+        "x": 650,
+        "y": 580,
+        "health": 930,
+        "state": "hitstun"
+      },
+      "owner": {
+        "x": 500,
+        "y": 580
+      },
+      "after": {
+        "phase": "hidden",
+        "holding": false,
+        "victimState": "idle",
+        "health": 930,
+        "effects": 0
+      }
+    },
+    {
+      "scenario": "intercept",
+      "rika": {
+        "phase": "intercepting",
+        "tick": 1,
+        "cooldown": 127,
+        "serial": 1,
+        "command": "punch",
+        "intercept": true,
+        "struck": true,
+        "holding": false,
+        "x": 517,
+        "y": 406.1015625,
+        "originX": 464,
+        "originY": 570,
+        "targetX": 517,
+        "targetY": 406.1,
+        "facing": 1,
+        "context": null,
+        "emergeTicks": 12,
+        "prepareTicks": 10
+      },
+      "victim": {
+        "x": 576.6027572820072,
+        "y": 416.6999999999998,
+        "health": 875,
+        "state": "hitstun"
+      },
+      "owner": {
+        "x": 500,
+        "y": 580
+      },
+      "after": {
+        "phase": "hidden",
+        "holding": false,
+        "victimState": "idle",
+        "health": 875,
+        "effects": 0
+      }
+    },
+    {
+      "scenario": "grab",
+      "rika": {
+        "phase": "grabbing",
+        "tick": 0,
+        "cooldown": 187,
+        "serial": 1,
+        "command": "grab",
+        "intercept": false,
+        "struck": true,
+        "holding": true,
+        "x": 565,
+        "y": 570,
+        "originX": 464,
+        "originY": 570,
+        "targetX": 565,
+        "targetY": 570,
+        "facing": 1,
+        "context": null,
+        "emergeTicks": 12,
+        "prepareTicks": 10
+      },
+      "victim": {
+        "x": 630,
+        "y": 580,
+        "health": 1000,
+        "state": "grabbed"
+      },
+      "owner": {
+        "x": 500,
+        "y": 580
+      },
+      "after": {
+        "phase": "hidden",
+        "holding": false,
+        "victimState": "idle",
+        "health": 918,
+        "effects": 0
+      }
+    },
+    {
+      "scenario": "miss",
+      "rika": {
+        "phase": "recovering",
+        "tick": 0,
+        "cooldown": 182,
+        "serial": 1,
+        "command": "grab",
+        "intercept": false,
+        "struck": false,
+        "holding": false,
+        "x": 565,
+        "y": 570,
+        "originX": 464,
+        "originY": 570,
+        "targetX": 565,
+        "targetY": 570,
+        "facing": 1,
+        "context": null,
+        "emergeTicks": 12,
+        "prepareTicks": 10
+      },
+      "victim": {
+        "x": 950,
+        "y": 580,
+        "health": 1000,
+        "state": "idle"
+      },
+      "owner": {
+        "x": 500,
+        "y": 580
+      },
+      "after": {
+        "phase": "hidden",
+        "holding": false,
+        "victimState": "idle",
+        "health": 1000,
+        "effects": 0
+      }
+    }
+  ],
+  "stopped": {
+    "frozen": true,
+    "rika": {
+      "phase": "emerging",
+      "tick": 6,
+      "cooldown": 144,
+      "serial": 1,
+      "command": "punch",
+      "intercept": false,
+      "struck": false,
+      "holding": false,
+      "x": 414.5,
+      "y": 570,
+      "originX": 364,
+      "originY": 570,
+      "targetX": 465,
+      "targetY": 570,
+      "facing": 1,
+      "context": null,
+      "emergeTicks": 12,
+      "prepareTicks": 10
+    }
+  },
+  "errors": []
+}

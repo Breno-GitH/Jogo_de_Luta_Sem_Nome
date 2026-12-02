@@ -1,4 +1,6 @@
 import type { Fighter } from "../engine/combat";
+import { yutaScenePose } from "../engine/yuta-super";
+import {yutaRelayPose} from "../engine/yuta-relay-cinematic";
 import { entranceAnimationSets, seekEntrance } from "./entrance-animations";
 import { reactionFor } from "../engine/lifecycle";
 import { Animator, metadata, type AnimationData } from "./animator";
@@ -89,6 +91,15 @@ export class FighterPresentation {
     if(this.gameplayAnimator) {
       this.animator=this.gameplayAnimator;
       this.gameplayAnimator=undefined;
+    }
+    const relayPose=fighter.match&&yutaRelayPose(fighter.match,fighter);
+    if(relayPose){const clip=[relayPose.clip,'hitAir','damageAir','grabbed','idle'].find(id=>this.animator.hasClip(id))!;this.animator.update(clip);this.animator.seekTick(relayPose.tick);return;}
+    const yutaScene=fighter.match?.yutaScene;
+    if(yutaScene){
+      const victim=yutaScene.kind==="manifest"?"idle":yutaScene.tick>=424&&yutaScene.tick<493?"grabbed":fighter.y<540?"damageAir":"damageHeavy";
+      const pose=yutaScene.attacker===fighter.id?yutaScenePose(yutaScene):{clip:fighter.data.reactionClips?.[victim as "damageAir"]??victim,tick:yutaScene.tick%12};
+      const clip=[pose.clip,"damageAir","hitstun","grabbed","idle"].find(id=>this.animator.hasClip(id))!;
+      this.animator.update(clip);this.animator.seekTick(pose.tick);return;
     }
     if (fighter.state === "victory" && fighter.domination?.finishingPressure && fighter.stateFrame < 50) {
       this.animator.update("xebecKingWill");
@@ -248,7 +259,7 @@ export class FighterPresentation {
       const definition = metadata.clips[fighter.state];
       const ticks = definition.frames.length * definition.ticks;
       sync =
-        fighter.data.id === xebecId
+        fighter.data.id === xebecId || fighter.data.id === "yuta"
           ? fighter.stateFrame
           : (fighter.stateFrame * ticks) /
             (fighter.state === "jumpStart"
@@ -282,6 +293,7 @@ export class FighterPresentation {
           this.previousState !== fighter.state));
     this.animator.update(clip, restart);
     if (sync !== undefined) this.animator.seekTick(sync);
+    else if (fighter.yuta && fighter.state === "attack") this.animator.seekTick(fighter.stateFrame);
     else if (fighter.state === "attack" && fighter.move?.poses)
       this.animator.seekTick(animationTick(fighter.move, fighter.stateFrame));
     this.previousMove = fighter.moveId;

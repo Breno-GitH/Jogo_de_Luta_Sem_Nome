@@ -1,0 +1,3 @@
+import{chromium}from'@playwright/test';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-proxy-server']});const p=await b.newPage();const f=[];p.on('requestfailed',r=>f.push([r.url(),r.failure()]));p.on('pageerror',e=>f.push(e.message));
+try{for(const url of['http://localhost:5173/art/arenas.html','http://127.0.0.1:5173/art/arenas.html']){try{const a=await p.request.get(url,{timeout:5000});console.log('request '+url+' '+a.status());await p.goto(url,{waitUntil:'domcontentloaded',timeout:10000});console.log('browser '+p.url());}catch(e){console.log(String(e));}console.log(JSON.stringify(f));}}finally{await b.close();}

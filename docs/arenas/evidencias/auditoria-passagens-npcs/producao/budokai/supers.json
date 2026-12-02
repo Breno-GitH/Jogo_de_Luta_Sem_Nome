@@ -1,0 +1,164 @@
+[
+  {
+    "area": "tournament",
+    "fighter": "samurai",
+    "started": true,
+    "cinematic": false,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "dio",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "goku",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "luffy",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "sasuke",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "kaneki",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "ben",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "xebec",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "tournament",
+    "fighter": "asta",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "samurai",
+    "started": true,
+    "cinematic": false,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "dio",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "goku",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "luffy",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "sasuke",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "kaneki",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "ben",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "xebec",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  },
+  {
+    "area": "snake",
+    "fighter": "asta",
+    "started": true,
+    "cinematic": true,
+    "restored": true,
+    "finite": true,
+    "terrain": 0
+  }
+]

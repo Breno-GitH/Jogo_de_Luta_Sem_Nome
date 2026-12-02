@@ -48,12 +48,13 @@ export class KeyboardInput {
     const i = neutral();
     if(this.skipQueued)i.skipIntro=true;this.skipQueued=false;
     i.direction = this.direction(); i.down = this.held.has(this.bindings.down);
+    if(this.held.has(this.bindings.jump))i.up=true;
     i.pressed = this.queued.splice(0);
     if (i.pressed.length && this.actionContext) { i.direction = this.actionContext.direction; i.down = this.actionContext.down; }
     this.actionContext = undefined;
     const omnitrix = Boolean(this.options.omnitrix?.());
     const pad = this.options.gamepad ? this.pad.sample(false, omnitrix,!!this.options.introduction?.()) : undefined;
-    const keyboardActive = Boolean(i.skipIntro || i.direction || i.down || i.pressed.length ||
+    const keyboardActive = Boolean(i.skipIntro || i.direction || i.down || i.up || i.pressed.length ||
       (omnitrix && (this.held.has(this.bindings.heavy) || this.held.has(this.bindings.jump))));
     const padActive = Boolean(pad && (pad.skipIntro || pad.direction || pad.down || pad.up || pad.pressed.length || pad.omnitrix?.held));
     if (keyboardActive) this.activeChainKeys = undefined;

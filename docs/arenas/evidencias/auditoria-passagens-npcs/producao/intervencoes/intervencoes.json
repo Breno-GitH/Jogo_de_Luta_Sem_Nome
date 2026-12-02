@@ -1,0 +1,165 @@
+{
+  "proof": [
+    {
+      "id": "tien-kikoho",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 978,
+      "active": false,
+      "terrain": [],
+      "p95": 0.6000000014901161
+    },
+    {
+      "id": "chiaotzu-psi",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 996,
+      "active": false,
+      "terrain": [],
+      "p95": 0.7000000029802322
+    },
+    {
+      "id": "jackie-thunder",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 988,
+      "active": false,
+      "terrain": [],
+      "p95": 0.9000000059604645
+    },
+    {
+      "id": "nam-dive",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 984,
+      "active": false,
+      "terrain": [],
+      "p95": 0.5999999940395355
+    },
+    {
+      "id": "yamcha-fang",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 986,
+      "active": false,
+      "terrain": [],
+      "p95": 1.1999999955296516
+    },
+    {
+      "id": "piccolo-blast",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 976,
+      "active": false,
+      "terrain": [],
+      "p95": 0.7999999970197678
+    },
+    {
+      "id": "petshop-ice",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 984,
+      "active": false,
+      "terrain": [],
+      "p95": 0.7999999970197678
+    },
+    {
+      "id": "petshop-dive",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 988,
+      "active": false,
+      "terrain": [],
+      "p95": 1.2999999970197678
+    },
+    {
+      "id": "cream-void",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 974,
+      "active": false,
+      "terrain": [],
+      "p95": 0.6999999955296516
+    },
+    {
+      "id": "cream-spiral",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 978,
+      "active": false,
+      "terrain": [],
+      "p95": 0.7999999970197678
+    },
+    {
+      "id": "emerald-splash",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 986,
+      "active": false,
+      "terrain": [],
+      "p95": 0.7000000029802322
+    },
+    {
+      "id": "emerald-net",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 988,
+      "active": false,
+      "terrain": [],
+      "p95": 1.2000000029802322
+    },
+    {
+      "id": "star-strike",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 982,
+      "active": false,
+      "terrain": [],
+      "p95": 0.6000000014901161
+    },
+    {
+      "id": "street-lamp",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 991,
+      "active": false,
+      "terrain": [],
+      "p95": 1.6999999955296516
+    },
+    {
+      "id": "street-manhole",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 993,
+      "active": false,
+      "terrain": [],
+      "p95": 0.8000000044703484
+    },
+    {
+      "id": "water-tower",
+      "phase": "attack",
+      "readOnly": true,
+      "frozen": true,
+      "hp": 990,
+      "active": false,
+      "terrain": [],
+      "p95": 1.1999999955296516
+    }
+  ],
+  "errors": []
+}

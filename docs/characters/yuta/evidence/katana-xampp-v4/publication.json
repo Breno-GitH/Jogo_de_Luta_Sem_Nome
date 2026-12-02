@@ -1,0 +1,21 @@
+{
+  "runtimeCommit": "b2c5878cb4af86e37d874acd74aca6a15ad98bc5",
+  "engine": "a5a1237306f7ce5d53be6c7e",
+  "builtAt": "2026-12-01T20:23:25.657Z",
+  "urls": ["http://localhost/2025/Jogo_de_Luta_Sem_Nome/", "http://localhost/2025/M.S.F.D/"],
+  "sha256FilesPerUrl": 257,
+  "backendHealthAndSocketHandshake": true,
+  "ownCombatTests": 77,
+  "networkAndSharedCombatTests": 42,
+  "actualSocketClients": 2,
+  "socketTicksWithoutHashDivergence": 420,
+  "publishedBrowserTests": 6,
+  "browserSuites": ["e2e/yuta-copy.pw.mjs", "e2e/yuta-katana.pw.mjs", "e2e/yuta-rika.pw.mjs"],
+  "controlsValidated": ["six special commands on keyboard", "manual rush J then K", "rising cut then jump and aerial J/K", "Rika punch and grab", "copy memory cooperation"],
+  "observed": ["three separate execution contacts", "knockdown only at final cut", "shikigami routes expire", "Rika returns and freezes with shared Time Stop", "control is restored"],
+  "completeCharacter": false,
+  "deliveredStages": [1, 2, 3],
+  "pending": ["Sincronia", "Manifestação Completa", "Amor Mútuo Autêntico", "final full-character review"],
+  "scopeLimit": "Two local Socket.IO clients; no claim of testing on two physical computers.",
+  "pullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/21"
+}

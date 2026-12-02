@@ -1,0 +1,272 @@
+{
+  "proof": [
+    {
+      "id": "yutaCursedRush",
+      "windup": {
+        "move": "yutaCursedRush",
+        "frame": 7,
+        "health": 1000,
+        "meter": 95,
+        "sheet": "yuta/specials-v3.png"
+      },
+      "contact": {
+        "health": 938,
+        "stun": 26,
+        "state": "hitstun",
+        "ownerHealth": 1000,
+        "copy": {
+          "clock": 11,
+          "cast": 0,
+          "activeMove": "",
+          "released": false,
+          "last": null,
+          "ready": 0,
+          "spent": false,
+          "cooldowns": {
+            "speech": 0,
+            "sky": 0,
+            "dhruv": 0
+          },
+          "strain": 0,
+          "quiet": 11,
+          "routes": [],
+          "routeSerial": 0
+        }
+      },
+      "after": {
+        "health": 938,
+        "routes": 0,
+        "phase": "idle",
+        "rika": "hidden",
+        "spent": false
+      }
+    },
+    {
+      "id": "yutaRisingCut",
+      "windup": {
+        "move": "yutaRisingCut",
+        "frame": 12,
+        "health": 1000,
+        "meter": 92,
+        "sheet": "yuta/specials-v3.png"
+      },
+      "contact": {
+        "health": 922,
+        "stun": 30,
+        "state": "hitstun",
+        "ownerHealth": 1000,
+        "copy": {
+          "clock": 16,
+          "cast": 0,
+          "activeMove": "",
+          "released": false,
+          "last": null,
+          "ready": 0,
+          "spent": false,
+          "cooldowns": {
+            "speech": 0,
+            "sky": 0,
+            "dhruv": 0
+          },
+          "strain": 0,
+          "quiet": 16,
+          "routes": [],
+          "routeSerial": 0
+        }
+      },
+      "after": {
+        "health": 922,
+        "routes": 0,
+        "phase": "idle",
+        "rika": "hidden",
+        "spent": false
+      }
+    },
+    {
+      "id": "yutaExecution",
+      "windup": {
+        "move": "yutaExecution",
+        "frame": 24,
+        "health": 1000,
+        "meter": 88,
+        "sheet": "yuta/specials-v3.png"
+      },
+      "contact": {
+        "health": 885,
+        "stun": 28,
+        "state": "hitstun",
+        "ownerHealth": 1000,
+        "copy": {
+          "clock": 28,
+          "cast": 0,
+          "activeMove": "",
+          "released": false,
+          "last": null,
+          "ready": 0,
+          "spent": false,
+          "cooldowns": {
+            "speech": 0,
+            "sky": 0,
+            "dhruv": 0
+          },
+          "strain": 0,
+          "quiet": 28,
+          "routes": [],
+          "routeSerial": 0
+        }
+      },
+      "after": {
+        "health": 885,
+        "routes": 0,
+        "phase": "idle",
+        "rika": "hidden",
+        "spent": false
+      }
+    },
+    {
+      "id": "yutaCursedSpeech",
+      "windup": {
+        "move": "yutaCursedSpeech",
+        "frame": 24,
+        "health": 1000,
+        "meter": 72,
+        "sheet": "yuta/specials-v3.png"
+      },
+      "contact": {
+        "health": 1000,
+        "stun": 26,
+        "state": "hitstun",
+        "ownerHealth": 994,
+        "copy": {
+          "clock": 29,
+          "cast": 1,
+          "activeMove": "yutaCursedSpeech",
+          "released": true,
+          "last": "speech",
+          "ready": 179,
+          "spent": false,
+          "cooldowns": {
+            "speech": 451,
+            "sky": 0,
+            "dhruv": 0
+          },
+          "strain": 1,
+          "quiet": 2,
+          "routes": [],
+          "routeSerial": 0
+        }
+      },
+      "after": {
+        "health": 926,
+        "routes": 0,
+        "phase": "idle",
+        "rika": "hidden",
+        "spent": true
+      }
+    },
+    {
+      "id": "yutaThinIce",
+      "windup": {
+        "move": "yutaThinIce",
+        "frame": 18,
+        "health": 1000,
+        "meter": 86,
+        "sheet": "yuta/specials-v3.png"
+      },
+      "contact": {
+        "health": 918,
+        "stun": 28,
+        "state": "hitstun",
+        "ownerHealth": 1000,
+        "copy": {
+          "clock": 22,
+          "cast": 1,
+          "activeMove": "yutaThinIce",
+          "released": true,
+          "last": "sky",
+          "ready": 179,
+          "spent": false,
+          "cooldowns": {
+            "speech": 0,
+            "sky": 83,
+            "dhruv": 0
+          },
+          "strain": 0,
+          "quiet": 22,
+          "routes": [],
+          "routeSerial": 0
+        }
+      },
+      "after": {
+        "health": 918,
+        "routes": 0,
+        "phase": "idle",
+        "rika": "hidden",
+        "spent": false
+      }
+    },
+    {
+      "id": "yutaDhruv",
+      "windup": {
+        "move": "yutaDhruv",
+        "frame": 22,
+        "health": 1000,
+        "meter": 80,
+        "sheet": "yuta/specials-v3.png"
+      },
+      "contact": {
+        "health": 958,
+        "stun": 13,
+        "state": "hitstun",
+        "ownerHealth": 1000,
+        "copy": {
+          "clock": 53,
+          "cast": 1,
+          "activeMove": "yutaDhruv",
+          "released": true,
+          "last": "dhruv",
+          "ready": 173,
+          "spent": false,
+          "cooldowns": {
+            "speech": 0,
+            "sky": 0,
+            "dhruv": 187
+          },
+          "strain": 0,
+          "quiet": 53,
+          "routes": [
+            {
+              "serial": 1,
+              "cast": 1,
+              "age": 28,
+              "branch": 0,
+              "x": 512,
+              "y": 492,
+              "facing": 1,
+              "hit": false
+            },
+            {
+              "serial": 2,
+              "cast": 1,
+              "age": 19,
+              "branch": 1,
+              "x": 512,
+              "y": 492,
+              "facing": 1,
+              "hit": true
+            }
+          ],
+          "routeSerial": 2
+        }
+      },
+      "after": {
+        "health": 958,
+        "routes": 0,
+        "phase": "idle",
+        "rika": "hidden",
+        "spent": false
+      }
+    }
+  ],
+  "errors": []
+}

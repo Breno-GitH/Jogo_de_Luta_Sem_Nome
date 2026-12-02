@@ -1,0 +1,1244 @@
+[
+  {
+    "name": "stages",
+    "url": "https://jojoasbr.bn-ent.net/stage/",
+    "images": [
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_top.png",
+        "alt": "Top",
+        "width": 131,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_character.png",
+        "alt": "Character",
+        "width": 395,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_system.png",
+        "alt": "Game System",
+        "width": 467,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_mode.png",
+        "alt": "Game Mode",
+        "width": 400,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_stage.png",
+        "alt": "Stage",
+        "width": 213,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_movie.png",
+        "alt": "Movie",
+        "width": 212,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_products.png",
+        "alt": "Products",
+        "width": 350,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_new.png",
+        "alt": "New",
+        "width": 96,
+        "height": 53
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_special.png",
+        "alt": "Special",
+        "width": 277,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_s.png",
+        "alt": "ジョジョの奇妙な冒険 オールスターバトルR",
+        "width": 180,
+        "height": 88
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/tit.png",
+        "alt": "STAGE",
+        "width": 262,
+        "height": 80
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_1.png",
+        "alt": "ファントムブラッド",
+        "width": 495,
+        "height": 80
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_1_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_2.png",
+        "alt": "戦闘潮流",
+        "width": 395,
+        "height": 81
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_2_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_3.png",
+        "alt": "スターダストクルセイダース",
+        "width": 605,
+        "height": 80
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_3_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_3_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_3_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_3_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_3_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_3_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_3_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_4.png",
+        "alt": "ダイヤモンドは砕けない",
+        "width": 575,
+        "height": 80
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_4_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_4_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_4_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_4_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_4_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_4_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_4_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_5.png",
+        "alt": "黄金の風",
+        "width": 395,
+        "height": 79
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_5_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_5_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_5_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_5_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_5_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_5_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_5_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_6.png",
+        "alt": "ストーンオーシャン",
+        "width": 495,
+        "height": 80
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_6_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_6_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_6_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_6_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_6_3.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_6_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_6_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_7.png",
+        "alt": "STEEL BALL RUN",
+        "width": 575,
+        "height": 79
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_7_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_7_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_7_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_7_2.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_7_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/stit_8.png",
+        "alt": "ジョジョリオン",
+        "width": 445,
+        "height": 80
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/stage/img_8_1.jpg",
+        "alt": "",
+        "width": 920,
+        "height": 500
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/btn_back.png",
+        "alt": "戻る",
+        "width": 307,
+        "height": 107
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/pagetop.png",
+        "alt": "PAGETOP",
+        "width": 66,
+        "height": 64
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_fb.png",
+        "alt": "Facebook",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_line.png",
+        "alt": "LINE",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_tw.png",
+        "alt": "Twitter",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_ps5_ps4.png",
+        "alt": "",
+        "width": 250,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_nsw.png",
+        "alt": "",
+        "width": 137,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_steam.png",
+        "alt": "",
+        "width": 96,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_xbox_xs.png",
+        "alt": "",
+        "width": 232,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_xbox_one.png",
+        "alt": "",
+        "width": 153,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_windows.png",
+        "alt": "",
+        "width": 135,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_gamepass.png",
+        "alt": "",
+        "width": 171,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/txt_psf_logo.png",
+        "alt": "",
+        "width": 28,
+        "height": 22
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/txt_ps5_logo.png",
+        "alt": "",
+        "width": 90,
+        "height": 18
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/txt_ps4_logo.png",
+        "alt": "",
+        "width": 82,
+        "height": 18
+      },
+      {
+        "src": "https://www.bandainamcoent.co.jp/common/include/products/img/groupLogo.svg",
+        "alt": "Bandai Namco Entertainment Inc.",
+        "width": 160,
+        "height": 37
+      }
+    ]
+  },
+  {
+    "name": "jackie",
+    "url": "https://en.dragon-ball-official.com/news/01_1504.html",
+    "images": [
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/intro/icon_ball.png",
+        "alt": "",
+        "width": 185,
+        "height": 185
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/intro/intro_6.png",
+        "alt": "",
+        "width": 650,
+        "height": 650
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/icon_x.png",
+        "alt": "Visit the Dragon Ball Official X Account Here!",
+        "width": 138,
+        "height": 140
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/logo.png",
+        "alt": "DRAGON BALL OFFICIAL SITE",
+        "width": 504,
+        "height": 152
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/title-news-en.png",
+        "alt": "NEWS",
+        "width": 381,
+        "height": 174
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/title_chara_news.png",
+        "alt": "",
+        "width": 583,
+        "height": 502
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_TOP.jpg?_=1796060580",
+        "alt": "",
+        "width": 400,
+        "height": 414
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_1.jpg?_=1796060580",
+        "alt": "",
+        "width": 350,
+        "height": 500
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_2.jpg?_=1796060580",
+        "alt": "",
+        "width": 323,
+        "height": 500
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_3.jpg?_=1796060580",
+        "alt": "",
+        "width": 322,
+        "height": 500
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_4.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 391
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_5.jpg?_=1796060580",
+        "alt": "",
+        "width": 400,
+        "height": 435
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_6.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 332
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_7.jpg?_=1796060580",
+        "alt": "",
+        "width": 330,
+        "height": 500
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_8.jpg?_=1796060580",
+        "alt": "",
+        "width": 400,
+        "height": 451
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2022/11/waza9_9.jpg?_=1796060580",
+        "alt": "",
+        "width": 340,
+        "height": 500
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/chara_capsule-corp.png",
+        "alt": "",
+        "width": 642,
+        "height": 466
+      },
+      {
+        "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "alt": "",
+        "width": 1,
+        "height": 1
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/logo_shueisha.svg",
+        "alt": "SHUEISHA",
+        "width": 150,
+        "height": 38
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/logo_bandainamco.svg",
+        "alt": "Bandai Namco",
+        "width": 174,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "name": "giran",
+    "url": "https://en.dragon-ball-official.com/news/01_1789.html",
+    "images": [
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/intro/icon_ball.png",
+        "alt": "",
+        "width": 185,
+        "height": 185
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/intro/intro_3.png",
+        "alt": "",
+        "width": 650,
+        "height": 650
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/icon_x.png",
+        "alt": "Visit the Dragon Ball Official X Account Here!",
+        "width": 138,
+        "height": 140
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/logo.png",
+        "alt": "DRAGON BALL OFFICIAL SITE",
+        "width": 504,
+        "height": 152
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/title-news-en.png",
+        "alt": "NEWS",
+        "width": 381,
+        "height": 174
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/title_chara_news.png",
+        "alt": "",
+        "width": 583,
+        "height": 502
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_1.jpg?_=1796060580",
+        "alt": "",
+        "width": 400,
+        "height": 377
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_2.jpg?_=1796060580",
+        "alt": "",
+        "width": 400,
+        "height": 418
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_3.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 307
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_4.jpg?_=1796060580",
+        "alt": "",
+        "width": 333,
+        "height": 500
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_5.jpg?_=1796060580",
+        "alt": "",
+        "width": 400,
+        "height": 356
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_6.jpg?_=1796060580",
+        "alt": "",
+        "width": 0,
+        "height": 0
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_7.jpg?_=1796060580",
+        "alt": "",
+        "width": 400,
+        "height": 423
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_8.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 271
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_9.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 368
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_10.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 260
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_11.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 187
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_12.jpg?_=1796060580",
+        "alt": "",
+        "width": 458,
+        "height": 405
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/dragonball/jp/news/2023/03/chara99_13.jpg?_=1796060580",
+        "alt": "",
+        "width": 518,
+        "height": 374
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/chara_capsule-corp.png",
+        "alt": "",
+        "width": 642,
+        "height": 466
+      },
+      {
+        "src": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "alt": "",
+        "width": 1,
+        "height": 1
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/logo_shueisha.svg",
+        "alt": "SHUEISHA",
+        "width": 150,
+        "height": 38
+      },
+      {
+        "src": "https://en.dragon-ball-official.com/assets/img/logo_bandainamco.svg",
+        "alt": "Bandai Namco",
+        "width": 174,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "name": "characters",
+    "url": "https://jojoasbr.bn-ent.net/character/",
+    "images": [
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_top.png",
+        "alt": "Top",
+        "width": 131,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_character.png",
+        "alt": "Character",
+        "width": 395,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_system.png",
+        "alt": "Game System",
+        "width": 467,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_mode.png",
+        "alt": "Game Mode",
+        "width": 400,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_stage.png",
+        "alt": "Stage",
+        "width": 213,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_movie.png",
+        "alt": "Movie",
+        "width": 212,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_products.png",
+        "alt": "Products",
+        "width": 350,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_new.png",
+        "alt": "New",
+        "width": 96,
+        "height": 53
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/nav_special.png",
+        "alt": "Special",
+        "width": 277,
+        "height": 55
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_s.png",
+        "alt": "ジョジョの奇妙な冒険 オールスターバトルR",
+        "width": 180,
+        "height": 88
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/tit.png",
+        "alt": "CHARACTER",
+        "width": 473,
+        "height": 79
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/q8uarf3z.png",
+        "alt": "ジョナサン・ジョースター",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/u2fjybr6.png",
+        "alt": "ウィル・A・ツェペリ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/a248g59p.png",
+        "alt": "ディオ・ブランドー",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/r4nm9u8e.png",
+        "alt": "ロバート・E・O・スピードワゴン",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/k8xma5pv.png",
+        "alt": "ジョセフ・ジョースター",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/j6kqh74a.png",
+        "alt": "シーザー・アントニオ・ツェペリ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/e6qiwycs.png",
+        "alt": "リサリサ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/n28tsuvd.png",
+        "alt": "エシディシ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/r29nzcm5.png",
+        "alt": "ワムウ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/f2nad4i5.png",
+        "alt": "カーズ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/4q8f9ze5.png",
+        "alt": "ルドル・フォン・シュトロハイム",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/m7de25c6.png",
+        "alt": "空条承太郎",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/q7trhvsy.png",
+        "alt": "花京院典明",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/f2ewkzru.png",
+        "alt": "モハメド・アヴドゥル",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/p8ht43yd.png",
+        "alt": "ジャン=ピエール・ポルナレフ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/t6f5gvhy.png",
+        "alt": "老ジョセフ・ジョースター",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/p42tsvuy.png",
+        "alt": "イギー",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/n9ptxvhq.png",
+        "alt": "ホル・ホース",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/m7zrpev6.png",
+        "alt": "ヴァニラ・アイス",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/x6pj43na.png",
+        "alt": "DIO",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/e3m6pca8.png",
+        "alt": "マライア",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/x5qwnmd4.png",
+        "alt": "ペット・ショップ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/w96f7b3k.png",
+        "alt": "東方仗助",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/h5pi2x9r.png",
+        "alt": "虹村億泰",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/d92ibsg6.png",
+        "alt": "広瀬康一",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/p5v8isyx.png",
+        "alt": "矢安宮重清",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/v29dihqu.png",
+        "alt": "岸辺露伴",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/q5vnr8jm.png",
+        "alt": "音石明",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/x9npuhw8.png",
+        "alt": "川尻浩作",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/z2td75pn.png",
+        "alt": "吉良吉影",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/h6kiax7g.png",
+        "alt": "空条承太郎(4部)",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/x5q3jmts.png",
+        "alt": "山岸由花子",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/ae8jbc9d.png",
+        "alt": "虹村形兆",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/ijeh7heo.png",
+        "alt": "噴上裕也",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/j6wvng3s.png",
+        "alt": "ジョルノ・ジョバァーナ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/j356qzsg.png",
+        "alt": "ブローノ・ブチャラティ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/d4pw7x9r.png",
+        "alt": "グイード・ミスタ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/y9pan3f4.png",
+        "alt": "ナランチャ・ギルガ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/e3qp8ujt.png",
+        "alt": "パンナコッタ・フーゴ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/r8j7gyf9.png",
+        "alt": "ディアボロ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/u5pdfmsg.png",
+        "alt": "トリッシュ・ウナ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/x3fvbr9d.png",
+        "alt": "ギアッチョ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/p9vgk84d.png",
+        "alt": "プロシュート&ペッシ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/r9bvtm2i.png",
+        "alt": "リゾット・ネエロ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/suhg94j.png",
+        "alt": "レオーネ・アバッキオ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/j4ify9zg.png",
+        "alt": "空条徐倫",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/v5yejqtx.png",
+        "alt": "エルメェス・コステロ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/y4msbact.png",
+        "alt": "ナルシソ・アナスイ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/q78dvtx9.png",
+        "alt": "エンリコ・プッチ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/n38jru46.png",
+        "alt": "フー・ファイターズ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/n9e3cfs7.png",
+        "alt": "エンリコ・プッチ(最終)",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/s28cvgmu.png",
+        "alt": "ウェザー・リポート",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/a3yxj4rf.png",
+        "alt": "ジョニィ・ジョースター",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/a2sbpxq8.png",
+        "alt": "ジャイロ・ツェペリ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/j5iy8hwc.png",
+        "alt": "ファニー・ヴァレンタイン",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/n8v7yiug.png",
+        "alt": "ディエゴ・ブランドー",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/a54gijri.png",
+        "alt": "並行世界から来たディエゴ",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/r9bpe27h.png",
+        "alt": "東方定助",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/ouebs87m.png",
+        "alt": "ワンダー・オブ・U(透龍)",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/character/ico/auses427.png",
+        "alt": "バオー",
+        "width": 218,
+        "height": 302
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/btn_back.png",
+        "alt": "戻る",
+        "width": 307,
+        "height": 107
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/pagetop.png",
+        "alt": "PAGETOP",
+        "width": 66,
+        "height": 64
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_fb.png",
+        "alt": "Facebook",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_line.png",
+        "alt": "LINE",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/ico_tw.png",
+        "alt": "Twitter",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_ps5_ps4.png",
+        "alt": "",
+        "width": 250,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_nsw.png",
+        "alt": "",
+        "width": 137,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_steam.png",
+        "alt": "",
+        "width": 96,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_xbox_xs.png",
+        "alt": "",
+        "width": 232,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_xbox_one.png",
+        "alt": "",
+        "width": 153,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_windows.png",
+        "alt": "",
+        "width": 135,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/logo_gamepass.png",
+        "alt": "",
+        "width": 171,
+        "height": 29
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/txt_psf_logo.png",
+        "alt": "",
+        "width": 28,
+        "height": 22
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/txt_ps5_logo.png",
+        "alt": "",
+        "width": 90,
+        "height": 18
+      },
+      {
+        "src": "https://jojoasbr.bn-ent.net/images/common/txt_ps4_logo.png",
+        "alt": "",
+        "width": 82,
+        "height": 18
+      },
+      {
+        "src": "https://www.bandainamcoent.co.jp/common/include/products/img/groupLogo.svg",
+        "alt": "Bandai Namco Entertainment Inc.",
+        "width": 160,
+        "height": 37
+      },
+      {
+        "src": "https://cdn.cookielaw.org/logos/0113d709-d288-4627-a216-b96793101716/86a53586-559f-499d-9a95-cf861cb96fd5/436a3d38-2598-4314-b4e4-bc00b8fa0caa/2-1._Bandai_Namco_Mark_Secondary_C_CMYK.jpg",
+        "alt": "Logótipo da empresa",
+        "width": 1699,
+        "height": 1000
+      },
+      {
+        "src": "https://cdn.cookielaw.org/logos/static/powered_by_logo.svg",
+        "alt": "Powered by Onetrust",
+        "width": 568,
+        "height": 53
+      }
+    ]
+  }
+]

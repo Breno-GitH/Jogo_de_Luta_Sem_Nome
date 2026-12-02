@@ -1,0 +1,15 @@
+{
+  "runtimeCommit": "39d7d2fcd79e54b673d5f527bae59269b8de8607",
+  "engine": "e7cd2ffe990d3bf9be76832d",
+  "builtAt": "2026-12-01T16:09:25.879Z",
+  "urls": ["http://localhost/2025/Jogo_de_Luta_Sem_Nome/", "http://localhost/2025/M.S.F.D/"],
+  "sha256FilesPerUrl": 253,
+  "backendHealthAndSocketHandshake": true,
+  "unitAndLanTests": 176,
+  "actualPublishedBrowserTests": 2,
+  "pullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/21",
+  "completeCharacter": false,
+  "deliveredStages": [1, 2],
+  "commands": {"downDownLight": "Punho de Rika / interceptação após lançamento", "downDownMedium": "Captura de Rika"},
+  "next": "Técnicas copiadas, memória contextual, Sincronia, Manifestação Completa e Domínio"
+}

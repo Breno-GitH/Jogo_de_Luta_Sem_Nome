@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "snake-pulse",
+    "hp": 994,
+    "readOnly": true,
+    "frozen": true,
+    "renderP95": 0.8000000044703484,
+    "terrain": [],
+    "collapsed": []
+  },
+  {
+    "kind": "spirit-gust",
+    "hp": 1000,
+    "readOnly": true,
+    "frozen": true,
+    "renderP95": 0.5,
+    "terrain": [],
+    "collapsed": []
+  }
+]

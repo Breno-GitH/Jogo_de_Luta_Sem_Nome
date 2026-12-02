@@ -5,6 +5,7 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import { Match } from "../src/engine/combat";
+import {cleanupYutaSequences} from "../src/engine/yuta-cleanup";
 import { characterById } from "../src/engine/characters";
 import { validArena, validArenaMode, normalizeArenaMode, type ArenaId, type ArenaMode } from "../src/engine/arenas";
 import { neutral, type InputFrame } from "../src/engine/types";
@@ -429,7 +430,7 @@ export class Rooms {
       down: payload.input.down,
       pressed: [...payload.input.pressed],
       ...(payload.input.skipIntro === true ? { skipIntro: true } : {}),
-      ...(room.match?.fighters[seat].omnitrix && payload.input.up ? { up: true } : {}),
+      ...((room.match?.fighters[seat].omnitrix || room.match?.fighters[seat].yuta) && payload.input.up ? { up: true } : {}),
       ...(room.match?.fighters[seat].omnitrix && payload.input.omnitrix
         ? { omnitrix: { ...payload.input.omnitrix } } : {}),
     });
@@ -476,6 +477,7 @@ export class Rooms {
     }
   }
   private close(room: Room, winner: Seat | null, reason: EndPacket["reason"]) {
+    if(room.match)cleanupYutaSequences(room.match,reason);
     room.status = "closed";
     room.updated = this.now();
     room.result = {

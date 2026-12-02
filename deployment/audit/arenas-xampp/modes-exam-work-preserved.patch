@@ -1,0 +1,672 @@
+diff --git a/e2e/arena-fidelity.pw.mjs b/e2e/arena-fidelity.pw.mjs
+index a7c93bb..bf4189b 100644
+--- a/e2e/arena-fidelity.pw.mjs
++++ b/e2e/arena-fidelity.pw.mjs
+@@ -46,7 +46,7 @@ test("Clover exam has a separate animated team match, grounded observers and saf
+     return { readOnly, drawP95: times.sort((a,b) => a-b)[28], hp: f.health, y: f.y, roundsToWin: m.roundsToWin };
+   });
+   expect(proof.readOnly).toBe(true); expect(proof.drawP95).toBeLessThan(90);
+-  expect(proof.hp).toBe(731); expect(proof.y).toBe(580); expect(proof.roundsToWin).toBe(3);
++  expect(proof.hp).toBe(731); expect(proof.y).toBe(580); expect(proof.roundsToWin).toBe(2);
+   await record(page, "clover-disputa-dos-cristais", () => { window.arenaLab.reset("clover", "asta"); }, 480);
+   expect(errors).toEqual([]); await save(`${out}/clover-resultados.json`, JSON.stringify({ ...proof, errors }, null, 2));
+ });
+diff --git a/e2e/arena-structures.pw.mjs b/e2e/arena-structures.pw.mjs
+index 6f49106..a996233 100644
+--- a/e2e/arena-structures.pw.mjs
++++ b/e2e/arena-structures.pw.mjs
+@@ -14,7 +14,7 @@ async function capture(page, path) {
+     }
+   }
+ }
+-test("traditional Undertown and open Clover require three round wins, with fall KO only in Clover", async ({ page }) => {
++test("traditional Undertown and the configured extended Clover exam require three round wins, with fall KO only in Clover", async ({ page }) => {
+   test.setTimeout(120000); await mkdir(out, { recursive: true });
+   const errors = []; page.on("pageerror", error => errors.push(error.message));
+   await page.goto("./art/arenas.html");
+@@ -22,7 +22,7 @@ test("traditional Undertown and open Clover require three round wins, with fall
+   await page.evaluate(() => window.arenaLab.pause());
+   for (const id of ["undertown", "clover"]) {
+     if (id === "clover") expect((await page.evaluate(id => window.arenaLab.upperPreservation(id), id)).changed).toBe(0);
+-    await page.evaluate(id => { const lab = window.arenaLab; lab.reset(id); lab.match.rules.training = false; lab.advance(20); }, id);
++    await page.evaluate(id => { const lab = window.arenaLab; lab.reset(id); lab.match.rules.training = false; lab.match.rules.extendedExam = id === "clover"; lab.advance(20); }, id);
+     expect(await page.evaluate(() => window.arenaLab.match.roundsToWin)).toBe(3);
+     await capture(page, `${out}/${id}-continuidade-depois.png`);
+     for (let won = 1; won <= 3; won++) {
+diff --git a/e2e/arenas.pw.mjs b/e2e/arenas.pw.mjs
+index 941f051..97e1527 100644
+--- a/e2e/arenas.pw.mjs
++++ b/e2e/arenas.pw.mjs
+@@ -17,7 +17,7 @@ test("nine arenas render in the real training match and keep animating", async (
+     await page.check("#opponent-goku");
+     await page.click("#confirm-character");
+     await page.selectOption("#arena-select", id);
+-    await page.selectOption("#arena-mode", "interativo");
++    await page.selectOption("#arena-mode", "caotico");
+     await expect(page.locator("#arena-preview")).toHaveAttribute("src", new RegExp(`/arenas/${id}${id === "clover" ? "-open" : ""}\\.png\\?v=[a-f0-9]{16}$`));
+     await page.click("#fight");
+     const canvas = page.locator("canvas");
+@@ -44,7 +44,7 @@ test("nine arenas render in the real training match and keep animating", async (
+     });
+     await writeFile(`${dir}/${id}-vivo.webm`, Buffer.from(video, "base64"));
+     await canvas.screenshot({ path: `${dir}/${id}-vivo.png` });
+-    expect(await canvas.getAttribute("data-arena-mode")).toBe("interativo");
++    expect(await canvas.getAttribute("data-arena-mode")).toBe("caotico");
+   }
+   expect(errors).toEqual([]);
+ });
+diff --git a/e2e/clover-central.pw.mjs b/e2e/clover-central.pw.mjs
+index 5cfadef..502aa42 100644
+--- a/e2e/clover-central.pw.mjs
++++ b/e2e/clover-central.pw.mjs
+@@ -6,7 +6,7 @@ test("Clover has only its central arena, with real falls on both sides in both m
+   await page.goto("./art/arenas.html", { waitUntil: "domcontentloaded" });
+   await expect(page.locator("canvas").first()).toHaveAttribute("data-ready", "true", { timeout: 90000 });
+   await page.evaluate(() => window.arenaLab.pause()); const proof = [];
+-  for (const mode of ["classico", "interativo"]) {
++  for (const mode of ["classico", "caotico"]) {
+     await page.evaluate(mode => {
+       const lab = window.arenaLab; lab.reset("clover", "asta"); lab.match.arena.mode = mode;
+       const f = lab.match.fighters[0]; f.x = 400; f.y = 570; f.vy = 8; f.setState("air"); lab.advance(15);
+@@ -19,7 +19,7 @@ test("Clover has only its central arena, with real falls on both sides in both m
+         const f = lab.match.fighters[0]; f.x = x; f.y = 580; f.setState("air"); lab.advance(35);
+       }, { mode, x });
+       const falling = await page.evaluate(() => { const m = window.arenaLab.match; return { y: m.fighters[0].y, support: m.arena.supports[0], rounds: m.roundsToWin }; });
+-      expect(falling.y).toBeGreaterThan(650); expect(falling.support).toBeNull(); expect(falling.rounds).toBe(3);
++      expect(falling.y).toBeGreaterThan(650); expect(falling.support).toBeNull(); expect(falling.rounds).toBe(2);
+       await writeFile(`${out}/clover-${mode}-queda-${side}.png`, await page.locator("canvas").first().screenshot());
+       await page.evaluate(() => window.arenaLab.advance(90));
+       expect(await page.evaluate(() => window.arenaLab.match.fighters[0].health)).toBe(0);
+diff --git a/e2e/enies-bombardment.pw.mjs b/e2e/enies-bombardment.pw.mjs
+index 1b995d3..5a4ae76 100644
+--- a/e2e/enies-bombardment.pw.mjs
++++ b/e2e/enies-bombardment.pw.mjs
+@@ -6,7 +6,7 @@ test("normal training menu reaches the lower bridge through a scheduled cannon i
+   await page.goto("./", { waitUntil: "domcontentloaded" }); await page.locator("#training").click();
+   await page.locator("#character-luffy").check(); await page.locator("#confirm-character").click();
+   await page.locator("#opponent-goku").check(); await page.locator("#confirm-character").click();
+-  await page.selectOption("#arena-select", "enies"); await page.selectOption("#arena-mode", "interativo"); await page.locator("#fight").click();
++  await page.selectOption("#arena-select", "enies"); await page.selectOption("#arena-mode", "caotico"); await page.locator("#fight").click();
+   await expect(page.locator("#app")).toHaveAttribute("data-screen", "fight", { timeout: 180000 });
+   const canvas = page.locator("canvas").first(); await page.keyboard.press("Enter"); await expect(canvas).toHaveAttribute("data-intro-stage", "none", { timeout: 30000 });
+   await page.locator("#infinite-health").uncheck();
+diff --git a/e2e/godvalley-areas.pw.mjs b/e2e/godvalley-areas.pw.mjs
+index 15a09f2..36730c7 100644
+--- a/e2e/godvalley-areas.pw.mjs
++++ b/e2e/godvalley-areas.pw.mjs
+@@ -4,7 +4,7 @@ const out = "docs/arenas/evidencias/godvalley-porto";
+ test("normal published training controls reach the rocky port, deck and ship interior",async({page})=>{
+   test.setTimeout(240000);await mkdir(out,{recursive:true});const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto("./",{waitUntil:"domcontentloaded"});await page.locator("#training").click();await page.locator("#character-xebec").check();await page.locator("#confirm-character").click();await page.locator("#opponent-goku").check();await page.locator("#confirm-character").click();
+-  await page.selectOption("#arena-select","godvalley");await page.selectOption("#arena-mode","interativo");await page.locator("#fight").click();await expect(page.locator("#app")).toHaveAttribute("data-screen","fight",{timeout:180000});
++  await page.selectOption("#arena-select","godvalley");await page.selectOption("#arena-mode","caotico");await page.locator("#fight").click();await expect(page.locator("#app")).toHaveAttribute("data-screen","fight",{timeout:180000});
+   const canvas=page.locator("canvas").first();await page.keyboard.press("Enter");await expect(canvas).toHaveAttribute("data-intro-stage","none",{timeout:30000});
+   for(const area of ["port","deck","hold"]){
+     await page.keyboard.down("d");await expect.poll(async()=>Number(await canvas.getAttribute("data-root-x")),{timeout:15000,intervals:[50]}).toBeGreaterThanOrEqual(area==="hold"?1010:1100);await page.keyboard.up("d");
+diff --git a/e2e/street-fixes.pw.mjs b/e2e/street-fixes.pw.mjs
+index 269b8f0..f42ab1a 100644
+--- a/e2e/street-fixes.pw.mjs
++++ b/e2e/street-fixes.pw.mjs
+@@ -45,7 +45,7 @@ test("Anteiku exterior uses the approved attachment with a content-versioned URL
+   await writeFile(`${out}/anteiku-cache.json`, JSON.stringify({ sha256: revision, url, cachedReload: true }, null, 2));
+ });
+ 
+-for (const mode of ["classico", "interativo"]) test(`first lift call and return at x1240 use held keyboard input in ${mode}`, async ({ page }) => {
++for (const mode of ["classico", "caotico"]) test(`first lift call and return at x1240 use held keyboard input in ${mode}`, async ({ page }) => {
+   test.setTimeout(180000); await open(page);
+   const before = await page.evaluate(mode => {
+     const lab = window.arenaLab; lab.reset("undertown", "ben", "ben"); const m = lab.match; m.arena.mode = mode;
+diff --git a/e2e/uchiha-structure.pw.mjs b/e2e/uchiha-structure.pw.mjs
+index c33ae26..ebfd7a8 100644
+--- a/e2e/uchiha-structure.pw.mjs
++++ b/e2e/uchiha-structure.pw.mjs
+@@ -6,7 +6,7 @@ test("normal training controls damage the side masonry and trigger its collapse"
+   await page.goto("./", { waitUntil: "domcontentloaded" }); await page.locator("#training").click();
+   await page.locator("#character-samurai").check(); await page.locator("#confirm-character").click();
+   await page.locator("#opponent-goku").check(); await page.locator("#confirm-character").click();
+-  await page.selectOption("#arena-select", "uchiha"); await page.selectOption("#arena-mode", "interativo"); await page.locator("#fight").click();
++  await page.selectOption("#arena-select", "uchiha"); await page.selectOption("#arena-mode", "caotico"); await page.locator("#fight").click();
+   await expect(page.locator("#app")).toHaveAttribute("data-screen", "fight", { timeout: 180000 });
+   const canvas = page.locator("canvas").first(); await page.keyboard.press("Enter"); await expect(canvas).toHaveAttribute("data-intro-stage", "none", { timeout: 30000 });
+   await page.keyboard.down("a"); await expect.poll(async () => Number(await canvas.getAttribute("data-root-x")), { timeout: 10000 }).toBeLessThanOrEqual(145); await page.keyboard.up("a");
+diff --git a/server/rooms.ts b/server/rooms.ts
+index ef230b9..3193c38 100644
+--- a/server/rooms.ts
++++ b/server/rooms.ts
+@@ -6,7 +6,7 @@ import {
+ } from "node:crypto";
+ import { Match } from "../src/engine/combat";
+ import { characterById } from "../src/engine/characters";
+-import { validArena, validArenaMode, type ArenaId, type ArenaMode } from "../src/engine/arenas";
++import { validArena, validArenaMode, normalizeArenaMode, type ArenaId, type ArenaMode } from "../src/engine/arenas";
+ import { neutral, type InputFrame } from "../src/engine/types";
+ import { snapshot, hashState } from "../src/engine/state";
+ import { ENGINE_VERSION } from "../src/net/version";
+@@ -50,6 +50,7 @@ export interface Room {
+   code: string;
+   arenaId: ArenaId;
+   arenaMode: ArenaMode;
++  extendedExam: boolean;
+   host: Seat;
+   status: RoomStatus;
+   players: [Player | null, Player | null];
+@@ -109,6 +110,7 @@ export class Rooms {
+       code: room.code,
+       arenaId: room.arenaId,
+       arenaMode: room.arenaMode,
++      extendedExam: room.extendedExam,
+       host: room.host,
+       status: room.status,
+       graceMs: this.graceMs,
+@@ -170,7 +172,8 @@ export class Rooms {
+     const room: Room = {
+       code,
+       arenaId: "dojo",
+-      arenaMode: "interativo",
++      arenaMode: "caotico",
++      extendedExam: false,
+       host: 0,
+       status: "lobby",
+       players: [null, null],
+@@ -266,13 +269,14 @@ export class Rooms {
+     room.updated = this.now();
+     this.broadcast(room);
+   }
+-  selectArena(socketId: string, id: unknown, mode: unknown) {
++  selectArena(socketId: string, id: unknown, mode: unknown, extendedExam: unknown = false) {
+     const { room, seat } = this.player(socketId);
+     if (seat !== room.host) fail("hostOnly", "Apenas o anfitrião escolhe a arena.");
+     if (room.status !== "lobby") fail("notLobby", "A arena só pode mudar no lobby.");
+-    if (!validArena(id) || !validArenaMode(mode)) fail("invalidArena", "Arena ou modo inválido.");
++    if (!validArena(id) || !validArenaMode(mode) || typeof extendedExam !== "boolean") fail("invalidArena", "Arena ou modo inválido.");
+     room.arenaId = id;
+-    room.arenaMode = mode === "caotico" ? "interativo" : mode;
++    room.arenaMode = normalizeArenaMode(mode);
++    room.extendedExam = id === "clover" && extendedExam;
+     for (const player of room.players) if (player) player.ready = false;
+     room.updated = this.now();
+     this.broadcast(room);
+@@ -323,7 +327,7 @@ export class Rooms {
+   private newMatch(room: Room) {
+     return new Match(
+       characterById(room.players[0]!.character!),
+-      { introSkip: "both", arenaId: room.arenaId, arenaMode: room.arenaMode },
++      { introSkip: "both", arenaId: room.arenaId, arenaMode: room.arenaMode, extendedExam: room.extendedExam },
+       characterById(room.players[1]!.character!),
+     );
+   }
+diff --git a/server/server.ts b/server/server.ts
+index 2519c4d..0b66cbc 100644
+--- a/server/server.ts
++++ b/server/server.ts
+@@ -129,11 +129,13 @@ export function createGameServer(options: Options = {}) {
+       keys: string[],
+       action: (payload: Record<string, unknown>) => unknown,
+       version = false,
++      optionalKeys: string[] = [],
+     ) => {
+       socket.on(name, (payload: unknown, ack: unknown) => {
+         try {
+           limited();
+-          if (!exactObject(payload, keys))
++          const present = payload && typeof payload === "object" ? optionalKeys.filter(key => Object.hasOwn(payload, key)) : [];
++          if (!exactObject(payload, [...keys, ...present]))
+             throw new RoomError("invalidRequest", "Solicitação inválida.");
+           if (version && payload.version !== ENGINE_VERSION)
+             throw new RoomError(
+@@ -172,7 +174,7 @@ export function createGameServer(options: Options = {}) {
+       rooms.select(socket.id, payload.character),
+     );
+     route("room:arena", ["id", "mode"], (payload) =>
+-      rooms.selectArena(socket.id, payload.id, payload.mode),
++      rooms.selectArena(socket.id, payload.id, payload.mode, payload.extendedExam), false, ["extendedExam"],
+     );
+     route("room:ready", ["ready"], (payload) =>
+       rooms.ready(socket.id, payload.ready),
+diff --git a/src/engine/arenas.ts b/src/engine/arenas.ts
+index beaaa0a..4e1a022 100644
+--- a/src/engine/arenas.ts
++++ b/src/engine/arenas.ts
+@@ -14,9 +14,10 @@ import type { InputFrame } from "./types";
+ /** Arena state is part of the deterministic match snapshot. Decoration is not. */
+ export const arenaIds = ["dojo", "budokai", "cairo", "enies", "uchiha", "anteiku", "undertown", "godvalley", "clover"] as const;
+ export type ArenaId = typeof arenaIds[number];
+-export const arenaModes = ["classico", "interativo"] as const;
+-/** caotico remains a wire/load alias for older room presets, never a separate ruleset. */
+-export type ArenaMode = typeof arenaModes[number] | "caotico";
++export const arenaModes = ["classico", "caotico"] as const;
++/** Old saved games and room presets may still send interativo. */
++export type ArenaMode = typeof arenaModes[number] | "interativo";
++export const normalizeArenaMode = (mode: ArenaMode): typeof arenaModes[number] => mode === "classico" ? "classico" : "caotico";
+ export interface ArenaInfo { id: ArenaId; name: string; origin: string; description: string; hazard: string; }
+ export const arenas: ArenaInfo[] = [
+   { id: "dojo", name: "Dojo do Samurai", origin: "M.S.F.D", description: "Salão, sala de treino, varanda e jardim conectados", hazard: "Passagens laterais e madeira quebrável" },
+@@ -76,7 +77,7 @@ export interface ArenaState {
+   god?: GodValleyState;
+ }
+ export function createArena(id: ArenaId = "dojo", mode: ArenaMode = "classico"): ArenaState {
+-  return { id, mode: mode === "caotico" ? "interativo" : mode, tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
++  return { id, mode: normalizeArenaMode(mode), tick: 0, integrity: 0, phase: 0, phaseStart: 0, reactionUntil: 0, reactionX: 640, reactionKind: "hit", falling: [null, null], collapsed: [], fallSafeUntil: [0, 0], level: 0, supports: [null, null], dropUntil: [0, 0], eventSerial: 0, eventClock: 0, nextEventAt: 480 + arenaIds.indexOf(id) * 17, terrain: [], ...(id === "dojo" ? { dojo: createDojoRooms() } : id === "undertown" ? { ben: createBenArena() } : id === "anteiku" ? { anteiku: createAnteiku() } : id === "uchiha" ? { uchiha: createUchihaStructure() } : id === "godvalley" ? { god: createGodValley() } : {}) };
+ }
+ const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
+ 
+diff --git a/src/engine/combat.ts b/src/engine/combat.ts
+index ba29580..fcfe6d6 100644
+--- a/src/engine/combat.ts
++++ b/src/engine/combat.ts
+@@ -1417,6 +1417,7 @@ export interface MatchRules {
+   infiniteHealth?: [boolean, boolean];
+   arenaId?: ArenaId;
+   arenaMode?: ArenaMode;
++  extendedExam?: boolean;
+ }
+ export class Match {
+   arena: ArenaState;
+@@ -1445,7 +1446,7 @@ export class Match {
+   phaseFrames = 0;
+   intro!: IntroState;
+   wins = [0, 0];
+-  get roundsToWin() { return openStage(this.arena) || this.arena.id === "undertown" && this.arena.mode !== "classico" ? 3 : 2; }
++  get roundsToWin() { return this.arena.id === "clover" && this.rules.extendedExam === true || this.arena.id === "undertown" && this.arena.mode !== "classico" ? 3 : 2; }
+   round = 1;
+   message = "ROUND 1";
+   events: HitEvent[] = [];
+@@ -1458,6 +1459,7 @@ export class Match {
+     public opponentData: CharacterData = data,
+   ) {
+     this.arena = createArena(rules.arenaId ?? arenaForCharacter[opponentData.id] ?? "dojo", rules.arenaMode ?? "classico");
++    this.rules = { ...rules, arenaMode: this.arena.mode };
+     this.fighters = [
+       new Fighter(data, 0, 400),
+       new Fighter(opponentData, 1, 880),
+diff --git a/src/engine/godvalley-areas.ts b/src/engine/godvalley-areas.ts
+index 3e60095..86d100a 100644
+--- a/src/engine/godvalley-areas.ts
++++ b/src/engine/godvalley-areas.ts
+@@ -32,6 +32,12 @@ export function createGodValley(): GodValleyState {
+   } };
+ }
+ const saveKey = (area: GodArea, lower: boolean) => `${area}:${Number(lower)}`;
++export function clearGodCannonResidue(a: ArenaState) {
++  if (!a.god) return;
++  const keep = (item: ArenaTerrain) => item.kind !== "naval-scar" && item.eventKind !== "naval-cannon";
++  if (a.terrain.some(item => !keep(item))) a.terrain = a.terrain.filter(keep);
++  for (const saved of Object.values(a.god.saved)) if (saved.terrain.some(item => !keep(item))) saved.terrain = saved.terrain.filter(keep);
++}
+ function save(a: ArenaState) { const g = a.god!; g.saved[saveKey(g.area, g.lower)] = { terrain: a.terrain, phase: a.phase, integrity: a.integrity, collapsed: a.collapsed }; }
+ function enter(a: ArenaState, area: GodArea, lower: boolean) {
+   const g = a.god!, saved = g.saved[saveKey(area, lower)]; g.area = area; g.lower = lower;
+@@ -68,6 +74,7 @@ export function damageGodStructures(m: Match, shapes: readonly AttackShape[], da
+   }
+ }
+ export function stepGodValley(m: Match, hits: readonly CombatHit[], inputs?: readonly InputFrame[]): boolean {
++  clearGodCannonResidue(m.arena);
+   const a = m.arena, g = a.god; if (!g || a.mode === "classico" || m.phase !== "fight" || m.temporal.active) return false;
+   // The existing shared ravine descent now reaches the actual lower coast.
+   if (g.area === "island" && a.transition && !g.saved["island:0"]) save(a);
+diff --git a/src/engine/godvalley-events.ts b/src/engine/godvalley-events.ts
+index 185e5e4..f243536 100644
+--- a/src/engine/godvalley-events.ts
++++ b/src/engine/godvalley-events.ts
+@@ -39,6 +39,8 @@ export function godEventVolumes(a: ArenaState, h: ArenaEventState, t: EventTimin
+ }
+ export function applyGodConsequence(a: ArenaState, h: ArenaEventState) {
+   const g = a.god; if (!g) return;
++  // Cannon floor impacts are transient: no scars, debris, timber damage or new holes.
++  if (h.kind === "naval-cannon") return;
+   g.pendingEvent = undefined;
+   const object = g.objects[g.area].find(o => !o.health && !o.broken);
+   if (object) object.broken = true;
+@@ -50,11 +52,6 @@ export function applyGodConsequence(a: ArenaState, h: ArenaEventState) {
+   if (h.kind === "valley-collapse") { g.catastrophe = true; a.phase = Math.max(4, a.phase); return; }
+   if (h.kind === "pier-collapse" && g.area === "port") { g.pierBroken = true; for (const o of g.objects.port.filter(o => o.kind === "pier")) { o.health = 0; o.broken = true; } }
+   if (h.kind === "deck-collapse" && g.area === "deck") { g.deckBroken = true; const hatch = g.objects.deck.find(o => o.kind === "hatch")!; hatch.health = 0; hatch.broken = true; g.pending = { to: "hold", lower: false, direction: 1, vertical: true, victim: 0 }; }
+-  if (h.kind === "naval-cannon") a.terrain.push({ id: `naval-scar:${h.serial}`, kind: "naval-scar", x: h.x - 65, y: 580, w: 130, h: 12, age: 0, life: 0, health: 0, hitBy: [], eventKind: h.kind });
+-  else if (h.kind !== "canyon-shock") a.terrain.push({ id: `god-debris:${h.serial}`, kind: h.kind === "cliff-rockfall" ? "rubble" : "naval-debris", x: h.x - 55, y: 580, w: 110, h: 30, age: 0, life: 0, health: 60, hitBy: [], eventKind: h.kind });
++  if (h.kind !== "canyon-shock") a.terrain.push({ id: `god-debris:${h.serial}`, kind: h.kind === "cliff-rockfall" ? "rubble" : "naval-debris", x: h.x - 55, y: 580, w: 110, h: 30, age: 0, life: 0, health: 60, hitBy: [], eventKind: h.kind });
+   a.terrain = a.terrain.slice(-12);
+-  if (h.kind === "naval-cannon") for (const o of g.objects[g.area].filter(o => ["pier", "hatch"].includes(o.kind) && Math.abs(o.x - h.x) < 150)) {
+-    o.health = Math.max(0, o.health - 80);
+-    if (!o.health && !o.broken) { g.pendingEvent = o.kind === "hatch" ? "deck-collapse" : "pier-collapse"; a.nextEventAt = a.eventClock; }
+-  }
+ }
+diff --git a/src/engine/state.ts b/src/engine/state.ts
+index 0bc01c0..3503c28 100644
+--- a/src/engine/state.ts
++++ b/src/engine/state.ts
+@@ -4,7 +4,8 @@ import { characterById } from "./characters";
+ import type { StandState } from "./stand-combat";
+ import type { OmnitrixState } from "./ben-omnitrix";
+ import { createUchihaStructure } from "./uchiha-structure";
+-import { createGodValley } from "./godvalley-areas";
++import { createGodValley, clearGodCannonResidue } from "./godvalley-areas";
++import { normalizeArenaMode } from "./arenas";
+ const fighterKeys = [
+   "x",
+   "y",
+@@ -132,10 +133,13 @@ export function restore(state: MatchState, match = new Match()): Match {
+     Object.fromEntries(matchKeys.map((key) => [key, clone(state[key])])),
+   );
+   if (state.temporal) match.temporal.s = clone(state.temporal);
++  match.arena.mode = normalizeArenaMode(match.arena.mode);
++  match.rules = { ...match.rules, arenaMode: match.arena.mode };
+   if (match.arena.id === "godvalley" && !match.arena.god) {
+     match.arena.god = createGodValley();
+     if (match.arena.level) match.arena.god.area = "port";
+   }
++  clearGodCannonResidue(match.arena);
+   if (match.arena.id === "uchiha" && !match.arena.uchiha) {
+     const structure = match.arena.uchiha = createUchihaStructure();
+     if (match.arena.terrain.some(t => t.kind === "roof")) {
+diff --git a/src/game/app.ts b/src/game/app.ts
+index 62cfafe..94e002d 100644
+--- a/src/game/app.ts
++++ b/src/game/app.ts
+@@ -16,7 +16,7 @@ import { practiceSword, isAstaSword } from "../engine/asta-stances";
+ import type { CharacterId } from "../engine/characters";
+ import { ONLINE_CHARACTERS } from "../net/protocol";
+ import { arenaForCharacter, type ArenaId, type ArenaMode } from "../engine/arenas";
+-import { arenaPicker, updateArenaPreview } from "../ui/arena-picker";
++import { arenaPicker, arenaRules, updateArenaPreview } from "../ui/arena-picker";
+ import {
+   menuScreen,
+   selectionScreen,
+@@ -84,7 +84,8 @@ export class GameApp {
+   private selected: CharacterId = "samurai";
+   private enemy: CharacterId = "dio";
+   private selectedArena: ArenaId = "cairo";
+-  private selectedArenaMode: ArenaMode = "interativo";
++  private selectedArenaMode: ArenaMode = "caotico";
++  private selectedExtendedExam = false;
+   private selectStep: SelectStep = "player";
+   private canvas: HTMLCanvasElement;
+   private overlay: HTMLElement;
+@@ -282,7 +283,7 @@ export class GameApp {
+     this.footer();
+   }
+   private startTower(attempt?: TowerAttempt) {
+-    this.session = new GameSession("arcade", "normal", this.selected, this.enemy, attempt);
++    this.session = new GameSession("arcade", "normal", this.selected, this.enemy, attempt, undefined, this.selectedArenaMode, this.selectedExtendedExam);
+     saveTower(this.session.tower!);
+     this.presentTower();
+   }
+@@ -311,7 +312,7 @@ export class GameApp {
+     );
+     if (step === "ready") {
+       this.selectedArena = arenaForCharacter[this.enemy];
+-      this.el("fight").insertAdjacentHTML("beforebegin", arenaPicker(this.selectedArena, this.selectedArenaMode, true));
++      this.el("fight").insertAdjacentHTML("beforebegin", arenaPicker(this.selectedArena, this.selectedArenaMode, true, this.selectedExtendedExam));
+       this.el<HTMLSelectElement>("arena-select").onchange = e => {
+         this.selectedArena = (e.target as HTMLSelectElement).value as ArenaId;
+         updateArenaPreview(this.root, this.selectedArena, this.selectedArenaMode);
+@@ -321,6 +322,12 @@ export class GameApp {
+         updateArenaPreview(this.root, this.selectedArena, this.selectedArenaMode);
+       };
+     }
++    if (mode === "arcade") {
++      this.el("confirm-character").insertAdjacentHTML("beforebegin", `<section class="panel" aria-label="Regras da torre">${arenaRules(this.selectedArenaMode, this.selectedExtendedExam, true)}</section>`);
++      this.el<HTMLSelectElement>("arena-mode").onchange = e => { this.selectedArenaMode = (e.target as HTMLSelectElement).value as ArenaMode; };
++    }
++    const exam = this.root.querySelector<HTMLInputElement>("#extended-exam");
++    if (exam) exam.onchange = () => { this.selectedExtendedExam = exam.checked; };
+     this.root.dataset.mode = mode;
+     this.root.dataset.selectStep = step;
+     this.el("mode-label").textContent =
+@@ -369,6 +376,7 @@ export class GameApp {
+         undefined,
+         this.selectedArena,
+         this.selectedArenaMode,
++        this.selectedExtendedExam,
+       );
+       void this.enter();
+     });
+@@ -805,11 +813,12 @@ export class GameApp {
+     if (c.room && !c.fatal) {
+       if (this.screen === "leaveConfirm") return;
+       this.show(lobby(c), "onlineLobby");
+-      this.el("online-ready").parentElement!.insertAdjacentHTML("beforebegin", arenaPicker(c.room.arenaId, c.room.arenaMode, c.room.host === c.seat));
++      this.el("online-ready").parentElement!.insertAdjacentHTML("beforebegin", arenaPicker(c.room.arenaId, c.room.arenaMode, c.room.host === c.seat, c.room.extendedExam));
+       if (c.room.host === c.seat) {
+-        const choose = () => void this.onlineAction(() => c.selectArena(this.el<HTMLSelectElement>("arena-select").value as ArenaId, this.el<HTMLSelectElement>("arena-mode").value as ArenaMode));
++        const choose = () => void this.onlineAction(() => c.selectArena(this.el<HTMLSelectElement>("arena-select").value as ArenaId, this.el<HTMLSelectElement>("arena-mode").value as ArenaMode, this.el<HTMLInputElement>("extended-exam").checked));
+         this.el<HTMLSelectElement>("arena-select").onchange = choose;
+         this.el<HTMLSelectElement>("arena-mode").onchange = choose;
++        this.el<HTMLInputElement>("extended-exam").onchange = choose;
+       }
+       this.footer(c.room.players[c.seat]?.character ?? this.selected);
+       this.el("status").textContent =
+diff --git a/src/game/session.ts b/src/game/session.ts
+index 8f5b9d4..387d4b6 100644
+--- a/src/game/session.ts
++++ b/src/game/session.ts
+@@ -30,7 +30,8 @@ export class GameSession {
+     public opponentCharacterId: CharacterId = "samurai",
+     attempt?: TowerAttempt,
+     public arenaId?: ArenaId,
+-    public arenaMode: ArenaMode = "interativo",
++    public arenaMode: ArenaMode = "caotico",
++    public extendedExam = false,
+   ) {
+     if (mode === "arcade") {
+       this.tower = attempt ?? newTower(characterId);
+@@ -65,7 +66,7 @@ export class GameSession {
+     const opponentId = this.tower ? this.route[this.stage] : this.opponentCharacterId;
+     this.match = new Match(
+       characterById(this.characterId),
+-      { ...(this.mode === "training" ? { training: true } : {}), arenaId: this.tower ? arenaForCharacter[opponentId] : this.arenaId ?? arenaForCharacter[opponentId], arenaMode: this.arenaMode },
++      { ...(this.mode === "training" ? { training: true } : {}), arenaId: this.tower ? arenaForCharacter[opponentId] : this.arenaId ?? arenaForCharacter[opponentId], arenaMode: this.arenaMode, extendedExam: this.extendedExam },
+       characterById(opponentId),
+     );
+     this.bot = new Bot(
+diff --git a/src/net/client.ts b/src/net/client.ts
+index d4b8ee0..68b2efd 100644
+--- a/src/net/client.ts
++++ b/src/net/client.ts
+@@ -289,8 +289,8 @@ export class OnlineClient {
+   async select(character: OnlineCharacter = "samurai") {
+     await this.request("room:select", { character });
+   }
+-  async selectArena(id: import("../engine/arenas").ArenaId, mode: import("../engine/arenas").ArenaMode) {
+-    await this.request("room:arena", { id, mode });
++  async selectArena(id: import("../engine/arenas").ArenaId, mode: import("../engine/arenas").ArenaMode, extendedExam = false) {
++    await this.request("room:arena", { id, mode, extendedExam });
+   }
+   async confirm() {
+     await this.request("room:confirm", {});
+diff --git a/src/net/protocol.ts b/src/net/protocol.ts
+index 245fad6..d01ce1b 100644
+--- a/src/net/protocol.ts
++++ b/src/net/protocol.ts
+@@ -25,6 +25,7 @@ export interface RoomView {
+   status: RoomStatus;
+   arenaId: ArenaId;
+   arenaMode: ArenaMode;
++  extendedExam?: boolean;
+   players: (RoomPlayer | null)[];
+   graceMs: number;
+ }
+diff --git a/src/net/version.ts b/src/net/version.ts
+index 69dd0f2..35023eb 100644
+--- a/src/net/version.ts
++++ b/src/net/version.ts
+@@ -1,2 +1,2 @@
+ // Generated from the shared simulation sources and data.
+-export const ENGINE_VERSION = "07de9d9e56ab4ec0157ccddf";
++export const ENGINE_VERSION = "9adacaddd88d3b351d90dfdf";
+diff --git a/src/render/godvalley-fx.ts b/src/render/godvalley-fx.ts
+index 6ca3bc3..ccd50e8 100644
+--- a/src/render/godvalley-fx.ts
++++ b/src/render/godvalley-fx.ts
+@@ -69,8 +69,9 @@ export function drawGodEvents(c: CanvasRenderingContext2D, a: ArenaState, images
+   if (cargo && !cargo.broken && (!h || h.kind !== "cargo-roll" || warning)) sprite(c, images, "godvalley-naval", 3, cargo.x, 540, 90, 100, false, warning && h?.kind === "cargo-roll" ? Math.sin(a.tick / 3) * .03 : 0);
+   if (g.area === "deck" || g.area === "hold") sprite(c, images, "godvalley-naval", action && h?.kind === "naval-cannon" && p!.p < .12 ? 1 : 0, 170, 530, 225, 135);
+   for (const item of a.terrain) {
++    if (item.eventKind === "naval-cannon") continue;
+     if (item.kind === "rubble") sprite(c, images, "godvalley", 7, item.x + item.w / 2, 585, item.w, 40);
+-    if (item.kind === "naval-debris" || item.kind === "naval-scar") sprite(c, images, "godvalley-naval", 7, item.x + item.w / 2, 585, item.w, item.kind === "naval-scar" ? 18 : 40);
++    if (item.kind === "naval-debris") sprite(c, images, "godvalley-naval", 7, item.x + item.w / 2, 585, item.w, 40);
+   }
+   for (const o of g.objects[g.area].filter(o => ["pier", "hatch"].includes(o.kind) && o.health < o.maximum && !o.broken)) sprite(c, images, "godvalley-naval", 6, o.x, 590, o.w, 20);
+   if (!h || !t || !p) return;
+diff --git a/src/render/renderer.ts b/src/render/renderer.ts
+index 86302cf..3e1179e 100644
+--- a/src/render/renderer.ts
++++ b/src/render/renderer.ts
+@@ -389,6 +389,7 @@ export class Renderer {
+     this.canvas.dataset.hitstop = String(match.hitstop);
+     this.canvas.dataset.arena = match.arena.id;
+     this.canvas.dataset.arenaMode = match.arena.mode;
++      this.canvas.dataset.roundsToWin = String(match.roundsToWin);
+     this.canvas.dataset.arenaLevel = String(match.arena.level);
+     this.canvas.dataset.arenaTransition = String(match.arena.transition?.tick ?? "none");
+     this.canvas.dataset.arenaStructure = arenaLayouts[match.arena.id].structure;
+diff --git a/src/style.css b/src/style.css
+index f339438..3cd0c93 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -1604,4 +1604,6 @@ select {
+ .arena-picker small,.arena-picker span{color:#c7d4dd}
+ .arena-picker label{display:grid;gap:3px;font-size:.8rem;color:#c7d4dd}
+ .arena-picker select{width:100%;padding:6px;background:#1e3041;color:#fff;border:1px solid #768da1}
++.arena-picker #extended-exam-option{display:flex;gap:7px;align-items:center}
++#extended-exam{width:auto;flex:none}
+ @media(max-width:650px){.arena-picker{grid-template-columns:1fr}.arena-picker img{max-height:150px}}
+diff --git a/src/ui/arena-picker.ts b/src/ui/arena-picker.ts
+index 5b3b84b..e92ddba 100644
+--- a/src/ui/arena-picker.ts
++++ b/src/ui/arena-picker.ts
+@@ -1,20 +1,26 @@
+ import { arenaAssetUrl } from "../asset-base";
+-import { arenas, arenaModes, type ArenaId, type ArenaMode } from "../engine/arenas";
++import { arenas, arenaModes, normalizeArenaMode, type ArenaId, type ArenaMode } from "../engine/arenas";
+ import { arenaLayouts } from "../engine/arena-layouts";
+ 
+-const modeNames: Record<ArenaMode, string> = { classico: "Clássico · sem eventos perigosos", interativo: "Arena viva · interações, perigos e níveis", caotico: "Arena viva · interações, perigos e níveis" };
+-const structureNames = { traditional: "Tradicional", descent: "Queda para área inferior", platform: "Arena central · laterais abertas · queda = derrota · vença 3 rounds", hybrid: "Estruturas destrutíveis" };
++const modeNames = { classico: "Clássico · cenário vivo, sem perigos", caotico: "Caótico · interações, perigos e transições" };
++const structureNames = { traditional: "Tradicional", descent: "Queda para área inferior", platform: "Arena central · abismos laterais letais", hybrid: "Estruturas destrutíveis" };
+ const preview = (id: ArenaId, mode: ArenaMode) => arenaAssetUrl(`arenas/${id}${mode !== "classico" && arenaLayouts[id].structure === "platform" ? "-open" : ""}.png`);
+-export function arenaPicker(id: ArenaId, mode: ArenaMode, editable: boolean) {
++export function arenaRules(mode: ArenaMode, extendedExam: boolean, showExam: boolean) {
++  const selected = normalizeArenaMode(mode);
++  return `<label>Regras <select id="arena-mode">${arenaModes.map(m => `<option value="${m}" ${m === selected ? "selected" : ""}>${modeNames[m]}</option>`).join("")}</select></label><label id="extended-exam-option" ${showExam ? "" : "hidden"}><input id="extended-exam" type="checkbox" ${extendedExam ? "checked" : ""}> Exame Prolongado · Black Clover · melhor de cinco</label>`;
++}
++export function arenaPicker(id: ArenaId, mode: ArenaMode, editable: boolean, extendedExam = false) {
+   const selected = arenas.find(a => a.id === id)!;
+-  mode = mode === "caotico" ? "interativo" : mode;
+-  return `<section class="arena-picker" aria-label="Arena e regras ambientais"><img id="arena-preview" src="${preview(id, mode)}" alt="Prévia de ${selected.name}"><div><strong id="arena-name">${selected.name}</strong><small id="arena-description">${selected.description} · ${structureNames[arenaLayouts[id].structure]} · ${selected.hazard}</small>${editable ? `<label>Arena <select id="arena-select">${arenas.map(a => `<option value="${a.id}" ${a.id === id ? "selected" : ""}>${a.name} · ${a.origin}</option>`).join("")}</select></label><label>Regras <select id="arena-mode">${arenaModes.map(m => `<option value="${m}" ${m === mode ? "selected" : ""}>${modeNames[m]}</option>`).join("")}</select></label>` : `<span>${modeNames[mode]}</span>`}</div></section>`;
++  mode = normalizeArenaMode(mode);
++  return `<section class="arena-picker" aria-label="Arena e regras ambientais"><img id="arena-preview" src="${preview(id, mode)}" alt="Prévia de ${selected.name}"><div><strong id="arena-name">${selected.name}</strong><small id="arena-description">${selected.description} · ${structureNames[arenaLayouts[id].structure]} · ${selected.hazard}</small>${editable ? `<label>Arena <select id="arena-select">${arenas.map(a => `<option value="${a.id}" ${a.id === id ? "selected" : ""}>${a.name} · ${a.origin}</option>`).join("")}</select></label>${arenaRules(mode, extendedExam, id === "clover")}` : `<span>${modeNames[mode]}${id === "clover" ? ` · ${extendedExam ? "Exame Prolongado · melhor de cinco" : "Melhor de três"}` : ""}</span>`}</div></section>`;
+ }
+-export function updateArenaPreview(root: ParentNode, id: ArenaId, mode: ArenaMode = "interativo") {
++export function updateArenaPreview(root: ParentNode, id: ArenaId, mode: ArenaMode = "caotico") {
+   const arena = arenas.find(a => a.id === id)!;
+   const image = root.querySelector<HTMLImageElement>("#arena-preview");
+   if (image) { image.src = preview(id, mode); image.alt = `Prévia de ${arena.name}`; }
+   const name = root.querySelector("#arena-name"), description = root.querySelector("#arena-description");
+   if (name) name.textContent = arena.name;
+   if (description) description.textContent = `${arena.description} · ${structureNames[arenaLayouts[id].structure]} · ${arena.hazard}`;
++  const option = root.querySelector<HTMLElement>("#extended-exam-option");
++  if (option) option.hidden = id !== "clover";
+ }
+diff --git a/tests/arenas.test.ts b/tests/arenas.test.ts
+index 1e67e24..e810b60 100644
+--- a/tests/arenas.test.ts
++++ b/tests/arenas.test.ts
+@@ -20,8 +20,8 @@ describe("unified living arenas", () => {
+   it("offers nine identities, four structures and one live ruleset with a legacy alias", () => {
+     expect(arenaIds).toHaveLength(9);
+     expect(new Set(Object.values(arenaForCharacter)).size).toBe(9);
+-    expect(arenaModes).toEqual(["classico", "interativo"]);
+-    expect(createArena("dojo", "caotico").mode).toBe("interativo");
++    expect(arenaModes).toEqual(["classico", "caotico"]);
++    expect(createArena("dojo", "interativo").mode).toBe("caotico");
+     expect(new Set(Object.values(arenaLayouts).map(a => a.structure)).size).toBe(4);
+   });
+   it("keeps classic gameplay flat and decorative after repeated supers", () => {
+@@ -123,22 +123,23 @@ describe("unified living arenas", () => {
+     const rooms = new Rooms(() => {}), code = rooms.create("host").room.code; rooms.join("guest", code);
+     expect(() => rooms.selectArena("guest", "cairo", "interativo")).toThrow();
+     rooms.selectArena("host", "godvalley", "caotico");
+-    expect(rooms.rooms.get(code)!.arenaMode).toBe("interativo");
++    expect(rooms.rooms.get(code)!.arenaMode).toBe("caotico");
+     expect(rooms.rooms.get(code)!.players.every(p => !p?.ready)).toBe(true);
+   });
+ });
+ 
+ describe("central arena and lateral ravines in existing fighter physics", () => {
+-  it("requires three wins in Clover and live Undertown, while traditional Classic retains two", () => {
++  it("uses two wins by default in Clover and preserves three in live Undertown", () => {
+     for (const id of ["clover", "undertown"] as const) {
+       const m = fight(id); m.rules.training = false;
+-      expect(m.roundsToWin).toBe(3); expect(fight(id, "classico").roundsToWin).toBe(id === "clover" ? 3 : 2);
+-      for (let won = 1; won <= 3; won++) {
++      const required = id === "clover" ? 2 : 3;
++      expect(m.roundsToWin).toBe(required); expect(fight(id, "classico").roundsToWin).toBe(2);
++      for (let won = 1; won <= required; won++) {
+         m.phase = "fight";
+         const loser = m.fighters[1]; loser.x = 1190; loser.y = id === "clover" ? 940 : 580; loser.setState("air"); if (id === "undertown") loser.health = 0;
+         step(m, 25); expect(m.wins).toEqual([won, 0]);
+         step(m, 150);
+-        expect(m.phase).toBe(won < 3 ? "intro" : "finished");
++        expect(m.phase).toBe(won < required ? "intro" : "finished");
+       }
+     }
+     for (const id of arenaIds.filter(id => !["clover", "undertown"].includes(id))) expect(fight(id).roundsToWin).toBe(2);
+@@ -215,7 +216,7 @@ describe("central arena and lateral ravines in existing fighter physics", () =>
+   it("keeps empty lethal ravines in both Clover modes without invisible lateral floors", () => {
+     for (const mode of ["classico", "interativo"] as const) for (const x of [90, 1190]) {
+       const m = fight("clover", mode), f = m.fighters[0]; f.x = x; f.y = FLOOR; f.setState("air");
+-      step(m, 120); expect(f.health).toBe(0); expect(m.arena.ringOutSeat).toBe(0); expect(m.roundsToWin).toBe(3);
++      step(m, 120); expect(f.health).toBe(0); expect(m.arena.ringOutSeat).toBe(0); expect(m.roundsToWin).toBe(2);
+     }
+   });
+ });
+diff --git a/tests/ben-arena.test.ts b/tests/ben-arena.test.ts
+index d9a71ca..bb58187 100644
+--- a/tests/ben-arena.test.ts
++++ b/tests/ben-arena.test.ts
+@@ -15,7 +15,7 @@ describe("Undertown and Mr Smoothy inside one match", () => {
+   it("keeps Undertown traditional at both edges while preserving three wins and Clover's separate layout", () => {
+     const m = fight(); expect(openStage(m.arena)).toBe(false); expect(arenaPlatforms(m.arena)).toEqual([]); expect(m.roundsToWin).toBe(3);
+     for (const x of [40, 90, 1190, 1240]) { expect(hasMainFloor(m.arena, x)).toBe(true); const f = m.fighters[0]; f.x = x; f.y = 600; f.setState("air"); tick(m); expect(f.y).toBe(580); expect(f.health).toBe(1000); }
+-    const clover = new Match(characters.asta, { arenaId: "clover", arenaMode: "interativo" }); expect(openStage(clover.arena)).toBe(true); expect(arenaPlatforms(clover.arena)).toHaveLength(0); expect(clover.roundsToWin).toBe(3);
++    const clover = new Match(characters.asta, { arenaId: "clover", arenaMode: "interativo" }); expect(openStage(clover.arena)).toBe(true); expect(arenaPlatforms(clover.arena)).toHaveLength(0); expect(clover.roundsToWin).toBe(2);
+   });
+   it("cycles the active events per area without generators, independently of fighter position", () => {
+     const m = fight(); expect(Array.from({ length: benEventOrder.market.length }, () => createArenaEvent(m.arena).kind)).toEqual(benEventOrder.market);
+diff --git a/tests/godvalley-areas.test.ts b/tests/godvalley-areas.test.ts
+index 9d7b571..a954f0e 100644
+--- a/tests/godvalley-areas.test.ts
++++ b/tests/godvalley-areas.test.ts
+@@ -54,7 +54,7 @@ describe("God Valley connected rocky port and ship", () => {
+     run(m,90); expect(f.omnitrix!.active).toBe("bigChill"); expect(m.fighters.every(f => f.y === 580 && f.state === "idle")).toBe(true);
+   });
+   it("per-area terrain is restored on return rather than leaking onto the ship", () => {
+-    const m = fight("port"); m.arena.terrain.push({ id: "pier-scar", kind: "naval-scar", x: 550, y: 580, w: 130, h: 12, age: 0, life: 0, health: 0, hitBy: [] });
++    const m = fight("port"); m.arena.terrain.push({ id: "pier-scar", kind: "naval-debris", x: 550, y: 580, w: 130, h: 12, age: 0, life: 0, health: 0, hitBy: [] });
+     beginGodTravel(m,"deck",1,true); run(m,90); expect(m.arena.terrain).toEqual([]);
+     m.arena.god!.cooldown = 0; beginGodTravel(m,"port",-1,true); run(m,90); expect(m.arena.terrain.map(t => t.id)).toEqual(["pier-scar"]);
+   });
+@@ -80,10 +80,19 @@ describe("God Valley connected rocky port and ship", () => {
+     damageGodStructures(m,[box],120,"hit"); damageGodStructures(m,[box],120,"hit"); expect(o.health).toBe(o.maximum-120);
+     damageGodStructures(m,[box],120,"second"); stepArena(m,[]); expect(event(m).kind).toBe("pier-collapse");
+   });
+-  it("naturally scheduled cannons vary their targets and can damage the real deck hatch", () => {
++  it("naturally scheduled cannons vary targets without leaving debris, damage or holes in the floor", () => {
+     const m=fight("deck"), targets:number[]=[];
++    const objects=structuredClone(m.arena.god!.objects);
+     for(let n=0;n<8;n++){const h=createArenaEvent(m.arena);if(h.kind==="naval-cannon"){targets.push(h.x);applyEventConsequence(m.arena,h);}}
+-    expect(targets).toContain(930);expect(new Set(targets).size).toBeGreaterThan(1);expect(m.arena.god!.objects.deck.find(o=>o.kind==="hatch")!.health).toBeLessThan(250);
++    expect(targets).toContain(930);expect(new Set(targets).size).toBeGreaterThan(1);
++    expect(m.arena.god!.objects).toEqual(objects); expect(m.arena.terrain).toEqual([]); expect(m.arena.god!.deckBroken).toBe(false); expect(hasMainFloor(m.arena,930)).toBe(true);
++  });
++  it("discards old cannon marks from snapshots and saved regions while keeping other destruction", () => {
++    const m=fight("deck"), mark={id:"naval-scar:1",kind:"naval-scar" as const,x:500,y:580,w:130,h:12,age:0,life:0,health:0,hitBy:[]};
++    m.arena.terrain=[mark,{...mark,id:"cargo",kind:"naval-debris",eventKind:"cargo-roll"}];
++    m.arena.god!.saved["port:0"]={terrain:[mark],phase:0,integrity:0,collapsed:[]};
++    const copy=restore(snapshot(m)); expect(copy.arena.terrain.map(t=>t.id)).toEqual(["cargo"]); expect(copy.arena.god!.saved["port:0"].terrain).toEqual([]);
++    run(m,1); expect(m.arena.terrain.map(t=>t.id)).toEqual(["cargo"]);
+   });
+   it("pier damage preserves the approved port and a navigable floor; no rejected lower port is selected", () => {
+     const m=fight("port"); forceArenaEvent(m.arena,"primary","pier-collapse"); applyEventConsequence(m.arena,event(m));

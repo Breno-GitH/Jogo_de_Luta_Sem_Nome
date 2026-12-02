@@ -54,6 +54,7 @@ export class GamepadInput {
         ? ["B", "Y", "X"]
         : standardChainKeys;
     const frame: InputFrame = { direction, down: down(13) || vertical > 0.55, pressed };
+    if(up)frame.up=true;
     if(skip)frame.skipIntro=true;
     if (omnitrix) {
       frame.omnitrix = { held: down(3) };

@@ -1,0 +1,127 @@
+{
+  "branch": "yuta-okkotsu",
+  "scope": "Yuta Okkotsu e Rika jogáveis; seis etapas com validação em jogo e publicação local",
+  "currentStage": "Yuta 3.1 implementado e validado no navegador; conferência final da publicação em andamento",
+  "identityModel": "modelos-v2.png",
+  "identityStatus": "Refinado após pedido de maior fidelidade; não reutilizar os primeiros atlas genéricos",
+  "stages": [
+    {
+      "id": 1,
+      "name": "Base, nove normais, movimento, defesa, agarrão e ciclo de vida",
+      "status": "validado e publicado no XAMPP e GitHub"
+    },
+    {
+      "id": 2,
+      "name": "Rika com estados, posicionamento e comandos manuais",
+      "status": "validado e publicado no XAMPP e GitHub"
+    },
+    {
+      "id": 3,
+      "name": "Técnicas copiadas, memória contextual e reformulação da katana",
+      "status": "validado e publicado no XAMPP e GitHub"
+    },
+    {
+      "id": 4,
+      "name": "Colaboração e Manifestação por 720 ticks ativos",
+      "status": "validado no motor e no navegador"
+    },
+    {
+      "id": 5,
+      "name": "Amor Mútuo Autêntico com confirmação e Jacob's Ladder",
+      "status": "oito atos e retorno validados no motor e no navegador"
+    },
+    {
+      "id": 6,
+      "name": "Combos, anti-infinito, LAN, arte, navegador, performance e publicação",
+      "status": "regressões e cenários LAN passando; publicação em andamento"
+    }
+  ],
+  "references": [
+    "https://jujutsukaisen.jp/character/",
+    "https://www.viz.com/manga-books/manga/jujutsu-kaisen-volume-20-0/product/7532",
+    "https://www.viz.com/shonenjump/jujutsu-kaisen-chapter-178/chapter/24140",
+    "https://www.viz.com/manga-books/manga/jujutsu-kaisen-volume-28/product/8577",
+    "https://www.youtube.com/watch?v=nSNTOM_U_f0",
+    "https://www.youtube.com/watch?v=yy5LfZZXZdc",
+    "https://www.youtube.com/watch?v=9E6qYvQpxDI",
+    "https://www.youtube.com/watch?v=FFiGqm1RDgw",
+    "https://www.youtube.com/watch?v=mf5likdk210"
+  ],
+  "researchLimits": "Os capítulos completos na VIZ exigem assinatura. Foram inspecionados recortes públicos do capítulo 178 e quadros de Sendai. No player do YouTube foram comparados trechos selecionados de SoulFire (24–49 s) e Dr Animation (30–60 s); não afirmar leitura ou exibição completa. A arte é uma adaptação original para pixel art, não há promessa de reprodução idêntica de cada pixel.",
+  "validation": {
+    "baseTests": 26,
+    "previousRegressionAndLanTests": 137,
+    "browserTests": 4,
+    "publishedBrowserTests": 4,
+    "registeredYutaCels": 114,
+    "clippedCels": 0,
+    "evidence": "evidence/base-xampp",
+    "publication": "evidence/base-xampp/publication.json"
+  },
+  "stage2Validation": {
+    "ownTests": 39,
+    "regressionAndLanTests": 137,
+    "browserTests": 2,
+    "publishedBrowserTests": 2,
+    "registeredYutaCels": 126,
+    "clippedCels": 0,
+    "evidence": "evidence/rika-xampp",
+    "video": "evidence/rika-xampp/rika-commands.webm",
+    "publication": "evidence/rika-xampp/publication.json"
+  },
+  "stage3Validation": {
+    "ownCombatTests": 77,
+    "twoActualSocketClients": true,
+    "socketTicks": 420,
+    "networkAndSharedCombatTests": 42,
+    "browserTests": 4,
+    "publishedBrowserTests": 6,
+    "registeredYutaCels": 180,
+    "clippedCels": 0,
+    "evidence": [
+      "evidence/copy-v4",
+      "evidence/katana-v4",
+      "evidence/copy-xampp-v4",
+      "evidence/katana-xampp-v4",
+      "evidence/rika-xampp-v4"
+    ],
+    "publication": "evidence/katana-xampp-v4/publication.json",
+    "published": true
+  },
+  "art": {
+    "method": "image_gen.imagegen integrado",
+    "original": true,
+    "thirdPartySpritesUsed": false,
+    "effects": "sprites animados próprios para cortes, impactos, defesa, Fala Amaldiçoada e Thin Ice Breaker; deformação do cenário e trajetórias complementares por código",
+    "prompts": [
+      "prompts-v3.json",
+      "prompts-cooperation.json",
+      "katana-v4-prompts.json",
+      "copy-v4-prompts.json",
+      "yuta20-art-prompts.json",
+      "yuta20-domain-body-prompt.json",
+      "yuta30-art-prompts.json"
+    ],
+    "bodySheets": "public/sprites/yuta/*-v3.png até *-v7.png; somente atlas selecionados",
+    "rejectedSheets": [
+      "deployment/audit/yuta/rejected/movement.png",
+      "deployment/audit/yuta/rejected/specials-v3.png"
+    ],
+    "rikaStage2": "Punho e captura manuais, interceptação balística com ponto fixado na chamada, estados e recarga próprios, Time Stop compartilhado"
+  },
+  "stage31Validation": {
+    "gamepad": "API standard simulada; dispositivo USB físico não conectado",
+    "evidence": "evidence/yuta31",
+    "browserTests": 2,
+    "clippedCels": 0,
+    "registeredRikaCels": 72,
+    "keyboard": "real",
+    "ownCombatTests": 130,
+    "videos": [
+      "evidence/yuta31/rika-launches-yuta.webm",
+      "evidence/yuta31/domain-eight-acts.webm"
+    ],
+    "publication": "em validação",
+    "registeredYutaCels": 240
+  }
+}

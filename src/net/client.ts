@@ -1,5 +1,6 @@
 import { io, type Socket } from "socket.io-client";
 import { Match } from "../engine/combat";
+import {cleanupYutaSequences} from "../engine/yuta-cleanup";
 import { snapshot, restore, hashState } from "../engine/state";
 import { neutral, type InputFrame } from "../engine/types";
 import { ENGINE_VERSION } from "./version";
@@ -187,6 +188,7 @@ export class OnlineClient {
     this.deadline ??= setTimeout(this.connectionUnavailable, this.room?.graceMs ?? 15000);
   }
   private connectionUnavailable = () => {
+    if(this.match)cleanupYutaSequences(this.match,'connection-unavailable');
     this.cancelDeadline();
     this.connected = false;
     this.reconnecting = false;
@@ -440,11 +442,13 @@ export class OnlineClient {
     });
   }
   private finish(packet: EndPacket) {
+    if(this.match)cleanupYutaSequences(this.match,packet.reason);
     this.result = packet;
     this.pendingEnd = undefined;
     this.onChange();
   }
   dispose() {
+    if(this.match)cleanupYutaSequences(this.match,'disposed');
     this.disposed = true;
     clearInterval(this.interval);
     this.cancelDeadline();

@@ -2,6 +2,7 @@ import type { InputFrame } from "./types";
 
 /** Presentation ticks at 60 Hz. No attacks, resource changes or render clocks. */
 export const entranceProfiles = {
+  yuta: { duration: 162, distance: 58, walkTicks: 36, name: "YUTA OKKOTSU · RIKA" },
   samurai: {
     duration: 168,
     distance: 46,

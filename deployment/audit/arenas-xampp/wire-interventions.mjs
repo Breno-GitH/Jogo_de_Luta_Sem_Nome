@@ -1,0 +1,13 @@
+import{readFileSync,writeFileSync}from'node:fs';
+function edit(file,old,next){const s=readFileSync(file,'utf8');if(!s.includes(old))throw Error('Missing anchor '+file+' '+old.slice(0,90));writeFileSync(file,s.replace(old,next));}
+edit('src/engine/arenas.ts','terrain: [], ...(id === "budokai"','terrain: [], ...(["budokai", "cairo"].includes(id) ? { assists: createArenaAssists() } : {}), ...(id === "cairo" ? { cairo: createCairo() } : {}), ...(id === "budokai"');
+edit('src/engine/combat.ts','import { damageGodStructures } from "./godvalley-areas";','import { damageGodStructures } from "./godvalley-areas";\nimport { damageCairoObjects } from "./cairo-areas";\nimport { applyAssistBindings } from "./arena-assists";');
+edit('src/engine/combat.ts','const tournamentWasTravelling = !!this.arena.budokai?.sequence;','const tournamentWasTravelling = !!this.arena.budokai?.sequence;\n    const cairoWasTravelling = !!this.arena.cairo?.travel;');
+edit('src/engine/combat.ts','|| tournamentWasTravelling) return;','|| tournamentWasTravelling || this.arena.cairo?.travel || cairoWasTravelling) return;');
+edit('src/engine/combat.ts','    this.stepSpecialReleases();','    applyAssistBindings(this, beforeMovement);\n    this.stepSpecialReleases();');
+edit('src/engine/combat.ts','damageGodStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`);','damageGodStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`);\n        damageCairoObjects(this, [box], move!.damage, `beam:${b.id}:${pulse}`);');
+edit('src/engine/combat.ts','damageGodStructures(this, shapes, damage, key);','damageGodStructures(this, shapes, damage, key);\n    damageCairoObjects(this, shapes, damage, key);');
+edit('src/engine/combat.ts','damageGodStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);','damageGodStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);\n        damageCairoObjects(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);');
+edit('src/engine/arena-events.ts','return arena.id !== "cairo" || !arena.terrain.some(item => item.kind === "cairo-frame");','return arena.id !== "cairo" || ((!arena.cairo || arena.cairo.area === "street") && !arena.cairo?.travel && !arena.assists?.active && !arena.terrain.some(item => item.kind === "cairo-frame"));');
+edit('src/engine/budokai.ts','if (hit.damage >= 90) {','if (hit.damage >= 90 && b.area === "snake") {');
+edit('src/engine/budokai.ts','      b.pendingEvent ??=\n        b.area === "snake"\n          ? "snake-pulse"\n          : hit.damage >= 120\n            ? "ki-flare"\n            : "ring-shockwave";','      b.pendingEvent ??= "snake-pulse";');

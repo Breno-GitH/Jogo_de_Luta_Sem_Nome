@@ -77,6 +77,7 @@ try {
           .map(name => `sprites/xebec/${name}.png`),
         "sprites/xebec/justice-gates.webp",
         ...(await readdir(new URL("sprites/asta/", dist))).filter(name=>name.endsWith(".png")).map(name=>`sprites/asta/${name}`),
+        ...(await readdir(new URL("sprites/yuta/", dist))).filter(name=>name.endsWith(".png")).map(name=>`sprites/yuta/${name}`),
       ]),
     ];
   // Bound the number of simultaneous image transfers. Sending every large

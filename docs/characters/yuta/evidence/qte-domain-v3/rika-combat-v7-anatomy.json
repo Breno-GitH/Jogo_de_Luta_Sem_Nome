@@ -1,0 +1,170 @@
+[
+  {
+    "row": 0,
+    "frame": 0,
+    "count": 14830,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 0,
+    "frame": 1,
+    "count": 14364,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 0,
+    "frame": 2,
+    "count": 13449,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 0,
+    "frame": 3,
+    "count": 13205,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 0,
+    "frame": 4,
+    "count": 14412,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 0,
+    "frame": 5,
+    "count": 15194,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 1,
+    "frame": 0,
+    "count": 13225,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 1,
+    "frame": 1,
+    "count": 12697,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 1,
+    "frame": 2,
+    "count": 12789,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 1,
+    "frame": 3,
+    "count": 13671,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 1,
+    "frame": 4,
+    "count": 13814,
+    "edge": 0,
+    "wholeBodyTurn": true
+  },
+  {
+    "row": 1,
+    "frame": 5,
+    "count": 14890,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 2,
+    "frame": 0,
+    "count": 13660,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 2,
+    "frame": 1,
+    "count": 12607,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 2,
+    "frame": 2,
+    "count": 12831,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 2,
+    "frame": 3,
+    "count": 13787,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 2,
+    "frame": 4,
+    "count": 13814,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 2,
+    "frame": 5,
+    "count": 14345,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 3,
+    "frame": 0,
+    "count": 14525,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 3,
+    "frame": 1,
+    "count": 13541,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 3,
+    "frame": 2,
+    "count": 13806,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 3,
+    "frame": 3,
+    "count": 14454,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 3,
+    "frame": 4,
+    "count": 16231,
+    "edge": 0,
+    "wholeBodyTurn": false
+  },
+  {
+    "row": 3,
+    "frame": 5,
+    "count": 14814,
+    "edge": 0,
+    "wholeBodyTurn": false
+  }
+]
