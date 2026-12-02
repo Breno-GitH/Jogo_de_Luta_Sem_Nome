@@ -12,6 +12,11 @@ import samurai from "../data/samurai.json";
 import { CombatStand } from "./stand-combat";
 import { TemporalController, type DeferredReaction } from "./temporal";
 import { projectileHits, type KnifeProjectile } from "./projectiles";
+import { damageUchihaStructures } from "./uchiha-structure";
+import { damageGodStructures } from "./godvalley-areas";
+import { damageCairoObjects } from "./cairo-areas";
+import { applyAssistBindings } from "./arena-assists";
+import { recordTournamentRound, createBudokaiSeries, type BudokaiSeries } from "./budokai";
 import {
   gokuBalance,
   canStartGokuSpecial,
@@ -36,6 +41,8 @@ import { MOVEMENT_TIMING } from "./movement";
 import { combatPace, pacedCharacter } from "./pace";
 import { antiLightCombo, isLimitedLightNormal, launcherCombo } from "./anti-light-combo";
 import { arenaForCharacter, createArena, stepArena, type ArenaId, type ArenaMode, type ArenaState } from "./arenas";
+import { arenaLanding, openStage, prepareArenaMovement, supportHeight } from "./arena-layouts";
+import { resolveArenaObstacles, applyArenaTraction } from "./arena-terrain";
 import cinematics from "../data/cinematics.json";
 import { reactionBoxes, reactionFor } from "./lifecycle";
 import { isSuperMove, poseAt, phaseAt } from "./moves";
@@ -209,8 +216,10 @@ export class Fighter {
   private get normalMoves() { return this.asta ? astaMoves[this.asta.attackSword ?? this.asta.equipped] : this.benForm?.moves ?? this.data.moves; }
   get grabSequence() { return this.benForm?.grab ?? this.data.grabSequence; }
   get stageInset() { return Math.max(40, (this.benForm?.width ?? 52) * this.benScale / 2); }
+  get groundY() { return this.match ? supportHeight(this.match.arena, this) : FLOOR; }
   get airborne() {
-    return this.y < FLOOR || this.vy < 0;
+    if (this.match?.arena.transition || this.match?.arena.falling[this.id]) return true;
+    return this.y !== this.groundY || this.vy < 0;
   }
   get move(): Move | undefined {
     return this.lookupMove(this.moveId);
@@ -371,6 +380,7 @@ export class Fighter {
       : { x: this.x, y: this.y, w: 0, h: 0 };
   }
   hurtboxes(): Rect[] {
+    if (this.match?.arena.falling[this.id]) return [];
     if (gokuInvisible(this)) return [];
     if (planetoid(this)) return [worldRect({ x: -50, y: -118, w: 105, h: 116 }, this.x, this.y, this.facing)];
     const lift = this.stand?.s.ownerLiftFrame ?? -1;
@@ -436,6 +446,7 @@ export class Fighter {
   }
   get invulnerable() {
     return (
+      Boolean(this.match?.arena.falling[this.id]) ||
       gokuInvisible(this) ||
       this.state === "getup" ||
       Boolean(this.benPhase && !this.benPhase.physicalOnly) ||
@@ -779,6 +790,7 @@ export class Fighter {
   }
 
   tick(input: InputFrame, frame: number, opponent: Fighter) {
+    const previousArenaVx = this.vx;
     const chill = this.chill;
     if (chill) {
       if (chill.immune > 0) chill.immune--;
@@ -1283,6 +1295,7 @@ export class Fighter {
     flyNrg(this, input);
     if (this.benScale > 1 && this.state === "walk") this.vx *= 1 / Math.sqrt(this.benScale);
     const wasAirborne = this.airborne;
+    const previousY = this.y;
     if (
       wasAirborne &&
       !(
@@ -1294,10 +1307,14 @@ export class Fighter {
       this.vy += this.movementData.gravity;
     }
     if (this.chill?.freeze) this.vx = 0;
+    const arenaPreviousX = this.x;
+    if (this.match) applyArenaTraction(this.match.arena, this, previousArenaVx);
     this.x = Math.max(this.stageInset, Math.min(1280 - this.stageInset, this.x + this.vx));
     this.y += this.vy;
-    if (this.y >= FLOOR) {
-      this.y = FLOOR;
+    if (this.match) resolveArenaObstacles(this.match.arena, this, arenaPreviousX);
+    const landingY = this.match ? arenaLanding(this.match.arena, this, previousY) : this.y >= FLOOR ? FLOOR : undefined;
+    if (landingY !== undefined) {
+      this.y = landingY;
       this.vy = 0;
       if (wasAirborne && this.state === "attack" && this.move?.ben?.leap) {
         this.stateFrame = this.move.startup;
@@ -1406,6 +1423,7 @@ export interface MatchRules {
 }
 export class Match {
   arena: ArenaState;
+  budokaiSeries?: BudokaiSeries;
   roadRoller?: RoadRollerState;
   fury?: FuryState;
   jetGigant?: JetState;
@@ -1431,6 +1449,7 @@ export class Match {
   phaseFrames = 0;
   intro!: IntroState;
   wins = [0, 0];
+  get roundsToWin() { return openStage(this.arena) || this.arena.id === "undertown" && this.arena.mode !== "classico" ? 3 : 2; }
   round = 1;
   message = "ROUND 1";
   events: HitEvent[] = [];
@@ -1443,6 +1462,8 @@ export class Match {
     public opponentData: CharacterData = data,
   ) {
     this.arena = createArena(rules.arenaId ?? arenaForCharacter[opponentData.id] ?? "dojo", rules.arenaMode ?? "classico");
+    this.rules = { ...rules, arenaMode: this.arena.mode };
+    if(this.arena.id === "budokai")this.budokaiSeries=createBudokaiSeries();
     this.fighters = [
       new Fighter(data, 0, 400),
       new Fighter(opponentData, 1, 880),
@@ -1483,8 +1504,16 @@ export class Match {
   }
   step(inputs: [InputFrame, InputFrame]) {
     this.frame++;
-    stepArena(this, this.hits);
+    const dojoWasTravelling = !!this.arena.dojo?.transition;
+    const benWasTravelling = !!this.arena.ben?.lift;
+    const anteikuWasTravelling = !!this.arena.anteiku?.travel;
+    const godWasTravelling = !!this.arena.god?.transition;
+    const tournamentWasTravelling = !!this.arena.budokai?.sequence;
+    const cairoWasTravelling = !!this.arena.cairo?.travel;
+    stepArena(this, this.hits, inputs);
     this.hits = [];
+    // A stage descent owns both actors and the timer until landing; no queued inputs leak out.
+    if (this.arena.transition || this.arena.dojo?.transition || dojoWasTravelling || this.arena.ben?.lift || benWasTravelling || this.arena.anteiku?.travel || anteikuWasTravelling || this.arena.god?.transition || godWasTravelling || this.arena.budokai?.sequence || tournamentWasTravelling || this.arena.cairo?.travel || cairoWasTravelling) return;
     if (this.phase === "fight" && this.arena.ringOutSeat !== undefined) {
       this.checkRoundEnd();
       return;
@@ -1506,9 +1535,9 @@ export class Match {
         }
       }
       if (--this.phaseFrames <= 0) {
-        if (!this.rules.training && this.wins.some((w) => w >= 2)) {
+        if (!this.rules.training && this.wins.some((w) => w >= this.roundsToWin)) {
           this.phase = "finished";
-          this.message = this.wins[0] >= 2 ? "VOCÊ VENCEU" : "BOT VENCEU";
+          this.message = this.wins[0] >= this.roundsToWin ? "VOCÊ VENCEU" : "BOT VENCEU";
         } else {
           this.round++;
           this.projectiles = [];
@@ -1524,6 +1553,10 @@ export class Match {
           this.linkOpponents();
           this.timer = 99 * 60;
           this.arena = createArena(this.arena.id, this.arena.mode);
+          // A real finishing hit leaves hitstop behind. It cannot advance during
+          // an intro, so discard it before the round-linked Budokai sequence.
+          if (this.arena.budokai) this.hitstop = 0;
+          if(this.arena.budokai && this.budokaiSeries?.otherworld)this.arena.budokai.area="snake";
           this.phase = "intro";
           this.beginIntro(false);
           if (this.rules.training) {
@@ -1614,7 +1647,7 @@ export class Match {
     this.combatFrame++;
     const beforeMovement = this.fighters.map(f => f.x);
     this.fighters.forEach((f, i) => {
-      if (this.temporal.isFrozen(i)) return;
+      if (this.temporal.isFrozen(i) || this.arena.falling[i]) return;
       const other = this.fighters[1 - i];
       const well = f.airborne && !["hitstun", "blockstun", "ko", "getup"].includes(f.state) && !this.temporal.isFrozen(other.id)
         ? gravityAt(other, f.x, f.y, FLOOR) : undefined;
@@ -1627,12 +1660,14 @@ export class Match {
         Math.abs(f.x - other.x) < 200;
       tickSasukeCurse(f);
       const fallingDrop = f.y < FLOOR && f.state === "attack" && !!(f.move?.ben?.landingImpact || f.move?.ben?.leap);
-      f.tick(inputs[i], this.combatFrame, other);
+      const arenaInput = prepareArenaMovement(this.arena, f, inputs[i]);
+      f.tick(arenaInput, this.combatFrame, other);
       this.tickBenAbilities(f, other, fallingDrop);
       if (!f.combo) f.kanekiCaptured = undefined;
     });
     for (const f of this.fighters)
       if (!this.temporal.isFrozen(f.id)) f.stand?.tick(f);
+    applyAssistBindings(this, beforeMovement);
     this.stepSpecialReleases();
     for (const f of this.fighters)
       if (
@@ -1646,7 +1681,7 @@ export class Match {
     const [a, b] = this.fighters;
     const crystalWalls = this.benWalls();
     for (const f of this.fighters) {
-      if (this.temporal.isFrozen(f.id)) continue;
+      if (this.temporal.isFrozen(f.id) || this.arena.falling[f.id]) continue;
       this.stopAtBenWalls(f, beforeMovement[f.id], crystalWalls);
       if (f.move?.kind !== "grab") {
         const shapes = f.attackShapes(beforeMovement[f.id]);
@@ -1654,14 +1689,14 @@ export class Match {
           `${f.id}:${this.combatFrame - f.stateFrame}:${f.hitWindow?.id ?? 0}`, f.id);
       }
     }
-    if (overlaps(a.pushbox(), b.pushbox()) && this.temporal.active) {
+    if (!this.arena.falling.some(Boolean) && overlaps(a.pushbox(), b.pushbox()) && this.temporal.active) {
       // The frozen actor cannot be pushed. Clamp only the moving actor.
       const mover = this.fighters[this.temporal.s.owner],
         frozen = this.fighters[1 - this.temporal.s.owner];
       const gap = (mover.pushbox().w + frozen.pushbox().w) / 2;
       mover.x = frozen.x + (mover.x <= frozen.x ? -gap : gap);
       mover.x = Math.max(mover.stageInset, Math.min(1280 - mover.stageInset, mover.x));
-    } else if (overlaps(a.pushbox(), b.pushbox()) && !this.benCrossing(a, b) && !this.benCrossing(b, a)) {
+    } else if (!this.arena.falling.some(Boolean) && overlaps(a.pushbox(), b.pushbox()) && !this.benCrossing(a, b) && !this.benCrossing(b, a)) {
       const [left, right] = a.x <= b.x ? [a, b] : [b, a];
       // Transfer the full separation to the free side at a wall; clamping
       // each actor independently leaves overlapping pushboxes in the corner.
@@ -1671,7 +1706,7 @@ export class Match {
       right.x = center + rightHalf;
     }
     for (const f of this.fighters)
-      if (!this.temporal.isFrozen(f.id)) this.stopAtBenWalls(f, beforeMovement[f.id], crystalWalls);
+      if (!this.temporal.isFrozen(f.id) && !this.arena.falling[f.id]) this.stopAtBenWalls(f, beforeMovement[f.id], crystalWalls);
     this.stepXebecWaves();
     // Capture contacts before resolving so simultaneous attacks can trade.
     const contacts = this.fighters.map((f, i) => {
@@ -2413,6 +2448,11 @@ export class Match {
       );
       const pulse = Math.floor(b.age / move!.beam!.interval);
       const box = beamBox(b);
+      if (pulse < move!.beam!.hits) {
+        damageUchihaStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`, b.owner);
+        damageGodStructures(this, [box], move!.damage, `beam:${b.id}:${pulse}`);
+        damageCairoObjects(this, [box], move!.damage, `beam:${b.id}:${pulse}`);
+      }
       const walls = this.benWalls();
       const wall = walls.find(w => w.owner !== b.owner && this.benWallSolid(w) &&
         (w.object.x - b.x) * b.facing > 0 && (target.x - w.object.x) * b.facing > 0 &&
@@ -2557,6 +2597,9 @@ export class Match {
   }
 
   private damageBenWalls(shapes: AttackShape[], damage: number, walls: BenWall[], key: string, owner: number) {
+    damageUchihaStructures(this, shapes, damage, key, owner);
+    damageGodStructures(this, shapes, damage, key);
+    damageCairoObjects(this, shapes, damage, key);
     let stopped = false;
     for (const w of walls) {
       if (w.owner === owner || !this.benWallSolid(w) || !damage) continue;
@@ -2733,6 +2776,9 @@ export class Match {
             (field.type === "spikes" && object.age >= field.life - 6)) return true;
         const shape = benObjectShape(object, field, before.x, before.y);
         const damage = projectile.damage + (object.power === 50 ? 13 : object.power ? 8 : 0);
+        damageUchihaStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`, owner.id);
+        damageGodStructures(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);
+        damageCairoObjects(this, [shape], damage, `ben:${owner.id}:${object.cast}:${index}`);
         const missile = benProjectile(field);
         if (missile && this.damageBenWalls([shape], damage, walls, `ben:${owner.id}:${object.cast}:${index}`, owner.id))
           return field.type === "car" ? crash() : false;
@@ -3753,7 +3799,8 @@ export class Match {
         this.message = "EMPATE";
       } else {
         this.wins[winner]++;
-        this.message = this.arena.ringOutSeat !== undefined ? "FORA DO RINGUE" : this.timer <= 0 ? "TEMPO ESGOTADO" : "K.O.";
+        recordTournamentRound(this,winner);
+        this.message = this.arena.ringOutSeat !== undefined ? openStage(this.arena) ? "QUEDA · K.O." : "FORA DO RINGUE" : this.timer <= 0 ? "TEMPO ESGOTADO" : "K.O.";
       }
       if (winner === 0 || winner === 1) {
         const source = this.fighters[winner], target = this.fighters[1 - winner];
@@ -3762,7 +3809,8 @@ export class Match {
       }
       this.fighters.forEach((f, i) => {
         f.vx = f.vy = 0;
-        f.y = FLOOR;
+        // An eliminated actor stays below the stage; never snap them back onto the ledge.
+        if (!((openStage(this.arena) || this.arena.id === "budokai") && this.arena.ringOutSeat !== undefined)) f.y = FLOOR;
         f.buffer.clear();
         f.sasukeCurse = undefined;
         f.chill = undefined;

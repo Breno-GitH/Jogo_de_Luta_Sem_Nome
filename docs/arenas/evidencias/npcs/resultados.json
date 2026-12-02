@@ -1,0 +1,1729 @@
+{
+  "atlas": [
+    {
+      "id": "arena-human-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4500,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 4846,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 3484,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4014,
+          "top": 35,
+          "bottom": 154
+        },
+        {
+          "frame": 4,
+          "pixels": 4175,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 5390,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 5301,
+          "top": 61,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 4976,
+          "top": 61,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "arena-human-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3850,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3734,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 2,
+          "pixels": 2884,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3458,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 2966,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 4008,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 4322,
+          "top": 47,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 3736,
+          "top": 55,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "arena-human-motion",
+      "actor": 2,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3059,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 2986,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 2433,
+          "top": 32,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3014,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 2318,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 2937,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 2981,
+          "top": 42,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 2936,
+          "top": 53,
+          "bottom": 154
+        }
+      ]
+    },
+    {
+      "id": "arena-human-motion",
+      "actor": 3,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3941,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3822,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 2779,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3495,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 3050,
+          "top": 36,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 4335,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 4102,
+          "top": 67,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 4186,
+          "top": 63,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "arena-human-motion"
+    },
+    {
+      "id": "arena-civilians-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3639,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3741,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 4024,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3829,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 3697,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 4199,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 4816,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 4293,
+          "top": 46,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "arena-civilians-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4023,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 4298,
+          "top": 33,
+          "bottom": 154
+        },
+        {
+          "frame": 2,
+          "pixels": 3891,
+          "top": 32,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3989,
+          "top": 32,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 3824,
+          "top": 32,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 4647,
+          "top": 32,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 5241,
+          "top": 32,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 4678,
+          "top": 42,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "arena-civilians-motion",
+      "actor": 2,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 2909,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 2931,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 2703,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 2768,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 2463,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 3352,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 3776,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 3808,
+          "top": 44,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "arena-civilians-motion",
+      "actor": 3,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4216,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 4117,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 3472,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4015,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 3345,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 4669,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 5034,
+          "top": 47,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 4557,
+          "top": 58,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "arena-civilians-motion"
+    },
+    {
+      "id": "ben-residents-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 9759,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 9285,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 8142,
+          "top": 30,
+          "bottom": 154
+        },
+        {
+          "frame": 3,
+          "pixels": 9444,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 9022,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 9882,
+          "top": 27,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 10295,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 9803,
+          "top": 35,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "ben-residents-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 5672,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 5777,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 4945,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 5604,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 5053,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 6388,
+          "top": 39,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 6679,
+          "top": 39,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5481,
+          "top": 34,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "ben-residents-motion",
+      "actor": 2,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3444,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3375,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 3097,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3502,
+          "top": 38,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 3143,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 3954,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 4039,
+          "top": 71,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 3578,
+          "top": 36,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "ben-residents-motion",
+      "actor": 3,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 8807,
+          "top": 45,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 8251,
+          "top": 46,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 7711,
+          "top": 47,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 8146,
+          "top": 51,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 7616,
+          "top": 47,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 8961,
+          "top": 31,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 9499,
+          "top": 49,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 8564,
+          "top": 47,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "ben-residents-motion"
+    },
+    {
+      "id": "clover-cast-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4841,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 4580,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 4338,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4548,
+          "top": 35,
+          "bottom": 154
+        },
+        {
+          "frame": 4,
+          "pixels": 3827,
+          "top": 34,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 5307,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 5689,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5426,
+          "top": 37,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-cast-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4474,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3995,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 3437,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3921,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 3216,
+          "top": 35,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 5104,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 6,
+          "pixels": 5843,
+          "top": 38,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5201,
+          "top": 43,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-cast-motion",
+      "actor": 2,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3081,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3012,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 2432,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 2813,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 2453,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 3745,
+          "top": 36,
+          "bottom": 154
+        },
+        {
+          "frame": 6,
+          "pixels": 4139,
+          "top": 41,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 4079,
+          "top": 42,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-cast-motion",
+      "actor": 3,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3641,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3140,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 2836,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3222,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 2710,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 3911,
+          "top": 39,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 4288,
+          "top": 52,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 4119,
+          "top": 42,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-cast-motion"
+    },
+    {
+      "id": "clover-defenders-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 5321,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 4849,
+          "top": 34,
+          "bottom": 154
+        },
+        {
+          "frame": 2,
+          "pixels": 4404,
+          "top": 31,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4877,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 4528,
+          "top": 30,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 5553,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 5893,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5660,
+          "top": 35,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-defenders-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4952,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 5296,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 4521,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 5086,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 4,
+          "pixels": 4628,
+          "top": 36,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 5010,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 6023,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5118,
+          "top": 36,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-defenders-motion",
+      "actor": 2,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 5349,
+          "top": 34,
+          "bottom": 154
+        },
+        {
+          "frame": 1,
+          "pixels": 4495,
+          "top": 33,
+          "bottom": 154
+        },
+        {
+          "frame": 2,
+          "pixels": 4448,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4857,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 4360,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 5610,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 6556,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5466,
+          "top": 34,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-defenders-motion",
+      "actor": 3,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 6579,
+          "top": 34,
+          "bottom": 154
+        },
+        {
+          "frame": 1,
+          "pixels": 5801,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 4635,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 5997,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 5324,
+          "top": 32,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 6736,
+          "top": 32,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 7824,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 6515,
+          "top": 36,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-defenders-motion"
+    },
+    {
+      "id": "clover-judges-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 6683,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 6324,
+          "top": 37,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 7237,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 7714,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 7397,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 6651,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 7065,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 6591,
+          "top": 34,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-judges-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 9056,
+          "top": 34,
+          "bottom": 154
+        },
+        {
+          "frame": 1,
+          "pixels": 8903,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 2,
+          "pixels": 8881,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 3,
+          "pixels": 9418,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 8800,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 8713,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 6,
+          "pixels": 8476,
+          "top": 37,
+          "bottom": 154
+        },
+        {
+          "frame": 7,
+          "pixels": 8659,
+          "top": 27,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-judges-motion",
+      "actor": 2,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 5353,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 5506,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 5437,
+          "top": 36,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 5414,
+          "top": 27,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 5414,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 5513,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 6498,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5349,
+          "top": 34,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-judges-motion",
+      "actor": 3,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4843,
+          "top": 34,
+          "bottom": 154
+        },
+        {
+          "frame": 1,
+          "pixels": 5168,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 5277,
+          "top": 34,
+          "bottom": 154
+        },
+        {
+          "frame": 3,
+          "pixels": 5604,
+          "top": 35,
+          "bottom": 154
+        },
+        {
+          "frame": 4,
+          "pixels": 5337,
+          "top": 33,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 5060,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 5135,
+          "top": 36,
+          "bottom": 154
+        },
+        {
+          "frame": 7,
+          "pixels": 4776,
+          "top": 33,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-judges-motion"
+    },
+    {
+      "id": "clover-waiting-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 4570,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 5119,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 4562,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4916,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 4355,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 5336,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 5856,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5241,
+          "top": 34,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-waiting-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3209,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3122,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 2569,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 2808,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 2521,
+          "top": 33,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 3161,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 3253,
+          "top": 41,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 3169,
+          "top": 28,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-waiting-motion",
+      "actor": 2,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3763,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3770,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 3265,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 3491,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 3002,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 4020,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 4620,
+          "top": 38,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 3768,
+          "top": 35,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-waiting-motion",
+      "actor": 3,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 5336,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 5500,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 5027,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4966,
+          "top": 35,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 4431,
+          "top": 35,
+          "bottom": 154
+        },
+        {
+          "frame": 5,
+          "pixels": 6128,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 7008,
+          "top": 34,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5471,
+          "top": 34,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "clover-waiting-motion"
+    },
+    {
+      "id": "budokai-public-motion",
+      "actor": 0,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 5375,
+          "top": 104,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 5101,
+          "top": 108,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 5400,
+          "top": 106,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 5419,
+          "top": 105,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 6580,
+          "top": 100,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 6005,
+          "top": 100,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 4715,
+          "top": 112,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 5400,
+          "top": 105,
+          "bottom": 153
+        }
+      ]
+    },
+    {
+      "id": "budokai-public-motion",
+      "actor": 1,
+      "distinctFrames": 8,
+      "boxes": [
+        {
+          "frame": 0,
+          "pixels": 3390,
+          "top": 42,
+          "bottom": 153
+        },
+        {
+          "frame": 1,
+          "pixels": 3398,
+          "top": 25,
+          "bottom": 153
+        },
+        {
+          "frame": 2,
+          "pixels": 3865,
+          "top": 25,
+          "bottom": 153
+        },
+        {
+          "frame": 3,
+          "pixels": 4068,
+          "top": 25,
+          "bottom": 153
+        },
+        {
+          "frame": 4,
+          "pixels": 4339,
+          "top": 45,
+          "bottom": 153
+        },
+        {
+          "frame": 5,
+          "pixels": 4165,
+          "top": 49,
+          "bottom": 153
+        },
+        {
+          "frame": 6,
+          "pixels": 3765,
+          "top": 73,
+          "bottom": 153
+        },
+        {
+          "frame": 7,
+          "pixels": 3718,
+          "top": 41,
+          "bottom": 150
+        }
+      ]
+    },
+    {
+      "id": "budokai-public-motion"
+    }
+  ],
+  "proof": [
+    {
+      "id": "dojo",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    },
+    {
+      "id": "budokai",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    },
+    {
+      "id": "cairo",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    },
+    {
+      "id": "enies",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    },
+    {
+      "id": "anteiku",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    },
+    {
+      "id": "undertown",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    },
+    {
+      "id": "godvalley",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    },
+    {
+      "id": "clover",
+      "readOnly": true,
+      "stopped": true,
+      "resumed": true
+    }
+  ],
+  "errors": []
+}

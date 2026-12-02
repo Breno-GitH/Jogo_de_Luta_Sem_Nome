@@ -1,0 +1,221 @@
+{
+  "supers": [
+    {
+      "area": "mansion",
+      "fighter": "samurai",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 144
+    },
+    {
+      "area": "mansion",
+      "fighter": "dio",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 325
+    },
+    {
+      "area": "mansion",
+      "fighter": "goku",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 539
+    },
+    {
+      "area": "mansion",
+      "fighter": "luffy",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 514
+    },
+    {
+      "area": "mansion",
+      "fighter": "sasuke",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 249
+    },
+    {
+      "area": "mansion",
+      "fighter": "kaneki",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 515
+    },
+    {
+      "area": "mansion",
+      "fighter": "ben",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 315
+    },
+    {
+      "area": "mansion",
+      "fighter": "xebec",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 967
+    },
+    {
+      "area": "mansion",
+      "fighter": "asta",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 1159
+    },
+    {
+      "area": "street",
+      "fighter": "samurai",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 144
+    },
+    {
+      "area": "street",
+      "fighter": "dio",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 325
+    },
+    {
+      "area": "street",
+      "fighter": "goku",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 539
+    },
+    {
+      "area": "street",
+      "fighter": "luffy",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 514
+    },
+    {
+      "area": "street",
+      "fighter": "sasuke",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 249
+    },
+    {
+      "area": "street",
+      "fighter": "kaneki",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 515
+    },
+    {
+      "area": "street",
+      "fighter": "ben",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 315
+    },
+    {
+      "area": "street",
+      "fighter": "xebec",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 967
+    },
+    {
+      "area": "street",
+      "fighter": "asta",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 1159
+    },
+    {
+      "area": "viaduct",
+      "fighter": "samurai",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 144
+    },
+    {
+      "area": "viaduct",
+      "fighter": "dio",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 325
+    },
+    {
+      "area": "viaduct",
+      "fighter": "goku",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 539
+    },
+    {
+      "area": "viaduct",
+      "fighter": "luffy",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 514
+    },
+    {
+      "area": "viaduct",
+      "fighter": "sasuke",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 249
+    },
+    {
+      "area": "viaduct",
+      "fighter": "kaneki",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 515
+    },
+    {
+      "area": "viaduct",
+      "fighter": "ben",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 315
+    },
+    {
+      "area": "viaduct",
+      "fighter": "xebec",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 967
+    },
+    {
+      "area": "viaduct",
+      "fighter": "asta",
+      "started": true,
+      "restored": true,
+      "finite": true,
+      "frames": 1159
+    }
+  ],
+  "errors": []
+}

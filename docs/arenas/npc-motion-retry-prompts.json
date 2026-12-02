@@ -1,0 +1,25 @@
+{
+  "tool": "image_gen.imagegen",
+  "layout": {
+    "columns": 8,
+    "rows": 4,
+    "framesPerActor": 8
+  },
+  "jobs": [
+    {
+      "id": "ben-residents-motion",
+      "reference": "ben-residents",
+      "prompt": "Draw an animation sprite sheet on TRUE TRANSPARENT background, exactly EIGHT COLUMNS by FOUR ROWS, 32 evenly spaced complete sprites total. ONE character per ROW, EIGHT frames from left to right. Match the four reference identities and colors. Every cell must have a complete body, small transparent margins, constant head/limb proportions, same scale. NO extra rows, NO clipping. Pixel art for a MUGEN 2D fighting game, dark colored outlines, deliberately drawn pixel clusters, natural anime anatomy. Do not make chibi toys. Frame0 idle, frames1..4 four DISTINCT leg/arm walk gait phases left-contact/left-passing/right-contact/right-passing, frame5 notices, frame6 action, frame7 recovery. Really redraw poses, not rigid transformations. Each eight-frame sequence must stay in its single row. ROW0 Pakmar green squat warty alien merchant in black/white outfit. ROW1 Argit gray porcupine alien orange jacket, tail and back quills. ROW2 Blukic long thin neck, elongated head with lime green eyes, blue cap, blue overalls. ROW3 Driba very short broad Galvan, black/white outfit TWO RED BUTTONS. Faithful Ben10 Omniverse species proportions are mandatory, especially thin-necked Blukic. Reactions are complain/duck/point-to-danger/recover. No human replacements."
+    },
+    {
+      "id": "clover-defenders-motion",
+      "reference": "clover-defenders",
+      "prompt": "Draw an animation sprite sheet on TRUE TRANSPARENT background, exactly EIGHT COLUMNS by FOUR ROWS, 32 evenly spaced complete sprites total. ONE character per ROW, EIGHT frames from left to right. Match the four reference identities and colors. Every cell must have a complete body, small transparent margins, constant head/limb proportions, same scale. NO extra rows, NO clipping. Pixel art for a MUGEN 2D fighting game, dark colored outlines, deliberately drawn pixel clusters, natural anime anatomy. Do not make chibi toys. Frame0 idle, frames1..4 four DISTINCT leg/arm walk gait phases left-contact/left-passing/right-contact/right-passing, frame5 notices, frame6 action, frame7 recovery. Really redraw poses, not rigid transformations. Each eight-frame sequence must stay in its single row. ROW0 Noelle, silver twin tails and Black Bulls cape. ROW1 En, long unkempt dark hair, glasses, Green Mantis cape. ROW2 Nils, black bob haircut, Silver Eagle white cape. ROW3 Ruben, brown ponytail, upward side tufts, Crimson Lion red cape. For these mages frames5..7 must be defensive spell PREPARE / BRACE with extended hands and bent knees / RECOVER. No big spell effects painted over the body or cell border. Original exam period clothes. Eight COMPLETE poses for EACH character, no cut-off fourth row."
+    },
+    {
+      "id": "clover-judges-motion",
+      "reference": "clover-judges",
+      "prompt": "Draw an animation sprite sheet on TRUE TRANSPARENT background, exactly EIGHT COLUMNS by FOUR ROWS, 32 evenly spaced complete sprites total. ONE character per ROW, EIGHT frames from left to right. Match the four reference identities and colors. Every cell must have a complete body, small transparent margins, constant head/limb proportions, same scale. NO extra rows, NO clipping. Pixel art for a MUGEN 2D fighting game, dark colored outlines, deliberately drawn pixel clusters, natural anime anatomy. Do not make chibi toys. Frame0 idle, frames1..4 four DISTINCT leg/arm walk gait phases left-contact/left-passing/right-contact/right-passing, frame5 notices, frame6 action, frame7 recovery. Really redraw poses, not rigid transformations. Each eight-frame sequence must stay in its single row. CORRECT the reference's head-to-body ratio: normal ADULT anime anatomy (roughly 7 heads tall); do NOT reproduce super-deformed proportions. ROW0 ADULT JULIUS NOVACHRONO age40 blond hair blue forehead mark, red royal cape and white fur trim, mature facial features. ROW1 King Augustus crowned stout adult man with curled mustache, purple striped clothes, seated on throne, maintain canonical stocky build. ROW2 Marx adult young man with pale blue bowlcut, NO GLASSES, white cape, clipboard. ROW3 Noelle silver twin tails Black Bulls robe. OVERRIDE frames1..4 for judges: four consecutive normal gestures instead of walking: Julius leans then points then resettles, King shifts and gestures annoyed, Marx writes with changing hand/head position. Frames5..7 notice/clap or react/settle. Do not add comic symbols, sweatmarks or glowing icons. Whole eight-frame sequence per row, adult Julius never child Julius."
+    }
+  ]
+}

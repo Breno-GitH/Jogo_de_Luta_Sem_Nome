@@ -1,0 +1,254 @@
+[
+  {
+    "area": "island",
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "island",
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "port",
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "deck",
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "hold",
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  }
+]

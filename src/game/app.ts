@@ -84,7 +84,7 @@ export class GameApp {
   private selected: CharacterId = "samurai";
   private enemy: CharacterId = "dio";
   private selectedArena: ArenaId = "cairo";
-  private selectedArenaMode: ArenaMode = "classico";
+  private selectedArenaMode: ArenaMode = "caotico";
   private selectStep: SelectStep = "player";
   private canvas: HTMLCanvasElement;
   private overlay: HTMLElement;
@@ -282,7 +282,7 @@ export class GameApp {
     this.footer();
   }
   private startTower(attempt?: TowerAttempt) {
-    this.session = new GameSession("arcade", "normal", this.selected, this.enemy, attempt);
+    this.session = new GameSession("arcade", "normal", this.selected, this.enemy, attempt, undefined, this.selectedArenaMode);
     saveTower(this.session.tower!);
     this.presentTower();
   }
@@ -314,10 +314,11 @@ export class GameApp {
       this.el("fight").insertAdjacentHTML("beforebegin", arenaPicker(this.selectedArena, this.selectedArenaMode, true));
       this.el<HTMLSelectElement>("arena-select").onchange = e => {
         this.selectedArena = (e.target as HTMLSelectElement).value as ArenaId;
-        updateArenaPreview(this.root, this.selectedArena);
+        updateArenaPreview(this.root, this.selectedArena, this.selectedArenaMode);
       };
       this.el<HTMLSelectElement>("arena-mode").onchange = e => {
         this.selectedArenaMode = (e.target as HTMLSelectElement).value as ArenaMode;
+        updateArenaPreview(this.root, this.selectedArena, this.selectedArenaMode);
       };
     }
     this.root.dataset.mode = mode;
@@ -574,6 +575,7 @@ export class GameApp {
     this.sound.configure(p.master, p.effects, p.music, p.muted);
     this.renderer.cameraShake = p.shake;
     this.renderer.superKey = keyLabel(p.bindings.ultimate);
+    this.renderer.interactionKey = keyLabel(p.bindings.taunt);
     this.el("sound").textContent = this.sound.available
       ? `Som: ${p.muted ? "desligado" : "ligado"}`
       : "Áudio indisponível";
@@ -900,6 +902,7 @@ export class GameApp {
     }
   }
   private bindTraining() {
+    this.el<HTMLSelectElement>("assist-frequency").onchange=e=>{const s=this.session,value=(e.target as HTMLSelectElement).value;if(s?.mode==="training"&&s.match.arena.assists&&["low","normal","high"].includes(value)){s.match.arena.assists.frequency=value as "low"|"normal"|"high";}this.canvas.focus({preventScroll:true});};
     for (const i of [0,1]) this.el<HTMLSelectElement>("asta-sword-"+i).onchange = event => {
       const s=this.session, field=event.target as HTMLSelectElement;
       if (s?.mode==="training" && isAstaSword(field.value)) {
@@ -1020,6 +1023,8 @@ export class GameApp {
     if (s.mode !== "training") return;
     this.el("asta-fx-label").hidden = !s.match.fighters.some(f=>f.asta);
     this.el<HTMLInputElement>("asta-fx").checked=true;
+    this.el("assist-frequency-label").hidden = !s.match.arena.assists;
+    this.el<HTMLSelectElement>("assist-frequency").value=s.match.arena.assists?.frequency??"normal";
     this.el("xebec-fx-label").hidden = !s.match.fighters.some(fighter => fighter.domination);
     this.el<HTMLInputElement>("xebec-fx").checked = true;
     this.el<HTMLInputElement>("infinite-health").checked =

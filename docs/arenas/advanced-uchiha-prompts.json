@@ -1,0 +1,51 @@
+{
+  "tool": "image_gen.imagegen",
+  "jobs": [
+    {
+      "id": "uchiha-structure",
+      "target": "public/arenas/uchiha-structure.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/uchiha.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Prepare a clean architecture plate for this exact Uchiha hideout MUGEN pixel-art fighting stage. Preserve framing, vanishing point, olive/charcoal palette, low window light, central stone throne, four red spiral motifs, the correct black 狐 glyph, central dais and steps, wall planes, ceiling beams, side stairs and floor EXACTLY. Remove ONLY the FOUR visible vertical stone columns, including their projecting bases: two large outer foreground columns at the sides and two slimmer columns beside the central throne panel. Reconstruct the existing wall, window-light and floor textures behind those columns naturally, no dark blank rectangles, no new objects. The pillars will be separately drawn interactive sprites at precisely those same positions. Keep top beam connections and architectural logic, no people, no text changes, same image aspect and crisp colored pixel clusters as reference."
+    },
+    {
+      "id": "uchiha-structure-ruin",
+      "target": "public/arenas/uchiha-structure-ruin.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/uchiha-ruin.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Create the FINAL severely ruined state of this exact Uchiha hideout fighting stage in matching MUGEN pixel art. Preserve framing, central throne position and recognizable remains of the 狐 panel with its four red spiral motifs, the general side walls, center dais, and the entire playable foreground FLOOR PLANE at the same level. Remove the FOUR existing vertical columns and their projecting bases: these are drawn as separate interactive objects, so no standing columns or huge fixed pillar rubble may remain painted into this plate. Destroy most of the roof so stormy gray-blue daylight sky is clearly visible across the top. Leave shattered roof beams, jagged wall edges, opened side-wall fractures, chipped side stairs, small grounded stone debris. Keep arena playable, broad flat foreground, no pits or floating ledges. Same olive stone, charcoal shadows, dusty gray sunlight, authentic ninja/clan atmosphere; not a generic fantasy temple. No NPCs or new lettering. Exact perspective and materials, original crisp pixel art."
+    },
+    {
+      "id": "uchiha-structure-objects",
+      "target": "public/sprites/arenas/events/uchiha-structure.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/uchiha.png"
+      ],
+      "transparent_background": true,
+      "prompt": "Production MUGEN PIXEL ART destruction sprites matching the attached Uchiha hideout: EIGHT complete contained cells, FOUR COLUMNS x TWO ROWS, true transparent background, generous uniform gutters, no labels/grid. Same olive-green weathered stone, charcoal edges, pale dusty yellow window light and crisp pixel clusters. Cell0 tall intact rectangular STONE PILLAR with capital and heavy stepped base, same proportions as the large side columns in reference; cell1 EXACT same pillar geometry with deep fresh structural fissures and small chips, base stable; cell2 same pillar fracturing and beginning to lean with large detached irregular stone sections, no motion blur; cell3 broken pillar stump and settled angular stone rubble on ground. Cell4 massive irregular ceiling slab with beam joints and fractured stone underside; cell5 that slab breaking into varied large and small falling chunks, dusty edges; cell6 a jagged torn side-wall masonry fragment with interlocking stones and small chips, no rectangular wall panel; cell7 broken stair treads and stone ornament fragments scattered on ground, intact outline of materials, not a square rock. Keep columns full silhouettes within cells and stable size registration across0..2. No blue electricity, characters, weapons, text or red symbol invented on the pillar. Objects share stage lighting and pixel scale."
+    },
+    {
+      "id": "uchiha-structure-objects-padding",
+      "target": "public/sprites/arenas/events/uchiha-structure.png",
+      "referenced_image_paths": [
+        "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-bd0d1abc-504d-4cbf-ba10-449f50d7a714.png"
+      ],
+      "transparent_background": true,
+      "prompt": "Correct ONLY the margins and cell containment of this pixel-art sprite atlas. Preserve ALL EIGHT existing designs, colors, stone texture and frame order in the EXACT4COLUMN x2ROW grid, true transparent background. The column capitals on the top row currently touch the top edge: THIS MUST BE FIXED. Recreate each existing sprite fully contained within its cell and shrink all objects uniformly enough to leave at least50 pixels of TRANSPARENT MARGIN on EVERY side inside EVERY cell. Complete any missing upper stone-capital outlines so each tall pillar is a complete silhouette, from full capital through shaft to whole stepped base, with EMPTY TRANSPARENCY ABOVE its top. No object may touch the image edge or spill into another cell. Keep everything sharp pixel art, no smoothing, labels, guide lines, backgrounds, added symbols or redesign. Bottom row remains four complete roof/wall/stair debris sprites. Eight cells, padded, full silhouettes."
+    },
+    {
+      "id": "uchiha-structure-objects-slender",
+      "target": "public/sprites/arenas/events/uchiha-structure.png",
+      "referenced_image_paths": [
+        "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-0ce8346b-dbd2-452b-abff-bd2bede9b6ca.png",
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/uchiha.png"
+      ],
+      "transparent_background": true,
+      "prompt": "Keep the first reference as an EXACT8-cell4-column x2-row true-transparent atlas, with50px transparent margins in every cell. Fix ONLY the stone PILLARS in top row to match the VERY TALL SLENDER columns of the second reference. They are NOT squat Greek columns. Precise proportions: each intact column TOTAL HEIGHT should be at least FOUR TIMES its BASE WIDTH (example height320px, base75px, capital55px, shaft35px). The SHAFT is extremely tall, thin, rectangular, with flat olive stone faces; the capital/base are shallow stepped rectangles, not bulky Doric capitals. Top row0 intact thin column,1 same exact silhouette with structural cracks,2 same slender column fracturing/leaning,3 corresponding narrow broken stump with rubble. Do NOT widen the base or shorten the shaft. Preserve fixed top/bottom registration across0..2 and complete silhouettes with transparent room above caps and below bases. Bottom row4..7 roof slabs, side-wall chunk and stair debris unchanged in design and size. Match dark olive/charcoal pixel-art texture, window lighting and material of Uchiha reference, no new symbols/text, no smoothing or cropped tops. 4 columns x2 rows exactly."
+    }
+  ]
+}

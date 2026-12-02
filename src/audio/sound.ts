@@ -6,8 +6,16 @@ import { kingWill, xebecPressure } from "../engine/xebec-specials";
 import { pandemoniumPrelude } from "../engine/xebec-pandemonium-acts";
 import { pandemoniumBeats } from "../engine/xebec-pandemonium";
 import { chainFinishes } from "../engine/kaneki-chain";
+import { eventStage, isArenaEvent } from "../engine/arena-events";
+import { cairoAwningDelay, cairoAwningLanded, cairoImpactAge } from "../engine/cairo-event";
+import { eniesShotCount, eniesShotDelay, isEniesBombardment } from "../engine/enies-bombardment";
+import { eventTiming } from "../engine/arena-events";
+import { assistBeat, assistSpecs } from "../engine/arena-assists";
 export type Cue =
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
+  | "arenaWarning" | "arenaImpact" | "arenaDescent"
+  | "arenaHorn" | "arenaCannon" | "arenaThunder" | "arenaCliff" | "arenaTraffic" | "arenaColumn" | "arenaWood" | "arenaRing" | "arenaMachine" | "arenaMana"
+  | "arenaGlass" | "arenaCCG" | "arenaUkaku" | "arenaBrake"
   | "swing"
   | "hit"
   | "heavy"
@@ -60,6 +68,10 @@ export function effectCue(event: HitEvent): Cue {
 }
 /** Original short synthesized sounds. No downloaded samples or autoplay. */
 export class Sound {
+  private budokaiCue = "";
+  private assistCue = "";
+  private arenaCue = "";
+  private arenaShot = "";
   private introClock = -1;
   private rocksTick = -1;
   private astaTick = -1;
@@ -229,6 +241,43 @@ export class Sound {
         envelope.disconnect();
       };
     };
+    if (cue === "arenaHorn") {
+      tone(147, 164, .32, "triangle", .12); tone(220, 196, .35, "sine", .07, .08);
+    } else if (cue === "arenaCannon") {
+      tone(137, 28, .32, "sawtooth", .25); tone(382, 94, .09, "square", .09);
+    } else if (cue === "arenaThunder") {
+      tone(71, 24, .8, "sawtooth", .14); tone(990, 210, .08, "square", .08);
+    } else if (cue === "arenaCliff") {
+      tone(81, 23, .65, "sawtooth", .18); tone(153, 42, .3, "triangle", .13);
+    } else if (cue === "arenaTraffic") {
+      tone(210, 490, .24, "sawtooth", .12); tone(760, 220, .11, "square", .13, .12);
+    } else if (cue === "arenaBrake") {
+      tone(1360, 380, .42, "sawtooth", .12); tone(167, 65, .27, "triangle", .13, .15);
+    } else if (cue === "arenaColumn") {
+      tone(231, 48, .3, "triangle", .2); tone(395, 98, .1, "square", .07);
+    } else if (cue === "arenaWood") {
+      tone(317, 113, .19, "sawtooth", .12); tone(670, 261, .04, "square", .07, .08);
+    } else if (cue === "arenaRing") {
+      tone(840, 760, .18, "sine", .09); tone(187, 62, .15, "triangle", .13);
+    } else if (cue === "arenaMachine") {
+      tone(240, 680, .2, "square", .1); tone(510, 122, .15, "triangle", .14, .1);
+    } else if (cue === "arenaMana") {
+      tone(842, 1260, .16, "sine", .12); tone(1190, 470, .24, "triangle", .1, .07);
+    } else if (cue === "arenaGlass") {
+      tone(1510, 920, .035, "square", .08); tone(2140, 1380, .08, "triangle", .07, .04);
+    } else if (cue === "arenaCCG") {
+      tone(780, 160, .055, "square", .11); tone(174, 64, .09, "triangle", .09);
+    } else if (cue === "arenaUkaku") {
+      tone(640, 190, .13, "sawtooth", .09); tone(1260, 610, .07, "triangle", .06, .03);
+    } else if (cue === "arenaWarning") {
+      tone(360, 420, .1, "triangle", .16);
+      tone(420, 360, .12, "triangle", .13, .18);
+    } else if (cue === "arenaImpact") {
+      tone(105, 32, .26, "sawtooth", .22);
+      tone(210, 54, .15, "triangle", .18);
+    } else if (cue === "arenaDescent") {
+      tone(185, 24, .7, "sawtooth", .15);
+    }
     if (
       ["swing", "hit", "heavy", "guard", "counter", "power", "kirinThunder", "knuckleSnap", "chainWhoosh", "chainImpact", "centipede"].includes(cue) &&
       this.noise
@@ -395,6 +444,47 @@ export class Sound {
     } else if (cue === "menu") tone(660, 880, 0.06, "sine", 0.15);
   }
   tick(match: Match, onlineRound?: string) {
+    const activeAssist=match.arena.assists?.active;
+    if(activeAssist&&!activeAssist.decorative&&!match.temporal.active){const phase=assistBeat(activeAssist).phase,key=`${match.round}:${activeAssist.serial}:${phase}`;if(key!==this.assistCue){this.assistCue=key;if(phase==="prepare")this.play("arenaWarning");else if(phase==="attack"){const cue=assistSpecs[activeAssist.id].cue;this.play(cue==="electric"?"feedbackSpark":cue==="ice"?"arenaGlass":cue==="void"?"introPresence":cue==="emerald"?"arenaMana":cue==="wind"?"chainWhoosh":"arenaImpact");}}}
+    const tournament=match.arena.budokai?.sequence;
+    if(tournament){
+      const beats=tournament.kind==="wish"?[0,70,120,225,310,390]:tournament.kind==="departure"?[0,35,70,150]:[0,35,90],beat=beats.filter(n=>n<=tournament.tick).at(-1)??0,key=`${match.round}:${tournament.kind}:${beat}`;
+      if(key!==this.budokaiCue){this.budokaiCue=key;this.play(tournament.kind==="wish"?beat===120?"introPresence":beat===310?"arenaMana":"arenaRing":tournament.kind==="departure"?beat===35?"arenaImpact":"introPresence":"arenaMana");}
+    }else this.budokaiCue="";
+    const environmental = isArenaEvent(match.arena.hazard) ? match.arena.hazard : undefined;
+    const arenaCue = match.arena.god?.transition ? `god:${match.arena.god.transition.from}:${match.arena.god.transition.to}` : match.arena.ben?.lift ? `ben-lift:${match.arena.ben.liftSerial}` : match.arena.dojo?.transition ? `dojo:${match.arena.dojo.serial}` : match.arena.transition ? `descent:${match.arena.level}` : environmental ? `${environmental.serial}:${environmental.stage}:${match.arena.level}` :
+      `${match.arena.eventSerial}:${match.arena.hazard?.phase ?? "none"}:${match.arena.level}`;
+    if (arenaCue !== this.arenaCue) {
+      if (match.arena.god?.transition) this.play("arenaDescent");
+      else if (this.arenaCue.startsWith("god:")) this.play("arenaImpact");
+      else if (match.arena.ben?.lift) this.play("arenaMachine");
+      else if (this.arenaCue.startsWith("ben-lift") && match.arena.ben) this.play("introPresence");
+      else if (match.arena.dojo?.transition) this.play(match.arena.dojo.transition.impact ? "arenaWood" : "introCloth");
+      else if (this.arenaCue.startsWith("dojo:")) this.play("arenaImpact");
+      else if (match.arena.transition) this.play("arenaDescent");
+      else if (environmental && ["preparation", "action", "impact"].includes(environmental.stage)) {
+        const cues: Record<string, Cue> = { "buster-call": "arenaCannon", "concentrated-salvo": "arenaCannon", storm: "arenaThunder", "ccg-raid": "arenaCCG", "cafe-rattle": "arenaGlass", "cafe-intervention": "arenaUkaku", "canyon-shock": "arenaCliff", "car-crash": "arenaTraffic", "column-collapse": "arenaColumn", "roof-collapse": "arenaCliff", "masonry-fall": "arenaColumn", "timber-break": "arenaWood", "ki-flare": "arenaMana", "ring-shockwave": "arenaRing", "ki-crossfire": "arenaRing", "snake-pulse": "arenaMana", "spirit-gust": "introCloth", "alien-overload": "arenaMachine", "mana-fracture": "arenaMana", "alien-sign": "arenaMachine", "pressure-pipe": "arenaMachine", "cargo-cart": "arenaTraffic", "smoothie-spill": "arenaMana", "smoothy-sign": "arenaWood", "patio-collapse": "arenaWood", "delivery-cart": "arenaTraffic" };
+          Object.assign(cues, { "naval-cannon": "arenaCannon", "cliff-rockfall": "arenaCliff", "pier-collapse": "arenaWood", "deck-collapse": "arenaWood", "cargo-roll": "arenaWood", "valley-collapse": "arenaCliff" });
+          this.play(environmental.kind === "car-crash" ? environmental.stage === "preparation" ? "arenaHorn" : environmental.stage === "action" ? "arenaBrake" : "arenaGlass" : environmental.stage === "preparation" && isEniesBombardment(environmental.kind) ? "arenaHorn" : environmental.stage === "preparation" && environmental.kind === "ccg-raid" ? "arenaWarning" : cues[environmental.kind] ?? "arenaWarning");
+      }
+      else if (match.arena.hazard?.phase === "warning") this.play("arenaWarning");
+      else if (match.arena.hazard?.phase === "active" || match.arena.level && this.arenaCue.startsWith("descent")) this.play("arenaImpact");
+      this.arenaCue = arenaCue;
+    }
+    if (environmental && isEniesBombardment(environmental.kind) && environmental.stage === "action") {
+      const shotTick = eventStage(match.arena, environmental).tick, key = `${environmental.serial}:${environmental.age}`;
+      if (Array.from({ length: eniesShotCount(environmental) - 1 }, (_, n) => eniesShotDelay(environmental, n + 1)).includes(shotTick) && this.arenaShot !== key) { this.play("arenaCannon"); this.arenaShot = key; }
+    }
+      if (environmental && ["cargo-cart", "delivery-cart"].includes(environmental.kind) && !environmental.vehicleCross && environmental.stage === "aftermath") {
+        const tick = eventStage(match.arena, environmental).tick, key = `${environmental.serial}:${environmental.age}`;
+        if ([0, 24, 48, 72].includes(tick) && this.arenaShot !== key) { this.play("arenaWarning"); this.arenaShot = key; }
+      }
+      if (environmental?.kind === "car-crash") {
+        const age = cairoImpactAge(environmental, eventTiming(match.arena, environmental)), key = `cairo:${environmental.serial}:${age}`;
+        if ([cairoAwningDelay, cairoAwningLanded].includes(age) && this.arenaShot !== key) {
+          this.play(age === cairoAwningDelay ? "arenaWood" : "arenaImpact"); this.arenaShot = key;
+        }
+      }
     if(this.owner!==match || match.intro.tick<this.introClock) this.introClock=match.intro.tick-1;
     if(match.phase==="intro" && match.intro.full && !match.intro.skipped) {
       const cues:Record<string,[number,Cue][]>= {

@@ -1,0 +1,1 @@
+TypeScript: npx tsc --noEmit passou (exit 0). A build de produção também executou a checagem.

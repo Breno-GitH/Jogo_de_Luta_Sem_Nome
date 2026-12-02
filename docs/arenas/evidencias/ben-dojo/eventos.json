@@ -1,0 +1,326 @@
+[
+  {
+    "kind": "alien-sign",
+    "hp": [
+      1000,
+      990
+    ],
+    "terrain": [
+      "market-wreck"
+    ],
+    "readOnly": true,
+    "p95": 2.699999999254942,
+    "matte": [
+      {
+        "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-market-sign.png",
+        "alpha": 1
+      },
+      {
+        "id": "arenas/events/ben-market-cart.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothie.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothy-sign.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-patio.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-delivery.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-lift.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents.png",
+        "alpha": 0
+      }
+    ]
+  },
+  {
+    "kind": "cargo-cart",
+    "hp": [
+      991,
+      991
+    ],
+    "terrain": [
+      "market-wreck"
+    ],
+    "readOnly": true,
+    "p95": 1.5,
+    "matte": [
+      {
+        "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-market-sign.png",
+        "alpha": 1
+      },
+      {
+        "id": "arenas/events/ben-market-cart.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothie.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothy-sign.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-patio.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-delivery.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-lift.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents.png",
+        "alpha": 0
+      }
+    ]
+  },
+  {
+    "kind": "smoothie-spill",
+    "hp": [
+      1000,
+      1000
+    ],
+    "terrain": [
+      "slick"
+    ],
+    "readOnly": true,
+    "p95": 6,
+    "matte": [
+      {
+        "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-market-sign.png",
+        "alpha": 1
+      },
+      {
+        "id": "arenas/events/ben-market-cart.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothie.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothy-sign.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-patio.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-delivery.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-lift.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents.png",
+        "alpha": 0
+      }
+    ]
+  },
+  {
+    "kind": "smoothy-sign",
+    "hp": [
+      1000,
+      990
+    ],
+    "terrain": [
+      "market-wreck"
+    ],
+    "readOnly": true,
+    "p95": 2.800000000745058,
+    "matte": [
+      {
+        "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-market-sign.png",
+        "alpha": 1
+      },
+      {
+        "id": "arenas/events/ben-market-cart.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothie.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothy-sign.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-patio.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-delivery.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-lift.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents.png",
+        "alpha": 0
+      }
+    ]
+  },
+  {
+    "kind": "patio-collapse",
+    "hp": [
+      1000,
+      1000
+    ],
+    "terrain": [
+      "patio-wreck"
+    ],
+    "readOnly": true,
+    "p95": 1.800000000745058,
+    "matte": [
+      {
+        "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-market-sign.png",
+        "alpha": 1
+      },
+      {
+        "id": "arenas/events/ben-market-cart.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothie.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothy-sign.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-patio.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-delivery.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-lift.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents.png",
+        "alpha": 0
+      }
+    ]
+  },
+  {
+    "kind": "delivery-cart",
+    "hp": [
+      1000,
+      992
+    ],
+    "terrain": [
+      "market-wreck"
+    ],
+    "readOnly": true,
+    "p95": 1.300000000745058,
+    "matte": [
+      {
+        "id": "arenas/events/undertown.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents-motion.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-market-sign.png",
+        "alpha": 1
+      },
+      {
+        "id": "arenas/events/ben-market-cart.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothie.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-smoothy-sign.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-patio.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-delivery.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-lift.png",
+        "alpha": 0
+      },
+      {
+        "id": "arenas/events/ben-residents.png",
+        "alpha": 0
+      }
+    ]
+  }
+]

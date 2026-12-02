@@ -3,6 +3,12 @@ import type { CommandBuffer } from "./input";
 import { characterById } from "./characters";
 import type { StandState } from "./stand-combat";
 import type { OmnitrixState } from "./ben-omnitrix";
+import { createUchihaStructure } from "./uchiha-structure";
+import { createGodValley, clearGodCannonResidue } from "./godvalley-areas";
+import { normalizeArenaMode } from "./arenas";
+import { clearOldTournamentHole, createBudokai, createBudokaiSeries } from "./budokai";
+import { createArenaAssists } from "./arena-assists";
+import { createCairo } from "./cairo-areas";
 const fighterKeys = [
   "x",
   "y",
@@ -86,6 +92,7 @@ const matchKeys = [
   "hits",
   "hitSerial",
   "arena",
+  "budokaiSeries",
   "rules",
   "projectiles",
   "projectileSerial",
@@ -130,6 +137,23 @@ export function restore(state: MatchState, match = new Match()): Match {
     Object.fromEntries(matchKeys.map((key) => [key, clone(state[key])])),
   );
   if (state.temporal) match.temporal.s = clone(state.temporal);
+  match.arena.mode = normalizeArenaMode(match.arena.mode);
+  match.rules = { ...match.rules, arenaMode: match.arena.mode };
+  if (["budokai", "cairo"].includes(match.arena.id)) match.arena.assists ??= createArenaAssists();
+  if (match.arena.id === "cairo") match.arena.cairo ??= createCairo();
+  if(match.arena.id === "budokai") { match.budokaiSeries ??= createBudokaiSeries(); match.arena.budokai ??= createBudokai(); clearOldTournamentHole(match.arena); }
+  if (match.arena.id === "godvalley" && !match.arena.god) {
+    match.arena.god = createGodValley();
+    if (match.arena.level) match.arena.god.area = "port";
+  }
+  clearGodCannonResidue(match.arena);
+  if (match.arena.id === "uchiha" && !match.arena.uchiha) {
+    const structure = match.arena.uchiha = createUchihaStructure();
+    if (match.arena.terrain.some(t => t.kind === "roof")) {
+      structure.roofBroken = true;
+      for (const object of structure.objects) { object.broken = true; object.health = 0; }
+    }
+  }
   match.fighters = state.fighters.map((saved, id) => {
     const fighter = new Fighter(
       characterById(saved.characterId ?? "samurai"),

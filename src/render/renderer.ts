@@ -4,10 +4,26 @@ import { entranceHidden, drawEntranceBehind, drawEntranceFront, drawAstaEntrance
 import {equinoxCut} from "./asta-equinox-geometry";
 import { astaUnionConfig, astaUnionScene } from "../engine/asta-super";
 import { astaSuperSheets, drawAstaUnionBackdrop, drawLiebeManifestation, drawAstaUnionLocal, drawAstaUnionImpact, drawAstaUnionScreen } from "./asta-super-fx";
-import { assetBase } from "../asset-base";
+import { arenaAssetUrl, assetBase, withArenaRevision } from "../asset-base";
 import { drawArena } from "./arena";
 import { drawArenaLife } from "./arena-life";
-import { arenaIds } from "../engine/arenas";
+import { registerArenaSheet } from "./arena-registration";
+import { drawBudokaiBackground, drawBudokaiCutscene, drawBudokaiWorldFx, tournamentWideScale } from "./budokai-fx";
+import { drawCairoBackground, drawCairoAccess } from "./cairo-world";
+import { drawAssistEffects } from "./arena-assists";
+import { assistBeat } from "../engine/arena-assists";
+import { arenaLayouts, descentProgress, lowerLevelOffset, openStage } from "../engine/arena-layouts";
+import { arenaIds, type ArenaState } from "../engine/arenas";
+import { arenaEventSheets } from "./arena-event-fx";
+import { isArenaEvent } from "../engine/arena-events";
+import { drawDojoRooms, drawDojoExits } from "./arena-room-fx";
+import { dojoRoom, dojoRoomProfiles } from "../engine/arena-rooms";
+import { drawBenArenaBackground } from "./ben-arena-fx";
+import { drawAnteikuBackground } from "./anteiku-fx";
+import { drawEniesBreaches } from "./enies-fx";
+import { drawUchihaWallDamage } from "./uchiha-fx";
+import { drawGodAccess, drawGodBackground } from "./godvalley-fx";
+import { prepareNpcMotion } from "./npc-motion";
 import benArt from "../data/ben-art.json";
 import { alienXScene } from "../engine/ben-alien-x";
 import { alienXSuper } from "../engine/ben-omnitrix";
@@ -94,12 +110,24 @@ export class Renderer {
     new FighterPresentation(),
   ];
   debug = false;
+  paintArena(c: CanvasRenderingContext2D, arena: ArenaState, padding = 0) {
+    if (drawBudokaiBackground(c, arena, this.arenaImages)) return;
+    if (drawCairoBackground(c, arena, this.arenaImages)) return;
+    if (drawGodBackground(c, arena, this.arenaImages)) return;
+    if (drawDojoRooms(c, arena, this.arenaImages) || drawBenArenaBackground(c, arena, this.arenaImages, this.sprites) || drawAnteikuBackground(c, arena, this.arenaImages)) return;
+    const variant = arena.id === "uchiha" && arena.terrain.some(t => t.kind === "roof") ? arena.uchiha ? "uchiha-structure-ruin" : "uchiha-ruin" : "";
+    drawArena(c, arena, this.arenaImages.get(arena.id === "cairo" ? "cairo-scene" : arena.id === "uchiha" && arena.uchiha ? "uchiha-structure" : openStage(arena) ? `${arena.id}-open` : arena.id), padding,
+      this.arenaImages.get(variant), this.arenaImages.get(`${arena.id}-lower`), this.arenaImages.get(`${arena.id}-world`));
+    drawEniesBreaches(c, arena, this.arenaImages.get("enies-lower"));
+    drawUchihaWallDamage(c, arena, this.arenaImages.get("uchiha-structure-ruin"));
+  }
   effects = true;
   xebecEffects = true;
   astaEffects = true;
   private readonly prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   cameraShake = true;
   superKey = "R";
+  interactionKey = "T";
   chainKeys: readonly string[] = ["J", "K", "L"];
   inspectionZoom = 1;
   inspectionTarget?: 0 | 1;
@@ -158,13 +186,14 @@ export class Renderer {
           if (sheet) sheets.add(sheet);
     }
     const loads: Promise<void>[] = [];
-    for (const id of [...arenaIds, "dojo-damaged", "uchiha-ruin"]) {
+    for (const sheet of arenaEventSheets) sheets.add(sheet);
+    for (const id of [...arenaIds, "budokai-world", "budokai-snake", "budokai-earth", "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "cairo-stardust-street", "cairo-stardust-mansion", "cairo-stardust-viaduct", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
       loads.push(new Promise<void>((resolve, reject) => {
         image.onload = () => resolve();
         image.onerror = () => reject(new Error(`Não foi possível carregar a arena ${id}`));
       }));
-      image.src = `${assetBase}arenas/${id}.png`;
+      image.src = arenaAssetUrl(`arenas/${id}.png`);
       this.arenaImages.set(id, image);
     }
     for (const sheet of sheets) {
@@ -176,7 +205,7 @@ export class Renderer {
             reject(new Error(`Não foi possível carregar ${sheet}`));
         }),
       );
-      image.src = `${spriteBase}${sheet}`;
+      image.src = withArenaRevision(`${spriteBase}${sheet}`, `sprites/${sheet}`);
       this.sprites.set(sheet, image);
     }
     this.loading = Promise.all(loads).then(() => {});
@@ -184,10 +213,18 @@ export class Renderer {
     // rejection in the animation lab, which also loads its own manifest.
     void this.loading.catch(() => {});
   }
+  arenaSheet(name: string) { return this.sprites.get(`arenas/events/${name}.png`); }
   async preparePalette(palette: "cyan" | AlternatePalette) {
     const generation = ++this.preparation;
     await this.loading;
     if (generation !== this.preparation) return;
+    for (const [name, image] of this.sprites) {
+      if (name.startsWith("arenas/events/assist-") && !name.endsWith("urban.png")) registerArenaSheet(image, 8, 2);
+      if (name === "arenas/events/budokai-crowd.png") registerArenaSheet(image, 8, 4);
+      if (name === "arenas/events/budokai-announcer.png") registerArenaSheet(image, 8, 2);
+      if (name === "arenas/events/budokai-earth-npcs.png") registerArenaSheet(image, 8, 3);
+    }
+    prepareNpcMotion(this.sprites);
     for (const key of this.variants.keys())
       if (!key.startsWith(`${palette}:`)) this.variants.delete(key);
     for (const [name, image] of this.sprites) {
@@ -366,8 +403,28 @@ export class Renderer {
     this.canvas.dataset.hitstop = String(match.hitstop);
     this.canvas.dataset.arena = match.arena.id;
     this.canvas.dataset.arenaMode = match.arena.mode;
+    const assistance=match.arena.assists?.active;
+    this.canvas.dataset.assist=assistance?.id??"";
+    this.canvas.dataset.assistPhase=assistance?assistBeat(assistance).phase:"";
+    this.canvas.dataset.cairoArea=match.arena.cairo?.area??"";
+    this.canvas.dataset.cairoTravel=match.arena.cairo?.travel?.to??"";
+    this.canvas.dataset.roundsToWin = String(match.roundsToWin);
+    this.canvas.dataset.budokaiArea = match.arena.budokai?.area ?? "";
+    this.canvas.dataset.budokaiSequence = match.arena.budokai?.sequence?.kind ?? "";
+    this.canvas.dataset.arenaLevel = String(match.arena.level);
+    this.canvas.dataset.arenaTransition = String(match.arena.transition?.tick ?? "none");
+    this.canvas.dataset.arenaStructure = arenaLayouts[match.arena.id].structure;
     this.canvas.dataset.arenaPhase = String(match.arena.phase);
     this.canvas.dataset.arenaHazard = match.arena.hazard?.phase ?? "none";
+    this.canvas.dataset.arenaEvent = match.arena.hazard?.kind ?? "none";
+    this.canvas.dataset.arenaRoom = match.arena.dojo ? dojoRoom(match.arena) : "";
+    this.canvas.dataset.benArea = match.arena.ben?.area ?? "";
+    this.canvas.dataset.benLift = String(match.arena.ben?.lift?.tick ?? -1);
+    this.canvas.dataset.anteikuArea = match.arena.anteiku?.area ?? "";
+    this.canvas.dataset.anteikuTravel = String(match.arena.anteiku?.travel?.tick ?? -1);
+    this.canvas.dataset.godArea = match.arena.god?.area ?? "";
+    this.canvas.dataset.godTravel = String(match.arena.god?.transition?.tick ?? -1);
+    this.canvas.dataset.arenaEventStage = isArenaEvent(match.arena.hazard) ? match.arena.hazard.stage : "none";
     this.canvas.dataset.centipedePhase = kakuja?.phase ?? "";
     this.canvas.dataset.centipedeArmor = String(kakuja?.armor ?? 0);
     this.canvas.dataset.centipedeSource = centipede?.source ?? "";
@@ -528,7 +585,7 @@ export class Renderer {
             self.stateFrame < 153),
       ),
       cameraZoom: String(
-        stagedCamera?.scale ?? scene?.camera.scale ?? this.inspectionZoom,
+        stagedCamera?.scale ?? scene?.camera.scale ?? (match.arena.budokai?.area === "tournament" && this.inspectionZoom <= 1 ? tournamentWideScale : this.inspectionZoom),
       ),
       cameraShake: String(
         stagedCamera?.shakeX ?? scene?.camera.shakeX ?? 0,
@@ -545,6 +602,8 @@ export class Renderer {
       this.cameraShake && !match.cinematicActive && heavy
         ? (match.frame % 2 ? 1 : -1) * combatPace.feedback.heavyShakePixels
         : 0;
+    const arenaImpact = isArenaEvent(match.arena.hazard) && match.arena.hazard.stage === "impact";
+    const environmentalShake = this.cameraShake && arenaImpact && !match.cinematicActive && !match.temporal.active ? Math.sin(match.arena.hazard!.ticks * 1.9) * 2 : 0;
     this.canvas.dataset.impactShake = String(this.effects ? ordinaryShake : 0);
     c.imageSmoothingEnabled = false;
     if (this.inspectionZoom > 1 || match.cinematicActive || stagedCamera) {
@@ -552,8 +611,12 @@ export class Renderer {
       c.fillRect(0, 0, 1280, 720);
     }
     c.save();
-    if (this.effects && ordinaryShake) c.translate(ordinaryShake, 0);
-    if (stagedCamera) {
+    if (this.effects && (ordinaryShake || environmentalShake)) c.translate(ordinaryShake + environmentalShake, 0);
+    if (match.arena.transition) {
+      const progress = descentProgress(match.arena);
+      const shake = this.cameraShake && match.arena.transition.tick > 65 ? (match.frame % 2 ? 3 : -3) : 0;
+      c.translate(shake, -Math.round(progress * lowerLevelOffset));
+    } else if (stagedCamera) {
       const cam = stagedCamera;
       c.translate(640 + (this.cameraShake ? cam.shakeX : 0), 360 + (this.cameraShake ? cam.shakeY : 0));
       c.scale(cam.scale, cam.scale);
@@ -585,10 +648,30 @@ export class Renderer {
       c.translate(640, FLOOR);
       c.scale(z, z);
       c.translate(-cx, -cy);
+    } else if (match.arena.budokai?.sequence) {
+      const sequence=match.arena.budokai.sequence, p=sequence.tick/sequence.duration,
+        base=sequence.kind==="departure" ? tournamentWideScale+(1-tournamentWideScale)*p : sequence.kind==="return" ? 1-(1-tournamentWideScale)*p : 1,
+        zoom=base*(1-.16*Math.sin(Math.PI*p));
+      c.translate(640,360);c.scale(zoom,zoom);c.translate(-640,-360);
+    } else if (match.arena.budokai?.area === "tournament" && !match.cinematicActive && !match.capture) {
+      const top = Math.min(self.y, other.y) - 170, bottom = Math.max(FLOOR, self.y, other.y);
+      const scale = Math.min(tournamentWideScale, 640 / (bottom - top + 60));
+      const cy = top < -150 || bottom > 900 ? (top + bottom) / 2 : 360;
+      c.translate(640,360); c.scale(scale,scale); c.translate(-640,-cy);
+    } else if (!match.cinematicActive && !match.capture) {
+      // Fit both feet and heads during high launches/platform play, without changing simulation.
+      const top = Math.min(self.y, other.y) - 170, bottom = Math.max(FLOOR, self.y, other.y);
+      if (top < 145 || bottom > FLOOR + 20 || match.arena.id === "clover") {
+        const scale = Math.max(.38, Math.min(match.arena.id === "clover" ? .82 : 1, 440 / (bottom - top)));
+        c.translate(640, 580); c.scale(scale, scale); c.translate(-640, -bottom);
+      }
     }
-    const arenaVariant = match.arena.id === "dojo" ? "dojo-damaged" : match.arena.id === "uchiha" ? "uchiha-ruin" : "";
-    drawArena(c, match.arena, this.arenaImages.get(match.arena.id), benPadding, this.arenaImages.get(arenaVariant));
-    drawArenaLife(c, match.arena);
+    const arenaImage = this.arenaImages.get(match.arena.dojo ? dojoRoomProfiles[dojoRoom(match.arena)].image : openStage(match.arena) ? `${match.arena.id}-open` : match.arena.id);
+    this.paintArena(c, match.arena, benPadding);
+    drawArenaLife(c, match.arena, match, arenaImage, this.sprites);
+    drawDojoExits(c, match.arena, match, this.sprites);
+    drawGodAccess(c, match.arena, match, this.interactionKey);
+    drawCairoAccess(c, match, this.interactionKey);
     if (xebecEffects && conquerors.length)
       drawKingWillArena(c, conquerors, this.pressureStage, this.prefersReducedMotion.matches);
     if (union) {
@@ -606,7 +689,7 @@ export class Renderer {
     }
     if (reality && alienX && this.effects) {
       drawAlienXSpace(c, reality, alienX.tick, this.sprites.get(alienXBackdrop));
-      drawAlienXRebuild(c, reality, alienX.tick, () => drawArena(c, match.arena, this.arenaImages.get(match.arena.id), 0, this.arenaImages.get(arenaVariant)));
+      drawAlienXRebuild(c, reality, alienX.tick, () => this.paintArena(c, match.arena));
     }
     const nightmare = spectral || match.fighters.some(f => f.state === "attack" && f.move?.ben?.nightmare && benGhostDepth(f) > 30);
     if (this.effects && nightmare) {
@@ -706,10 +789,10 @@ export class Renderer {
       if (fury && i === fury.attacker && furyStage?.attacker.hidden) return;
       if (road && i === road.attacker)
         drawRoadObject(c, this.sprites, road, this.debug);
-      if (!reality || reality.showSpace < .6) {
+      if ((!reality || reality.showSpace < .6) && Number.isFinite(f.groundY)) {
         c.fillStyle = "#0005";
         c.beginPath();
-        c.ellipse(f.x, FLOOR + 5, 55, 12, 0, 0, 7);
+        c.ellipse(f.x, (match.arena.transition ? f.y : f.groundY) + 5, 55, 12, 0, 0, 7);
         c.fill();
       }
       const kagunes = this.presentations[i].kagunes(f);
@@ -725,6 +808,7 @@ export class Renderer {
       if (this.effects && ghostDepth) drawBenGhostGround(c, f, match.frame);
       if (i === 1 && !kakujaActor && !sprite.player2Sheet && f.data.id !== benId && f.data.id !== "goku" && f.data.id !== xebecId && !f.asta && !sasukeWingedSheets.has(sprite.sheet))
         c.filter = "hue-rotate(145deg)";
+      if(match.arena.budokai?.area === "snake" || match.arena.budokai?.sequence?.kind === "departure" && match.arena.budokai.sequence.tick > 55) c.globalAlpha *= .86;
       const original = this.sprites.get(
         i === 1 ? (sprite.player2Sheet ?? sprite.sheet) : sprite.sheet,
       );
@@ -897,6 +981,8 @@ export class Renderer {
     if (this.effects && road) drawRoadEffects(c, this.sprites, road);
     if (this.effects) drawFury(c, match, this.sprites, "front");
     if (union && this.effects && this.astaEffects) drawAstaUnionImpact(c,union);
+    drawBudokaiWorldFx(c, match, this.sprites);
+    if (this.effects) drawAssistEffects(c, match);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {
       if (abyss.justiceTick === undefined) {
@@ -935,9 +1021,10 @@ export class Renderer {
     c.save();
     if(match.phase==="intro" && match.intro.full)
       c.globalAlpha=Math.max(0,Math.min(1,(match.intro.tick-match.intro.presentationEnd+18)/18));
-    this.hud(match);
+    drawBudokaiCutscene(c, match, this.arenaImages, this.sprites);
+    if (!match.arena.budokai?.sequence) this.hud(match);
     c.restore();
-    drawEntranceTitles(c,match,this.localSeat);
+    if(!match.arena.budokai?.sequence)drawEntranceTitles(c,match,this.localSeat);
     if (pandemonium && xebecEffects && pandemonium.tick >= pandemoniumBeats.cut &&
         pandemonium.tick < pandemoniumBeats.cut + 24) {
       c.save(); c.font = "bold 23px monospace"; c.textAlign = "center"; c.fillStyle = "#ffb6b0";
@@ -1016,7 +1103,7 @@ export class Renderer {
       c.fillText("MIL CORTES", 640, 185);
       c.textAlign = "left";
     }
-    if (match.message) {
+    if (match.message && !match.arena.budokai?.sequence) {
       c.fillStyle = "#0c1524bb";
       c.fillRect(0, 270, 1280, 115);
       c.textAlign = "center";
@@ -1024,7 +1111,7 @@ export class Renderer {
       c.fillStyle = "#f7e4bf";
       c.fillText(
         this.online && match.phase === "finished"
-          ? `JOGADOR ${match.wins[0] >= 2 ? 1 : 2} VENCEU`
+          ? `JOGADOR ${match.wins[0] >= match.roundsToWin ? 1 : 2} VENCEU`
           : match.message,
         640,
         345,
@@ -1110,7 +1197,7 @@ export class Renderer {
       c.fillStyle = "#d8dfdf";
       c.font = "12px monospace";
       c.fillText(`${f.health} / ${f.data.health}`, x, 124);
-      for (let r = 0; r < 2; r++) {
+      for (let r = 0; r < m.roundsToWin; r++) {
         c.fillStyle = m.wins[i] > r ? "#ffe1a5" : "#41515b";
         c.beginPath();
         c.arc(x + 460 - r * 21, 120, 6, 0, 7);
@@ -1192,7 +1279,7 @@ export class Renderer {
     );
     c.font = "11px monospace";
     c.fillStyle = "#8d9ca5";
-    c.fillText(m.rules.training ? "TREINAMENTO" : this.contextLabel, 640, 124);
+    c.fillText(m.rules.training ? "TREINAMENTO" : this.contextLabel.replace("MELHOR DE 3", `MELHOR DE ${m.roundsToWin * 2 - 1}`), 640, 124);
     const capture = m.capture;
     const tech = kanekiTechnique(capture?.kaneki?.specialId);
     const chain = capture?.kaneki?.chain;

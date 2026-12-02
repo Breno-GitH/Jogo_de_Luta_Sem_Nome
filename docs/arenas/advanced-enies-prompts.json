@@ -1,0 +1,23 @@
+{
+  "tool": "image_gen.imagegen",
+  "jobs": [
+    {
+      "id": "enies-lower-clean",
+      "target": "public/arenas/enies-lower.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/enies-lower.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Precise editing of the attached MUGEN pixel-art background. Preserve EXACTLY its stone bridge underside with huge repeating arches, riveted steel, perspective, blue sea, sky, distant burning Enies Lobby and spacious playable limestone floor. Remove ONLY the TWO large foreground Marine sailing ships painted into the left and right sea openings (left around x220 y470 and right around x1460 y470 in the supplied1672x941 framing). Reconstruct their former areas as coherent sea waves, sky and distant coastline. Preserve tiny faraway fleet silhouettes near the horizon if present. No new ships, objects, people, holes or text. Original framing, proportions, sharp pixel-art material texture and One Piece palette unchanged. This clean plate receives separately animated new Marine ships at physically correct water level, so do not paint large boats into it."
+    },
+    {
+      "id": "enies-breakage",
+      "target": "public/sprites/arenas/events/enies-breakage.png",
+      "referenced_image_paths": [
+        "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/enies-lower.png"
+      ],
+      "transparent_background": true,
+      "prompt": "Create production sprite atlas matching the attached Enies Lobby limestone bridge pixel art: EXACT EIGHT fully contained cells in FOUR COLUMNS and TWO ROWS, true transparent background with wide gutters, no labels/grid. Same crisp MUGEN pixel clusters, cream limestone pavers, pale blue-gray fracture shadows, dark blue iron reinforcement, warm sunlight. Cell0 irregular BROKEN LEFT LIP of a bridge floor: thin walkable cream top slab, jagged underside and dangling short iron rods, no filled hole or sea rectangle. Cell1 matching broken RIGHT LIP. Cell2 irregular broken BACK EDGE of a shallow floor opening, thin horizontal cracked limestone rim, transparent below. Cell3 matching FRONT EDGE showing jagged limestone underside and severed rods, transparent around and between shards. Cell4 massive irregular support-column chunk detaching, several interlocking cut stones, no square placeholder. Cell5 same support fragment splitting in midfall, varied rock silhouettes. Cell6 heavy limestone impact burst with dust and many individual fragments, no flames or solid ground patch. Cell7 scattered broken pavers/iron fragments on transparent background. All objects complete within cells, no accidental neighboring sprite, same material/lighting as reference. These are physical fracture rims and debris pieces, NOT a pasted rectangular crater, water patch or black box. Keep scale registration consistent within rim pairs."
+    }
+  ]
+}

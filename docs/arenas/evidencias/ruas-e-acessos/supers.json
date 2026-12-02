@@ -1,0 +1,191 @@
+[
+  {
+    "area": "cairo",
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "cairo",
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "market",
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "area": "smoothy",
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  }
+]

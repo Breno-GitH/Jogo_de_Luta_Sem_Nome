@@ -1,0 +1,6 @@
+{
+  "tool": "image_gen.imagegen",
+  "target": "public/arenas/anteiku-interior.png",
+  "reference": "exec-590c05e6-68fa-4173-be9e-c3032c8f468a.png",
+  "prompt": "Edit ONLY the small cream plaster rectangle directly BELOW the FAR-RIGHT window pane in this original pixel-art Anteiku cafe. COMPLETE that existing rightmost window pane DOWNWARD so its lower sill joins the SAME continuous bottom window line as the adjacent large panes. Replace the awkward small cream rectangle with coherent rainy glass/upper-storey view and matching dark wooden vertical frame and horizontal sill. Keep the wooden wainscot underneath continuous. NO door, opening, stairs, railing, corridor or new access. Preserve every other pixel-art detail, camera, dimensions, furniture, counter, lighting, second-floor view and floor scale. No red annotations. Crisp original MUGEN pixel art, opaque image. Change this single small marked construction defect; do not redesign the room."
+}

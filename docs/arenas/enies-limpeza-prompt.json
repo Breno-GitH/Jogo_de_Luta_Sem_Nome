@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen (ferramenta integrada)",
+  "target": "public/arenas/enies-lower.png",
+  "source": "exec-9771b308-28b4-4654-bd21-654c7cc24f64.png",
+  "referenced_image_paths": [
+    "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/public/arenas/enies-lower.png"
+  ],
+  "transparent_background": false,
+  "prompt": "Use case: precise-object-edit. Asset type: existing pixel-art fighting-game arena background, lower Enies Lobby bridge level. Remove ONLY ALL the tiny decorative ships/sailboats painted on the distant sea/horizon (left and right and central openings), replacing each with seamlessly matching blue water and wave highlights. Preserve the entire bridge architecture, pillars, vaults, stones, floor, ocean, distant island buildings, fire/smoke, perspective, exact composition and pixel-art palette. No new objects, no ships anywhere. This is a surgical cleanup of the attached asset; do not redraw or redesign the scene. Maintain original aspect ratio and dimensions as closely as possible."
+}

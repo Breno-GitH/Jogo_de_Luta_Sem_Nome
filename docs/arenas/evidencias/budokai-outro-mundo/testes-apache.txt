@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:10340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\budokai.pw.mjs:60:1 › normal game menu loads the new Budokai and preserves player movement and Super controls (23.0s)
+  ok 2 e2e\budokai.pw.mjs:104:1 › first round loss, spirit departure, playable Snake Way, equalizer and animated Shenlong resurrection (25.2s)
+  ok 3 e2e\budokai.pw.mjs:235:1 › all nine Supers finish on both Budokai forms, ring-out still decides a round (11.9s)
+  ok 4 e2e\budokai.pw.mjs:333:1 › five temporary energy hazards have real contact, leave no objects and keep Super cameras covered (43.8s)
+
+  4 passed (1.8m)

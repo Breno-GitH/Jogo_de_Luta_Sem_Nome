@@ -1,0 +1,5 @@
+{
+  "tool": "image_gen.imagegen",
+  "target": "public/sprites/arenas/events/clover-outcrops.png",
+  "prompt": "Create TWO DISTINCT rooted stone outcrop sprites for the supplied pixel-art Black Clover exam landscape. Transparent background. A single horizontal atlas with exactly TWO equal cells, left outcrop and right outcrop, no other objects or background. Both are low naturally broken ledges rooted in the ground, mossy tan/brown angular stone with small grass tufts, cracks, roots and shaded sides matching the reference. EACH cell complete silhouette with transparent margins. Its nearly horizontal top is a legible fighting support, with width150 and height100 concept; the jagged base broadens and merges into the foreground mesa. Left ledge and right ledge must differ naturally in rock strata and roots, not mirrored copies. No floating island, square box, pillar, whole copied landscape, stairs or buildings. Crisp purposeful MUGEN pixel clusters, same colored outlines and sunshine as attached arena. No text, grid or UI. Keep grassy top consistent across full usable150pixelwidth."
+}

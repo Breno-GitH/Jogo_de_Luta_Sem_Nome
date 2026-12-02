@@ -1,0 +1,128 @@
+[
+  {
+    "level": 0,
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 0,
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "samurai",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "dio",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "goku",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "luffy",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "sasuke",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "kaneki",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "ben",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "xebec",
+    "started": true,
+    "restored": true,
+    "finite": true
+  },
+  {
+    "level": 1,
+    "fighter": "asta",
+    "started": true,
+    "restored": true,
+    "finite": true
+  }
+]

@@ -1,0 +1,44 @@
+
+Running 8 tests using 1 worker
+
+(node:8224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\arena-interventions.pw.mjs:38:1 › all interventions enter, warn, attack physically and leave; procedural effects freeze with The World (29.5s)
+  x  2 e2e\arena-interventions.pw.mjs:149:1 › Cairo roads connect visibly, preserve resources, release movement and stay covered in all nine Supers (17.0s)
+(node:7548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 e2e\arena-interventions.pw.mjs:282:1 › the actual game menu opens the approved Cairo and exposes intervention frequency in training (10.4s)
+  ok 4 e2e\arena-interventions.pw.mjs:309:1 › records actual Cream, Horus and Yamcha animation and the connected road camera (35.5s)
+  ok 5 e2e\budokai.pw.mjs:60:1 › normal game menu loads the new Budokai and preserves player movement and Super controls (20.8s)
+  ok 6 e2e\budokai.pw.mjs:104:1 › first round loss, spirit departure, playable Snake Way, equalizer and animated Shenlong resurrection (32.0s)
+  ok 7 e2e\budokai.pw.mjs:235:1 › all nine Supers finish on both Budokai forms, ring-out still decides a round (15.6s)
+  ok 8 e2e\budokai.pw.mjs:333:1 › Snake Way currents have real contact, leave no objects and keep Super cameras covered (27.3s)
+
+
+  1) e2e\arena-interventions.pw.mjs:149:1 › Cairo roads connect visibly, preserve resources, release movement and stay covered in all nine Supers
+
+    Error: locator.screenshot: UNKNOWN: unknown error, open 'C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\docs\arenas\evidencias\intervencoes-budokai-cairo\ligacao-viaduct.png'
+
+      16 |     .locator("canvas")
+      17 |     .first()
+    > 18 |     .screenshot({ path: `${out}/${name}.png` });
+         |      ^
+      19 | }
+      20 | const ids = [
+      21 |   "tien-kikoho",
+        at shot (C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\e2e\arena-interventions.pw.mjs:18:6)
+        at C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\e2e\arena-interventions.pw.mjs:188:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\arena-interventions.pw.mjs-a398f--covered-in-all-nine-Supers\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\arena-interventions.pw.mjs-a398f--covered-in-all-nine-Supers\error-context.md
+
+  1 failed
+    e2e\arena-interventions.pw.mjs:149:1 › Cairo roads connect visibly, preserve resources, release movement and stay covered in all nine Supers
+  7 passed (3.3m)

@@ -1,0 +1,21 @@
+{
+  "tool": "image_gen.imagegen",
+  "reference": "public/arenas/cairo.png",
+  "jobs": [
+    {
+      "id": "cairo-traffic",
+      "target": "public/sprites/arenas/events/cairo-traffic.png",
+      "prompt": "Create a production MUGEN PIXEL ART atlas for the supplied Cairo night street. EXACT EIGHT CELLS in FOUR COLUMNS and TWO ROWS, uniform cells with full silhouettes and transparent margins. True transparent background; no labels/grid. Match the stage's tan masonry, warm amber street lamps, dark blue/teal moonlight, colored dark outlines and crisp pixel clusters. NOT futuristic, no neon sports cars. Frames left-to-right: TOP ROW0 complete 1980s cream/black Cairo taxi sedan in three-quarter side view, facing RIGHT; 1 same taxi braking with tires turned, body weight shifted, skid dust; 2 same taxi at first impact with crumpled front bumper and breaking windshield; 3 same taxi fully stopped, hood crumpled, both wheels visible, roof taxi lamp, no giant explosion or smoke baked over silhouette. BOTTOM ROW4 adult Egyptian taxi driver stepping away, pale shirt/dark trousers, natural human anatomy; 5 same driver shielding his head and beckoning people toward safety; 6 warm gray stone/glass/dust impact burst on transparent background; 7 pavement rubble, bumper fragments and small glass scatter, no pole. Scale consistency across car0..3 and driver4..5. Each car complete and contained in its cell, same facing, unchanged model and wheelbase. Purposeful pixel art and same materials/lighting as reference."
+    },
+    {
+      "id": "cairo-cafe",
+      "target": "public/sprites/arenas/events/cairo-cafe.png",
+      "prompt": "Create an EIGHT-CELL 4-COLUMN x2-ROW transparent sprite atlas of the RIGHT-HAND CAFE AWNING from the attached pixel-art Cairo street. Match its perspective exactly: green/cream striped cloth canopy, scalloped front edge, tan mounting beam, angled iron brackets, warm yellow light from below, cool teal top shadows. Original crisp MUGEN pixel art, same pixel clusters, contours/materials/palette as stage. Frame0 intact canopy with mounting brackets, no building or text; frame1 supports cracked, cloth pulled taut and starting to tear; frame2 canopy sagging/tilting, loose angled bracket and cloth torn at one side; frame3 small torn strips and broken mounting brackets left attached to wall AFTER whole canopy detaches (transparent empty space below); frame4 complete detached folded cloth canopy with loose frame in midfall, NOT a floating intact roof; frame5 collapsed cloth/frame making first contact with paving, dust small; frame6 original warm stone/wood dust burst with green cloth scraps; frame7 settled persistent tangled green/cream fabric, broken frame and plaster fragments. Every object fully within its uniform cell with transparent margins. No people, poles, cars, whole cafe, rectangular color block, labels, grid or watermark. First four cells same mounting registration and width. Perspective fits a cafe viewed from slightly left."
+    },
+    {
+      "id": "cairo-scene",
+      "target": "public/arenas/cairo-scene.png",
+      "prompt": "Precise object removal for a game background. Preserve this entire Cairo night pixel-art street EXACTLY: architecture, central vanishing point, moon, lamp positions, upper balconies, Arabic shop sign, cafe facade and glowing windows, two sidewalk tables/chairs, LEFT PARKED BLUE SEDAN, road surface, foliage and all original colors/lighting/pixel-art style. Remove ONLY the GREEN/CREAM STRIPED AWNING below the large cafe sign on the RIGHT, including its cloth and protruding mounting arms. Behind it, complete a plausible strip of the same facade/masonry and warm-lit window tops, so the building remains intact and recognizable. Do not leave a dark blank rectangle or transparent hole. No other object may be removed, recolored, moved, stretched, or redesigned. This cleaned facade will receive a separately animated matching awning in-game. Same16:9 full framing, no text additions, no new objects or NPCs."
+    }
+  ]
+}

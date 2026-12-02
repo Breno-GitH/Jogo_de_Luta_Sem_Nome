@@ -54,10 +54,12 @@ try {
   if (portraits.length !== 12)
     throw new Error("Inventario de retratos do Omnitrix incompleto.");
   const entrances = JSON.parse(await readFile(new URL("../src/data/entrance-art.json", import.meta.url), "utf8"));
-  await Promise.all(
-    [
+  const paths = [
       ...new Set([
         ...bundles,
+        ...(await readdir(new URL("arenas/", dist))).filter(name => name.endsWith(".png")).map(name => `arenas/${name}`),
+        ...(await readdir(new URL("sprites/arenas/events/", dist))).filter(name => name.endsWith(".png")).map(name => `sprites/arenas/events/${name}`),
+        ...["enies-lower", "godvalley-lower", "clover-open", "undertown-open", "clover-world", "undertown-world"].map(name => `arenas/${name}.png`),
         ...Object.values(entrances.characters).map(clip => `sprites/${clip.sheet}`),
         "sprites/dio/secondaryEntrance.png",
         "sprites/the-world/secondaryAppear.png",
@@ -76,8 +78,11 @@ try {
         "sprites/xebec/justice-gates.webp",
         ...(await readdir(new URL("sprites/asta/", dist))).filter(name=>name.endsWith(".png")).map(name=>`sprites/asta/${name}`),
       ]),
-    ].map((path) => verify(path)),
-  );
+    ];
+  // Bound the number of simultaneous image transfers. Sending every large
+  // atlas at once queues Apache workers and can time out valid local builds.
+  for (let offset = 0; offset < paths.length; offset += 12)
+    await Promise.all(paths.slice(offset, offset + 12).map(path => verify(path)));
 
   const health = JSON.parse((await served("api/health")).toString("utf8"));
   if (health.service !== "jogo-luta-lan" || health.version !== build.version) {

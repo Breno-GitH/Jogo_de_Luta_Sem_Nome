@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-29",
+  "priorCommit": "db1741e",
+  "typescript": "passed",
+  "vitest": {
+    "files": 74,
+    "tests": 1655,
+    "passed": 1655,
+    "twoSocketClients": true
+  },
+  "playwright": {
+    "passed": 2,
+    "superCombinations": 18,
+    "productionMenu": 1
+  },
+  "proof": {
+    "proof": [
+      {
+        "kind": "buster-call",
+        "readOnly": true,
+        "frozen": true,
+        "hp": [
+          1000,
+          1000
+        ],
+        "holes": 3,
+        "source": {
+          "x": 120,
+          "y": 345
+        }
+      },
+      {
+        "kind": "bridge-support",
+        "readOnly": true,
+        "frozen": true,
+        "hp": [
+          1000,
+          1000
+        ],
+        "holes": 1,
+        "source": {
+          "x": 120,
+          "y": 345
+        }
+      },
+      {
+        "kind": "concentrated-salvo",
+        "readOnly": true,
+        "frozen": true,
+        "hp": [
+          1000,
+          1000
+        ],
+        "holes": 5,
+        "source": {
+          "x": 120,
+          "y": 345
+        }
+      }
+    ],
+    "errors": [],
+    "heightDamage": 0
+  },
+  "publication": {
+    "commit": "ea1cc4509fb85dec6b838fd76dad6421b74dba05",
+    "engine": "e1ec7ea0b0c47310c912b990",
+    "builtAt": "2026-11-29T20:35:40.870Z",
+    "aliases": [
+      "http://localhost/2025/M.S.F.D/",
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/"
+    ],
+    "sha256FilesPerAlias": 213,
+    "backend": true,
+    "socketIo": true,
+    "actualMenuTraining": "passed: scheduled cannon opens floor and continues below"
+  }
+}

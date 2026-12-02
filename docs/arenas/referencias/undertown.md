@@ -1,9 +1,13 @@
-# Undertown — Ben 10
+# Undertown / Cidade de Baixo → Mr. Smoothy — Ben 10
 
-- **Obra/período:** Ben 10: Omniverse, cidade subterrânea sob Bellwood. [Descrição do local e primeiro encontro no episódio “The More Things Change: Part 2”](https://ben10.fandom.com/wiki/Undertown), [episódio](https://www.tvmaze.com/episodes/109755/ben-10-omniverse-1x02-the-more-things-change-2).
-- **Composição:** rua/mercado orgânico subterrâneo, moradias e lojas alienígenas de formatos variados, teto de caverna visível e profundidade.
-- **Cinco elementos obrigatórios:** teto subterrâneo, lojas alienígenas, habitantes não humanos, equipamento de encanadores/tecnologia coerente, circulação de rua.
-- **Evitar:** cidade cyberpunk neon sem identidade Omniverse, letreiros de alfabeto inventado dominando a cena, cidade vazia.
-- **Vida:** vendedores, espécies diferentes passeando, vitrines/maquinário, curiosidade diante de transformações, fuga após panes.
-- **Mecânica original:** sobrecarga de equipamento após impacto; aviso luminoso, pausa, descarga curta e cooldown. Sem alienígena de fundo atacando o combate.
-- **Perspectiva e rascunho:** `undertown.png` parece mercado neon genérico; falta arquitetura variada e NPCs alienígenas. Precisa de reconstrução e comparação com quadros do episódio.
+Revisão de 29/11/2026; APROVEITAR as áreas reconstruídas, sem retornar ao layout Smash.
+
+1. Local: mercado subterrâneo de Bellwood, ligado à praça do Mr. Smoothy na superfície.
+2. Versão: Omniverse, anexos fornecidos e [episódio de Blukic e Driba no catálogo oficial](https://tv.apple.com/us/episode/blukic-and-driba-go-to-mr-smoothys/umc.cmc.224a53looho6ag73pjy6ougod?showId=umc.cmc.3lfb2l0fbgvea7ktuah4zpr3c). O elevador entre áreas é uma proposta de gameplay original, não um acesso alegadamente canônico.
+3. Arquitetura: mercado compacto sob teto industrial, cabos/tubulações, lojas/letreiros alienígenas; superfície com prédio de copo branco, tampa verde, canudo rosa/verde e frutas, mesas e guarda-sóis.
+4. Cinco elementos: teto subterrâneo; comércio alienígena; habitantes específicos; infraestrutura de manutenção; fachada de copo do Mr. Smoothy na superfície.
+5. Versões rejeitadas: cidade cyberpunk genérica, plataforma Smash, miniaturas de veículos estacionadas e geradores independentes.
+6. Ajustes: Pakmar, Argit, Blukic e Driba próprios, ancorados no pavimento; clientes humanos de Bellwood em escala adulta. Não reutilizar civis do Cairo na praça.
+7. Câmera lateral: piso contínuo nas duas áreas. Elevador sincronizado de ida e retorno, recursos/transformações preservados, sem KO por borda.
+
+Mercado: letreiro e carga. Superfície: smoothie, mascote/letreiro, mobiliário e entrega. Os geradores e descargas foram retirados a pedido do usuário. Veículos grandes avançam, lançam carga, voltam de ré; 10% de travessia completa determinística e previamente avisada. Detalhes e reprodução: ../eventos-ambientais.md. Evidências: ../evidencias/ben-dojo/.

@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-30",
+  "repository": "Breno-GitH/Jogo_de_Luta_Sem_Nome",
+  "branch": "arenas-pr19",
+  "pullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/20",
+  "codeCommit": "ad0ac50e5dcb8e9267a0d71bf4707e1365ece651",
+  "engineVersion": "3d2a6139777e5071cc9f4352",
+  "builtAt": "2026-11-30T21:49:02.850Z",
+  "scope": {
+    "arenas": ["budokai", "cairo"],
+    "interventions": 16,
+    "giranRemoved": true,
+    "horus": "Six arms, cranial crest, skeletal segmented body and long beak; specific Pet Shop and Horus sprites.",
+    "cream": "Reference pose with arms outstretched and body pulled into mouth; bounded advance, retreat or upward exit; no Vanilla Ice sprite.",
+    "effects": "Intervention attacks and spirit travel/resurrection effects are procedural; character, Stand, material prop, Dragon Ball and Shenlong sprites remain.",
+    "cairo": "Approved street attachment 7, DIO mansion and viaduct, visible camera travel and preserved match resources.",
+    "budokai": "First decisive round loss sends both fighters to Snake Way; first loser equalizing 1-1 triggers Shenlong and return; 2-0 finishes in Other World.",
+    "preserved": "Other seven arenas, playable fighters and moves, God Valley cannon impact cleanup, Budokai ring-out and round rules."
+  },
+  "checks": {
+    "vitest": {"files": 81, "tests": 1737, "passed": true, "log": "vitest.txt"},
+    "typescript": {"passed": true, "includedIn": "production build"},
+    "build": {"passed": true, "log": "build.txt"},
+    "productionBrowser": {
+      "uniqueWorkflows": 8,
+      "passed": true,
+      "firstRunPassed": 7,
+      "retriedPassed": 1,
+      "retryReason": "Windows blocked saving ligacao-viaduct.png. The Cairo route/Super case passed when rerun with a fresh evidence directory.",
+      "logs": ["playwright-production.txt", "playwright-cairo-retry.txt"],
+      "interventionProof": "intervencoes.json",
+      "cairoSuperCombinations": 27,
+      "budokaiSnakeSuperCombinations": 18,
+      "cairoProof": "../cairo-ligacoes-final/cairo-supers-e-ligacoes.json",
+      "roundsProof": "../budokai-outro-mundo/rounds-e-cenas.json",
+      "browserErrors": []
+    },
+    "lan": {
+      "transport": "Two real local Socket.IO clients",
+      "allInterventionHashesMatched": true,
+      "timeStopMatched": true,
+      "cairoRoutesMatched": 3,
+      "budokaiJourneyDisconnectResumeRematchPassed": true,
+      "twoPhysicalComputersTested": false
+    },
+    "renderPerformance": "Synthetic render timings per intervention in intervencoes.json; not a universal FPS guarantee."
+  },
+  "publication": {
+    "verified": true,
+    "aliases": [
+      {"url": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/", "sha256MatchingFiles": 244, "log": "publication-main.txt"},
+      {"url": "http://localhost/2025/M.S.F.D/", "sha256MatchingFiles": 244, "log": "publication-alias.txt"}
+    ],
+    "backendVerified": true,
+    "socketIOVerified": true,
+    "note": "The evidence/documentation commit follows the code commit; production build identifies the compiled code commit. No merge into main was performed."
+  },
+  "videos": [
+    "personagens-e-passagens.webm",
+    "../budokai-outro-mundo/morte-e-ida.webm",
+    "../budokai-outro-mundo/shenlong-e-ressurreicao.webm"
+  ]
+}

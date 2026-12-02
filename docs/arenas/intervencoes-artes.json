@@ -1,0 +1,89 @@
+{
+  "effects": "procedural code; no attack FX atlases loaded",
+  "assets": [
+    {
+      "path": "public/sprites/arenas/events/assist-crane.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-04b4f43c-d294-4868-921f-34e6607667e3.png",
+      "use": "character/Stand animation",
+      "sha256": "dd7d1c518e12e55f6bf3400f3211064315ffa55f47d3679908a57daff937d42d"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-masters.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-2c24a577-7baf-4a88-a1ca-99f0a25cf06b.png",
+      "use": "character/Stand animation",
+      "sha256": "3a22a483e4b01e013c4587b2fe2accd123bb3bf55239f86aed8cf43be4dbfe40"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-rivals.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-b73940be-630d-41fe-aebe-7ce74e1c5459.png",
+      "use": "Yamcha, row 1 only; unused top row is never rendered",
+      "sha256": "3d9d043cfd9fc0e23bc5d199d20b30a23a13891b8dbeb180befd1fb62cd7b0be"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-demon.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-71bd57b3-fbc6-4f9f-af2a-f919eaee01cb.png",
+      "use": "row 0 only; bottom FX unused",
+      "sha256": "fbed2db09972c3898af88c7412203950d0fcac5f620da6c10542718cd586e01c"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-horus.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-4d5dd6ff-ad8d-4a07-9f36-ece1946cb40d.png",
+      "use": "character/Stand animation",
+      "sha256": "774fdc871d11c55a15d8700a2dafe348847fe34c4a17ff80fef8ba8313c3da43"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-cream.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-875366d0-6f5c-426d-8139-56976e687e1e.png",
+      "use": "character/Stand animation",
+      "sha256": "cd390010a9a185df679eb1e73f9d93d95d9aceada0658a34dddeb72a8b9931a1"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-emerald.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-b95364bd-1b09-4f23-b2df-3b04eedbfbe6.png",
+      "use": "character/Stand animation",
+      "sha256": "fee86139f299052261aa8a8135f23649ba4832a3238cbd981a58d109824f8935"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-fool.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-4a4f81f7-5247-4e82-9c5e-8b2fcd8ac7d7.png",
+      "use": "character/Stand animation",
+      "sha256": "a46bd49c814c3cfe3c8835275c4e7dd6d09c3aefcfa917a531fc108939f2763c"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-chariot.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-54e76c48-e332-4d7d-b3eb-0bb7290411e2.png",
+      "use": "character/Stand animation",
+      "sha256": "0b9e8d21e203daa5df1225fc3d8f0188f32943e667b4a98209537d0f284fe286"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-crusaders.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-b2c7ace9-091e-4807-947a-da6a6a8ba34d.png",
+      "use": "character/Stand animation",
+      "sha256": "09bdfe9d54f6a26a403257789afbbbd3cd517a86945266311e7358faf1d9665d"
+    },
+    {
+      "path": "public/sprites/arenas/events/assist-urban.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-d6225a2d-a976-4a69-b6d4-3838520ac65f.png",
+      "use": "material props only: frames 0,3,5; effects are procedural",
+      "sha256": "5c572fa23cba461db0592eafbfa992ea7738cc4885755ecb8176e66cf683668e"
+    },
+    {
+      "path": "public/arenas/cairo-stardust-mansion.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-88e6f183-5b27-45e0-be83-83791ae42392.png",
+      "use": "DIO mansion based on user manga/anime references",
+      "sha256": "69ec87894c0523b585f0ab21c487d55f1400bb197323dc5ab670a789f996701a"
+    },
+    {
+      "path": "public/arenas/cairo-stardust-street.png",
+      "original": "C:/Users/Usuario/AppData/Local/Temp/codex-clipboard-2557ca27-a1ba-4583-8121-be5795d2c17d.png",
+      "use": "user explicitly selected attachment 7",
+      "sha256": "2b44c3722fe39fb2b01ba97b31a9b1ad401100c0513230db312f860f728d893d"
+    },
+    {
+      "path": "public/arenas/cairo-stardust-viaduct.png",
+      "original": "C:/Users/Usuario/.codex/generated_images/01a18870-eeb2-76a0-abaf-18ed7a9ded04/exec-f6e55996-73dd-423a-b4ef-7b5ffeba6849.png",
+      "use": "connected overpass and rooftops",
+      "sha256": "f2287602cd439239058d999090673371b33d70fb53f72c1911d9f9fb4dd4cfc5"
+    }
+  ]
+}

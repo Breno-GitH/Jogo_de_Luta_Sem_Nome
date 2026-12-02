@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:12256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\arena-interventions.pw.mjs:38:1 › all interventions enter, warn, attack physically and leave; procedural effects freeze with The World (29.1s)
+  ok 2 e2e\arena-interventions.pw.mjs:149:1 › Cairo roads connect visibly, preserve resources, release movement and stay covered in all nine Supers (24.0s)
+  ok 3 e2e\arena-interventions.pw.mjs:285:1 › the actual game menu opens the approved Cairo and exposes intervention frequency in training (15.8s)
+  ok 4 e2e\cairo-npc-placement.pw.mjs:39:1 › Cairo NPCs follow supported entrances at depth-correct scale and leave zero painted pixels or persistent map changes (34.9s)
+  ok 5 e2e\cairo-npc-placement.pw.mjs:136:1 › records corrected Cairo entries, physical attacks, flight exits and clean scenery (54.3s)
+  ok 6 e2e\cairo-taxi-route.pw.mjs:6:1 › Cairo taxi follows the street, turns around the island and strikes the visible lamp without crossing scenery (25.1s)
+
+  6 passed (3.1m)
