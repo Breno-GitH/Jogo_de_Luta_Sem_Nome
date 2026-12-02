@@ -183,6 +183,9 @@ test("real renderer: simultaneous attacks, nine specials, three exclusive cinema
       window.fullInit(100);
       const l = window.arenaLab,
         a = l.match.fighters[0];
+      if(id.startsWith('air')){
+        const b=l.match.fighters[1];a.y=b.y=515;a.vy=b.vy=-1;a.setState('air');b.setState('air');
+      }
       a.attack(id);
       l.advance(12);
     }, id);
@@ -311,7 +314,8 @@ test("real renderer: simultaneous attacks, nine specials, three exclusive cinema
     window.fullInit();
     const l = window.arenaLab;
     l.match.fighters[0].attack("yutaDomain");
-    l.advance(160);
+    for(let t=0;t<300&&(!l.match.yutaScene||l.match.yutaScene.tick<121);t++)l.advance();
+    if(l.match.yutaScene?.tick!==121)throw Error('Missing domain acrobatic frame');
   });
   await shot(page, "manifest-domain-acrobatics");
   await record(
