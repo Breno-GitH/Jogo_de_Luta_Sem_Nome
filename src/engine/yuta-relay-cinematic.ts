@@ -69,6 +69,7 @@ export function beginYutaRelayScene(
     return false;
   if (b.state === "grabbed" && s.rika.capture?.victim !== b.id) return false;
   const steps = cinematicSteps(route, needsSpeech);
+  if (route.startsWith("manifest") && !s.manifest.remaining) return false;
   const budget = (action: string) => {
     const beats = relayActions[action as RelayAction].beats.filter(
       (b) => b.damage > 0,
@@ -84,6 +85,7 @@ export function beginYutaRelayScene(
   const from = positions(a, b),
     floor = Math.max(a.groundY, b.groundY);
   releaseRikaCapture(a, "relay-handoff");
+  s.manifest.duo = null;
   s.relay.qte = createRelayQte(
     route,
     steps,
@@ -231,8 +233,12 @@ export function auditYutaRelayScene(m: Match) {
     a.health <= 0 ||
     b.health <= 0 ||
     !a.yuta.relay.qte ||
-    !Number.isFinite(c.clock) || !Number.isFinite(c.age) ||
-    (c.phase==='action'&&(!a.yuta.relay.qte?.resolved||a.yuta.relay.qte.phase!=='executing'||!a.yuta.relay.qte.accepted)) ||
+    !Number.isFinite(c.clock) ||
+    !Number.isFinite(c.age) ||
+    (c.phase === "action" &&
+      (!a.yuta.relay.qte?.resolved ||
+        a.yuta.relay.qte.phase !== "executing" ||
+        !a.yuta.relay.qte.accepted)) ||
     arenaKey(m) !== c.arena ||
     c.clock > 750 ||
     !["grabbing", "cinematic"].includes(a.state) ||
@@ -359,9 +365,13 @@ export function stepYutaRelayScene(
     nextRelayQte(q);
     const next = currentQte(q),
       maxSwaps =
-        s.route === "total" || (s.route === "speech" && q.steps.length === 4)
-          ? 3
-          : 2;
+        s.route === "manifestLaunch"
+          ? 4
+          : s.route.startsWith("manifest") ||
+              s.route === "total" ||
+              (s.route === "speech" && q.steps.length === 4)
+            ? 3
+            : 2;
     const budget = (action: string) => {
       const beats = relayActions[action as RelayAction].beats.filter(
         (b) => b.damage > 0,
@@ -410,17 +420,25 @@ export function yutaRelayPose(m: Match, f: Fighter) {
   if (s.phase !== "action")
     return { clip: f.y < s.floor - 30 ? "jumpApex" : "idle", tick: 0 };
   const clips: Record<string, string> = {
-    boost: t < 25 ? "dashForward" : "jumpRise",
+    boost:
+      s.route.startsWith("manifest") && t >= 25
+        ? "yutaLaunchAcrobatics"
+        : t < 25
+          ? "dashForward"
+          : "jumpRise",
     doubleCut: t < 24 ? "yutaCursedRush" : "yutaRushReturn",
     uppercut: step.actor === "yuta" ? "yutaRisingCut" : "jumpApex",
-    bladeLift:'yutaRisingCut',
+    bladeLift: "yutaRisingCut",
     airDouble: t < 24 ? "air_yutaLift" : "air_yutaAdvance",
     airSpin: "yutaAerialSpin",
     directional: "air_yutaAdvance",
     downFinal: "air_yutaDive",
-    joint: "yutaJointCut",
+    joint: s.route.startsWith("manifest") ? "yutaAcroFinish" : "yutaJointCut",
     fold: "yutaThinIce",
     speech: "yutaCursedSpeech",
+    vault: "yutaVault",
+    twinCross: "yutaManifestCross",
+    carousel: "yutaLaunchAcrobatics",
   };
   return {
     clip: clips[step.action] ?? "idle",

@@ -113,7 +113,12 @@ export function drawYutaSceneCompanion(
     pose = yutaCinemaRika(s, a, b);
   const image = images.get(`yuta/${pose.sheet}.png`);
   if (!image?.complete || !image.naturalWidth) return;
-  const chosen = rikaCombatCel(image, pose.row, pose.frame, s.facing),
+  const chosen = rikaCombatCel(
+      image,
+      pose.row,
+      pose.frame,
+      Math.sign(b.x - pose.x) || s.facing,
+    ),
     cel = chosen.cel,
     scale = (s.kind === "manifest" ? 230 : 215) / chosen.reference;
   c.save();
@@ -426,7 +431,7 @@ export function drawYutaCollaboration(
     685,
   );
   c.fillText(
-    `MEMÓRIA · ${s.copy.last ?? "—"} · ↓↓+${keys[2]} MANIFESTAÇÃO`,
+    `MEMÓRIA · ${s.copy.last ?? "—"} · ↓↓+${keys[2]} ${s.manifest.remaining?'EXECUÇÃO EM DUPLA':'MANIFESTAÇÃO'}`,
     x,
     699,
   );

@@ -68,8 +68,9 @@ const track: Frame[] = [
   { t: 64, a: -190, ay: 580, b: 155, by: 580 },
   { t: 84, a: 78, ay: 580, b: 155, by: 580 },
   { t: 103, a: 65, ay: 580, b: 170, by: 565 },
-  { t: 121, a: 70, ay: 580, b: 186, by: 550 },
-  { t: 139, a: 110, ay: 565, b: 205, by: 515 },
+  { t: 110, a: 85, ay: 530, b: 180, by: 530 },
+  { t: 121, a: 140, ay: 395, b: 200, by: 430 },
+  { t: 139, a: 255, ay: 505, b: 205, by: 515 },
   { t: 154, a: 80, ay: 550, b: 215, by: 435 },
   { t: 173, a: 35, ay: 580, b: 205, by: 300 },
   { t: 192, a: -100, ay: 580, b: 170, by: 270 },
@@ -145,6 +146,8 @@ export function yutaDomainPose(s: YutaScene): { clip: string; tick: number } {
       ? { clip: "yutaDomainSeal", tick: Math.min(33, t) }
       : { clip: "yutaDomainDraw", tick: t - 35 };
   if (p === "assault") {
+    if (t >= 109 && t < 140)
+      return { clip: "yutaVault", tick: (t - 109) * 1.35 };
     const starts = [64, 94, 109, 125, 140],
       names = [
         "yutaCursedRush",
@@ -165,14 +168,14 @@ export function yutaDomainPose(s: YutaScene): { clip: string; tick: number } {
   if (p === "duo") {
     const age = t - 224;
     return age < 26
-      ? { clip: "yutaDomainCuts", tick: age * 1.1 }
+      ? { clip: "yutaManifestCross", tick: age * 1.1 }
       : age < 48
-        ? { clip: "yutaMelee", tick: (age - 26) * 1.2 }
+        ? { clip: "yutaLaunchAcrobatics", tick: (age - 26) * 1.5 }
         : age < 82
-          ? { clip: "yutaAerialSpin", tick: age - 48 }
+          ? { clip: "yutaVault", tick: (age - 48) * 1.4 }
           : age < 101
             ? { clip: "yutaThinIce", tick: (age - 82) * 2 }
-            : { clip: "yutaJointCut", tick: (age - 101) * 1.7 };
+            : { clip: "yutaAcroFinish", tick: (age - 101) * 2.1 };
   }
   if (p === "copies") {
     const copy = yutaCinemaCopy(s);
@@ -200,6 +203,24 @@ export function yutaCinemaRika(
   const t = s.tick,
     p = yutaDomainPhase(t),
     side = s.facing;
+  if (s.manifested && p === "assault")
+    return {
+      sheet: "rika-duo-v8",
+      row: 0,
+      frame: Math.floor(((t - 64) % 28) / 5) % 6,
+      x: b.x + side * 85,
+      y: b.y - 12,
+      alpha: 1,
+    };
+  if (s.manifested && p === "domain")
+    return {
+      sheet: "rika-duo-v8",
+      row: 0,
+      frame: 0,
+      x: a.x - side * 75,
+      y: a.y - 35,
+      alpha: 1,
+    };
   if (p === "rika")
     return {
       sheet: "rika-combat-v7",
@@ -216,8 +237,8 @@ export function yutaCinemaRika(
     };
   if (p === "duo")
     return {
-      sheet: "rika-combat-v7",
-      row: t < 259 ? 1 : t < 290 ? 0 : t < 320 ? 2 : 3,
+      sheet: "rika-duo-v8",
+      row: t < 259 ? 3 : t < 290 ? 1 : t < 320 ? 2 : 0,
       frame: Math.floor(((t - 224) % 30) / 5),
       x: b.x - side * (t < 259 ? -90 : 95),
       y: b.y + 10,

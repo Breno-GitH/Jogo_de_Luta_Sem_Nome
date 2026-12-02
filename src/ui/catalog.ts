@@ -145,7 +145,7 @@ export function movesContent(id: CharacterId, b: Bindings) {
       `Colaboração|Continuação 20, captura 25, impulso 30, segunda troca 35 e finalização conjunta 40. No máximo duas trocas por combo. Perfect dá um ponto de precisão; Good executa normalmente; Miss encerra sem tirar sua vida.`,
       `Rika → Yuta|Na Captura, mantenha cima para lançar ou trás para devolver. ${light} + ${medium} aceita o Relay. O QTE de cima + ${medium} pede o impulso; depois siga os cortes indicados. Frente ao iniciar oferece a rota aérea avançada.`,
       `Cortes direcionais no ar|Cima + ${medium} mantém o lançamento uma vez por combo; frente + ${heavy} avança; baixo + ${heavy} finaliza para o chão.`,
-      `Manifestação Completa|↓↓ + ${heavy} com 100% de Colaboração. Rika completa por 12 segundos ativos; alcance e preparação aprimorados, sem atacar sozinha.`,
+      `Manifestação Completa|↓↓ + ${heavy} com 100% de Colaboração. Por 12 segundos ativos, normais e especiais comandam ataques em dupla. Cada golpe comum de Rika precisa alcançar o alvo. Na forma completa, ↓↓ + ${heavy} executa um ataque conjunto por 35% de Colaboração e 18 de Super.`,
       `Amor Mútuo Autêntico|${keyLabel(b.ultimate)} começa o gesto do domínio. A expansão confirma após a preparação, em alcance limitado. O adversário pode sair ou interromper. Dentro: katana, corpo a corpo, Rika, cópias e Escada de Jacó.`,
       `Combos|Leve → Médio → Forte. Corte Ascendente agachado permite cancelar em salto após acerto.`,
       `Agarrão|${keyLabel(b.throw)} em curta distância · defesa segurando para trás`,

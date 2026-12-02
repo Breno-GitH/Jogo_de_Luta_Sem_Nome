@@ -10,6 +10,11 @@ import {
 } from "./yuta-rika";
 import { copiedIds } from "./yuta-copy";
 import { canManifestYuta } from "./yuta-super";
+import {
+  canManifestStrike,
+  manifestStrike,
+  manifestStrikeId,
+} from "./yuta-manifest";
 export const yutaSpecialIds = [
   "yutaCursedRush",
   "yutaRisingCut",
@@ -296,6 +301,7 @@ const coreMoves: Record<string, Move> = Object.fromEntries(
 export const yutaSpecialMoves: Record<string, Move> = {
   ...coreMoves,
   ...yutaAssistMoves,
+  [manifestStrikeId]: manifestStrike,
   yutaManifest: {
     special: "yuta",
     startup: 60,
@@ -354,7 +360,11 @@ export function yutaSpecialCommand(
   return index < 0 ? undefined : yutaSpecialIds[offset + index];
 }
 export function canStartYutaSpecial(f: Fighter, id: string) {
-  if (id === "yutaManifest") return canManifestYuta(f);
+  if (id === manifestStrikeId) return canManifestStrike(f);
+  if (id === "yutaManifest")
+    return f.yuta?.manifest.remaining
+      ? canManifestStrike(f)
+      : canManifestYuta(f);
   if (isYutaAssist(id)) return canCallRika(f, id);
   const t = yutaTechniques[id];
   if (

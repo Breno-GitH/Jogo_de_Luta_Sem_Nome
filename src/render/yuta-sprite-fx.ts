@@ -89,7 +89,13 @@ export function drawYutaSlash(
   if (!f.yuta || f.state !== "attack" || !f.move || !image) return;
   const normal = yutaNormals[f.moveId as YutaNormalId],
     tech = yutaTechniques[f.moveId];
-  if (!normal && !tech?.blade && !tech?.windows) return;
+  if (
+    !normal &&
+    !tech?.blade &&
+    !tech?.windows &&
+    f.moveId !== "yutaManifestStrike"
+  )
+    return;
   let row = 0,
     x = 65,
     y = -65,
@@ -98,7 +104,7 @@ export function drawYutaSlash(
     start = f.move.startup,
     active = f.move.active;
   if (normal) {
-    if (f.moveId === "crouch_heavy" || f.moveId==="air_yutaLift") {
+    if (f.moveId === "crouch_heavy" || f.moveId === "air_yutaLift") {
       row = 2;
       x = 53;
       y = -85;
@@ -115,6 +121,12 @@ export function drawYutaSlash(
       h = 155;
     }
     if (f.moveId.endsWith("heavy")) w += 25;
+  } else if (f.moveId === "yutaManifestStrike") {
+    row = 1;
+    x = 90;
+    y = -85;
+    w = 245;
+    h = 210;
   } else if (f.moveId === "yutaExecution") {
     const hit = tech.windows!.find(
       (v) => f.stateFrame >= v.fromTick - 2 && f.stateFrame < v.toTick + 7,

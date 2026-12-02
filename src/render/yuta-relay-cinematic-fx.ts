@@ -73,6 +73,18 @@ export function drawYutaRelayCompanion(
       frame = 1;
     }
   }
+  if (s.route.startsWith("manifest") && s.phase === "action") {
+    sheet = "rika-duo-v8";
+    row =
+      step.action === "boost"
+        ? 1
+        : step.action === "carousel" || step.action === "grip"
+          ? 3
+          : step.action === "rikaSlam" || step.action === "joint"
+            ? 2
+            : 0;
+    frame = Math.min(5, Math.floor(t / (step.action === "carousel" ? 10 : 8)));
+  }
   const img = images.get(`yuta/${sheet}.png`);
   if (!img?.complete || !img.naturalWidth) return;
   const selected = rikaCombatCel(img, row, frame, r.facing),
@@ -169,7 +181,10 @@ export function drawYutaRelayEffects(
     c.restore();
   } else if (
     [
-      "doubleCut", "bladeLift",
+      "doubleCut",
+      "bladeLift",
+      "vault",
+      "twinCross",
       "airDouble",
       "airSpin",
       "directional",

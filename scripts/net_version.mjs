@@ -11,6 +11,7 @@ const files = [
   "src/engine/yuta-super.ts",
   "src/engine/yuta-capture.ts",
   "src/engine/yuta-cleanup.ts",
+  "src/engine/yuta-manifest.ts",
   "src/engine/yuta-super-acts.ts",
   "src/engine/combo-relay-qte.ts",
   "src/engine/yuta-relay-qte.ts",

@@ -173,6 +173,7 @@ export class Renderer {
     sheets.add("yuta/dhruv-v4.png");
     sheets.add("yuta/rika-relay-v5.png");
     sheets.add("yuta/rika-combat-v7.png");
+    sheets.add("yuta/rika-duo-v8.png");
     sheets.add("yuta/domain-v5.png");
     sheets.add("yuta/ladder-v5.png");
     astaSuperSheets.forEach(sheet=>sheets.add(sheet));
@@ -244,6 +245,7 @@ export class Renderer {
         if (name === "yuta/rika-v3.png") registerArenaSheet(image, 6, 4);
         if(name==="yuta/rika-relay-v5.png")registerArenaSheet(image,6,4);
         if(name==="yuta/rika-combat-v7.png")registerArenaSheet(image,6,4);
+        if(name==="yuta/rika-duo-v8.png")registerArenaSheet(image,6,4);
         if(name==="yuta/ladder-v5.png")prepareYutaEffects(image,2);
         if (name === "yuta/slashes-v4.png") prepareYutaEffects(image);
         if (name === "yuta/copied-fx-v4.png") prepareYutaEffects(image, 3);
@@ -848,7 +850,7 @@ export class Renderer {
       const kagunes = this.presentations[i].kagunes(f);
       drawEntranceBehind(c,f,this.effects);
       drawYutaEntrance(c, f, this.sprites.get("yuta/rika-v3.png"));
-      if (!match.cinematicActive) drawRika(c, f, this.sprites.get("yuta/rika-v3.png"),this.sprites.get("yuta/rika-relay-v5.png"),this.sprites.get("yuta/rika-combat-v7.png"));
+      if (!match.cinematicActive) drawRika(c, f, this.sprites.get("yuta/rika-v3.png"),this.sprites.get("yuta/rika-relay-v5.png"),this.sprites.get("yuta/rika-combat-v7.png"),this.sprites.get('yuta/rika-duo-v8.png'));
       const kakujaActor = centipede?.attacker === i;
       for (const pose of kagunes)
         if (pose.layer === "behind" || kakujaActor) drawKagune(c, pose, f.facing as 1 | -1);

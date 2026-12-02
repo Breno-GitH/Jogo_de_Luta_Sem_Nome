@@ -1,6 +1,15 @@
 import type { RelayQteStep } from "./combo-relay-qte";
 export type RelayFamily =
-  "capture" | "dance" | "catapult" | "speech" | "spatial" | "total" | "aerial";
+  | "capture"
+  | "dance"
+  | "catapult"
+  | "speech"
+  | "spatial"
+  | "total"
+  | "aerial"
+  | "manifestLaunch"
+  | "manifestCross"
+  | "manifestCapture";
 export type RelayAction =
   | "doubleCut"
   | "catchThrow"
@@ -15,7 +24,10 @@ export type RelayAction =
   | "joint"
   | "fold"
   | "speech"
-  | "grip";
+  | "grip"
+  | "vault"
+  | "twinCross"
+  | "carousel";
 export interface RelayActionProfile {
   duration: number;
   beats: { at: number; damage: number; air: boolean }[];
@@ -24,6 +36,38 @@ export interface RelayActionProfile {
 const beat = (at: number, damage: number, air = false) => ({ at, damage, air });
 // [tick, Yuta x/lift, victim x/lift, Rika x/lift], relative to the scene anchor.
 export const relayActions: Record<RelayAction, RelayActionProfile> = {
+  vault: {
+    duration: 54,
+    beats: [beat(20, 22, true), beat(33, 26, true)],
+    keys: [
+      [8, -80, 40, 40, 190, -120, 90],
+      [20, -10, 210, 50, 240, -190, 65],
+      [33, 70, 290, 120, 235, -100, 80],
+      [42, 150, 190, 185, 150, -10, 95],
+      [54, 160, 70, 230, 100, 10, 90],
+    ],
+  },
+  twinCross: {
+    duration: 54,
+    beats: [beat(18, 22, true), beat(32, 24, true)],
+    keys: [
+      [8, -60, 0, 40, 30, 150, 30],
+      [18, -10, 10, 70, 50, 150, 35],
+      [32, 90, 35, 160, 100, 220, 110],
+      [54, 80, 0, 195, 110, 120, 80],
+    ],
+  },
+  carousel: {
+    duration: 58,
+    beats: [beat(23, 24, true), beat(43, 24, true)],
+    keys: [
+      [8, -140, 0, 70, 170, -10, 160],
+      [23, -150, 25, 100, 230, 10, 200],
+      [32, -100, 70, -40, 220, -100, 190],
+      [43, -50, 120, -150, 160, -215, 160],
+      [58, -90, 70, -10, 180, -130, 130],
+    ],
+  },
   doubleCut: {
     duration: 42,
     beats: [beat(18, 22), beat(29, 24, true)],
@@ -55,7 +99,16 @@ export const relayActions: Record<RelayAction, RelayActionProfile> = {
       [44, -70, 100, 130, 260, 35, 180],
     ],
   },
-  bladeLift:{duration:44,beats:[beat(22,36,true)],keys:[[8,-60,10,10,30,-140,50],[22,25,60,65,150,-110,100],[35,85,180,120,240,-50,150],[44,85,160,155,250,25,180]]},
+  bladeLift: {
+    duration: 44,
+    beats: [beat(22, 36, true)],
+    keys: [
+      [8, -60, 10, 10, 30, -140, 50],
+      [22, 25, 60, 65, 150, -110, 100],
+      [35, 85, 180, 120, 240, -50, 150],
+      [44, 85, 160, 155, 250, 25, 180],
+    ],
+  },
   boost: {
     duration: 60,
     beats: [],
@@ -215,6 +268,83 @@ export function cinematicSteps(
   family: RelayFamily,
   needsSpeech = false,
 ): RelayQteStep[] {
+  if (family === "manifestLaunch")
+    return [
+      q("yuta", "boost", "medium", "RIKA — IMPULSO COMPLETO", 25, "up"),
+      q("yuta", "vault" as RelayAction, "light", "MORTAL E CORTES AÉREOS", 0),
+      q("rika", "uppercut", "heavy", "INTERCEPTAÇÃO CONJUNTA", 20),
+      q("yuta", "airSpin", "medium", "GIRO AMALDIÇOADO", 15, "forward", 24),
+      {
+        ...q(
+          "rika",
+          "rikaSlam",
+          "heavy",
+          "MARTELO AÉREO DE RIKA",
+          25,
+          "down",
+          22,
+        ),
+        finish: true,
+      },
+    ];
+  if (family === "manifestCross")
+    return [
+      q(
+        "yuta",
+        "twinCross" as RelayAction,
+        "light",
+        "ATAQUE POR DOIS ÂNGULOS",
+        20,
+      ),
+      q("rika", "carousel" as RelayAction, "medium", "CAPTURA E GIRO", 25),
+      q(
+        "yuta",
+        "vault" as RelayAction,
+        "light",
+        "ACROBACIA DE KATANA",
+        20,
+        "up",
+        24,
+      ),
+      {
+        ...q("rika", "joint", "heavy", "EXECUÇÃO SIMULTÂNEA", 25, "down", 22),
+        finish: true,
+      },
+    ];
+  if (family === "manifestCapture")
+    return [
+      q("rika", "grip", "medium", "CAPTURA MANIFESTADA", 15),
+      q(
+        "yuta",
+        "vault" as RelayAction,
+        "light",
+        "SALTO SOBRE O ALVO",
+        20,
+        "up",
+      ),
+      q(
+        "rika",
+        "carousel" as RelayAction,
+        "medium",
+        "REPOSICIONAR E ARREMESSAR",
+        20,
+        "forward",
+        24,
+      ),
+      q(
+        "yuta",
+        "twinCross" as RelayAction,
+        "light",
+        "CORTES CRUZADOS",
+        15,
+        "any",
+        24,
+      ),
+      {
+        ...q("yuta", "joint", "heavy", "FINALIZAÇÃO EM DUPLA", 25, "down", 22),
+        finish: true,
+      },
+    ];
   if (family === "capture")
     return [
       q("rika", "catchThrow", "medium", "ARREMESSO LATERAL", 20),

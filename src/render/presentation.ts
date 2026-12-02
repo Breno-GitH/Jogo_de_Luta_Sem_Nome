@@ -92,6 +92,10 @@ export class FighterPresentation {
       this.animator=this.gameplayAnimator;
       this.gameplayAnimator=undefined;
     }
+    if(fighter.yuta?.manifest.remaining&&fighter.state==='attack'&&/^(stand|air)_/.test(fighter.moveId)&&!fighter.moveId.includes('yuta')){
+      const clip=fighter.moveId.startsWith('air_')?fighter.moveId==='air_light'?'yutaManifestAirLight':fighter.moveId==='air_medium'?'yutaManifestAirCross':'yutaManifestAirHeavy':fighter.moveId==='stand_light'?'yutaManifestLight':fighter.moveId==='stand_medium'?'yutaManifestCross':'yutaManifestHeavy';
+      this.animator.update(clip);this.animator.seekTick(fighter.stateFrame);return;
+    }
     const relayPose=fighter.match&&yutaRelayPose(fighter.match,fighter);
     if(relayPose){const clip=[relayPose.clip,'hitAir','damageAir','grabbed','idle'].find(id=>this.animator.hasClip(id))!;this.animator.update(clip);this.animator.seekTick(relayPose.tick);return;}
     const yutaScene=fighter.match?.yutaScene;

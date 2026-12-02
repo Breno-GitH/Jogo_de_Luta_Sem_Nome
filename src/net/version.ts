@@ -1,2 +1,2 @@
 // Generated from the shared simulation sources and data.
-export const ENGINE_VERSION = "151842d94233792a18e5c576";
+export const ENGINE_VERSION = "b02a148c237c195ef140bbe8";

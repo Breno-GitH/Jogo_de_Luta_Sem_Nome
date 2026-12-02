@@ -15,7 +15,14 @@ import { cleanupYutaSequences } from "../src/engine/yuta-cleanup";
 import { currentQte } from "../src/engine/combo-relay-qte";
 
 describe("Yuta through two actual Socket.IO clients", () => {
-  it.each(["copies", "domain", "capture", "disconnect"])(
+  it.each([
+    "copies",
+    "domain",
+    "capture",
+    "disconnect",
+    "manifest",
+    "manifestCapture",
+  ])(
     "replicates %s through server and two connected clients",
     async (scenario) => {
       const app = createGameServer({ autoTick: false }),
@@ -79,6 +86,15 @@ describe("Yuta through two actual Socket.IO clients", () => {
         b.x = 640;
         a.meter = 100;
         a.yuta!.relay.resource = 100;
+        if (scenario.startsWith("manifest")) {
+          a.yuta!.manifest.remaining = 720;
+          Object.assign(a.yuta!.rika, {
+            phase: "following",
+            full: true,
+            x: a.x - 76,
+            y: a.y - 55,
+          });
+        }
         const checkpoints = players.map(
           (s) =>
             new Promise<StartPacket>((resolve) =>
@@ -99,12 +115,18 @@ describe("Yuta through two actual Socket.IO clients", () => {
         let domain = false,
           jacob = false,
           relayed = false;
+        let duoHits = 0,
+          exclusive = false;
         const qteInputs = new Set<string>();
         let qtePerfect = false;
         for (
           let tick = 1;
           tick <=
-          (scenario === "domain" ? 1350 : scenario === "capture" ? 750 : 420);
+          (scenario === "domain"
+            ? 1350
+            : scenario === "capture" || scenario === "manifestCapture"
+              ? 750
+              : 420);
           tick++
         ) {
           await new Promise((resolve) => setTimeout(resolve, 14));
@@ -176,7 +198,11 @@ describe("Yuta through two actual Socket.IO clients", () => {
               else if (a.canStartSuper()) frame.pressed = ["ultimate"];
             }
           }
-          if (scenario === "capture" || scenario === "disconnect") {
+          if (
+            scenario === "capture" ||
+            scenario === "disconnect" ||
+            scenario === "manifestCapture"
+          ) {
             frame.pressed = [];
             frame.direction = 0;
             frame.down = tick === 1 || tick === 3;
@@ -202,6 +228,13 @@ describe("Yuta through two actual Socket.IO clients", () => {
               if (step.direction === "forward")
                 frame.direction = a.facing as 1 | -1;
             }
+          }
+          if (scenario === "manifest") {
+            frame.pressed = [];
+            frame.direction = 0;
+            frame.down = tick === 100 || tick === 102;
+            if (tick === 1) frame.pressed = ["light"];
+            if (tick === 102) frame.pressed = ["heavy"];
           }
           const inputTick = room.tick + INPUT_DELAY + 1;
           host.emit("match:input", {
@@ -229,6 +262,8 @@ describe("Yuta through two actual Socket.IO clients", () => {
           room.nextAt = performance.now() - 1;
           app.rooms.pump();
           const steps = await Promise.all(packets);
+          duoHits += m.hits.filter((h) => h.move.startsWith("yutaDuo:")).length;
+          exclusive ||= a.moveId === "yutaManifestStrike";
           steps.forEach((p, seat) => {
             copies[seat].step(p.inputs);
             expect(hashState(snapshot(copies[seat]))).toBe(p.hash);
@@ -259,12 +294,27 @@ describe("Yuta through two actual Socket.IO clients", () => {
           domain ||= m.yutaScene?.kind === "domain";
           jacob ||= m.yutaScene?.kind === "domain" && m.yutaScene.tick >= 493;
         }
-        if (scenario === "capture" || scenario === "disconnect") {
+        if (scenario === "manifest") {
+          expect(duoHits).toBeGreaterThan(0);
+          expect(exclusive).toBe(true);
+          expect(a.yuta!.manifest.remaining).toBeGreaterThan(0);
+          expect(a.yuta!.rika.phase).toBe("following");
+          return;
+        }
+        if (
+          scenario === "capture" ||
+          scenario === "disconnect" ||
+          scenario === "manifestCapture"
+        ) {
           const report = a.yuta!.relay.lastCinematic!;
           expect(relayed).toBe(true);
-          expect(report.route).toBe("catapult");
+          expect(report.route).toBe(
+            scenario === "manifestCapture" ? "manifestLaunch" : "catapult",
+          );
           expect(report.reason).toBe("finished");
-          expect(report.results).toHaveLength(6);
+          expect(report.results).toHaveLength(
+            scenario === "manifestCapture" ? 5 : 6,
+          );
           expect(report.results.every((r) => r.grade === "PERFECT")).toBe(true);
           expect(m.yutaRelayScene).toBeUndefined();
           expect(b.state).not.toBe("grabbed");

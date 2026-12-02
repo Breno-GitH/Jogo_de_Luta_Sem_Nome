@@ -1,12 +1,9 @@
 import type { Fighter, Match } from "./combat";
 import type { InputFrame } from "./types";
-import {
-  creditRelay,
-  offerRelay,
-  tickRelay,
-} from "./combo-relay";
+import { creditRelay, offerRelay, tickRelay } from "./combo-relay";
 import { rikaStageBusy } from "./yuta-rika";
 import { inputYutaQte } from "./yuta-relay-qte";
+import { clearYutaDuo } from "./yuta-manifest";
 
 export function yutaRelayValid(f: Fighter) {
   const s = f.yuta,
@@ -22,18 +19,23 @@ export function yutaRelayValid(f: Fighter) {
     ["hitstun", "blockstun", "grabbed", "ko"].includes(f.state)
   )
     return false;
-  const o=s.relay.offer;
-  if(o.type==='capture')return s.rika.holding&&s.rika.capture?.victim===t.id&&t.state==='grabbed';
-  return t.state==='hitstun' && Math.abs(f.x-t.x)<=330;
+  const o = s.relay.offer;
+  if (o.type === "capture")
+    return (
+      s.rika.holding && s.rika.capture?.victim === t.id && t.state === "grabbed"
+    );
+  return t.state === "hitstun" && Math.abs(f.x - t.x) <= 330;
 }
 export function yutaRelayContact(f: Fighter, id: string) {
   const s = f.yuta,
     t = f.opponent;
   if (!s || !t) return;
-  const companion = id.startsWith("yutaRika");
+  const companion = id.startsWith("yutaRika") || id.startsWith("yutaDuo:");
   creditRelay(
     s.relay,
-    id,
+    id.startsWith("yutaDuo:")
+      ? `yutaDuo:${s.manifest.duo?.kind ?? "punch"}`
+      : id,
     `${companion ? "r" + s.rika.serial : s.relay.cast}:${id}`,
     s.relay.qte
       ? 1
@@ -51,11 +53,25 @@ export function yutaRelayContact(f: Fighter, id: string) {
   if (
     companion ||
     s.rika.cooldown ||
-    !["hidden", "following"].includes(s.rika.phase) ||
+    !["hidden", "following", ...(s.manifest.remaining ? ["duo"] : [])].includes(
+      s.rika.phase,
+    ) ||
     t.knockedDown
   )
     return;
-  if (!t.airborne && id !== "yutaCursedSpeech" && id !== "yutaExecution" && id !== "yutaThinIce" && id !== "yutaCursedRush")
+  if (
+    !t.airborne &&
+    id !== "yutaCursedSpeech" &&
+    id !== "yutaExecution" &&
+    id !== "yutaThinIce" &&
+    id !== "yutaCursedRush" &&
+    !(
+      s.manifest.remaining &&
+      (id.endsWith("medium") ||
+        id.endsWith("heavy") ||
+        id === "yutaManifestStrike")
+    )
+  )
     return;
   const type = t.airborne ? "intercept" : "finish";
   offerRelay(s.relay, {
@@ -90,6 +106,7 @@ export function stepYutaRelay(match: Match, f: Fighter) {
   if (s.relay.offer && !yutaRelayValid(f)) s.relay.offer = null;
   if (s.manifest.remaining > 0) {
     if (--s.manifest.remaining === 0) {
+      clearYutaDuo(f);
       s.manifest.cooldown = 240;
       s.rika.phase = "returning";
       s.rika.tick = 0;

@@ -40,9 +40,9 @@ describe("Yuta original katana base", () => {
     expect(characters.yuta.hurtboxes?.standing?.[0].y).toBe(-130);
   });
   it.each(
-    (Object.keys(yutaNormals) as YutaNormalId[]).filter(id=>!id.includes("yuta")).flatMap((id) =>
-      [1, -1].map((side) => ({ id, side: side as 1 | -1 })),
-    ),
+    (Object.keys(yutaNormals) as YutaNormalId[])
+      .filter((id) => !id.includes("yuta"))
+      .flatMap((id) => [1, -1].map((side) => ({ id, side: side as 1 | -1 }))),
   )("$id makes one contact and fully recovers, side $side", ({ id, side }) => {
     const p = setup(side, id.startsWith("air") ? 60 : 65);
     if (id.startsWith("air")) {
@@ -252,4 +252,29 @@ describe("Yuta original katana base", () => {
     expect(rematch.phase).toBe("fight");
     expect(rematch.fighters[0].attack("stand_light")).toBe(true);
   });
+});
+
+it("normal throw renders every capture and recovery frame without an unknown animation", () => {
+  const m = new Match(characters.yuta, { training: true }, characters.samurai);
+  m.phase = "fight";
+  const [a, b] = m.fighters;
+  a.x = 500;
+  b.x = 550;
+  a.facing = 1;
+  b.facing = -1;
+  const p = new FighterPresentation(yutaAnimations);
+  a.attack("throw");
+  let sawCapture = false;
+  for (let t = 0; t < 180; t++) {
+    m.step([neutral(), neutral()]);
+    sawCapture ||= !!m.capture;
+    expect(() => {
+      p.tick(a);
+      p.animator.sprite();
+    }).not.toThrow();
+  }
+  expect(sawCapture).toBe(true);
+  expect(m.capture).toBeUndefined();
+  expect(a.state).not.toBe("grabbing");
+  expect(b.state).not.toBe("grabbed");
 });
