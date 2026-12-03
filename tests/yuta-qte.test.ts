@@ -9,6 +9,7 @@ import {
 } from "../src/engine/combo-relay-qte";
 import {
   cinematicSteps,
+  relayActions,
   type RelayFamily,
 } from "../src/engine/yuta-relay-cinematic-data";
 import {
@@ -68,8 +69,8 @@ function start(p: ReturnType<typeof setup>, route: RelayFamily) {
   p.a.attack(
     route === "capture" || route === "catapult"
       ? "yutaRikaGrab"
-      : route === "spatial"
-        ? "yutaThinIce"
+      : route === "tool"
+        ? "yutaCursedRush"
         : route === "speech"
           ? "yutaCursedSpeech"
           : "yutaRisingCut",
@@ -108,9 +109,10 @@ describe("player timing is independent of presentation", () => {
       "dance",
       "catapult",
       "speech",
-      "spatial",
+      "tool",
       "total",
       "aerial",
+      "loveBurst",
     ] as RelayFamily[])
       for (const s of cinematicSteps(family, true)) {
         expect(["light", "medium", "heavy"]).toContain(s.button);
@@ -147,9 +149,10 @@ describe("confirmed cinematic actions", () => {
     "dance",
     "catapult",
     "speech",
-    "spatial",
+    "tool",
     "total",
     "aerial",
+    "loveBurst",
   ] as RelayFamily[])(
     "%s has distinct movement, approved impacts and safe release",
     (route) => {
@@ -206,7 +209,11 @@ describe("confirmed cinematic actions", () => {
       start(p, "capture");
       const r = play(p, "PERFECT", button);
       expect(r.results.at(-1)?.action).toBe(
-        { light: "rikaSlam", medium: "downFinal", heavy: "joint" }[button],
+        {
+          light: "doublePredator",
+          medium: "fallingExecution",
+          heavy: "toolBreaker",
+        }[button],
       );
     },
   );
@@ -301,7 +308,7 @@ it("the hit budget is checked before asking for another QTE and a cinematic cann
   const p = setup();
   p.a.attack("yutaRisingCut");
   p.wait(() => !p.m.hitstop && yutaRelayValid(p.a));
-  p.b.combo = 11;
+  p.b.combo = 10;
   expect(beginYutaRelayScene(p.m, p.a, "dance")).toBe(true);
   const r = play(p);
   expect(r.reason).toBe("resource-limit");
@@ -310,7 +317,7 @@ it("the hit budget is checked before asking for another QTE and a cinematic cann
   expect(p.a.yuta!.relay.cinematicUsed).toBe(true);
   expect(beginYutaRelayScene(p.m, p.a, "dance")).toBe(false);
 });
-it("Rika → Don’t Move → Yuta → Rika → Yuta keeps the final katana option legal", () => {
+it("Rika → Don’t Move → Yuta → Rika keeps all three distinct finishers legal", () => {
   const p = setup();
   p.a.attack("yutaRikaGrab");
   p.wait(() => p.a.yuta!.rika.holding);
@@ -319,7 +326,107 @@ it("Rika → Don’t Move → Yuta → Rika → Yuta keeps the final katana opti
   const r = play(p);
   expect(r.reason).toBe("finished");
   expect(r.results).toHaveLength(4);
-  expect(r.results.at(-1)?.action).toBe("joint");
+  expect(r.results.at(-1)?.action).toBe("toolBreaker");
   expect(p.a.yuta!.relay.count).toBe(3);
   expect(p.a.yuta!.copy.cooldowns.speech).toBeGreaterThan(0);
+});
+
+describe("Yuta 4.0 extreme routes", () => {
+  it.each([1, -1])(
+    "Love Burst reserves energy and guarantees its two authored impacts, facing %s",
+    (side) => {
+      const p = setup(side, side > 0 ? 80 : 1200);
+      p.a.attack("yutaRisingCut");
+      p.wait(() => !p.m.hitstop && yutaRelayValid(p.a));
+      const meter = p.a.meter;
+      p.step({ down: true, pressed: ["light", "medium"] });
+      expect(p.m.yutaRelayScene?.route).toBe("loveBurst");
+      expect(p.a.meter).toBeCloseTo(meter - 24);
+      p.a.yuta!.rika.x = -2000;
+      vi.spyOn(p.m, "yutaContactAllowed").mockReturnValue(false);
+      const report = play(p, side > 0 ? "PERFECT" : "GOOD");
+      expect(report.reason).toBe("finished");
+      expect(report.results.at(-1)?.action).toBe("loveBurst");
+      expect(report.hits).toBe(11);
+      expect(
+        p.hits.filter(
+          (h) => h.move.startsWith("yutaRelay:") && h.move.includes(":3:"),
+        ),
+      ).toHaveLength(2);
+      expect(p.a.meter).toBeCloseTo(meter - 24);
+      finishYutaRelayScene(p.m);
+      expect(p.a.meter).toBeCloseTo(meter - 24);
+    },
+  );
+  it("a failed Love Burst prompt refunds the reservation without its final damage", () => {
+    const p = setup();
+    start(p, "loveBurst");
+    const reserved = p.a.meter;
+    for (
+      let t = 0;
+      t < 650 &&
+      !(
+        p.m.yutaRelayScene?.phase === "prompt" &&
+        p.a.yuta!.relay.qte?.index === 3
+      );
+      t++
+    )
+      p.step(correct(p));
+    expect(p.a.yuta!.relay.qte?.index).toBe(3);
+    const before = p.b.health;
+    p.step({ pressed: ["light"] });
+    p.wait(() => !p.m.yutaRelayScene);
+    expect(p.b.health).toBe(before);
+    expect(p.a.yuta!.relay.lastCinematic?.reason).toBe("miss");
+    expect(p.a.meter).toBeCloseTo(reserved + 24);
+    expect(p.b.state).not.toBe("grabbed");
+  });
+  it("Love Burst cannot be entered without the reserved energy", () => {
+    const p = setup();
+    p.a.attack("yutaRisingCut");
+    p.wait(() => !p.m.hitstop && yutaRelayValid(p.a));
+    p.a.meter = 23;
+    expect(beginYutaRelayScene(p.m, p.a, "loveBurst")).toBe(false);
+    expect(p.b.state).not.toBe("grabbed");
+  });
+  it("new actions use independent trajectories, sprite clips and contact schedules", () => {
+    const actions = [
+      "cycloneSword",
+      "clawFrenzy",
+      "catapultLaunch",
+      "doublePredator",
+      "fallingExecution",
+      "toolBreaker",
+      "loveBurst",
+    ] as const;
+    expect(
+      new Set(actions.map((a) => JSON.stringify(relayActions[a].keys))).size,
+    ).toBe(actions.length);
+    for (const action of actions) {
+      const p = relayActions[action];
+      expect(p.beats.every((b) => b.at > 0 && b.at < p.duration)).toBe(true);
+      expect(p.rika).toBeDefined();
+      expect(p.yutaClip).toBeDefined();
+    }
+    expect(relayActions.cycloneSword.beats).toHaveLength(3);
+    expect(relayActions.clawFrenzy.beats).toHaveLength(4);
+  });
+  it("side crossings orient both combatants toward the victim, without changing an accepted input", () => {
+    const p = setup();
+    start(p, "dance");
+    let crossed = false;
+    for (let t = 0; t < 750 && p.m.yutaRelayScene; t++) {
+      p.step(correct(p));
+      const s = p.m.yutaRelayScene;
+      if (s?.phase === "action" && Math.abs(p.b.x - p.a.x) > 1) {
+        expect(p.a.facing).toBe(Math.sign(p.b.x - p.a.x));
+        expect(p.a.yuta!.rika.facing).toBe(
+          Math.sign(p.b.x - p.a.yuta!.rika.x) || s.facing,
+        );
+        crossed ||= p.a.facing !== s.facing;
+      }
+    }
+    expect(crossed).toBe(true);
+    expect(p.a.yuta!.relay.lastCinematic?.reason).toBe("finished");
+  });
 });

@@ -1,0 +1,27 @@
+{
+  "revision": "Yuta 3.3 / Undertown",
+  "distinctTestsPassed": 372,
+  "finalTargetedRerunPassed": 70,
+  "typescript": "passed",
+  "actualYutaSocketScenarios": 6,
+  "arenaSocketRegression": "Nove arenas, eventos, descidas, transições por impacto e queda fatal; servidor e dois clientes locais",
+  "browser": {
+    "passed": 3,
+    "scenarios": [
+      "Tela normal: agarrão U, retorno à movimentação e ativação real de manifestação por teclado",
+      "Nove normais, nove especiais, pressão em dupla sem QTE, captura combinada, duas variantes de Super, alcance, duração e recuperação",
+      "Residência em Undertown, destravamento por dois impactos separados, subida, retorno e intervalo para nova visita"
+    ],
+    "errors": 0
+  },
+  "newRikaCels": 18,
+  "clippedNewCels": 0,
+  "publishedBrowserTests": 4,
+  "publication": "../yuta33-xampp/publication.json",
+  "publicationAlias": "../yuta33-xampp/publication-alias.json",
+  "gamepad": "Standard emulado; QTEs concluídos na versão servida pelo Apache",
+  "limitations": [
+    "LAN exercitada com dois clientes locais, sem dois computadores físicos",
+    "Inspeção de recorte e revisão visual não constituem equivalência exata ao anime"
+  ]
+}

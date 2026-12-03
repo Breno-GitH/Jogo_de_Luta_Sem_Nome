@@ -2,7 +2,7 @@ import type { Fighter, Match } from "../engine/combat";
 import { dhruvPoint } from "../engine/yuta-copy";
 import { registerArenaSheet } from "./arena-registration";
 import { drawYutaSlash, yutaEffectCel } from "./yuta-sprite-fx";
-import { drawYutaSpatialFold } from "./yuta-spatial-fold";
+
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 export interface YutaTechniqueArt {
@@ -85,50 +85,6 @@ function speech(
     c.restore();
   }
 }
-function thinIce(
-  c: CanvasRenderingContext2D,
-  f: Fighter,
-  art: YutaTechniqueArt,
-  enabled: boolean,
-) {
-  const t = f.stateFrame;
-  if (t < 10 || t > 42) return;
-  const progress = clamp((t - 10) / 12),
-    x = f.x + f.facing * 52,
-    y = f.y - 132,
-    w = 142,
-    h = 118;
-  if (enabled && t < 29)
-    drawYutaSpatialFold(
-      c,
-      f.facing > 0 ? x : x - w,
-      y,
-      w,
-      h,
-      progress,
-      t,
-      f.facing,
-    );
-  const age = t - 22,
-    row = age < 0 ? 1 : 2,
-    frame =
-      age < 0
-        ? Math.min(5, Math.floor(progress * 6))
-        : Math.min(5, Math.floor(age / 3));
-  yutaEffectCel(
-    c,
-    art.copied,
-    row,
-    frame,
-    f.x + f.facing * 112,
-    f.y - 79,
-    218,
-    168,
-    f.facing,
-    age < 0 ? 0.8 * progress : clamp((43 - t) / 8),
-    3,
-  );
-}
 function shikigami(
   c: CanvasRenderingContext2D,
   f: Fighter,
@@ -208,7 +164,7 @@ export function drawYutaTechniques(
     if (enabled) drawYutaSlash(c, f, art.slashes);
     if (f.state === "attack") {
       if (f.moveId === "yutaCursedSpeech") speech(c, f, art, enabled);
-      else if (f.moveId === "yutaThinIce") thinIce(c, f, art, enabled);
+
     }
     shikigami(c, f, art);
   }

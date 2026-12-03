@@ -1,0 +1,710 @@
+[
+  {
+    "name": "beam-body-v10",
+    "metrics": [
+      {
+        "row": 0,
+        "col": 0,
+        "count": 4847,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "count": 4626,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "count": 4700,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "count": 4993,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "count": 5033,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "count": 5029,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "count": 5179,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "count": 5315,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "count": 5231,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "count": 5069,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "count": 4928,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "count": 4857,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "count": 5224,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "count": 5229,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "count": 4894,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "count": 4886,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "count": 5421,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "count": 5430,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "count": 5579,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "count": 4975,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "count": 4929,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "count": 4465,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "count": 4736,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "count": 4966,
+        "edge": 0,
+        "atlasEdge": 0
+      }
+    ],
+    "clear": 929257,
+    "ink": 394890,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "extreme-body-v10",
+    "metrics": [
+      {
+        "row": 0,
+        "col": 0,
+        "count": 5536,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "count": 4447,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "count": 4838,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "count": 5083,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "count": 4141,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "count": 5174,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "count": 5019,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "count": 4731,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "count": 4146,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "count": 4364,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "count": 4822,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "count": 5299,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "count": 6272,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "count": 5500,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "count": 6428,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "count": 6626,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "count": 5856,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "count": 5719,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "count": 5336,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "count": 4241,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "count": 4522,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "count": 4874,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "count": 5291,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "count": 5665,
+        "edge": 0,
+        "atlasEdge": 0
+      }
+    ],
+    "clear": 862040,
+    "ink": 371971,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "rika-beam-v10",
+    "metrics": [
+      {
+        "row": 0,
+        "col": 0,
+        "count": 22566,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "count": 23773,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "count": 23175,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "count": 24860,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "count": 24405,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "count": 24744,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "count": 24184,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "count": 23096,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "count": 23485,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "count": 22117,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "count": 21163,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "count": 23475,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "count": 21664,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "count": 22372,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "count": 22946,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "count": 23934,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "count": 25326,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "count": 25055,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "count": 22738,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "count": 22299,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "count": 21760,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "count": 22703,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "count": 22625,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "count": 22566,
+        "edge": 0,
+        "atlasEdge": 0
+      }
+    ],
+    "clear": 757180,
+    "ink": 617476,
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "name": "rika-extreme-v10",
+    "metrics": [
+      {
+        "row": 0,
+        "col": 0,
+        "count": 22490,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "count": 23905,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "count": 23028,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "count": 21453,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "count": 22632,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "count": 22881,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "count": 23701,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "count": 20876,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "count": 21435,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "count": 22191,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "count": 22880,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "count": 22516,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "count": 20709,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "count": 21811,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "count": 22697,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "count": 22383,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "count": 23715,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "count": 23123,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "count": 21476,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "count": 21019,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "count": 20578,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "count": 21232,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "count": 23381,
+        "edge": 0,
+        "atlasEdge": 0
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "count": 23420,
+        "edge": 0,
+        "atlasEdge": 0
+      }
+    ],
+    "clear": 732546,
+    "ink": 642634,
+    "width": 1536,
+    "height": 1024
+  }
+]

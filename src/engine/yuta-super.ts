@@ -1,7 +1,7 @@
 import type { Fighter, Match } from "./combat";
 import type { Move } from "./types";
 import { rikaStageBusy } from "./yuta-rika";
-import type { CopyTechnique } from "./yuta-copy";
+import { clearYutaDuo } from "./yuta-manifest";
 import {
   domainBeats,
   yutaDomainPhase,
@@ -37,7 +37,7 @@ export interface YutaScene {
   scale: number;
   contacts: number[];
   hold: number;
-  copyOrder: CopyTechnique[];
+  manifested: boolean;
   victimState?: Pick<
     Fighter,
     | "state"
@@ -89,9 +89,11 @@ export function beginYutaScene(
   kind: YutaScene["kind"],
 ) {
   if (!f.yuta) return;
+  clearYutaDuo(f);
   const target = match.fighters[1 - f.id];
   match.yutaScene = {
     kind,
+    manifested: !!f.yuta.manifest.remaining,
     tick: 0,
     attacker: f.id,
     victim: target.id,
@@ -103,12 +105,6 @@ export function beginYutaScene(
     scale: Math.max(0.55, 1 - target.combo * 0.075),
     contacts: [],
     hold: 0,
-    copyOrder: [
-      f.yuta.copy.last ?? "sky",
-      ...(["sky", "speech", "dhruv"] as CopyTechnique[]).filter(
-        (c) => c !== (f.yuta!.copy.last ?? "sky"),
-      ),
-    ],
   };
   if (kind === "manifest") {
     f.yuta.relay.resource -= 100;
@@ -177,7 +173,7 @@ export function stepYutaScene(
     motion = yutaDomainMotion(s);
   Object.assign(a, motion.a);
   Object.assign(b, motion.b);
-  a.facing = side;
+  a.facing = Math.sign(b.x - a.x) || side;
   b.facing = -side;
   for (const beat of domainBeats)
     if (t === beat.tick && !s.contacts.includes(t)) {

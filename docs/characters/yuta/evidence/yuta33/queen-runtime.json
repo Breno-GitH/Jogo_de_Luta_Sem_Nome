@@ -1,0 +1,110 @@
+[
+  {
+    "row": 0,
+    "col": 0,
+    "count": 67895,
+    "edge": 0
+  },
+  {
+    "row": 0,
+    "col": 1,
+    "count": 63328,
+    "edge": 0
+  },
+  {
+    "row": 0,
+    "col": 2,
+    "count": 66346,
+    "edge": 0
+  },
+  {
+    "row": 0,
+    "col": 3,
+    "count": 68796,
+    "edge": 0
+  },
+  {
+    "row": 0,
+    "col": 4,
+    "count": 67328,
+    "edge": 0
+  },
+  {
+    "row": 0,
+    "col": 5,
+    "count": 63807,
+    "edge": 0
+  },
+  {
+    "row": 1,
+    "col": 0,
+    "count": 73458,
+    "edge": 0
+  },
+  {
+    "row": 1,
+    "col": 1,
+    "count": 67102,
+    "edge": 0
+  },
+  {
+    "row": 1,
+    "col": 2,
+    "count": 64318,
+    "edge": 0
+  },
+  {
+    "row": 1,
+    "col": 3,
+    "count": 66534,
+    "edge": 0
+  },
+  {
+    "row": 1,
+    "col": 4,
+    "count": 65229,
+    "edge": 0
+  },
+  {
+    "row": 1,
+    "col": 5,
+    "count": 68830,
+    "edge": 0
+  },
+  {
+    "row": 2,
+    "col": 0,
+    "count": 71552,
+    "edge": 0
+  },
+  {
+    "row": 2,
+    "col": 1,
+    "count": 64599,
+    "edge": 0
+  },
+  {
+    "row": 2,
+    "col": 2,
+    "count": 73380,
+    "edge": 0
+  },
+  {
+    "row": 2,
+    "col": 3,
+    "count": 68592,
+    "edge": 0
+  },
+  {
+    "row": 2,
+    "col": 4,
+    "count": 69649,
+    "edge": 0
+  },
+  {
+    "row": 2,
+    "col": 5,
+    "count": 71019,
+    "edge": 0
+  }
+]

@@ -38,6 +38,6 @@ export function vehicleCargo(event: ArenaEventState, timing: EventTiming) {
 }
 export function vehicleContactVolumes(event: ArenaEventState, timing: EventTiming, radius: number): Rect[] {
   const motion = vehicleMotion(event, timing);
-  return [...(motion.visible ? [{ x: motion.x - radius + 12, y: 405, w: radius * 2 - 24, h: 175 }] : []),
+  return [...(motion.visible ? [{ x: motion.x - radius + 12, y: event.kind==='cargo-cart'?480:405, w: radius * 2 - 24, h: event.kind==='cargo-cart'?100:175 }] : []),
     ...vehicleCargo(event, timing).map(cargo => ({ x: cargo.x - cargo.size / 2, y: cargo.y - cargo.size, w: cargo.size, h: cargo.size }))];
 }

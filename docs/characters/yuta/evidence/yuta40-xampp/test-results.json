@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "2da666b1611413ed90e0a0e0b6866f7d92e15043",
+  "unitAndNetwork": 1033,
+  "groups": [
+    {
+      "report": "yuta40-regression.json",
+      "tests": 483,
+      "passed": 483,
+      "failed": 0
+    },
+    {
+      "report": "yuta40-compat.json",
+      "tests": 550,
+      "passed": 550,
+      "failed": 0
+    }
+  ],
+  "actualSocketClientScenarios": 8,
+  "devBrowserTests": 4,
+  "publishedBrowserTests": 4,
+  "newOriginalCels": 96,
+  "trueAlpha": true,
+  "clippedCels": 0,
+  "typescript": "passed",
+  "productionBuild": "passed",
+  "xamppBuild": "passed",
+  "beamVariants": "3 / 4 independent finite pulses",
+  "qteRoutes": 9,
+  "superFinale": "Jacobs Ladder",
+  "gamepad": "USB-equivalent browser input; physical USB hardware not connected by this test",
+  "renderMs": {
+    "beamNormal": {
+      "median": 3.2000000029802322,
+      "p95": 5.200000002980232,
+      "max": 6.5
+    },
+    "beamFull": {
+      "median": 3.5,
+      "p95": 5.099999997764826,
+      "max": 8.800000000745058
+    },
+    "catapult": {
+      "median": 2.899999998509884,
+      "p95": 5,
+      "max": 10.800000000745058
+    },
+    "loveBurst": {
+      "median": 3,
+      "p95": 4.600000001490116,
+      "max": 9
+    },
+    "tool": {
+      "median": 3.199999999254942,
+      "p95": 5.700000002980232,
+      "max": 11.400000002235174
+    }
+  }
+}

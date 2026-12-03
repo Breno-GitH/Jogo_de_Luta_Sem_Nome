@@ -36,7 +36,7 @@ describe("Yuta katana, copied techniques and contextual memory", () => {
         "yutaRisingCut",
         "yutaExecution",
         "yutaCursedSpeech",
-        "yutaThinIce",
+        "yutaPureLoveBeam",
         "yutaDhruv",
         "yutaRikaPunch",
         "yutaRikaGrab",
@@ -75,15 +75,15 @@ describe("Yuta katana, copied techniques and contextual memory", () => {
       ).toBe(t.startup);
     },
   );
-  it.each(["yutaCursedRush", "yutaRisingCut", "yutaExecution", "yutaThinIce"])(
+  it.each(["yutaCursedRush", "yutaRisingCut", "yutaExecution", "yutaPureLoveBeam"])(
     "%s is finite and does real damage on both facings",
     (id) => {
       for (const side of [1, -1] as const) {
-        const p = setup(side, id === "yutaThinIce" ? 170 : 75);
+        const p = setup(side, id === "yutaPureLoveBeam" ? 170 : 75);
         expect(p.a.attack(id)).toBe(true);
         for (let t = 0; t < 150; t++) p.step();
-        expect(p.hits.filter((h) => h.move === id)).toHaveLength(
-          id === "yutaExecution" ? 3 : 1,
+        expect(p.hits.filter((h) => h.move === id || h.move.startsWith(id+':'))).toHaveLength(
+          id === "yutaExecution" || id==='yutaPureLoveBeam' ? 3 : 1,
         );
         expect(p.b.health).toBeLessThan(1000);
         expect(p.a.state).toBe("idle");

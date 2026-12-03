@@ -1,7 +1,17 @@
 import type { Fighter, Match } from "./combat";
 import type { Move, Rect, Button } from "./types";
 import type { CommandBuffer } from "./input";
-import {rememberRikaCapture,releaseRikaCapture,type YutaCapturedTarget} from "./yuta-capture";
+import { newYutaBeam, finishYutaBeam, type YutaBeamState } from "./yuta-beam";
+import {
+  rememberRikaCapture,
+  releaseRikaCapture,
+  type YutaCapturedTarget,
+} from "./yuta-capture";
+import {
+  newYutaManifest,
+  clearYutaDuo,
+  type YutaManifestState,
+} from "./yuta-manifest";
 import {
   newComboRelay,
   offerRelay,
@@ -30,8 +40,9 @@ export type RikaPhase =
   | "boosting"
   | "recovering"
   | "returning";
+// The manifested partner action has its own finite simulation, never an AI.
 export interface RikaState {
-  phase: RikaPhase;
+  phase: RikaPhase | "duo" | "beam";
   tick: number;
   cooldown: number;
   serial: number;
@@ -39,7 +50,7 @@ export interface RikaState {
   intercept: boolean;
   struck: boolean;
   holding: boolean;
-  capture:YutaCapturedTarget|null;
+  capture: YutaCapturedTarget | null;
   x: number;
   y: number;
   originX: number;
@@ -53,15 +64,16 @@ export interface RikaState {
   relay?: RelayChoice;
   throwDirection: "forward" | "back" | "up";
   full: boolean;
-  uppercut:boolean;
+  uppercut: boolean;
   forcedThrow?: "up" | "back" | "forward";
 }
 export interface YutaState {
-  grabWatch:{age:number;started:number}|null;
+  beam: YutaBeamState;
+  grabWatch: { age: number; started: number } | null;
   rika: RikaState;
   copy: YutaCopyState;
   relay: ComboRelayState;
-  manifest: { remaining: number; cooldown: number };
+  manifest: YutaManifestState;
 }
 export const rikaStageBusy = (m: Match) =>
   Boolean(
@@ -75,10 +87,11 @@ export const rikaStageBusy = (m: Match) =>
   );
 export function newYuta(x: number): YutaState {
   return {
+    beam: newYutaBeam(),
     copy: newYutaCopy(),
-    grabWatch:null,
+    grabWatch: null,
     relay: newComboRelay(),
-    manifest: { remaining: 0, cooldown: 0 },
+    manifest: newYutaManifest(),
     rika: {
       phase: "hidden",
       tick: 0,
@@ -88,7 +101,7 @@ export function newYuta(x: number): YutaState {
       intercept: false,
       struck: false,
       holding: false,
-      capture:null,
+      capture: null,
       x,
       y: 570,
       originX: x,
@@ -101,7 +114,7 @@ export function newYuta(x: number): YutaState {
       prepareTicks: 10,
       throwDirection: "forward",
       full: false,
-      uppercut:false,
+      uppercut: false,
     },
   };
 }
@@ -141,6 +154,7 @@ export function canCallRika(f: Fighter, id: string) {
   const r = f.yuta?.rika;
   return (
     !!r &&
+    !f.yuta!.manifest.exhaustion &&
     isYutaAssist(id) &&
     !r.cooldown &&
     ["hidden", "following"].includes(r.phase) &&
@@ -185,18 +199,23 @@ export function beginRika(f: Fighter, id: string, relay?: RelayChoice) {
         ? 8
         : 10;
   r.command = id === "yutaRikaGrab" ? "grab" : "punch";
-  r.uppercut=r.command==="punch" && relay!=="heavy" && (!!f.input.up || target.y<f.y-100);
+  r.uppercut =
+    r.command === "punch" &&
+    relay !== "heavy" &&
+    (!!f.input.up || target.y < f.y - 100);
   r.intercept =
     (r.command === "punch" || !!relay) &&
     target.airborne &&
     target.combo > 0 &&
-    (target.hitLaunch || r.context === "sky" || !!relay) &&
+    (target.hitLaunch || !!relay) &&
     Math.abs(f.x - target.x) <= 260;
   r.struck = r.holding = false;
   r.facing = f.facing;
   r.originX = r.x =
-    relay && r.phase !== "hidden" ? r.x : clamp(f.x - f.facing * 36, 140, 1140);
-  r.originY = r.y = relay && r.phase !== "hidden" ? r.y : f.y - 10;
+    (relay || r.full) && r.phase !== "hidden"
+      ? r.x
+      : clamp(f.x - f.facing * 36, 140, 1140);
+  r.originY = r.y = (relay || r.full) && r.phase !== "hidden" ? r.y : f.y - 10;
   // Commit one ballistic interception point at the command, then never home onto later movement.
   const lead = r.emergeTicks + r.prepareTicks,
     predictedX = target.x + target.vx * lead,
@@ -230,9 +249,11 @@ export function beginRika(f: Fighter, id: string, relay?: RelayChoice) {
   phase(r, "emerging");
 }
 export function clearRika(f: Fighter) {
+  finishYutaBeam(f);
+  clearYutaDuo(f);
   const r = f.yuta?.rika;
   if (!r) return;
-  releaseRikaCapture(f,"clear");
+  releaseRikaCapture(f, "clear");
   if (f.yuta) {
     f.yuta.copy.routes = [];
     f.yuta.copy.ready = 0;
@@ -252,6 +273,13 @@ export function clearRika(f: Fighter) {
 export function interruptRika(f: Fighter) {
   const r = f.yuta?.rika;
   if (!r) return;
+  if (f.yuta?.beam.active && (f.state !== "attack" || f.health <= 0))
+    finishYutaBeam(f);
+  if (r.holding && ["hitstun", "blockstun", "grabbed"].includes(f.state)) {
+    releaseRikaCapture(f, "owner-interrupted");
+    phase(r, "recovering");
+    return;
+  }
   if (f.health <= 0 || ["ko", "defeat", "victory"].includes(f.state)) {
     clearRika(f);
     return;
@@ -274,9 +302,9 @@ export function rikaVolume(r: RikaState): Rect | undefined {
     width = (r.command === "grab" ? 68 : 92) + (r.full ? 18 : 0);
   return {
     x: r.x + (r.facing > 0 ? left : -left - width),
-    y: r.y - (r.uppercut?165:108),
+    y: r.y - (r.uppercut ? 165 : 108),
     w: width,
-    h: r.uppercut?120:65,
+    h: r.uppercut ? 120 : 65,
   };
 }
 const punch = (r: RikaState): Move => ({
@@ -284,7 +312,17 @@ const punch = (r: RikaState): Move => ({
   active: 1,
   recovery: 0,
   damage:
-    (r.relay === "heavy" ? 100 : r.intercept ? 62 : 70) +
+    (r.full && !r.relay
+      ? r.tick < 9
+        ? 30
+        : r.tick < 17
+          ? 26
+          : 34
+      : r.relay === "heavy"
+        ? 100
+        : r.intercept
+          ? 62
+          : 70) +
     (r.context ? 10 : 0) +
     (r.full ? 8 : 0),
   stun: r.intercept ? 23 : 26,
@@ -329,6 +367,7 @@ export function stepRika(match: Match, f: Fighter) {
     return;
   }
   if (r.cooldown > 0) r.cooldown--;
+  if (r.phase === "beam") return;
   if (r.phase === "hidden") return;
   r.tick++;
   if (r.phase === "emerging") {
@@ -356,21 +395,43 @@ export function stepRika(match: Match, f: Fighter) {
             ? "back"
             : "forward");
       if (target.state !== "grabbed") {
-        releaseRikaCapture(f,"unexpected-state");
+        releaseRikaCapture(f, "unexpected-state");
         phase(r, "recovering");
         return;
+      }
+      if (r.full) {
+        f.vx = 0;
+        f.stateFrame = Math.min(f.stateFrame, 24);
+        f.x = clamp(r.x + r.facing * (r.tick < 20 ? -25 : 10), 35, 1245);
+        if ([12, 22].includes(r.tick)) {
+          match.applyYutaCapturedContact(
+            f,
+            { ...throwMove, damage: 18, stun: 16, launch: 0, push: 0 },
+            `yutaFullCaptureCut:${r.tick}`,
+            r.facing,
+          );
+          if (target.health <= 0) {
+            releaseRikaCapture(f, "ko");
+            phase(r, "recovering");
+            return;
+          }
+          target.setState("grabbed");
+        }
       }
       target.x = clamp(r.x + r.facing * 76, 35, 1245);
       target.y = r.y + 10 - Math.min(25, r.tick * 2.5);
       target.vx = target.vy = 0;
-      if (r.tick >= (f.yuta!.relay.offer?.type === "capture" ? 28 : 12)) {
+      if (
+        r.tick >=
+        (r.full ? 36 : f.yuta!.relay.offer?.type === "capture" ? 28 : 12)
+      ) {
         const up = r.throwDirection === "up",
           back = r.throwDirection === "back";
         match.applyYutaCapturedContact(
           f,
           {
             ...throwMove,
-            damage: up ? 65 : 82,
+            damage: r.full ? 50 : up ? 65 : 82,
             launch: up ? -18 : -7,
             stun: up ? 40 : 35,
             push: up ? 0 : back ? 18 : 6,
@@ -378,8 +439,8 @@ export function stepRika(match: Match, f: Fighter) {
           "yutaRikaThrow",
           back ? -r.facing : r.facing,
         );
-        releaseRikaCapture(f,"throw-finished",true);
-        if (up) {
+        releaseRikaCapture(f, "throw-finished", true);
+        if (up && !r.full) {
           phase(r, "boostReady");
           offerRelay(f.yuta!.relay, {
             initiator: "rika",
@@ -391,7 +452,7 @@ export function stepRika(match: Match, f: Fighter) {
           });
         } else {
           phase(r, "recovering");
-          if (back && !f.yuta!.relay.speechUsed)
+          if (back && !r.full && !f.yuta!.relay.speechUsed)
             offerRelay(f.yuta!.relay, {
               initiator: "rika",
               partner: "yuta",
@@ -403,6 +464,8 @@ export function stepRika(match: Match, f: Fighter) {
         }
       }
     } else {
+      if (r.full && r.command === "punch" && [9, 17].includes(r.tick))
+        r.struck = false;
       const volume = rikaVolume(r);
       if (
         volume &&
@@ -414,8 +477,16 @@ export function stepRika(match: Match, f: Fighter) {
           target.actionClip = "grabbed";
           target.buffer.clear();
           target.vx = target.vy = 0;
-          rememberRikaCapture(f,target);
-          offerRelay(f.yuta!.relay,{initiator:"rika",partner:"yuta",type:"capture",duration:28,source:`capture:${r.serial}`,choices:[{choice:"light",command:"J + K",cost:20}]});
+          rememberRikaCapture(f, target);
+          if (!r.full)
+            offerRelay(f.yuta!.relay, {
+              initiator: "rika",
+              partner: "yuta",
+              type: "capture",
+              duration: 28,
+              source: `capture:${r.serial}`,
+              choices: [{ choice: "light", command: "J + K", cost: 20 }],
+            });
           r.tick = 0;
         } else
           match.applyYutaContact(
@@ -428,7 +499,8 @@ export function stepRika(match: Match, f: Fighter) {
               : r.facing,
           );
       }
-      if (!r.holding && r.tick >= 6) phase(r, "recovering");
+      if (!r.holding && r.tick >= (r.full && r.command === "punch" ? 23 : 6))
+        phase(r, "recovering");
     }
   } else if (r.phase === "boostReady") {
     if (r.tick >= (f.yuta!.relay.qte ? 50 : 28)) phase(r, "recovering");
@@ -437,12 +509,28 @@ export function stepRika(match: Match, f: Fighter) {
   } else if (r.phase === "recovering") {
     if (r.tick >= 16) phase(r, "returning");
   } else if (r.phase === "returning") {
-    r.x += (f.x - f.facing * 40 - r.x) * 0.22;
-    r.y += (f.y - 10 - r.y) * 0.22;
+    if (r.tick >= 6) r.facing = f.facing;
+    r.x +=
+      (clamp(
+        f.x - f.facing * (f.yuta!.manifest.remaining ? 76 : 40),
+        95,
+        1185,
+      ) -
+        r.x) *
+      0.22;
+    r.y += (f.y - (f.yuta!.manifest.remaining ? 55 : 10) - r.y) * 0.22;
     if (r.tick >= 12) phase(r, "following");
   } else if (r.phase === "following") {
-    r.x += (f.x - f.facing * 40 - r.x) * 0.22;
-    r.y += (f.y - 10 - r.y) * 0.22;
+    r.facing = f.facing;
+    r.x +=
+      (clamp(
+        f.x - f.facing * (f.yuta!.manifest.remaining ? 76 : 40),
+        95,
+        1185,
+      ) -
+        r.x) *
+      0.22;
+    r.y += (f.y - (f.yuta!.manifest.remaining ? 55 : 10) - r.y) * 0.22;
     if (r.tick >= 8 && !f.yuta!.manifest.remaining) phase(r, "hidden");
   }
   r.x = Math.round(r.x * 256) / 256;

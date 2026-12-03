@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "8cd52ab6209764d56984248802f3e724bd928a62",
+  "version": "b02a148c237c195ef140bbe8",
+  "urls": [
+    "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+    "http://localhost/2025/M.S.F.D/"
+  ],
+  "matchedFilesPerUrl": 266,
+  "backendHealthy": true,
+  "socketHandshake": true,
+  "apacheBrowserTests": 2,
+  "normalThrowDamage": 90,
+  "normalThrowReturnedControl": true,
+  "browserErrors": [],
+  "newBodyCels": 48,
+  "pr": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22",
+  "physicalLanTested": false,
+  "physicalUsbTested": false
+}

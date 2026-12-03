@@ -1,7 +1,7 @@
 {
   "branch": "yuta-okkotsu",
   "scope": "Yuta Okkotsu e Rika jogáveis; seis etapas com validação em jogo e publicação local",
-  "currentStage": "Yuta 3.1 implementado e validado no navegador; conferência final da publicação em andamento",
+  "currentStage": "Yuta 4.0 validado e publicado no GitHub e XAMPP: Pure Love Beam, sete ações cinematográficas e dupla ativa preservada",
   "identityModel": "modelos-v2.png",
   "identityStatus": "Refinado após pedido de maior fidelidade; não reutilizar os primeiros atlas genéricos",
   "stages": [
@@ -33,7 +33,7 @@
     {
       "id": 6,
       "name": "Combos, anti-infinito, LAN, arte, navegador, performance e publicação",
-      "status": "regressões e cenários LAN passando; publicação em andamento"
+      "status": "regressões, cenários LAN, navegador e publicação no XAMPP e GitHub validados"
     }
   ],
   "references": [
@@ -100,9 +100,11 @@
       "copy-v4-prompts.json",
       "yuta20-art-prompts.json",
       "yuta20-domain-body-prompt.json",
-      "yuta30-art-prompts.json"
+      "yuta30-art-prompts.json",
+      "yuta32-art-prompts.json",
+      "yuta33-art-provenance.json"
     ],
-    "bodySheets": "public/sprites/yuta/*-v3.png até *-v7.png; somente atlas selecionados",
+    "bodySheets": "public/sprites/yuta/*-v3.png até *-v9.png; somente atlas selecionados",
     "rejectedSheets": [
       "deployment/audit/yuta/rejected/movement.png",
       "deployment/audit/yuta/rejected/specials-v3.png"
@@ -123,5 +125,121 @@
     ],
     "publication": "em validação",
     "registeredYutaCels": 240
+  },
+  "stage33Validation": {
+    "sourceCommit": "229f4f8c3ca13c0ce655199d2d0e6d8f4282b70a",
+    "engineVersion": "33520e4ce7d832bab89b0dda",
+    "distinctTests": 372,
+    "finalTargetedRerun": 70,
+    "actualYutaSocketScenarios": 6,
+    "browserTests": 3,
+    "publishedBrowserTests": 4,
+    "newRikaCels": 18,
+    "clippedNewCels": 0,
+    "manifestation": "Dupla contínua de 720 ticks ativos, sem QTE; Relay preservado no estado base",
+    "super": "Coreografia de dupla sem técnicas copiadas; 386 de dano antes da redução; Jacob's Ladder preservado",
+    "undertown": "45 segundos iniciais, dois impactos separados; retorno após 8 segundos; intervalo de 60 segundos para nova subida",
+    "evidence": "evidence/yuta33",
+    "publishedEvidence": "evidence/yuta33-xampp",
+    "compatibilityEvidence": "evidence/yuta33-compat",
+    "gamepad": "Standard emulado; nenhum controle USB físico conectado",
+    "lan": "Servidor e dois clientes locais; sem teste em dois computadores físicos",
+    "videos": [
+      "evidence/yuta33/continuous-duo.webm",
+      "evidence/yuta33/new-domain.webm"
+    ],
+    "publication": "Dois endereços Apache, 267 arquivos com SHA-256 idêntico à build em cada endereço; backend e Socket.IO verificados",
+    "github": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22"
+  },
+  "stage32Validation": {
+    "sourceCommit": "8cd52ab6209764d56984248802f3e724bd928a62",
+    "engineVersion": "b02a148c237c195ef140bbe8",
+    "ownCombatAndLanTests": 170,
+    "sharedRegressionTests": 179,
+    "actualSocketScenarios": 6,
+    "newManifestTests": 33,
+    "browserTests": 3,
+    "publishedBrowserTests": 2,
+    "registeredYutaCels": 264,
+    "registeredRikaCels": 96,
+    "clippedCels": 0,
+    "evidence": "evidence/yuta32",
+    "compatibilityEvidence": "evidence/yuta32-compat",
+    "gamepad": "API standard emulada; nenhum controle USB físico conectado",
+    "lan": "Servidor e dois clientes locais; não exercitado em dois computadores físicos",
+    "publication": "XAMPP validado nos dois endereços; 266 arquivos idênticos à build em cada endereço, backend e Socket.IO saudáveis",
+    "github": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22",
+    "videos": [
+      "evidence/yuta32/manifest-rika-launch.webm",
+      "evidence/yuta32/manifest-domain.webm"
+    ]
+  },
+  "stage40Validation": {
+    "sourceCommit": "2da666b1611413ed90e0a0e0b6866f7d92e15043",
+    "unitAndNetwork": 1033,
+    "groups": [
+      {
+        "report": "yuta40-regression.json",
+        "tests": 483,
+        "passed": 483,
+        "failed": 0
+      },
+      {
+        "report": "yuta40-compat.json",
+        "tests": 550,
+        "passed": 550,
+        "failed": 0
+      }
+    ],
+    "actualSocketClientScenarios": 8,
+    "devBrowserTests": 4,
+    "publishedBrowserTests": 4,
+    "newOriginalCels": 96,
+    "trueAlpha": true,
+    "clippedCels": 0,
+    "typescript": "passed",
+    "productionBuild": "passed",
+    "xamppBuild": "passed",
+    "beamVariants": "3 / 4 independent finite pulses",
+    "qteRoutes": 9,
+    "superFinale": "Jacobs Ladder",
+    "gamepad": "USB-equivalent browser input; physical USB hardware not connected by this test",
+    "renderMs": {
+      "beamNormal": {
+        "median": 3.2000000029802322,
+        "p95": 5.200000002980232,
+        "max": 6.5
+      },
+      "beamFull": {
+        "median": 3.5,
+        "p95": 5.099999997764826,
+        "max": 8.800000000745058
+      },
+      "catapult": {
+        "median": 2.899999998509884,
+        "p95": 5,
+        "max": 10.800000000745058
+      },
+      "loveBurst": {
+        "median": 3,
+        "p95": 4.600000001490116,
+        "max": 9
+      },
+      "tool": {
+        "median": 3.199999999254942,
+        "p95": 5.700000002980232,
+        "max": 11.400000002235174
+      }
+    },
+    "engineVersion": "7d99654f26dc59cb40481c0f",
+    "evidence": "evidence/yuta40-xampp",
+    "spriteAudit": "evidence/yuta40-art/registration.json",
+    "research": "yuta40.md",
+    "supersAndContinuousManifestationPreserved": true,
+    "thinIceSelectable": false,
+    "legacySkySnapshotMigration": true,
+    "publication": "evidence/yuta40-xampp/publication.json",
+    "validatedForMain": true,
+    "integrationPullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22"
   }
 }

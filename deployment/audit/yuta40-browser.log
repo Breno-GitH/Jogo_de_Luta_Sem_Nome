@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:8848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\yuta40.pw.mjs:70:1 › Yuta 4.0 real renderer: beam variants, extreme routes, safe failure and preserved Jacob (1.4m)
+  ok 2 e2e\yuta40.pw.mjs:381:1 › actual keyboard: down-back K and both QTE input schemes remain playable (40.2s)
+
+  2 passed (2.1m)

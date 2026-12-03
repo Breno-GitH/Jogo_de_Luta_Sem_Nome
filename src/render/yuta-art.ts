@@ -29,7 +29,16 @@ export function prepareYutaSheet(name: string, image: HTMLImageElement) {
       c.clip();
       c.drawImage(
         cel.image,
-        x * 256 + 128 - Math.round(cel.pivot * scale),
+        x * 256 +
+          (name.includes("acrobatics") || name.includes("extreme-body")
+            ? Math.max(
+                4,
+                Math.min(
+                  128 - Math.round(cel.pivot * scale),
+                  252 - Math.round(cel.width * scale),
+                ),
+              )
+            : 128 - Math.round(cel.pivot * scale)),
         y * 256 + 224 - lift - Math.round(cel.height * scale),
         Math.round(cel.width * scale),
         Math.round(cel.height * scale),

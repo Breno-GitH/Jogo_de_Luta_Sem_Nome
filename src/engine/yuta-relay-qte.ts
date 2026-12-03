@@ -18,7 +18,13 @@ export function inputYutaQte(f: Fighter): boolean {
     back = f.input.direction === -f.facing;
   let route: RelayFamily = "dance",
     needsSpeech = false;
-  if (rika) {
+  if (
+    (f.input.down || offer.source.includes("yutaPureLoveBeam")) &&
+    s.relay.resource >= 90 &&
+    f.meter >= 24
+  )
+    route = "loveBurst";
+  else if (rika) {
     if (f.input.up || offer.type === "boost") route = "catapult";
     else if (back || offer.type === "return") {
       route = "speech";
@@ -28,11 +34,12 @@ export function inputYutaQte(f: Fighter): boolean {
         needsSpeech = false;
       }
     } else route = "capture";
-  } else if (offer.source.includes("yutaThinIce")) route = "spatial";
-  else if (offer.source.includes("yutaCursedSpeech")) route = "speech";
+  } else if (offer.source.includes("yutaCursedSpeech")) route = "speech";
   else if (back && s.relay.resource >= 100) route = "total";
+  else if (f.input.up) route = "catapult";
   else if (f.opponent!.airborne && f.input.direction === f.facing)
     route = "aerial";
+  else if (f.input.direction === f.facing) route = "tool";
   const accepted = beginYutaRelayScene(f.match!, f, route, needsSpeech);
   if (accepted) {
     if (needsSpeech) f.meter -= 28;

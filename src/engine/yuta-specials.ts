@@ -10,12 +10,18 @@ import {
 } from "./yuta-rika";
 import { copiedIds } from "./yuta-copy";
 import { canManifestYuta } from "./yuta-super";
+import { pureLoveBeamId, canBeginYutaBeam, beamProfile } from "./yuta-beam";
+import {
+  canManifestStrike,
+  manifestStrike,
+  manifestStrikeId,
+} from "./yuta-manifest";
 export const yutaSpecialIds = [
   "yutaCursedRush",
   "yutaRisingCut",
   "yutaExecution",
   "yutaCursedSpeech",
-  "yutaThinIce",
+  "yutaPureLoveBeam",
   "yutaDhruv",
   "yutaRikaPunch",
   "yutaRikaGrab",
@@ -177,18 +183,19 @@ export const yutaTechniques: Record<string, YutaTechnique> = {
     row: 3,
     contact: 3,
   },
-  yutaThinIce: {
-    name: "Thin Ice Breaker",
-    startup: 22,
-    active: 5,
-    recovery: 28,
-    damage: 82,
-    stun: 28,
-    push: 6,
-    launch: -6,
-    cost: 14,
+  yutaPureLoveBeam: {
+    name: "Pure Love Beam",
+    startup: 34,
+    active: 18,
+    recovery: 38,
+    damage: 0,
+    stun: 0,
+    push: 0,
+    launch: 0,
+    cost: 24,
     row: 4,
-    contact: 3,
+    contact: 6,
+    holds: [5, 5, 6, 6, 6, 6, 6, 6, 6, 12, 12, 14],
   },
   yutaDhruv: {
     name: "Shikigamis de Dhruv",
@@ -223,11 +230,9 @@ const coreMoves: Record<string, Move> = Object.fromEntries(
     const contact =
       id === "yutaCursedSpeech"
         ? [{ x: 28, y: -135, w: 200, h: 128 }]
-        : id === "yutaThinIce"
-          ? [{ x: 42, y: -123, w: 162, h: 105 }]
-          : t.blade
-            ? [t.blade]
-            : [];
+        : t.blade
+          ? [t.blade]
+          : [];
     return [
       id,
       {
@@ -296,6 +301,7 @@ const coreMoves: Record<string, Move> = Object.fromEntries(
 export const yutaSpecialMoves: Record<string, Move> = {
   ...coreMoves,
   ...yutaAssistMoves,
+  [manifestStrikeId]: manifestStrike,
   yutaManifest: {
     special: "yuta",
     startup: 60,
@@ -354,7 +360,12 @@ export function yutaSpecialCommand(
   return index < 0 ? undefined : yutaSpecialIds[offset + index];
 }
 export function canStartYutaSpecial(f: Fighter, id: string) {
-  if (id === "yutaManifest") return canManifestYuta(f);
+  if (f.yuta?.manifest.exhaustion) return false;
+  if (id === manifestStrikeId) return canManifestStrike(f);
+  if (id === "yutaManifest")
+    return f.yuta?.manifest.remaining
+      ? canManifestStrike(f)
+      : canManifestYuta(f);
   if (isYutaAssist(id)) return canCallRika(f, id);
   const t = yutaTechniques[id];
   if (
@@ -369,6 +380,12 @@ export function canStartYutaSpecial(f: Fighter, id: string) {
   )
     return false;
   const copy = copiedIds[id];
+  if (
+    id === pureLoveBeamId &&
+    (!canBeginYutaBeam(f) ||
+      f.meter < beamProfile(f.yuta.manifest.remaining > 0).cost)
+  )
+    return false;
   if (id === "yutaCursedSpeech" && f.yuta.relay.speechUsed) return false;
   if (copy && f.yuta.copy.cooldowns[copy]) return false;
   if (id === "yutaRushReturn" || id === "yutaRushFinish")
