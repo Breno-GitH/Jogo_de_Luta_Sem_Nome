@@ -503,6 +503,20 @@ p {
   left: 50%;
   transform: translateX(-50%);
 }
+/* These portraits have different source canvases from the 256px fighter previews. */
+.character-card[data-character="asta"] .sprite-window img {
+  width: auto;
+  height: calc(100% - 8px);
+  max-width: calc(100% - 12px);
+  object-fit: contain;
+  top: 4px;
+}
+.character-card[data-character="xebec"] .sprite-window img {
+  /* Alpha bounds in base.png: y=68..224 on a 256px canvas. Fit the body, not its padding. */
+  width: auto;
+  height: calc(164.102564% - 13.128205px);
+  top: calc(7.487179px - 43.589744%);
+}
 .primary {
   background: linear-gradient(100deg, #e9b868, #f7d397);
   color: #152036;
