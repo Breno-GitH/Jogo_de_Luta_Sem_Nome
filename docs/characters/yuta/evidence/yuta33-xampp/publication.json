@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+  "sourceCommit": "229f4f8c3ca13c0ce655199d2d0e6d8f4282b70a",
+  "engineVersion": "33520e4ce7d832bab89b0dda",
+  "builtAt": "2026-12-03T17:01:35.860Z",
+  "filesChecked": 267,
+  "sha256Matches": true,
+  "backendMatches": true,
+  "socketIOHandshake": true,
+  "report": "publication.log"
+}

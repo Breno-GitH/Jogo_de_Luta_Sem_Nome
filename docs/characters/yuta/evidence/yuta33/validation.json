@@ -16,6 +16,10 @@
   },
   "newRikaCels": 18,
   "clippedNewCels": 0,
+  "publishedBrowserTests": 4,
+  "publication": "../yuta33-xampp/publication.json",
+  "publicationAlias": "../yuta33-xampp/publication-alias.json",
+  "gamepad": "Standard emulado; QTEs concluídos na versão servida pelo Apache",
   "limitations": [
     "LAN exercitada com dois clientes locais, sem dois computadores físicos",
     "Inspeção de recorte e revisão visual não constituem equivalência exata ao anime"

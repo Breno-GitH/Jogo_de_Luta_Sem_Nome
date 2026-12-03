@@ -1,0 +1,284 @@
+{
+  "normals": {
+    "stand_light": {
+      "hits": [
+        {
+          "move": "stand_light",
+          "damage": 32
+        },
+        {
+          "move": "yutaDuo:1:12",
+          "damage": 11
+        }
+      ],
+      "offered": false
+    },
+    "stand_medium": {
+      "hits": [
+        {
+          "move": "stand_medium",
+          "damage": 55
+        },
+        {
+          "move": "yutaDuo:1:15",
+          "damage": 19
+        }
+      ],
+      "offered": false
+    },
+    "stand_heavy": {
+      "hits": [
+        {
+          "move": "yutaDuo:1:13",
+          "damage": 29
+        },
+        {
+          "move": "stand_heavy",
+          "damage": 77
+        }
+      ],
+      "offered": false
+    },
+    "crouch_light": {
+      "hits": [
+        {
+          "move": "crouch_light",
+          "damage": 29
+        },
+        {
+          "move": "yutaDuo:1:12",
+          "damage": 19
+        }
+      ],
+      "offered": false
+    },
+    "crouch_medium": {
+      "hits": [
+        {
+          "move": "yutaDuo:1:7",
+          "damage": 20
+        },
+        {
+          "move": "crouch_medium",
+          "damage": 45
+        }
+      ],
+      "offered": false
+    },
+    "crouch_heavy": {
+      "hits": [
+        {
+          "move": "yutaDuo:1:18",
+          "damage": 20
+        }
+      ],
+      "offered": false
+    },
+    "air_light": {
+      "hits": [
+        {
+          "move": "air_light",
+          "damage": 30
+        },
+        {
+          "move": "yutaDuo:1:11",
+          "damage": 19
+        }
+      ],
+      "offered": false
+    },
+    "air_medium": {
+      "hits": [
+        {
+          "move": "air_medium",
+          "damage": 48
+        },
+        {
+          "move": "yutaDuo:1:14",
+          "damage": 19
+        }
+      ],
+      "offered": false
+    },
+    "air_heavy": {
+      "hits": [
+        {
+          "move": "air_heavy",
+          "damage": 72
+        },
+        {
+          "move": "yutaDuo:1:18",
+          "damage": 19
+        }
+      ],
+      "offered": false
+    }
+  },
+  "specials": {
+    "yutaCursedRush": {
+      "accepted": true,
+      "hits": [
+        "yutaCursedRush"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 518
+    },
+    "yutaRisingCut": {
+      "accepted": true,
+      "hits": [
+        "yutaRisingCut",
+        "yutaDuo:1:17"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 522
+    },
+    "yutaExecution": {
+      "accepted": true,
+      "hits": [
+        "yutaDuo:1:15",
+        "yutaExecution",
+        "yutaExecution",
+        "yutaExecution"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 538
+    },
+    "yutaCursedSpeech": {
+      "accepted": true,
+      "hits": [
+        "yutaCursedSpeech"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 517
+    },
+    "yutaThinIce": {
+      "accepted": true,
+      "hits": [
+        "yutaThinIce",
+        "yutaDuo:1:27"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 522
+    },
+    "yutaDhruv": {
+      "accepted": true,
+      "hits": [
+        "yutaDuo:1:31",
+        "yutaDhruvPath"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 518
+    },
+    "yutaRikaPunch": {
+      "accepted": true,
+      "hits": [
+        "yutaRikaImpact",
+        "yutaRikaImpact",
+        "yutaRikaImpact"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 531
+    },
+    "yutaRikaGrab": {
+      "accepted": true,
+      "hits": [
+        "yutaFullCaptureCut:12",
+        "yutaFullCaptureCut:22",
+        "yutaRikaThrow"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 531
+    },
+    "yutaManifest": {
+      "accepted": true,
+      "hits": [
+        "yutaDuo:1:14",
+        "yutaManifestStrike",
+        "yutaDuo:1:27"
+      ],
+      "state": [
+        "idle",
+        "idle"
+      ],
+      "offered": false,
+      "remaining": 527
+    }
+  },
+  "pressure": {
+    "next": true,
+    "serial": 2,
+    "duoHits": [
+      "yutaDuo:1:12",
+      "yutaDuo:2:6"
+    ],
+    "offer": null
+  },
+  "domains": {
+    "base": {
+      "damage": 386,
+      "remaining": 0,
+      "previousRemaining": 0,
+      "scene": false,
+      "states": [
+        "idle",
+        "hitstun"
+      ]
+    },
+    "full": {
+      "damage": 386,
+      "remaining": 679,
+      "previousRemaining": 679,
+      "scene": false,
+      "states": [
+        "idle",
+        "hitstun"
+      ]
+    }
+  },
+  "whiff": {
+    "damage": 0,
+    "scene": false
+  },
+  "expiry": {
+    "remaining": 0,
+    "phase": "returning",
+    "exhaustion": 35,
+    "states": [
+      "idle",
+      "idle"
+    ]
+  },
+  "errors": []
+}

@@ -1,7 +1,7 @@
 {
   "branch": "yuta-okkotsu",
   "scope": "Yuta Okkotsu e Rika jogáveis; seis etapas com validação em jogo e publicação local",
-  "currentStage": "Yuta 3.3 e Undertown validados no motor e navegador; publicação em validação",
+  "currentStage": "Yuta 3.3 e Undertown validados; código publicado na branch yuta-okkotsu e servido no XAMPP",
   "identityModel": "modelos-v2.png",
   "identityStatus": "Refinado após pedido de maior fidelidade; não reutilizar os primeiros atlas genéricos",
   "stages": [
@@ -33,7 +33,7 @@
     {
       "id": 6,
       "name": "Combos, anti-infinito, LAN, arte, navegador, performance e publicação",
-      "status": "regressões e cenários LAN passando; publicação em andamento"
+      "status": "regressões, cenários LAN, navegador e publicação no XAMPP e GitHub validados"
     }
   ],
   "references": [
@@ -127,19 +127,26 @@
     "registeredYutaCels": 240
   },
   "stage33Validation": {
+    "sourceCommit": "229f4f8c3ca13c0ce655199d2d0e6d8f4282b70a",
     "engineVersion": "33520e4ce7d832bab89b0dda",
     "distinctTests": 372,
     "finalTargetedRerun": 70,
     "actualYutaSocketScenarios": 6,
     "browserTests": 3,
+    "publishedBrowserTests": 4,
     "newRikaCels": 18,
     "clippedNewCels": 0,
     "manifestation": "Dupla contínua de 720 ticks ativos, sem QTE; Relay preservado no estado base",
     "super": "Coreografia de dupla sem técnicas copiadas; 386 de dano antes da redução; Jacob's Ladder preservado",
     "undertown": "45 segundos iniciais, dois impactos separados; retorno após 8 segundos; intervalo de 60 segundos para nova subida",
     "evidence": "evidence/yuta33",
+    "publishedEvidence": "evidence/yuta33-xampp",
+    "compatibilityEvidence": "evidence/yuta33-compat",
+    "gamepad": "Standard emulado; nenhum controle USB físico conectado",
+    "lan": "Servidor e dois clientes locais; sem teste em dois computadores físicos",
     "videos": ["evidence/yuta33/continuous-duo.webm", "evidence/yuta33/new-domain.webm"],
-    "publication": "em validação"
+    "publication": "Dois endereços Apache, 267 arquivos com SHA-256 idêntico à build em cada endereço; backend e Socket.IO verificados",
+    "github": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22"
   },
   "stage32Validation": {
     "sourceCommit": "8cd52ab6209764d56984248802f3e724bd928a62",

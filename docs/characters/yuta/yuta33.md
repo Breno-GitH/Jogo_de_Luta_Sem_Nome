@@ -28,4 +28,6 @@ Foram aprovados 372 testes distintos de Yuta, combate compartilhado, Kaneki, red
 
 As ideias de investida, interceptação e perseguição aérea estudadas em SoulFire e Dr Animation continuam documentadas em [yuta32-references.md](yuta32-references.md). A coreografia e os novos quadros são próprios; não foram importados sprites desses autores.
 
-Build, publicação e verificações do jogo servido são registrados em `implementation-status.json` após sua execução.
+Build e publicação concluídos no commit de código `229f4f8c3ca13c0ce655199d2d0e6d8f4282b70a`, motor `33520e4ce7d832bab89b0dda`. Os dois endereços do Apache passaram na comparação de 267 arquivos com SHA-256 idêntico à build, saúde do backend e handshake Socket.IO. O Apache estava desligado e foi iniciado após checagem da configuração.
+
+Os quatro testes de navegador da publicação passaram: os três cenários desta revisão e o Relay do estado base por teclado e gamepad standard emulado. Não havia controle USB físico conectado. Capturas, vídeos e relatórios finais estão em `evidence/yuta33-xampp/` e `evidence/yuta33-compat/`. A PR 22 permanece em rascunho para revisão visual; a publicação não inclui merge na main.
