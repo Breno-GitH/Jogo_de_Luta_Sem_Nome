@@ -174,6 +174,7 @@ export class Renderer {
     sheets.add("yuta/rika-relay-v5.png");
     sheets.add("yuta/rika-combat-v7.png");
     sheets.add("yuta/rika-duo-v8.png");
+    sheets.add("yuta/rika-queen-v9.png");
     sheets.add("yuta/domain-v5.png");
     sheets.add("yuta/ladder-v5.png");
     astaSuperSheets.forEach(sheet=>sheets.add(sheet));
@@ -246,6 +247,7 @@ export class Renderer {
         if(name==="yuta/rika-relay-v5.png")registerArenaSheet(image,6,4);
         if(name==="yuta/rika-combat-v7.png")registerArenaSheet(image,6,4);
         if(name==="yuta/rika-duo-v8.png")registerArenaSheet(image,6,4);
+        if(name==="yuta/rika-queen-v9.png")registerArenaSheet(image,6,3);
         if(name==="yuta/ladder-v5.png")prepareYutaEffects(image,2);
         if (name === "yuta/slashes-v4.png") prepareYutaEffects(image);
         if (name === "yuta/copied-fx-v4.png") prepareYutaEffects(image, 3);

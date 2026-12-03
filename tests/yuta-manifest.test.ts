@@ -250,49 +250,67 @@ describe("manifestation is a finite simultaneous duo", () => {
       expect(p.r.holding).toBe(false);
     },
   );
-  it.each(["manifestCross", "manifestLaunch", "manifestCapture"])(
-    "%s uses actual starters, guaranteed QTE impacts and deterministic state",
-    (route) => {
-      const p = setup(-1, 110);
-      p.a.attack(route === "manifestCross" ? "yutaRisingCut" : "yutaRikaGrab");
-      p.wait(() => !p.m.hitstop && yutaRelayValid(p.a));
-      p.r.x = -1800;
-      p.step({ up: route === "manifestLaunch", pressed: ["light", "medium"] });
-      expect(p.m.yutaRelayScene?.route).toBe(route);
-      const remaining = p.s.manifest.remaining;
-      let mirror = restore(snapshot(p.m));
-      for (let t = 0; t < 750 && p.m.yutaRelayScene; t++) {
-        const inputs = p.step(auto(p));
-        mirror.step(inputs);
-        expect(hashState(snapshot(p.m))).toBe(hashState(snapshot(mirror)));
-        if (t === 170) mirror = restore(snapshot(mirror));
-      }
-      expect(p.s.relay.lastCinematic?.reason).toBe("finished");
-      expect(
-        p.s.relay.lastCinematic!.results.every((r) => r.grade === "PERFECT"),
-      ).toBe(true);
-      expect(p.s.relay.lastCinematic!.hits).toBeGreaterThanOrEqual(5);
-      expect(p.s.manifest.remaining).toBe(remaining);
-      expect(p.b.comboAirHits).toBeLessThanOrEqual(8);
-      expect(p.b.combo).toBeLessThanOrEqual(13);
-      expect(new Set(p.hits.map((h) => h.serial)).size).toBe(p.hits.length);
-      expect(p.b.state).not.toBe("grabbed");
-    },
-  );
-  it("wrong full-form QTE does no stage damage and releases the capture", () => {
+  it("manifestation keeps coordinated pressure independent of QTE and assist cooldown", () => {
+    const p = setup(1, 90);
+    p.a.attack("stand_light");
+    p.wait(() => !p.m.hitstop && p.a.canCancel("medium"));
+    expect(p.a.attack("stand_medium")).toBe(true);
+    expect(p.s.manifest.pending?.source).toBe("stand_medium");
+    let mirror = restore(snapshot(p.m));
+    for (let t = 0; t < 130; t++) {
+      const input = p.step();
+      mirror.step(input);
+      expect(hashState(snapshot(p.m))).toBe(hashState(snapshot(mirror)));
+      expect(p.s.relay.offer).toBeNull();
+    }
+    expect(p.s.manifest.serial).toBeGreaterThanOrEqual(2);
+    expect(
+      p.hits.filter((h) => h.move.startsWith("yutaDuo:")).length,
+    ).toBeGreaterThanOrEqual(2);
+    expect(p.r.phase).toBe("following");
+    p.a.x = 500;
+    p.b.x = 620;
+    p.a.setState("idle");
+    p.b.setState("idle");
+    p.a.meter = 100;
+    p.a.attack("yutaRikaPunch");
+    p.wait(() => p.r.phase === "following");
+    expect(p.r.cooldown).toBeGreaterThan(0);
+    expect(p.a.attack("stand_medium")).toBe(true);
+    expect(p.s.manifest.duo).not.toBeNull();
+  });
+  it("manifested capture performs two Yuta cuts and one throw without a QTE", () => {
+    const p = setup(1, 110);
+    p.a.attack("yutaRikaGrab");
+    let held = false;
+    for (let t = 0; t < 170; t++) {
+      p.step();
+      held ||= p.r.holding;
+      expect(yutaRelayValid(p.a)).toBe(false);
+      expect(p.m.yutaRelayScene).toBeUndefined();
+    }
+    expect(held).toBe(true);
+    expect(p.hits.map((h) => h.move)).toEqual([
+      "yutaFullCaptureCut:12",
+      "yutaFullCaptureCut:22",
+      "yutaRikaThrow",
+    ]);
+    expect(p.b.state).not.toBe("grabbed");
+    expect(p.a.state).toBe("idle");
+    expect(p.r.phase).toBe("following");
+  });
+  it("expiry releases a manifested capture and leaves a finite exhaustion", () => {
     const p = setup();
     p.a.attack("yutaRikaGrab");
-    p.wait(() => yutaRelayValid(p.a));
-    p.step({ pressed: ["light", "medium"] });
-    p.wait(() => p.m.yutaRelayScene?.phase === "prompt");
-    const health = p.b.health;
+    p.wait(() => p.r.holding);
+    p.s.manifest.remaining = 1;
     p.step();
-    p.step({ pressed: ["heavy"] });
-    for (let t = 0; t < 100; t++) p.step();
-    expect(p.b.health).toBe(health);
-    expect(p.s.relay.lastCinematic?.results[0].grade).toBe("MISS");
-    expect(p.b.state).not.toBe("grabbed");
     expect(p.r.holding).toBe(false);
+    expect(p.b.state).not.toBe("grabbed");
+    expect(p.s.manifest.exhaustion).toBe(36);
+    for (let t = 0; t < 70; t++) p.step();
+    expect(p.a.state).toBe("idle");
+    expect(p.r.phase).toBe("hidden");
   });
   it("normal/full domain use alternate partner presentation with identical damage and impact counts", () => {
     const reports = [];
@@ -305,7 +323,8 @@ describe("manifestation is a finite simultaneous duo", () => {
         remaining = p.s.manifest.remaining;
       scene.tick = 85;
       const r = yutaCinemaRika(scene, { x: 500, y: 580 }, { x: 700, y: 580 });
-      expect(r.sheet).toBe(full ? "rika-duo-v8" : "rika-relay-v5");
+      expect(r.sheet).toBe("rika-queen-v9");
+      expect(r.height).toBeGreaterThan(250);
       scene.tick = 0;
       for (let t = 0; t < 1000 && p.m.yutaScene; t++) p.step();
       expect(p.hits.filter((h) => h.move === "yutaDomain")).toHaveLength(

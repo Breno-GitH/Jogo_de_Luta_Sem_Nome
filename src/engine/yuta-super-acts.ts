@@ -1,34 +1,33 @@
 import type { YutaScene } from "./yuta-super";
-import type { CopyTechnique } from "./yuta-copy";
 export const yutaActs = {
   domain: 0,
-  assault: 64,
-  rika: 154,
-  duo: 224,
-  copies: 344,
+  assault: 56,
+  rika: 119,
+  duo: 213,
+  onslaught: 309,
   restraint: 424,
   jacob: 468,
   return: 548,
   end: 600,
 } as const;
 export function yutaDomainPhase(t: number) {
-  return t < 64
+  return t < 56
     ? "domain"
-    : t < 154
+    : t < 119
       ? "assault"
-      : t < 224
+      : t < 213
         ? "rika"
-        : t < 344
+        : t < 309
           ? "duo"
           : t < 424
-            ? "copies"
+            ? "onslaught"
             : t < 468
               ? "restraint"
               : t < 548
                 ? "jacob"
                 : "return";
 }
-type Impact = "slash" | "punch" | "grip" | "copy" | "light";
+type Impact = "slash" | "punch" | "grip" | "light";
 export const domainBeats: {
   tick: number;
   damage: number;
@@ -36,79 +35,86 @@ export const domainBeats: {
   hold: number;
   final?: boolean;
 }[] = [
-  { tick: 88, damage: 20, kind: "slash", hold: 2 },
-  { tick: 102, damage: 16, kind: "slash", hold: 2 },
-  { tick: 119, damage: 18, kind: "slash", hold: 2 },
-  { tick: 136, damage: 20, kind: "slash", hold: 3 },
-  { tick: 150, damage: 22, kind: "slash", hold: 3 },
-  { tick: 170, damage: 18, kind: "punch", hold: 4 },
-  { tick: 191, damage: 16, kind: "grip", hold: 3 },
-  { tick: 212, damage: 18, kind: "punch", hold: 3 },
-  ...[236, 250, 266, 283, 300, 317, 337].map((tick, i) => ({
-    tick,
-    damage: 12,
-    kind: (i % 2 ? "punch" : "slash") as Impact,
-    hold: i === 6 ? 4 : 2,
-  })),
-  ...[362, 390, 414].map((tick) => ({
-    tick,
-    damage: 16,
-    kind: "copy" as Impact,
-    hold: 3,
-  })),
-  { tick: 446, damage: 6, kind: "grip", hold: 4 },
-  { tick: 493, damage: 80, kind: "light", hold: 5 },
-  { tick: 530, damage: 20, kind: "light", hold: 8, final: true },
+  [84, 18, "punch", 4],
+  [96, 16, "slash", 2],
+  [112, 16, "slash", 2],
+  [130, 18, "slash", 2],
+  [146, 18, "punch", 4],
+  [164, 16, "grip", 3],
+  [184, 22, "slash", 2],
+  [205, 18, "punch", 3],
+  [234, 14, "slash", 2],
+  [250, 16, "punch", 3],
+  [268, 14, "slash", 2],
+  [286, 16, "punch", 4],
+  [304, 14, "slash", 2],
+  [333, 14, "grip", 4],
+  [354, 14, "punch", 5],
+  [374, 12, "slash", 2],
+  [392, 12, "slash", 2],
+  [414, 12, "punch", 6],
+  [446, 6, "grip", 4],
+  [493, 80, "light", 5],
+  [530, 20, "light", 8],
+].map(([tick, damage, kind, hold], i) => ({
+  tick: tick as number,
+  damage: damage as number,
+  kind: kind as Impact,
+  hold: hold as number,
+  ...(i === 20 ? { final: true } : {}),
+}));
+// Authored cuts, throws, crossovers and aerial pursuit. All roots share the simulation clock.
+const track: number[][] = [
+  [0, -190, 580, 165, 580],
+  [56, -190, 580, 180, 580],
+  [76, -115, 580, 175, 580],
+  [84, -90, 580, 195, 550],
+  [96, 90, 580, 165, 570],
+  [112, 200, 500, 130, 530],
+  [130, 90, 440, 160, 450],
+  [146, 40, 580, 200, 310],
+  [164, -100, 580, 155, 290],
+  [184, 80, 310, 145, 345],
+  [205, 160, 390, 70, 400],
+  [234, 20, 310, 95, 300],
+  [250, -40, 350, -20, 270],
+  [268, 70, 295, 130, 320],
+  [286, 140, 430, 60, 460],
+  [304, 30, 550, 100, 545],
+  [333, -160, 580, 90, 400],
+  [354, -80, 580, 155, 500],
+  [374, 100, 580, 165, 560],
+  [392, 220, 500, 145, 520],
+  [414, -160, 580, 145, 570],
+  [424, -175, 580, 155, 470],
+  [446, -175, 580, 155, 405],
+  [468, -175, 580, 155, 405],
+  [493, -175, 580, 155, 480],
+  [530, -175, 580, 155, 570],
+  [548, -175, 580, 155, 580],
 ];
 const mix = (a: number, b: number, p: number) =>
   a + (b - a) * Math.max(0, Math.min(1, p));
-type Frame = { t: number; a: number; ay: number; b: number; by: number };
-const track: Frame[] = [
-  { t: 0, a: -190, ay: 580, b: 155, by: 580 },
-  { t: 64, a: -190, ay: 580, b: 155, by: 580 },
-  { t: 84, a: 78, ay: 580, b: 155, by: 580 },
-  { t: 103, a: 65, ay: 580, b: 170, by: 565 },
-  { t: 110, a: 85, ay: 530, b: 180, by: 530 },
-  { t: 121, a: 140, ay: 395, b: 200, by: 430 },
-  { t: 139, a: 255, ay: 505, b: 205, by: 515 },
-  { t: 154, a: 80, ay: 550, b: 215, by: 435 },
-  { t: 173, a: 35, ay: 580, b: 205, by: 300 },
-  { t: 192, a: -100, ay: 580, b: 170, by: 270 },
-  { t: 224, a: -175, ay: 580, b: 105, by: 435 },
-  { t: 236, a: -95, ay: 580, b: -10, by: 475 },
-  { t: 250, a: -150, ay: 545, b: -95, by: 430 },
-  { t: 266, a: -65, ay: 390, b: -15, by: 295 },
-  { t: 283, a: 5, ay: 385, b: 105, by: 345 },
-  { t: 300, a: 50, ay: 515, b: 160, by: 440 },
-  { t: 317, a: -15, ay: 580, b: 75, by: 530 },
-  { t: 344, a: -170, ay: 580, b: 145, by: 530 },
-  { t: 365, a: -115, ay: 580, b: 155, by: 540 },
-  { t: 390, a: -150, ay: 580, b: 170, by: 545 },
-  { t: 424, a: -175, ay: 580, b: 150, by: 500 },
-  { t: 446, a: -175, ay: 580, b: 155, by: 405 },
-  { t: 468, a: -175, ay: 580, b: 155, by: 405 },
-  { t: 493, a: -175, ay: 580, b: 155, by: 480 },
-  { t: 530, a: -175, ay: 580, b: 155, by: 570 },
-  { t: 548, a: -175, ay: 580, b: 155, by: 580 },
-];
 export function yutaDomainMotion(s: YutaScene) {
-  const t = s.tick,
-    side = s.facing;
   let start = track[0],
     end = track[1];
   for (let i = 1; i < track.length; i++) {
     end = track[i];
-    if (t <= end.t) break;
+    if (s.tick <= end[0]) break;
     start = end;
   }
-  const p = end.t === start.t ? 1 : (t - start.t) / (end.t - start.t);
+  const p = (s.tick - start[0]) / Math.max(1, end[0] - start[0]),
+    side = s.facing;
   let a = {
-      x: 640 + mix(start.a, end.a, p) * side,
-      y: mix(start.ay, end.ay, p),
+      x: 640 + mix(start[1], end[1], p) * side,
+      y: mix(start[2], end[2], p),
     },
-    b = { x: 640 + mix(start.b, end.b, p) * side, y: mix(start.by, end.by, p) };
-  if (t < 40) {
-    const q = t / 40;
+    b = {
+      x: 640 + mix(start[3], end[3], p) * side,
+      y: mix(start[4], end[4], p),
+    };
+  if (s.tick < 40) {
+    const q = s.tick / 40;
     a = {
       x: mix(s.roots[s.attacker].x, a.x, q),
       y: mix(s.roots[s.attacker].y, a.y, q),
@@ -118,8 +124,8 @@ export function yutaDomainMotion(s: YutaScene) {
       y: mix(s.roots[s.victim].y, b.y, q),
     };
   }
-  if (t >= 548) {
-    const q = (t - 548) / 52;
+  if (s.tick >= 548) {
+    const q = (s.tick - 548) / 52;
     a = {
       x: mix(a.x, s.roots[s.attacker].x, q),
       y: mix(a.y, s.roots[s.attacker].y, q),
@@ -131,68 +137,83 @@ export function yutaDomainMotion(s: YutaScene) {
   }
   return { a, b };
 }
-export function yutaCinemaCopy(s: YutaScene): {
-  technique: CopyTechnique;
-  age: number;
-} {
-  const index = Math.min(2, Math.floor(Math.max(0, s.tick - 344) / 27));
-  return { technique: s.copyOrder[index], age: s.tick - 344 - index * 27 };
-}
 export function yutaDomainPose(s: YutaScene): { clip: string; tick: number } {
   const t = s.tick,
     p = yutaDomainPhase(t);
   if (p === "domain")
-    return t < 35
-      ? { clip: "yutaDomainSeal", tick: Math.min(33, t) }
-      : { clip: "yutaDomainDraw", tick: t - 35 };
-  if (p === "assault") {
-    if (t >= 109 && t < 140)
-      return { clip: "yutaVault", tick: (t - 109) * 1.35 };
-    const starts = [64, 94, 109, 125, 140],
-      names = [
-        "yutaCursedRush",
-        "yutaRushReturn",
-        "yutaExecution",
-        "yutaRisingCut",
-        "yutaRushFinish",
-      ];
-    let i = 0;
-    for (let j = 1; j < starts.length; j++) if (t >= starts[j]) i = j;
-    return { clip: names[i], tick: (t - starts[i]) * 1.7 };
-  }
-  if (p === "rika")
     return {
-      clip: t < 180 ? "yutaMelee" : "yutaDomainDraw",
-      tick: t < 180 ? t - 154 : (t - 180) % 36,
+      clip: t < 35 ? "yutaDomainSeal" : "yutaDomainDraw",
+      tick: t < 35 ? Math.min(33, t) : t - 35,
     };
-  if (p === "duo") {
-    const age = t - 224;
-    return age < 26
-      ? { clip: "yutaManifestCross", tick: age * 1.1 }
-      : age < 48
-        ? { clip: "yutaLaunchAcrobatics", tick: (age - 26) * 1.5 }
-        : age < 82
-          ? { clip: "yutaVault", tick: (age - 48) * 1.4 }
-          : age < 101
-            ? { clip: "yutaThinIce", tick: (age - 82) * 2 }
-            : { clip: "yutaAcroFinish", tick: (age - 101) * 2.1 };
-  }
-  if (p === "copies") {
-    const copy = yutaCinemaCopy(s);
+  if (p === "assault")
     return {
       clip:
-        copy.technique === "sky"
-          ? "yutaThinIce"
-          : copy.technique === "speech"
-            ? "yutaCursedSpeech"
-            : "yutaDhruv",
-      tick: copy.age * 1.8,
+        t < 90 ? "yutaCursedRush" : t < 105 ? "yutaManifestCross" : "yutaVault",
+      tick: t < 90 ? (t - 56) * 0.7 : t < 105 ? (t - 90) * 2 : (t - 105) * 2.3,
     };
-  }
-  if (p === "restraint")
-    return { clip: "yutaJacob", tick: Math.min(23, t - 424) };
-  if (p === "jacob")
-    return { clip: "yutaJacob", tick: Math.min(58, 24 + t - 468) };
+  if (p === "rika")
+    return {
+      clip:
+        t < 140
+          ? "yutaAcroFinish"
+          : t < 175
+            ? "yutaLaunchAcrobatics"
+            : t < 195
+              ? "yutaVault"
+              : "yutaManifestCross",
+      tick:
+        t < 140
+          ? (t - 119) * 1.5
+          : t < 175
+            ? (t - 140) * 1.4
+            : t < 195
+              ? (t - 175) * 2
+              : (t - 195) * 1.6,
+    };
+  if (p === "duo")
+    return {
+      clip:
+        t < 244
+          ? "yutaVault"
+          : t < 260
+            ? "yutaLaunchAcrobatics"
+            : t < 280
+              ? "yutaManifestAirCross"
+              : "yutaAcroFinish",
+      tick:
+        t < 244
+          ? (t - 213) * 1.7
+          : t < 260
+            ? (t - 244) * 2
+            : t < 280
+              ? (t - 260) * 1.5
+              : (t - 280) * 1.5,
+    };
+  if (p === "onslaught")
+    return {
+      clip:
+        t < 360
+          ? "yutaDomainDraw"
+          : t < 383
+            ? "yutaManifestCross"
+            : t < 406
+              ? "yutaRushReturn"
+              : "yutaAcroFinish",
+      tick:
+        t < 360
+          ? (t - 309) % 36
+          : t < 383
+            ? (t - 360) * 1.7
+            : t < 406
+              ? (t - 383) * 1.7
+              : (t - 406) * 2,
+    };
+  if (p === "restraint" || p === "jacob")
+    return {
+      clip: "yutaJacob",
+      tick:
+        p === "restraint" ? Math.min(23, t - 424) : Math.min(58, 24 + t - 468),
+    };
   return { clip: "idle", tick: t - 548 };
 }
 export function yutaCinemaRika(
@@ -203,67 +224,85 @@ export function yutaCinemaRika(
   const t = s.tick,
     p = yutaDomainPhase(t),
     side = s.facing;
-  if (s.manifested && p === "assault")
-    return {
-      sheet: "rika-duo-v8",
-      row: 0,
-      frame: Math.floor(((t - 64) % 28) / 5) % 6,
-      x: b.x + side * 85,
-      y: b.y - 12,
-      alpha: 1,
-    };
-  if (s.manifested && p === "domain")
-    return {
-      sheet: "rika-duo-v8",
-      row: 0,
-      frame: 0,
-      x: a.x - side * 75,
-      y: a.y - 35,
-      alpha: 1,
-    };
-  if (p === "rika")
-    return {
-      sheet: "rika-combat-v7",
-      row: t < 181 ? 0 : t < 204 ? 3 : 2,
-      frame:
-        t < 181
-          ? Math.min(5, Math.floor((t - 154) / 5))
-          : t < 204
-            ? Math.min(4, Math.floor((t - 181) / 5))
-            : Math.min(5, Math.floor((t - 204) / 4)),
-      x: b.x - side * 95,
-      y: b.y + 18,
-      alpha: 1,
-    };
-  if (p === "duo")
-    return {
-      sheet: "rika-duo-v8",
-      row: t < 259 ? 3 : t < 290 ? 1 : t < 320 ? 2 : 0,
-      frame: Math.floor(((t - 224) % 30) / 5),
-      x: b.x - side * (t < 259 ? -90 : 95),
-      y: b.y + 10,
-      alpha: 1,
-    };
-  if (p === "restraint" || p === "jacob")
-    return {
-      sheet: "rika-combat-v7",
-      row: 3,
-      frame: t < 446 ? Math.min(3, Math.floor((t - 424) / 6)) : t < 530 ? 3 : 5,
-      x: b.x - side * 95,
-      y: b.y + 12,
-      alpha: t < 535 ? 1 : 0.7,
-    };
+  const height =
+    p === "onslaught"
+      ? 350
+      : p === "rika"
+        ? 315
+        : p === "duo"
+          ? 285
+          : p === "restraint"
+            ? 330
+            : p === "jacob"
+              ? 310
+              : 255;
+  let row = 0,
+    frame = 0,
+    x = b.x - side * 130,
+    y = Math.max(b.y + 24, height + 210);
+  if (p === "domain") {
+    x = a.x - side * 105;
+    y = a.y - 20;
+    frame = t < 25 ? 0 : 1;
+  }
+  if (p === "assault") {
+    frame = t < 72 ? 1 : t < 80 ? 3 : t < 88 ? 4 : 5;
+  }
+  if (p === "rika") {
+    row = t < 175 ? 1 : 0;
+    frame =
+      t < 145 ? 0 : t < 155 ? 1 : t < 169 ? 3 : t < 175 ? 4 : t < 198 ? 1 : 4;
+  }
+  if (p === "duo") {
+    x = b.x + side * 145;
+    row = t < 260 ? 0 : 2;
+    frame =
+      t < 230 ? 1 : t < 240 ? 4 : t < 260 ? 5 : t < 278 ? 1 : t < 290 ? 2 : 3;
+  }
+  if (p === "onslaught") {
+    row = t < 342 ? 1 : 2;
+    frame =
+      t < 325
+        ? 0
+        : t < 337
+          ? 2
+          : t < 342
+            ? 3
+            : t < 350
+              ? 1
+              : t < 362
+                ? 2
+                : t < 405
+                  ? 4
+                  : 3;
+  }
+  if (p === "restraint") {
+    row = 1;
+    frame = t < 438 ? 1 : 2;
+  }
+  if (p === "jacob") {
+    row = 2;
+    frame = 5;
+    x = b.x - side * 165;
+  }
+  if (p === "return") {
+    row = 0;
+    frame = 0;
+    x = a.x - side * 100;
+    y = a.y - 30;
+  }
   return {
-    sheet: "rika-relay-v5",
-    row: 0,
-    frame: 0,
-    x: a.x - side * 75,
-    y: a.y - 25,
+    sheet: "rika-queen-v9",
+    row,
+    frame,
+    x,
+    y,
+    height,
     alpha:
-      p === "domain"
-        ? 0.8
-        : p === "return"
-          ? Math.max(0, 1 - (t - 548) / 40)
-          : 0.35,
+      p === "return"
+        ? Math.max(0, 1 - (t - 548) / 45)
+        : s.manifested
+          ? 1
+          : Math.min(1, (t + 5) / 22),
   };
 }

@@ -1,7 +1,6 @@
 import type { Fighter, Match } from "./combat";
 import type { Move } from "./types";
 import { rikaStageBusy } from "./yuta-rika";
-import type { CopyTechnique } from "./yuta-copy";
 import { clearYutaDuo } from "./yuta-manifest";
 import {
   domainBeats,
@@ -38,7 +37,6 @@ export interface YutaScene {
   scale: number;
   contacts: number[];
   hold: number;
-  copyOrder: CopyTechnique[];
   manifested: boolean;
   victimState?: Pick<
     Fighter,
@@ -107,12 +105,6 @@ export function beginYutaScene(
     scale: Math.max(0.55, 1 - target.combo * 0.075),
     contacts: [],
     hold: 0,
-    copyOrder: [
-      f.yuta.copy.last ?? "sky",
-      ...(["sky", "speech", "dhruv"] as CopyTechnique[]).filter(
-        (c) => c !== (f.yuta!.copy.last ?? "sky"),
-      ),
-    ],
   };
   if (kind === "manifest") {
     f.yuta.relay.resource -= 100;

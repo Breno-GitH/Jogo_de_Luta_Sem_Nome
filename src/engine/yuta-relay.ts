@@ -4,11 +4,12 @@ import { creditRelay, offerRelay, tickRelay } from "./combo-relay";
 import { rikaStageBusy } from "./yuta-rika";
 import { inputYutaQte } from "./yuta-relay-qte";
 import { clearYutaDuo } from "./yuta-manifest";
+import { releaseRikaCapture } from "./yuta-capture";
 
 export function yutaRelayValid(f: Fighter) {
   const s = f.yuta,
     t = f.opponent;
-  if (!s || !t || !s.relay.offer) return false;
+  if (!s || !t || !s.relay.offer || s.manifest.remaining) return false;
   if (
     f.health <= 0 ||
     t.health <= 0 ||
@@ -49,6 +50,10 @@ export function yutaRelayContact(f: Fighter, id: string) {
   );
   if (id === "yutaCursedSpeech") s.relay.speechUsed = true;
   if (id === "air_yutaLift") s.relay.airLiftUsed = true;
+  if (s.manifest.remaining) {
+    s.relay.offer = null;
+    return;
+  }
   if (s.relay.qte) return;
   if (
     companion ||
@@ -107,7 +112,10 @@ export function stepYutaRelay(match: Match, f: Fighter) {
   if (s.manifest.remaining > 0) {
     if (--s.manifest.remaining === 0) {
       clearYutaDuo(f);
+      s.manifest.exhaustion = 36;
+      releaseRikaCapture(f, "manifest-ended");
       s.manifest.cooldown = 240;
+      s.rika.cooldown = Math.max(s.rika.cooldown, 36);
       s.rika.phase = "returning";
       s.rika.tick = 0;
     }
@@ -118,6 +126,7 @@ export function yutaPartnerMotion(f: Fighter, input: InputFrame) {
   const s = f.yuta;
   if (!s) return;
   const r = s.rika;
+  if (s.manifest.exhaustion && ["walk", "dash"].includes(f.state)) f.vx *= 0.78;
   if (r.phase === "boosting") {
     const dx = r.x + r.facing * 28 - f.x;
     const at = s.relay.qte ? 16 : 10;

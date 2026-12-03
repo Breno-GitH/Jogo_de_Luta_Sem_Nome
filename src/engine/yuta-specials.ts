@@ -360,6 +360,7 @@ export function yutaSpecialCommand(
   return index < 0 ? undefined : yutaSpecialIds[offset + index];
 }
 export function canStartYutaSpecial(f: Fighter, id: string) {
+  if (f.yuta?.manifest.exhaustion) return false;
   if (id === manifestStrikeId) return canManifestStrike(f);
   if (id === "yutaManifest")
     return f.yuta?.manifest.remaining

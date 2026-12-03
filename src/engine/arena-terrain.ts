@@ -78,7 +78,7 @@ export function applyEventConsequence(arena: ArenaState, event: ArenaEventState)
       add("beam", event.x - 63, 580, 126, 35, 660, 42);
       if (event.variant === "transformation" && dojoRoom(arena) !== "garden") add("wood-floor", event.x - 85, 580, 170, 24, 0);
       break;
-    case "alien-sign": case "cargo-cart": case "smoothy-sign": case "delivery-cart": add("market-wreck", event.x - 65, 580, 130, 36, 840, 65); break;
+    case "alien-sign": case "cargo-cart": case "smoothy-sign": case "delivery-cart": add("market-wreck", event.x - 65, 580, 130, 30, arena.id==='undertown'&&arena.ben?.area==='market'?450:840, 65); break;
     case "patio-collapse": add("patio-wreck", event.x - 50, 580, 100, 34, 660, 45); break;
     case "smoothie-spill": add("slick", event.x - 90, 580, 180, 5, 420); break;
     case "mana-fracture": add("crystal", event.x - 70, 580, 140, 8, 660, 75); break;

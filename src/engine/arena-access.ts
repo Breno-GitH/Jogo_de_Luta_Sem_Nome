@@ -8,6 +8,7 @@ export interface AccessImpact {
   direction: -1 | 1;
   origin: number;
   ticks: number;
+  damage?:number;
 }
 export interface ArenaAccess {
   impacts: AccessImpact[];
@@ -59,6 +60,7 @@ export function observeArenaAccess(m: Match, hits: readonly CombatHit[]) {
       direction: direction as -1 | 1,
       origin: f.x,
       ticks: 90,
+      damage:hit.damage,
     });
   }
 }

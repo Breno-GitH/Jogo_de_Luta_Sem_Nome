@@ -67,9 +67,11 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         match.fighters[0].x = 1150; match.fighters[1].x = 1240; duration = 240;
       } else if (stage === "ben-lift") {
         match.arena.ben!.supports = 3; match.arena.ben!.exposed = true;
+        Object.assign(match.arena.ben!, { areaAge: 4000, accessCharges: 1, chargeUntil: 4900, lastChargeAt: 3500 });
         match.fighters[0].x = 1060; match.fighters[1].x = 1130; duration = 240;
       } else if (stage === "ben-return") {
         match.arena.ben!.area = "smoothy"; match.arena.ben!.used = true;
+        match.arena.ben!.areaAge = 480;
         match.fighters[0].x = 1070; match.fighters[1].x = 1160; duration = 230;
       } else if (stage === "dojo-rooms") {
         match.fighters[0].x = 1060; match.fighters[1].x = 1140; duration = 130;
@@ -113,8 +115,8 @@ it("replays all nine authored events, terrain, a descent and a fatal ledge fall 
         if (stage === "clover-fall" && match.arena.ringOutSeat !== undefined) break;
       }
       if (stage === "enies-descent" || (extraEnies as readonly string[]).includes(stage)) expect(match.arena.level).toBe(1);
-      else if (stage === "ben-first-call-classic") expect(match.arena.ben!.area).toBe("market");
-      else if (stage === "ben-lift" || stage.startsWith("ben-first-call")) expect(match.arena.ben!.area).toBe("smoothy");
+      else if (stage.startsWith("ben-first-call")) expect(match.arena.ben!.area).toBe("market");
+      else if (stage === "ben-lift") expect(match.arena.ben!.area).toBe("smoothy");
       else if (stage === "ben-return") expect(match.arena.ben!.area).toBe("market");
       else if (stage === "dojo-rooms") expect(match.arena.dojo!.room).toBe("veranda");
       else if (stage === "anteiku-entry") expect(match.arena.anteiku!.area).toBe("cafe");

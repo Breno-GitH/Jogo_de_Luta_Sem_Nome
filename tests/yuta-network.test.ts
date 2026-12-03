@@ -115,6 +115,8 @@ describe("Yuta through two actual Socket.IO clients", () => {
         let domain = false,
           jacob = false,
           relayed = false;
+        let fullCaptureCuts = 0,
+          fullCaptureThrow = false;
         let duoHits = 0,
           exclusive = false;
         const qteInputs = new Set<string>();
@@ -236,6 +238,12 @@ describe("Yuta through two actual Socket.IO clients", () => {
             if (tick === 1) frame.pressed = ["light"];
             if (tick === 102) frame.pressed = ["heavy"];
           }
+          if (scenario === "manifestCapture") {
+            frame.pressed = [];
+            frame.direction = 0;
+            frame.down = tick === 1 || tick === 3;
+            if (tick === 3) frame.pressed = ["medium"];
+          }
           const inputTick = room.tick + INPUT_DELAY + 1;
           host.emit("match:input", {
             matchId: room.matchId,
@@ -263,6 +271,10 @@ describe("Yuta through two actual Socket.IO clients", () => {
           app.rooms.pump();
           const steps = await Promise.all(packets);
           duoHits += m.hits.filter((h) => h.move.startsWith("yutaDuo:")).length;
+          fullCaptureCuts += m.hits.filter((h) =>
+            h.move.startsWith("yutaFullCaptureCut:"),
+          ).length;
+          fullCaptureThrow ||= m.hits.some((h) => h.move === "yutaRikaThrow");
           exclusive ||= a.moveId === "yutaManifestStrike";
           steps.forEach((p, seat) => {
             copies[seat].step(p.inputs);
@@ -299,6 +311,14 @@ describe("Yuta through two actual Socket.IO clients", () => {
           expect(exclusive).toBe(true);
           expect(a.yuta!.manifest.remaining).toBeGreaterThan(0);
           expect(a.yuta!.rika.phase).toBe("following");
+          return;
+        }
+        if (scenario === "manifestCapture") {
+          expect(fullCaptureCuts).toBe(2);
+          expect(fullCaptureThrow).toBe(true);
+          expect(relayed).toBe(false);
+          expect(m.yutaRelayScene).toBeUndefined();
+          expect(b.state).not.toBe("grabbed");
           return;
         }
         if (

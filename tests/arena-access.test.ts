@@ -43,7 +43,7 @@ function setup(arena: ArenaId, from: string, x: number, direction: number) {
   if (m.arena.dojo) m.arena.dojo.room = from as never;
   if (m.arena.cairo) m.arena.cairo.area = from as never;
   if (m.arena.anteiku) m.arena.anteiku.area = from as never;
-  if (m.arena.ben) m.arena.ben.area = from as never;
+  if (m.arena.ben) { m.arena.ben.area = from as never; Object.assign(m.arena.ben,{areaAge:4000,accessCharges:1,chargeUntil:4900,lastChargeAt:3500}); }
   if (m.arena.god) {
     m.arena.god.area = from as never;
     m.arena.level = from === "island" ? 0 : 1;

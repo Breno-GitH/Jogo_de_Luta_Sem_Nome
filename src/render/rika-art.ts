@@ -6,7 +6,11 @@ export function rikaCombatCel(
   frame: number,
   facing: number,
 ) {
-  const cells = registerArenaSheet(image, 6, 4);
+  const cells = registerArenaSheet(
+    image,
+    6,
+    image.src.includes("rika-queen-v9") ? 3 : 4,
+  );
   const reference = image.src.includes("rika-v3")
     ? cells[1][0].height
     : cells[0][0].height;

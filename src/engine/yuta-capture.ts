@@ -30,6 +30,10 @@ export function releaseRikaCapture(
       r.capture && f.match ? f.match.fighters[r.capture.victim] : f.opponent;
   r.capture = null;
   r.holding = false;
+  if (owned && r.full && f.moveId === "yutaRikaGrab" && f.state === "attack") {
+    f.setState("throwRecover");
+    f.buffer.clear();
+  }
   if (owned && target?.state === "grabbed") {
     target.setState(target.health > 0 ? "hitstun" : "ko");
     target.stun = 12;

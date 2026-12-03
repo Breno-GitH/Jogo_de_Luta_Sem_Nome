@@ -1,14 +1,10 @@
 import type { Match, Fighter } from "../engine/combat";
 import { domainBeats } from "../engine/yuta-super";
-import {
-  yutaDomainPhase,
-  yutaCinemaRika,
-  yutaCinemaCopy,
-} from "../engine/yuta-super-acts";
+import { yutaDomainPhase, yutaCinemaRika } from "../engine/yuta-super-acts";
 import { registerArenaSheet } from "./arena-registration";
 import { rikaCombatCel } from "./rika-art";
 import { yutaEffectCel } from "./yuta-sprite-fx";
-import { drawYutaSpatialFold } from "./yuta-spatial-fold";
+
 type Images = Map<string, HTMLImageElement>;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 export function yutaSceneCamera(m: Match) {
@@ -34,20 +30,22 @@ export function yutaSceneCamera(m: Match) {
           ? 1.1
           : phase === "rika"
             ? 1.12
-            : phase === "duo"
-              ? t < 270
-                ? 1.16
-                : 1.08
-              : phase === "restraint"
-                ? 1.2
-                : phase === "jacob"
-                  ? 1
-                  : 1.03;
+            : phase === "onslaught"
+              ? 1.07
+              : phase === "duo"
+                ? t < 270
+                  ? 1.16
+                  : 1.08
+                : phase === "restraint"
+                  ? 1.2
+                  : phase === "jacob"
+                    ? 1
+                    : 1.03;
   const focus = (a.x + b.x) / 2,
     half = 640 / scale;
   return {
     x: Math.max(half, Math.min(1280 - half, focus)),
-    y: 360,
+    y: phase === "onslaught" ? 345 : 360,
     scale,
     shakeX:
       s.kind === "domain" &&
@@ -120,7 +118,7 @@ export function drawYutaSceneCompanion(
       Math.sign(b.x - pose.x) || s.facing,
     ),
     cel = chosen.cel,
-    scale = (s.kind === "manifest" ? 230 : 215) / chosen.reference;
+    scale = (s.kind === "manifest" ? 230 : pose.height) / chosen.reference;
   c.save();
   c.translate(pose.x, pose.y);
   c.scale(chosen.facing, 1);
@@ -135,94 +133,6 @@ export function drawYutaSceneCompanion(
     cel.height * scale,
   );
   c.restore();
-}
-function drawCopied(
-  c: CanvasRenderingContext2D,
-  s: NonNullable<Match["yutaScene"]>,
-  a: Fighter,
-  b: Fighter,
-  images: Images,
-) {
-  const copy = yutaCinemaCopy(s),
-    age = copy.age,
-    face = s.facing,
-    art = images.get("yuta/copied-fx-v4.png");
-  if (copy.technique === "sky") {
-    drawYutaSpatialFold(
-      c,
-      b.x - face * 60,
-      b.y - 150,
-      160,
-      145,
-      clamp(age / 12),
-      age,
-      face,
-    );
-    yutaEffectCel(
-      c,
-      art,
-      age < 14 ? 1 : 2,
-      Math.min(5, Math.floor((age < 14 ? age : age - 14) / 2.4)),
-      b.x,
-      b.y - 85,
-      250,
-      205,
-      face,
-      1,
-      3,
-    );
-  } else if (copy.technique === "speech") {
-    yutaEffectCel(
-      c,
-      images.get("yuta/copied-body-v4.png"),
-      3,
-      3,
-      a.x - face * 100,
-      a.y - 230,
-      225,
-      155,
-      face,
-      clamp(age / 5) * clamp((27 - age) / 5),
-      4,
-    );
-    if (age >= 10)
-      yutaEffectCel(
-        c,
-        art,
-        0,
-        Math.min(5, Math.floor((age - 10) / 3)),
-        (a.x + b.x) / 2,
-        b.y - 90,
-        290,
-        140,
-        face,
-        1,
-        3,
-      );
-  } else {
-    const image = images.get("yuta/dhruv-v4.png");
-    if (!image?.complete || !image.naturalWidth) return;
-    const cells = registerArenaSheet(image, 6, 2);
-    for (let i = 0; i < 3; i++) {
-      const p = clamp((age - i * 3) / 19),
-        cel = cells[i % 2][Math.floor(age / 3) % 6],
-        scale = 48 / cells[0][0].height;
-      c.save();
-      c.translate(
-        a.x + (b.x - a.x) * p,
-        a.y - 85 - Math.sin(p * Math.PI) * (80 + i * 15),
-      );
-      c.scale(face, 1);
-      c.drawImage(
-        cel.image,
-        -cel.pivot * scale,
-        -cel.height * scale,
-        cel.width * scale,
-        cel.height * scale,
-      );
-      c.restore();
-    }
-  }
 }
 export function drawYutaSceneEffects(
   c: CanvasRenderingContext2D,
@@ -308,18 +218,7 @@ export function drawYutaSceneEffects(
       200,
       s.facing,
     );
-  if (phase === "duo" && t >= 306 && t < 326)
-    drawYutaSpatialFold(
-      c,
-      b.x - 70,
-      b.y - 145,
-      170,
-      145,
-      clamp((t - 306) / 12),
-      t - 306,
-      s.facing,
-    );
-  if (phase === "copies") drawCopied(c, s, a, b, images);
+
   if (phase === "jacob") {
     const age = t - 468,
       frame = age < 32 ? Math.min(3, Math.floor(age / 8)) : age < 66 ? 4 : 5;
@@ -355,6 +254,24 @@ export function drawYutaSceneEffects(
     light.addColorStop(1, "#fff8d700");
     c.fillStyle = light;
     c.fillRect(b.x - 290, b.y - 290, 580, 580);
+    c.globalAlpha = clamp(age / 14) * clamp((548 - t) / 12);
+    c.strokeStyle = "#fff8cb";
+    c.lineWidth = 3;
+    for (let n = 0; n < 7; n++) {
+      const y = 140 + n * 60 - ((age * 2) % 60),
+        w = 75 + n * 15;
+      c.beginPath();
+      c.ellipse(b.x, y, w, 16, 0, 0, Math.PI * 2);
+      c.stroke();
+      if (n < 6) {
+        c.beginPath();
+        c.moveTo(b.x - w, y);
+        c.lineTo(b.x - w - 15, y + 60);
+        c.moveTo(b.x + w, y);
+        c.lineTo(b.x + w + 15, y + 60);
+        c.stroke();
+      }
+    }
     c.restore();
   }
 }
@@ -367,26 +284,18 @@ export function drawYutaSceneScreen(c: CanvasRenderingContext2D, m: Match) {
   c.fillStyle = "#060a13";
   c.fillRect(0, 0, 1280, 26);
   c.fillRect(0, 694, 1280, 26);
-  const copy =
-    s.kind === "domain" && phase === "copies"
-      ? yutaCinemaCopy(s).technique
-      : undefined;
   const title =
     s.kind === "manifest"
-      ? "RIKA — MANIFESTAÇÃO COMPLETA"
+      ? "RIKA — DUPLA ATIVA"
       : phase === "domain"
         ? "EXPANSÃO DE DOMÍNIO — AMOR MÚTUO AUTÊNTICO"
-        : phase === "duo"
-          ? "YUTA × RIKA"
-          : copy === "sky"
-            ? "THIN ICE BREAKER"
-            : copy === "speech"
-              ? "DON’T MOVE!"
-              : copy === "dhruv"
-                ? "SHIKIGAMIS DE DHRUV"
-                : phase === "jacob"
-                  ? "JACOB’S LADDER — ESCADA DE JACÓ"
-                  : "";
+        : phase === "onslaught"
+          ? "RIKA — RAINHA DAS MALDIÇÕES"
+          : phase === "duo"
+            ? "YUTA × RIKA — ATAQUE CONJUNTO"
+            : phase === "jacob"
+              ? "JACOB’S LADDER — ESCADA DE JACÓ"
+              : "";
   c.textAlign = "center";
   c.font = "bold 20px monospace";
   c.lineWidth = 4;
@@ -414,7 +323,7 @@ export function drawYutaCollaboration(
   c.fillRect(x - 3, 649, 312, 56);
   c.fillStyle = "#b6def8";
   c.fillText(
-    `COLABORAÇÃO ${Math.floor(s.relay.resource)}%${s.manifest.remaining ? ` · RIKA ${(s.manifest.remaining / 60).toFixed(1)}s` : ""}`,
+    `${s.manifest.remaining ? "DUPLA ATIVA" : "COLABORAÇÃO"} ${Math.floor(s.relay.resource)}%${s.manifest.remaining ? ` · RIKA ${(s.manifest.remaining / 60).toFixed(1)}s` : ""}`,
     x,
     660,
   );
@@ -431,7 +340,7 @@ export function drawYutaCollaboration(
     685,
   );
   c.fillText(
-    `MEMÓRIA · ${s.copy.last ?? "—"} · ↓↓+${keys[2]} ${s.manifest.remaining?'EXECUÇÃO EM DUPLA':'MANIFESTAÇÃO'}`,
+    `MEMÓRIA · ${s.copy.last ?? "—"} · ↓↓+${keys[2]} ${s.manifest.remaining ? "EXECUÇÃO EM DUPLA" : "MANIFESTAÇÃO"}`,
     x,
     699,
   );

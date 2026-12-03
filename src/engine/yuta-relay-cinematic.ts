@@ -61,6 +61,7 @@ export function beginYutaRelayScene(
     m.capture ||
     m.cinematicActive ||
     s.relay.cinematicUsed ||
+    s.manifest.remaining > 0 ||
     !s.relay.offer ||
     !["hitstun", "grabbed"].includes(b.state) ||
     a.health <= 0 ||

@@ -1,7 +1,7 @@
 {
   "branch": "yuta-okkotsu",
   "scope": "Yuta Okkotsu e Rika jogáveis; seis etapas com validação em jogo e publicação local",
-  "currentStage": "Yuta 3.2 validado no motor, navegador e XAMPP; código publicado na branch yuta-okkotsu",
+  "currentStage": "Yuta 3.3 e Undertown validados no motor e navegador; publicação em validação",
   "identityModel": "modelos-v2.png",
   "identityStatus": "Refinado após pedido de maior fidelidade; não reutilizar os primeiros atlas genéricos",
   "stages": [
@@ -101,9 +101,10 @@
       "yuta20-art-prompts.json",
       "yuta20-domain-body-prompt.json",
       "yuta30-art-prompts.json",
-      "yuta32-art-prompts.json"
+      "yuta32-art-prompts.json",
+      "yuta33-art-provenance.json"
     ],
-    "bodySheets": "public/sprites/yuta/*-v3.png até *-v8.png; somente atlas selecionados",
+    "bodySheets": "public/sprites/yuta/*-v3.png até *-v9.png; somente atlas selecionados",
     "rejectedSheets": [
       "deployment/audit/yuta/rejected/movement.png",
       "deployment/audit/yuta/rejected/specials-v3.png"
@@ -124,6 +125,21 @@
     ],
     "publication": "em validação",
     "registeredYutaCels": 240
+  },
+  "stage33Validation": {
+    "engineVersion": "33520e4ce7d832bab89b0dda",
+    "distinctTests": 372,
+    "finalTargetedRerun": 70,
+    "actualYutaSocketScenarios": 6,
+    "browserTests": 3,
+    "newRikaCels": 18,
+    "clippedNewCels": 0,
+    "manifestation": "Dupla contínua de 720 ticks ativos, sem QTE; Relay preservado no estado base",
+    "super": "Coreografia de dupla sem técnicas copiadas; 386 de dano antes da redução; Jacob's Ladder preservado",
+    "undertown": "45 segundos iniciais, dois impactos separados; retorno após 8 segundos; intervalo de 60 segundos para nova subida",
+    "evidence": "evidence/yuta33",
+    "videos": ["evidence/yuta33/continuous-duo.webm", "evidence/yuta33/new-domain.webm"],
+    "publication": "em validação"
   },
   "stage32Validation": {
     "sourceCommit": "8cd52ab6209764d56984248802f3e724bd928a62",

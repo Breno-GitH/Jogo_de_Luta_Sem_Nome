@@ -33,6 +33,8 @@ export interface YutaManifestState {
   duoCooldown: number;
   serial: number;
   exclusiveCooldown: number;
+  pending: { source: string; age: number; cast: number } | null;
+  exhaustion: number;
 }
 export const newYutaManifest = (): YutaManifestState => ({
   remaining: 0,
@@ -41,6 +43,8 @@ export const newYutaManifest = (): YutaManifestState => ({
   duoCooldown: 0,
   serial: 0,
   exclusiveCooldown: 0,
+  pending: null,
+  exhaustion: 0,
 });
 export const manifestStrikeId = "yutaManifestStrike";
 export const manifestStrike: Move = {
@@ -84,21 +88,19 @@ export function canManifestStrike(f: Fighter) {
 export function clearYutaDuo(f: Fighter) {
   if (!f.yuta) return;
   f.yuta.manifest.duo = null;
+  f.yuta.manifest.pending = null;
   if (f.yuta.rika.phase === "duo") {
     f.yuta.rika.phase = "returning";
     f.yuta.rika.tick = 0;
   }
 }
 /** One command creates one finite partner action. Each strike still requires its own collision. */
-export function beginYutaDuo(f: Fighter, id: string) {
+export function beginYutaDuo(f: Fighter, id: string, queued = false) {
   const s = f.yuta;
   if (
     !s?.manifest.remaining ||
-    s.manifest.duo ||
-    s.manifest.duoCooldown ||
     s.rika.holding ||
-    !["following", "hidden"].includes(s.rika.phase) ||
-    s.rika.cooldown
+    !["following", "hidden", "returning", "duo"].includes(s.rika.phase)
   )
     return;
   if (
@@ -117,6 +119,8 @@ export function beginYutaDuo(f: Fighter, id: string) {
     !normal &&
     ![
       "yutaCursedRush",
+      "yutaRushReturn",
+      "yutaRushFinish",
       "yutaRisingCut",
       "yutaExecution",
       "yutaThinIce",
@@ -125,28 +129,37 @@ export function beginYutaDuo(f: Fighter, id: string) {
     ].includes(id)
   )
     return;
+  if (s.manifest.duo || s.manifest.duoCooldown) {
+    if (!queued)
+      s.manifest.pending = { source: id, age: 0, cast: s.relay.cast };
+    return;
+  }
   const kind: DuoKind =
     id === manifestStrikeId
       ? "twin"
-      : id === "yutaCursedRush"
-        ? "rush"
-        : id === "yutaRisingCut"
-          ? "launch"
-          : id === "yutaExecution"
-            ? "heavy"
-            : id === "yutaThinIce"
-              ? "fold"
-              : id === "yutaDhruv"
-                ? "sweep"
-                : id.startsWith("crouch")
-                  ? "overhead"
-                  : id.startsWith("air")
-                    ? "aerial"
-                    : id.endsWith("heavy")
-                      ? "heavy"
-                      : id.endsWith("medium")
-                        ? "cross"
-                        : "jab";
+      : id === "yutaRushReturn"
+        ? "cross"
+        : id === "yutaRushFinish"
+          ? "heavy"
+          : id === "yutaCursedRush"
+            ? "rush"
+            : id === "yutaRisingCut"
+              ? "launch"
+              : id === "yutaExecution"
+                ? "heavy"
+                : id === "yutaThinIce"
+                  ? "fold"
+                  : id === "yutaDhruv"
+                    ? "sweep"
+                    : id.startsWith("crouch")
+                      ? "overhead"
+                      : id.startsWith("air")
+                        ? "aerial"
+                        : id.endsWith("heavy")
+                          ? "heavy"
+                          : id.endsWith("medium")
+                            ? "cross"
+                            : "jab";
   const at =
       kind === "twin"
         ? [14, 27]
@@ -164,8 +177,8 @@ export function beginYutaDuo(f: Fighter, id: string) {
     source: id,
     kind,
     age: 0,
-    duration: at.at(-1)! + 20,
-    at,
+    duration: at.at(-1)! + 10,
+    at: queued ? at.map((t) => Math.max(6, t - f.stateFrame)) : at,
     hits: [],
     confirmed: false,
     fromX: r.x,
@@ -174,8 +187,9 @@ export function beginYutaDuo(f: Fighter, id: string) {
     y: f.y - (kind === "overhead" ? 45 : kind === "aerial" ? 25 : 10),
     facing: kind === "cross" ? -f.facing : f.facing,
   };
+  if (queued) s.manifest.duo.duration = s.manifest.duo.at.at(-1)! + 10;
   s.manifest.duoCooldown =
-    kind === "heavy" || kind === "twin" ? 70 : kind === "jab" ? 36 : 48;
+    kind === "twin" ? 54 : kind === "heavy" ? 28 : kind === "jab" ? 20 : 24;
   r.phase = "duo";
   r.tick = 0;
   r.struck = true;
@@ -200,8 +214,25 @@ export function stepYutaManifest(m: Match, f: Fighter) {
   const state = s.manifest,
     r = s.rika;
   r.full = state.remaining > 0;
+  if (state.exhaustion > 0) state.exhaustion--;
   if (state.duoCooldown > 0) state.duoCooldown--;
   if (state.exclusiveCooldown > 0) state.exclusiveCooldown--;
+  if (state.pending) {
+    state.pending.age++;
+    if (
+      !state.remaining ||
+      state.pending.age > 26 ||
+      f.state !== "attack" ||
+      f.moveId !== state.pending.source ||
+      state.pending.cast !== s.relay.cast
+    )
+      state.pending = null;
+    else if (!state.duo && !state.duoCooldown) {
+      const next = state.pending;
+      state.pending = null;
+      beginYutaDuo(f, next.source, true);
+    }
+  }
   const d = state.duo;
   if (!d) return;
   if (
@@ -268,7 +299,8 @@ export function stepYutaManifest(m: Match, f: Fighter) {
     }
   }
   if (d.age >= d.duration) {
+    const pending = state.pending;
     clearYutaDuo(f);
-    r.cooldown = Math.max(12, r.cooldown);
+    state.pending = pending;
   }
 }

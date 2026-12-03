@@ -1,0 +1,13 @@
+{
+  "asset": "public/sprites/yuta/rika-queen-v9.png",
+  "method": "Geração original pelo imagegen integrado; revisão de recorte pelo mesmo gerador",
+  "selectedGeneration": "exec-3bb19040-ab07-4110-9f95-36952b90406a.png",
+  "rejectedGeneration": "exec-6223af09-a4de-4bd0-8e27-52e5dcbff6e0.png",
+  "rejectionReason": "Margem insuficiente junto ao topo da cabeça",
+  "layout": { "columns": 6, "rows": 3, "cels": 18 },
+  "designIntent": "Rika posterior ao volume zero: cabeça óssea estriada, olho vermelho central, mandíbula ampla, braços longos ligados aos ombros, garras e corpo negro afilado. Forma maior e mais ameaçadora para a Super. Três linhas: avanço e punho; captura, elevação e soltura; martelo descendente e abertura dos braços.",
+  "notes": "Este registro descreve a direção de arte e a geração selecionada; não é uma transcrição literal do prompt. Nenhum sprite pronto de MUGEN foi importado. O atlas é registrado pelo renderizador, mantendo margem para mãos e cabeça. A inspeção visual complementa a verificação de recorte.",
+  "runtimeProof": "evidence/yuta33/queen-runtime.png",
+  "runtimeAudit": "evidence/yuta33/queen-runtime.json",
+  "references": "yuta32-references.md"
+}

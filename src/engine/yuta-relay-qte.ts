@@ -33,11 +33,6 @@ export function inputYutaQte(f: Fighter): boolean {
   else if (back && s.relay.resource >= 100) route = "total";
   else if (f.opponent!.airborne && f.input.direction === f.facing)
     route = "aerial";
-  if (s.manifest.remaining) {
-    if (route === "catapult") route = "manifestLaunch";
-    else if (route === "capture") route = "manifestCapture";
-    else if (!["speech", "spatial"].includes(route)) route = "manifestCross";
-  }
   const accepted = beginYutaRelayScene(f.match!, f, route, needsSpeech);
   if (accepted) {
     if (needsSpeech) f.meter -= 28;
