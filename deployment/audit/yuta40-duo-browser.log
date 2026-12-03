@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:3664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\duo-undertown.pw.mjs:60:1 › continuous duo: nine normals, nine specials, paired capture and a new finite domain (49.1s)
+  ok 2 e2e\duo-undertown.pw.mjs:326:1 › Undertown stays the main area and uses two spaced physical impacts for rare surface visits (23.1s)
+
+  2 passed (1.3m)

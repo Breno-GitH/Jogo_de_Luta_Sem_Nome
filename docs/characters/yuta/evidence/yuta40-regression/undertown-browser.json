@@ -1,0 +1,25 @@
+{
+  "early": {
+    "area": "market",
+    "charges": 0,
+    "lift": false
+  },
+  "first": {
+    "area": "market",
+    "charges": 1,
+    "lift": false,
+    "age": 2912
+  },
+  "ascent": {
+    "area": "market",
+    "lift": "smoothy"
+  },
+  "tooSoon": false,
+  "returnTo": "market",
+  "residency": {
+    "area": "market",
+    "cooldown": 3516,
+    "age": 84
+  },
+  "errors": []
+}

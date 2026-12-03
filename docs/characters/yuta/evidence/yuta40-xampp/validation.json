@@ -1,0 +1,1382 @@
+{
+  "beams": {
+    "beam-normal-right": {
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 34,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:0",
+          "damage": 22,
+          "blocked": false,
+          "combo": 1
+        },
+        {
+          "serial": 2,
+          "frame": 41,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:1",
+          "damage": 20,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 50,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:2",
+          "damage": 39,
+          "blocked": false,
+          "combo": 3
+        }
+      ],
+      "health": 919,
+      "cast": null,
+      "phase": "hidden",
+      "sameRika": true,
+      "remaining": 0,
+      "before": 0
+    },
+    "beam-normal-left": {
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 34,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:0",
+          "damage": 22,
+          "blocked": false,
+          "combo": 1
+        },
+        {
+          "serial": 2,
+          "frame": 41,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:1",
+          "damage": 20,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 50,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:2",
+          "damage": 39,
+          "blocked": false,
+          "combo": 3
+        }
+      ],
+      "health": 919,
+      "cast": null,
+      "phase": "hidden",
+      "sameRika": true,
+      "remaining": 0,
+      "before": 0
+    },
+    "beam-full-right": {
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 25,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:0",
+          "damage": 23,
+          "blocked": false,
+          "combo": 1
+        },
+        {
+          "serial": 2,
+          "frame": 32,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:1",
+          "damage": 21,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 40,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:2",
+          "damage": 20,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 47,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:3",
+          "damage": 36,
+          "blocked": false,
+          "combo": 4
+        }
+      ],
+      "health": 900,
+      "cast": null,
+      "phase": "following",
+      "sameRika": true,
+      "remaining": 502,
+      "before": 720
+    },
+    "beam-full-left": {
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 25,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:0",
+          "damage": 23,
+          "blocked": false,
+          "combo": 1
+        },
+        {
+          "serial": 2,
+          "frame": 32,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:1",
+          "damage": 21,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 40,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:2",
+          "damage": 20,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 47,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaPureLoveBeam:1:3",
+          "damage": 36,
+          "blocked": false,
+          "combo": 4
+        }
+      ],
+      "health": 900,
+      "cast": null,
+      "phase": "following",
+      "sameRika": true,
+      "remaining": 502,
+      "before": 720
+    }
+  },
+  "routes": {
+    "dance": {
+      "report": {
+        "route": "dance",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "cycloneSword"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "doublePredator"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          }
+        ],
+        "hits": 8,
+        "damage": 118
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 2,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:cycloneSword",
+          "damage": 16,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:cycloneSword",
+          "damage": 15,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:cycloneSword",
+          "damage": 18,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 13,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 14,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 15,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:toolBreaker",
+          "damage": 13,
+          "blocked": false,
+          "combo": 8
+        },
+        {
+          "serial": 9,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:toolBreaker",
+          "damage": 14,
+          "blocked": false,
+          "combo": 9
+        }
+      ]
+    },
+    "capture": {
+      "report": {
+        "route": "capture",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "catchThrow"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "clawFrenzy"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          }
+        ],
+        "hits": 10,
+        "damage": 156
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:catchThrow",
+          "damage": 24,
+          "blocked": false,
+          "combo": 1
+        },
+        {
+          "serial": 2,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:catchThrow",
+          "damage": 26,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:toolBreaker",
+          "damage": 21,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:toolBreaker",
+          "damage": 23,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 11,
+          "blocked": false,
+          "combo": 8
+        },
+        {
+          "serial": 9,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:toolBreaker",
+          "damage": 12,
+          "blocked": false,
+          "combo": 9
+        },
+        {
+          "serial": 10,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:toolBreaker",
+          "damage": 12,
+          "blocked": false,
+          "combo": 10
+        }
+      ]
+    },
+    "catapult": {
+      "report": {
+        "route": "catapult",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "catapultLaunch"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "cycloneSword"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "clawFrenzy"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "fallingExecution"
+          }
+        ],
+        "hits": 11,
+        "damage": 138
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:catapultLaunch",
+          "damage": 24,
+          "blocked": false,
+          "combo": 1
+        },
+        {
+          "serial": 2,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:cycloneSword",
+          "damage": 16,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:cycloneSword",
+          "damage": 15,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:cycloneSword",
+          "damage": 18,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 11,
+          "blocked": false,
+          "combo": 8
+        },
+        {
+          "serial": 9,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:fallingExecution",
+          "damage": 8,
+          "blocked": false,
+          "combo": 9
+        },
+        {
+          "serial": 10,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:fallingExecution",
+          "damage": 8,
+          "blocked": false,
+          "combo": 10
+        },
+        {
+          "serial": 11,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:fallingExecution",
+          "damage": 11,
+          "blocked": false,
+          "combo": 11
+        }
+      ]
+    },
+    "speech": {
+      "report": {
+        "route": "speech",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "clawFrenzy"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          }
+        ],
+        "hits": 8,
+        "damage": 110
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 2,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:doubleCut",
+          "damage": 21,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:doubleCut",
+          "damage": 21,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 10,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 10,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 12,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:toolBreaker",
+          "damage": 13,
+          "blocked": false,
+          "combo": 8
+        },
+        {
+          "serial": 9,
+          "frame": 29,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:toolBreaker",
+          "damage": 14,
+          "blocked": false,
+          "combo": 9
+        }
+      ]
+    },
+    "tool": {
+      "report": {
+        "route": "tool",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "doublePredator"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          }
+        ],
+        "hits": 7,
+        "damage": 124
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 2,
+          "frame": 10,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:toolBreaker",
+          "damage": 22,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 10,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:toolBreaker",
+          "damage": 25,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 10,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 14,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 10,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 15,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 10,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 17,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 10,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:toolBreaker",
+          "damage": 15,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 10,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:toolBreaker",
+          "damage": 16,
+          "blocked": false,
+          "combo": 8
+        }
+      ]
+    },
+    "loveBurst": {
+      "report": {
+        "route": "loveBurst",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "clawFrenzy"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "cycloneSword"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "loveBurst"
+          }
+        ],
+        "hits": 11,
+        "damage": 131
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 2,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:doubleCut",
+          "damage": 21,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:doubleCut",
+          "damage": 21,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 10,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 10,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 9,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:clawFrenzy",
+          "damage": 12,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:cycloneSword",
+          "damage": 9,
+          "blocked": false,
+          "combo": 8
+        },
+        {
+          "serial": 9,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:cycloneSword",
+          "damage": 8,
+          "blocked": false,
+          "combo": 9
+        },
+        {
+          "serial": 10,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:cycloneSword",
+          "damage": 9,
+          "blocked": false,
+          "combo": 10
+        },
+        {
+          "serial": 11,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:loveBurst",
+          "damage": 10,
+          "blocked": false,
+          "combo": 11
+        },
+        {
+          "serial": 12,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:loveBurst",
+          "damage": 12,
+          "blocked": false,
+          "combo": 12
+        }
+      ]
+    },
+    "total": {
+      "report": {
+        "route": "total",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "doublePredator"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "catapultLaunch"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          },
+          {
+            "index": 4,
+            "grade": "PERFECT",
+            "action": "joint"
+          }
+        ],
+        "hits": 10,
+        "damage": 154
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 2,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:doubleCut",
+          "damage": 21,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:doubleCut",
+          "damage": 21,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 14,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 15,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doublePredator",
+          "damage": 17,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:catapultLaunch",
+          "damage": 15,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:toolBreaker",
+          "damage": 13,
+          "blocked": false,
+          "combo": 8
+        },
+        {
+          "serial": 9,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:toolBreaker",
+          "damage": 14,
+          "blocked": false,
+          "combo": 9
+        },
+        {
+          "serial": 10,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:4:joint",
+          "damage": 12,
+          "blocked": false,
+          "combo": 10
+        },
+        {
+          "serial": 11,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:4:joint",
+          "damage": 12,
+          "blocked": false,
+          "combo": 11
+        }
+      ]
+    },
+    "aerial": {
+      "report": {
+        "route": "aerial",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "uppercut"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "cycloneSword"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "fallingExecution"
+          }
+        ],
+        "hits": 7,
+        "damage": 118
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 2,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:0:uppercut",
+          "damage": 34,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:cycloneSword",
+          "damage": 15,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:cycloneSword",
+          "damage": 14,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:cycloneSword",
+          "damage": 16,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:fallingExecution",
+          "damage": 11,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:fallingExecution",
+          "damage": 12,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 13,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:fallingExecution",
+          "damage": 16,
+          "blocked": false,
+          "combo": 8
+        }
+      ]
+    },
+    "rikaSpeech": {
+      "report": {
+        "route": "speech",
+        "reason": "finished",
+        "results": [
+          {
+            "index": 0,
+            "grade": "PERFECT",
+            "action": "speech"
+          },
+          {
+            "index": 1,
+            "grade": "PERFECT",
+            "action": "doubleCut"
+          },
+          {
+            "index": 2,
+            "grade": "PERFECT",
+            "action": "clawFrenzy"
+          },
+          {
+            "index": 3,
+            "grade": "PERFECT",
+            "action": "toolBreaker"
+          }
+        ],
+        "hits": 8,
+        "damage": 119
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "hits": [
+        {
+          "serial": 1,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doubleCut",
+          "damage": 22,
+          "blocked": false,
+          "combo": 1
+        },
+        {
+          "serial": 2,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:1:doubleCut",
+          "damage": 22,
+          "blocked": false,
+          "combo": 2
+        },
+        {
+          "serial": 3,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 10,
+          "blocked": false,
+          "combo": 3
+        },
+        {
+          "serial": 4,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 10,
+          "blocked": false,
+          "combo": 4
+        },
+        {
+          "serial": 5,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 10,
+          "blocked": false,
+          "combo": 5
+        },
+        {
+          "serial": 6,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:2:clawFrenzy",
+          "damage": 14,
+          "blocked": false,
+          "combo": 6
+        },
+        {
+          "serial": 7,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:toolBreaker",
+          "damage": 15,
+          "blocked": false,
+          "combo": 7
+        },
+        {
+          "serial": 8,
+          "frame": 24,
+          "attacker": 0,
+          "victim": 1,
+          "move": "yutaRelay:3:toolBreaker",
+          "damage": 16,
+          "blocked": false,
+          "combo": 8
+        }
+      ]
+    }
+  },
+  "failed": {
+    "before": 819,
+    "after": 819,
+    "report": {
+      "route": "loveBurst",
+      "reason": "miss",
+      "results": [
+        {
+          "index": 0,
+          "grade": "PERFECT",
+          "action": "doubleCut"
+        },
+        {
+          "index": 1,
+          "grade": "PERFECT",
+          "action": "clawFrenzy"
+        },
+        {
+          "index": 2,
+          "grade": "PERFECT",
+          "action": "cycloneSword"
+        },
+        {
+          "index": 3,
+          "grade": "MISS",
+          "action": "loveBurst"
+        }
+      ],
+      "hits": 9,
+      "damage": 109
+    },
+    "states": [
+      "idle",
+      "hitstun"
+    ]
+  },
+  "domain": {
+    "base": {
+      "damage": 386,
+      "remaining": 0,
+      "before": 0,
+      "scene": false,
+      "states": [
+        "idle",
+        "hitstun"
+      ]
+    },
+    "full": {
+      "damage": 386,
+      "remaining": 678,
+      "before": 678,
+      "scene": false,
+      "states": [
+        "idle",
+        "hitstun"
+      ]
+    }
+  },
+  "performance": {
+    "beamNormal": {
+      "median": 3.2000000029802322,
+      "p95": 5.200000002980232,
+      "max": 6.5
+    },
+    "beamFull": {
+      "median": 3.5,
+      "p95": 5.099999997764826,
+      "max": 8.800000000745058
+    },
+    "catapult": {
+      "median": 2.899999998509884,
+      "p95": 5,
+      "max": 10.800000000745058
+    },
+    "loveBurst": {
+      "median": 3,
+      "p95": 4.600000001490116,
+      "max": 9
+    },
+    "tool": {
+      "median": 3.199999999254942,
+      "p95": 5.700000002980232,
+      "max": 11.400000002235174
+    }
+  },
+  "errors": [],
+  "missing": []
+}

@@ -36,4 +36,14 @@ Estudo visual realizado nesta revisão:
 
 Kaneki foi estudado diretamente no motor do projeto para captura, trajetórias e liberação segura. As sete coreografias novas são adaptações originais de gameplay, sem apresentá-las como reprodução de uma sequência canônica específica. O feixe normal é uma adaptação balanceada da descarga cooperativa de Yuta/Rika; Jacob’s Ladder mantém sua identidade própria. Não há promessa de reprodução idêntica de cada pixel do anime ou de sprites de terceiros.
 
-Os prompts e os atlas escolhidos estão em [yuta40-art-prompts.json](yuta40-art-prompts.json). As evidências do registro estão em [evidence/yuta40-art](evidence/yuta40-art). Testes e publicação desta versão serão registrados no arquivo de estado da implementação e no diretório de evidências correspondente.
+Os prompts e os atlas escolhidos estão em [yuta40-art-prompts.json](yuta40-art-prompts.json). As evidências do registro estão em [evidence/yuta40-art](evidence/yuta40-art).
+
+## Validação executada
+
+O código `2da666b1611413ed90e0a0e0b6866f7d92e15043`, motor `7d99654f26dc59cb40481c0f`, passou por TypeScript, build de produção e build LAN/XAMPP. Foram aprovados 1.033 testes automatizados em dois grupos independentes (483 + 550), incluindo oito cenários com servidor e dois clientes Socket.IO reais. Os cenários cobrem feixe normal e manifestado, Love Burst, cópias preservadas, domínio/Jacob’s Ladder, capturas, desconexão, dupla contínua e hashes de estado por tick.
+
+Passaram quatro testes de navegador no desenvolvimento e quatro contra a publicação Apache. Os testes em jogo confirmaram os nove especiais na manifestação, as nove rotas de QTE verificadas, falha sem dano final, liberação do alvo, comandos reais de teclado, gamepad equivalente, domínio normal e manifestado com os mesmos 386 de dano e Undertown preservado. Não foi conectado hardware USB físico; o teste de controle usa a API de gamepad do navegador com o mesmo mapeamento.
+
+Na medição local durante as gravações, o tempo de simulação/desenho do feixe teve mediana de 3,2/3,5 ms e percentil 95 de 5,2/5,1 ms, respectivamente normal/manifestado. Esses números descrevem este computador e não são uma garantia universal de FPS.
+
+Ambos os endereços `http://localhost/2025/Jogo_de_Luta_Sem_Nome/` e `http://localhost/2025/M.S.F.D/` passaram pela comparação SHA-256 de 271 arquivos com o build, além de backend e handshake Socket.IO. Os resultados, imagens e vídeos reais estão em [evidence/yuta40-xampp](evidence/yuta40-xampp); as regressões de manifestação, Super e Undertown estão em [evidence/yuta40-xampp-compat](evidence/yuta40-xampp-compat). A integração é rastreada pelo [PR #22](https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22).

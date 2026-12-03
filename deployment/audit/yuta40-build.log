@@ -1,0 +1,69 @@
+
+> jogo-de-luta-sem-nome@0.1.0 prebuild
+> node scripts/arena-assets.mjs && node scripts/net_version.mjs
+
+
+> jogo-de-luta-sem-nome@0.1.0 build
+> tsc --noEmit && vite build && node scripts/build_server.mjs
+
+vite v6.4.5 building for production...
+transforming...
+✓ 388 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               1.22 kB │ gzip:   0.46 kB
+dist/art/arenas.html                          2.79 kB │ gzip:   1.33 kB
+dist/art/dio-secondary.html                   3.37 kB │ gzip:   1.62 kB
+dist/art/kaneki.html                          3.59 kB │ gzip:   1.36 kB
+dist/art/luffy-secondary.html                 3.83 kB │ gzip:   1.45 kB
+dist/art/luffy-jet.html                       3.89 kB │ gzip:   1.42 kB
+dist/art/luffy.html                           4.29 kB │ gzip:   1.79 kB
+dist/art/road-roller.html                     4.39 kB │ gzip:   1.97 kB
+dist/art/sasuke.html                          4.44 kB │ gzip:   1.57 kB
+dist/art/ben.html                             5.02 kB │ gzip:   1.90 kB
+dist/art/dio-specials.html                    5.49 kB │ gzip:   2.31 kB
+dist/art/goku-combat.html                     6.08 kB │ gzip:   2.10 kB
+dist/art/kaneki-combat.html                   6.23 kB │ gzip:   1.94 kB
+dist/art/goku-fury.html                       6.32 kB │ gzip:   2.22 kB
+dist/art/goku.html                            6.37 kB │ gzip:   2.28 kB
+dist/art/dio-combat.html                      6.44 kB │ gzip:   2.65 kB
+dist/art/goku-specials.html                   6.47 kB │ gzip:   2.28 kB
+dist/art/dio.html                             8.85 kB │ gzip:   3.02 kB
+dist/art/samurai.html                        10.45 kB │ gzip:   3.14 kB
+dist/assets/kaneki-D9LnRzoI.css               1.52 kB │ gzip:   0.76 kB
+dist/assets/game-CdLuktUR.css                24.74 kB │ gzip:   6.28 kB
+dist/assets/loop-LRiz5Snv.js                  0.61 kB │ gzip:   0.34 kB
+dist/assets/luffyJet-DZEJSpJD.js              1.84 kB │ gzip:   1.09 kB
+dist/assets/ben-CivRU36k.js                   2.84 kB │ gzip:   1.23 kB
+dist/assets/luffySecondary-DKFkKIi4.js        3.45 kB │ gzip:   1.84 kB
+dist/assets/roadRoller-yGogEfjE.js            4.15 kB │ gzip:   2.11 kB
+dist/assets/dioSecondary-CzNTraQM.js          4.95 kB │ gzip:   2.36 kB
+dist/assets/dioSpecials-BUteQI5V.js           5.40 kB │ gzip:   2.57 kB
+dist/assets/pixel-contour-BSXey394.js         5.67 kB │ gzip:   2.07 kB
+dist/assets/luffy-Br32nod5.js                 5.96 kB │ gzip:   2.63 kB
+dist/assets/sasuke-C0Wfhnv-.js                6.27 kB │ gzip:   2.83 kB
+dist/assets/gokuFury-gF3urlPe.js              6.38 kB │ gzip:   3.10 kB
+dist/assets/kanekiCombat-BOICIzyM.js          6.57 kB │ gzip:   3.03 kB
+dist/assets/dioCombat-DY_zwMbn.js             7.09 kB │ gzip:   3.31 kB
+dist/assets/kaneki-CzZyeulH.js                8.26 kB │ gzip:   3.88 kB
+dist/assets/arenas-21bE9QJu.js                8.33 kB │ gzip:   3.58 kB
+dist/assets/gokuCombat-DBp9yob6.js            8.68 kB │ gzip:   3.79 kB
+dist/assets/gokuSpecials-DTmDFFPA.js          8.81 kB │ gzip:   3.77 kB
+dist/assets/goku-BIcNzVHa.js                  9.94 kB │ gzip:   4.26 kB
+dist/assets/samurai-Bv2DJVW_.js              11.25 kB │ gzip:   4.45 kB
+dist/assets/kagune-C3Rl1_g9.js               17.25 kB │ gzip:   6.61 kB
+dist/assets/dio-CQLzP04G.js                  17.84 kB │ gzip:   6.90 kB
+dist/assets/sound-HclczVb2.js                19.27 kB │ gzip:   6.91 kB
+dist/assets/bot-ayNoBFnE.js                  22.60 kB │ gzip:   7.35 kB
+dist/assets/dio-motion-DY057X2J.js           57.32 kB │ gzip:   8.38 kB
+dist/assets/game-Colz19AG.js                124.33 kB │ gzip:  40.27 kB
+dist/assets/luffy-special-fx-CeQA3MG2.js    152.65 kB │ gzip:  39.60 kB
+dist/assets/renderer-B9P0-MOD.js            419.55 kB │ gzip: 127.01 kB
+dist/assets/animator-BGBejIp-.js            617.53 kB │ gzip: 177.82 kB
+dist/assets/characters-Dxhnfxko.js        1,164.82 kB │ gzip: 188.55 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 24.82s
