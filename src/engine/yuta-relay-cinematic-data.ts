@@ -4,7 +4,8 @@ export type RelayFamily =
   | "dance"
   | "catapult"
   | "speech"
-  | "spatial"
+  | "tool"
+  | "loveBurst"
   | "total"
   | "aerial"
   | "manifestLaunch"
@@ -22,7 +23,13 @@ export type RelayAction =
   | "downFinal"
   | "rikaSlam"
   | "joint"
-  | "fold"
+  | "cycloneSword"
+  | "clawFrenzy"
+  | "catapultLaunch"
+  | "doublePredator"
+  | "fallingExecution"
+  | "toolBreaker"
+  | "loveBurst"
   | "speech"
   | "grip"
   | "vault"
@@ -32,10 +39,153 @@ export interface RelayActionProfile {
   duration: number;
   beats: { at: number; damage: number; air: boolean }[];
   keys: number[][];
+  yutaClip?: string;
+  rika?: { row: number; frames: number[]; holds: number[]; height: number };
+  camera?: { scale: number; y: number };
+  energy?: number;
 }
 const beat = (at: number, damage: number, air = false) => ({ at, damage, air });
 // [tick, Yuta x/lift, victim x/lift, Rika x/lift], relative to the scene anchor.
 export const relayActions: Record<RelayAction, RelayActionProfile> = {
+  cycloneSword: {
+    duration: 62,
+    yutaClip: "yutaCycloneSword",
+    camera: { scale: 1.1, y: 350 },
+    rika: {
+      row: 1,
+      frames: [0, 1, 2, 3, 4, 5],
+      holds: [7, 8, 9, 10, 12, 16],
+      height: 210,
+    },
+    beats: [beat(19, 17, true), beat(32, 17, true), beat(46, 22, true)],
+    keys: [
+      [8, -80, 110, 25, 150, -145, 70],
+      [19, -10, 205, 60, 235, -100, 100],
+      [32, 105, 285, 145, 260, -40, 140],
+      [46, 195, 210, 175, 200, 20, 110],
+      [62, 135, 100, 130, 155, -20, 75],
+    ],
+  },
+  clawFrenzy: {
+    duration: 64,
+    yutaClip: "yutaBeamGuard",
+    camera: { scale: 1.13, y: 360 },
+    rika: {
+      row: 0,
+      frames: [0, 1, 2, 3, 4, 5],
+      holds: [9, 10, 10, 11, 11, 13],
+      height: 220,
+    },
+    beats: [beat(16, 12), beat(30, 13), beat(43, 14, true), beat(54, 20, true)],
+    keys: [
+      [8, -135, 0, 10, 20, -80, 25],
+      [16, -130, 5, 65, 35, -15, 30],
+      [30, -110, 10, -20, 70, -85, 65],
+      [43, -80, 40, 70, 175, -15, 130],
+      [54, -60, 70, 105, 200, 25, 145],
+      [64, -40, 85, 125, 170, 45, 100],
+    ],
+  },
+  catapultLaunch: {
+    duration: 60,
+    yutaClip: "yutaCatapultLaunch",
+    camera: { scale: 1.06, y: 350 },
+    rika: {
+      row: 1,
+      frames: [0, 1, 2, 3, 4, 5],
+      holds: [10, 10, 10, 10, 10, 10],
+      height: 215,
+    },
+    beats: [beat(42, 24, true)],
+    keys: [
+      [10, -120, 0, 80, 185, -100, 20],
+      [22, -55, 35, 100, 205, -100, 15],
+      [30, -20, 100, 120, 225, -100, 45],
+      [42, 95, 265, 165, 275, -45, 110],
+      [60, 170, 225, 195, 245, -5, 130],
+    ],
+  },
+  doublePredator: {
+    duration: 68,
+    yutaClip: "yutaPredatorCross",
+    camera: { scale: 1.1, y: 360 },
+    rika: {
+      row: 2,
+      frames: [0, 1, 2, 3, 4, 5],
+      holds: [9, 11, 11, 11, 12, 14],
+      height: 215,
+    },
+    beats: [beat(18, 18, true), beat(36, 20, true), beat(54, 25)],
+    keys: [
+      [8, -150, 0, 10, 45, -65, 30],
+      [18, -100, 25, 85, 145, 5, 105],
+      [28, 165, 165, 80, 180, -10, 130],
+      [36, 95, 140, -15, 125, 85, 110],
+      [45, -20, 60, 30, 90, 105, 190],
+      [54, 0, 10, 85, 0, 10, 70],
+      [68, -30, 0, 135, 0, -60, 20],
+    ],
+  },
+  fallingExecution: {
+    duration: 72,
+    yutaClip: "yutaFallingExecution",
+    camera: { scale: 1.07, y: 350 },
+    rika: {
+      row: 3,
+      frames: [0, 1, 2, 3, 4, 5],
+      holds: [10, 10, 12, 12, 12, 16],
+      height: 215,
+    },
+    beats: [beat(20, 17, true), beat(42, 19), beat(57, 30)],
+    keys: [
+      [8, -70, 120, 45, 225, 0, 210],
+      [20, -40, 170, 70, 255, 5, 240],
+      [30, 90, 130, 130, 155, 80, 195],
+      [42, 70, 25, 145, 30, 25, 120],
+      [57, 125, 0, 180, 0, -40, 65],
+      [72, 80, 0, 220, 0, -80, 20],
+    ],
+  },
+  toolBreaker: {
+    duration: 62,
+    yutaClip: "yutaToolBreaker",
+    camera: { scale: 1.15, y: 360 },
+    rika: {
+      row: 3,
+      frames: [0, 1, 2, 3, 4, 5],
+      holds: [10, 10, 10, 10, 10, 12],
+      height: 210,
+    },
+    beats: [beat(31, 24), beat(45, 29, true)],
+    keys: [
+      [10, -115, 0, 70, 30, -160, 35],
+      [21, -65, 0, 65, 25, -145, 40],
+      [31, -5, 0, 90, 45, -110, 65],
+      [45, 45, 35, 135, 125, -70, 90],
+      [62, 20, 0, 175, 140, -80, 50],
+    ],
+  },
+  loveBurst: {
+    duration: 76,
+    yutaClip: "yutaBeamCinematic",
+    camera: { scale: 1.02, y: 360 },
+    energy: 24,
+    rika: {
+      row: 0,
+      frames: [0, 1, 2, 3, 4, 5],
+      holds: [8, 8, 10, 10, 16, 24],
+      height: 210,
+    },
+    beats: [beat(43, 28), beat(53, 34)],
+    keys: [
+      [8, -150, 0, 105, 50, -200, 10],
+      [20, -135, 0, 120, 65, -180, 10],
+      [32, -130, 0, 140, 60, -175, 0],
+      [43, -135, 0, 180, 20, -175, 0],
+      [53, -145, 0, 250, 0, -185, 0],
+      [76, -140, 0, 280, 0, -200, 0],
+    ],
+  },
   vault: {
     duration: 54,
     beats: [beat(20, 22, true), beat(33, 26, true)],
@@ -180,17 +330,6 @@ export const relayActions: Record<RelayAction, RelayActionProfile> = {
       [66, 60, 0, 220, 0, -100, 0],
     ],
   },
-  fold: {
-    duration: 48,
-    beats: [beat(24, 32, true)],
-    keys: [
-      [8, -100, 0, 25, 40, -150, 40],
-      [18, -20, 0, 100, 80, -130, 80],
-      [24, 10, 10, 145, 130, -110, 100],
-      [36, -10, 20, -40, 160, -130, 140],
-      [48, -70, 20, -10, 140, -100, 130],
-    ],
-  },
   speech: {
     duration: 42,
     beats: [beat(24, 0)],
@@ -242,24 +381,24 @@ function final(cost = 35): RelayQteStep {
     options: [
       {
         actor: "rika",
-        action: "rikaSlam",
+        action: "doublePredator",
         button: "light",
         direction: "any",
-        label: "SOCO AÉREO DE RIKA",
+        label: "DOUBLE PREDATOR",
       },
       {
         actor: "yuta",
-        action: "downFinal",
+        action: "fallingExecution",
         button: "medium",
         direction: "any",
-        label: "CORTE DESCENDENTE",
+        label: "FALLING EXECUTION",
       },
       {
         actor: "yuta",
-        action: "joint",
+        action: "toolBreaker",
         button: "heavy",
         direction: "any",
-        label: "CAPTURA + KATANA",
+        label: "MANOPLA DE SENDAI",
       },
     ],
   };
@@ -345,72 +484,117 @@ export function cinematicSteps(
         finish: true,
       },
     ];
-  if (family === "capture")
+  if (family === "loveBurst")
     return [
-      q("rika", "catchThrow", "medium", "ARREMESSO LATERAL", 20),
-      q("yuta", "doubleCut", "light", "INTERCEPTAÇÃO — DOIS CORTES", 25),
-      q("yuta", "bladeLift", "medium", "CORTE ASCENDENTE", 0, "up", 24),
-      final(),
-    ];
-  if (family === "catapult")
-    return [
-      q("yuta", "boost", "medium", "RIKA LANÇA YUTA", 30, "up"),
-      q("yuta", "airDouble", "light", "DOIS CORTES AÉREOS", 0),
-      q("yuta", "airDouble", "medium", "CORTE DIAGONAL", 0, "any", 24),
-      q("yuta", "airSpin", "heavy", "GIRO ASCENDENTE", 0, "up", 22),
-      q("yuta", "directional", "medium", "CORTE DIRECIONAL", 0, "forward", 22),
+      q("yuta", "doubleCut", "light", "DOIS CORTES — APROXIMAÇÃO", 15),
+      q("rika", "clawFrenzy", "medium", "GARRAS DE RIKA", 20),
+      q("yuta", "cycloneSword", "heavy", "CYCLONE SWORD", 20, "up", 24),
       {
         ...q(
           "yuta",
-          "downFinal",
+          "loveBurst",
           "heavy",
-          "GRANDE CORTE DESCENDENTE",
+          "PURE LOVE — LOVE BURST",
           35,
-          "down",
+          "forward",
+          24,
+        ),
+        finish: true,
+      },
+    ];
+  if (family === "capture")
+    return [
+      q("rika", "catchThrow", "medium", "ARREMESSO PARA TRÁS", 20),
+      q(
+        "yuta",
+        "toolBreaker",
+        "light",
+        "MANOPLA — INTERCEPTAÇÃO",
+        25,
+        "up",
+        24,
+      ),
+      q("rika", "clawFrenzy", "medium", "RIKA CLAW FRENZY", 20, "forward", 24),
+      final(30),
+    ];
+  if (family === "catapult")
+    return [
+      q("yuta", "catapultLaunch", "medium", "RIKA CATAPULT", 30, "up"),
+      q("yuta", "cycloneSword", "light", "GIRO DE KATANA — TRÊS CORTES", 20),
+      q("rika", "clawFrenzy", "heavy", "GARRAS AÉREAS DE RIKA", 20, "up", 24),
+      {
+        ...q(
+          "yuta",
+          "fallingExecution",
+          "medium",
+          "FALLING EXECUTION",
+          30,
+          "forward",
           22,
         ),
         finish: true,
       },
     ];
-  if (family === "spatial")
+  if (family === "tool")
     return [
-      q("yuta", "fold", "medium", "DOBRAR O ESPAÇO", 20),
-      q("rika", "uppercut", "light", "INTERCEPTAR A DISTORÇÃO", 25),
-      final(),
+      q("yuta", "toolBreaker", "medium", "MANOPLA DE SENDAI", 20),
+      q("rika", "doublePredator", "light", "DOUBLE PREDATOR", 25),
+      final(35),
     ];
   if (family === "speech")
     return [
       ...(needsSpeech ? [q("yuta", "speech", "light", "DON’T MOVE!", 20)] : []),
-      q(
-        "yuta",
-        "doubleCut",
-        "light",
-        "CORTE HORIZONTAL E DIAGONAL",
-        needsSpeech ? 0 : 20,
-      ),
-      q("rika", "uppercut", "heavy", "LANÇAMENTO DE RIKA", 25),
+      q("yuta", "doubleCut", "light", "CORTES EM CRUZ", needsSpeech ? 0 : 20),
+      q("rika", "clawFrenzy", "heavy", "RIKA CLAW FRENZY", 25),
       final(),
     ];
   if (family === "total")
     return [
-      q("yuta", "doubleCut", "light", "DANÇA DE ABERTURA", 10),
-      q("rika", "catchThrow", "medium", "CAPTURA E DEVOLUÇÃO", 20),
-      q("yuta", "airDouble", "light", "PERSEGUIÇÃO AÉREA", 25, "up", 24),
-      q("rika", "grip", "medium", "SEGUNDA CAPTURA", 35, "any", 22),
+      q("yuta", "doubleCut", "light", "PERSEGUIÇÃO DE KATANA", 10),
+      q("rika", "doublePredator", "medium", "DOUBLE PREDATOR", 20),
+      q(
+        "yuta",
+        "catapultLaunch",
+        "light",
+        "RIKA — CATAPULTA E CORTE AÉREO",
+        25,
+        "up",
+        24,
+      ),
+      q(
+        "yuta",
+        "toolBreaker",
+        "medium",
+        "MANOPLA — QUEBRA DE RITMO",
+        25,
+        "forward",
+        22,
+      ),
       {
-        ...q("rika", "joint", "heavy", "FINALIZAÇÃO CONJUNTA", 10, "down", 20),
+        ...q("rika", "joint", "heavy", "FINALIZAÇÃO CONJUNTA", 20, "down", 22),
         finish: true,
       },
     ];
   if (family === "aerial")
     return [
       q("rika", "uppercut", "light", "INTERCEPTAÇÃO AÉREA", 20),
-      q("yuta", "airDouble", "medium", "DEVOLUÇÃO E CORTES", 25),
-      final(),
+      q("yuta", "cycloneSword", "medium", "CYCLONE SWORD", 25),
+      {
+        ...q(
+          "yuta",
+          "fallingExecution",
+          "heavy",
+          "FALLING EXECUTION",
+          35,
+          "down",
+          24,
+        ),
+        finish: true,
+      },
     ];
   return [
-    q("yuta", "doubleCut", "light", "DANÇA DAS LÂMINAS", 20),
-    q("rika", "catchThrow", "medium", "INTERCEPTAR E DEVOLVER", 25),
+    q("yuta", "cycloneSword", "light", "CYCLONE SWORD", 20),
+    q("rika", "doublePredator", "medium", "DOUBLE PREDATOR", 25),
     final(),
   ];
 }

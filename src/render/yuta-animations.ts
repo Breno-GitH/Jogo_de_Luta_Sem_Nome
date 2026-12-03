@@ -113,29 +113,83 @@ export const yutaAnimations: AnimationData = {
       sheet: "yuta/acrobatics-v8.png",
     },
     ...Object.fromEntries(
-      Object.entries(yutaTechniques).map(([id, t]) => [
-        id,
-        {
-          ...cel(
-            "specials",
-            frames(
-              (t.row -
-                (["yutaCursedSpeech", "yutaThinIce", "yutaDhruv"].includes(id)
-                  ? 3
-                  : 0)) *
+      Object.entries(yutaTechniques)
+        .filter(([id]) => id !== "yutaPureLoveBeam")
+        .map(([id, t]) => [
+          id,
+          {
+            ...cel(
+              "specials",
+              frames(
+                (t.row -
+                  (["yutaCursedSpeech", "yutaDhruv"].includes(id) ? 3 : 0)) *
+                  6,
                 6,
-              6,
+              ),
+              1,
+              false,
+              yutaSpecialHolds(id),
             ),
-            1,
-            false,
-            yutaSpecialHolds(id),
-          ),
-          sheet: ["yutaCursedSpeech", "yutaThinIce", "yutaDhruv"].includes(id)
-            ? "yuta/copied-body-v4.png"
-            : "yuta/katana-v4.png",
-        },
-      ]),
+            sheet: ["yutaCursedSpeech", "yutaDhruv"].includes(id)
+              ? "yuta/copied-body-v4.png"
+              : "yuta/katana-v4.png",
+          },
+        ]),
     ),
+    yutaPureLoveBeam: {
+      ...cel(
+        "call",
+        frames(0, 12),
+        1,
+        false,
+        [5, 5, 6, 6, 6, 6, 6, 6, 6, 12, 12, 14],
+      ),
+      sheet: "yuta/beam-body-v10.png",
+    },
+    yutaPureLoveBeamFull: {
+      ...cel(
+        "call",
+        frames(12, 12),
+        1,
+        false,
+        [4, 4, 4, 4, 4, 5, 8, 8, 8, 14, 14, 14],
+      ),
+      sheet: "yuta/beam-body-v10.png",
+    },
+    yutaBeamCinematic: {
+      ...cel(
+        "call",
+        frames(0, 12),
+        1,
+        false,
+        [6, 6, 6, 6, 6, 6, 8, 8, 8, 5, 5, 6],
+      ),
+      sheet: "yuta/beam-body-v10.png",
+    },
+    yutaBeamGuard: {
+      ...cel("call", [0, 1, 2, 3, 4, 5], 1, false, [10, 10, 10, 10, 10, 14]),
+      sheet: "yuta/beam-body-v10.png",
+    },
+    yutaCycloneSword: {
+      ...cel("call", frames(0, 6), 1, false, [8, 10, 13, 13, 10, 8]),
+      sheet: "yuta/extreme-body-v10.png",
+    },
+    yutaCatapultLaunch: {
+      ...cel("call", frames(6, 6), 1, false, [10, 12, 8, 12, 10, 8]),
+      sheet: "yuta/extreme-body-v10.png",
+    },
+    yutaPredatorCross: {
+      ...cel("call", [6, 8, 9, 8, 10, 11], 1, false, [12, 12, 12, 12, 10, 10]),
+      sheet: "yuta/extreme-body-v10.png",
+    },
+    yutaToolBreaker: {
+      ...cel("call", frames(12, 6), 1, false, [10, 11, 10, 14, 9, 8]),
+      sheet: "yuta/extreme-body-v10.png",
+    },
+    yutaFallingExecution: {
+      ...cel("call", frames(18, 6), 1, false, [10, 10, 12, 12, 16, 12]),
+      sheet: "yuta/extreme-body-v10.png",
+    },
     yutaRikaPunch: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
     yutaRikaGrab: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
     yutaRikaBoost: cel("reactions", [6, 6, 7, 8, 9, 10], 3),
@@ -246,6 +300,8 @@ export const yutaSheetLayout: Record<
   string,
   { rows: number; reference: number; airborne?: boolean }
 > = {
+  "yuta/beam-body-v10.png": { rows: 4, reference: 235 },
+  "yuta/extreme-body-v10.png": { rows: 4, reference: 225 },
   "yuta/acrobatics-v8.png": { rows: 4, reference: 220 },
   "yuta/katana-v4.png": { rows: 5, reference: 220 },
   "yuta/relay-body-v5.png": { rows: 4, reference: 235, airborne: false },

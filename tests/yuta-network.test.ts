@@ -22,6 +22,8 @@ describe("Yuta through two actual Socket.IO clients", () => {
     "disconnect",
     "manifest",
     "manifestCapture",
+    "beamFull",
+    "loveBurst",
   ])(
     "replicates %s through server and two connected clients",
     async (scenario) => {
@@ -86,7 +88,7 @@ describe("Yuta through two actual Socket.IO clients", () => {
         b.x = 640;
         a.meter = 100;
         a.yuta!.relay.resource = 100;
-        if (scenario.startsWith("manifest")) {
+        if (scenario.startsWith("manifest") || scenario === "beamFull") {
           a.yuta!.manifest.remaining = 720;
           Object.assign(a.yuta!.rika, {
             phase: "following",
@@ -121,12 +123,15 @@ describe("Yuta through two actual Socket.IO clients", () => {
           exclusive = false;
         const qteInputs = new Set<string>();
         let qtePerfect = false;
+        const beamContacts: string[] = [];
         for (
           let tick = 1;
           tick <=
           (scenario === "domain"
             ? 1350
-            : scenario === "capture" || scenario === "manifestCapture"
+            : scenario === "capture" ||
+                scenario === "manifestCapture" ||
+                scenario === "loveBurst"
               ? 750
               : 420);
           tick++
@@ -139,12 +144,13 @@ describe("Yuta through two actual Socket.IO clients", () => {
                 ),
             ),
             frame = neutral();
-          if ([1, 35, 38, 170, 300].includes(tick)) frame.down = true;
+          if ([1, 35, 38, 170, 258, 260, 300].includes(tick)) frame.down = true;
           if (tick === 3) {
             frame.direction = -1;
             frame.pressed = ["medium"];
           }
           if (tick === 38) frame.pressed = ["light"];
+          if (tick === 260) frame.pressed = ["light"];
           if (tick === 172) {
             frame.direction = -1;
             frame.pressed = ["heavy"];
@@ -203,6 +209,7 @@ describe("Yuta through two actual Socket.IO clients", () => {
           if (
             scenario === "capture" ||
             scenario === "disconnect" ||
+            scenario === "loveBurst" ||
             scenario === "manifestCapture"
           ) {
             frame.pressed = [];
@@ -210,7 +217,8 @@ describe("Yuta through two actual Socket.IO clients", () => {
             frame.down = tick === 1 || tick === 3;
             if (tick === 3) frame.pressed = ["medium"];
             if (!relayed && !m.hitstop && yutaRelayValid(a)) {
-              frame.up = true;
+              frame.up = scenario !== "loveBurst";
+              frame.down = scenario === "loveBurst";
               frame.pressed = ["light", "medium"];
               relayed = true;
             }
@@ -244,6 +252,11 @@ describe("Yuta through two actual Socket.IO clients", () => {
             frame.down = tick === 1 || tick === 3;
             if (tick === 3) frame.pressed = ["medium"];
           }
+          if (scenario === "beamFull") {
+            frame.pressed = tick === 3 ? ["medium"] : [];
+            frame.down = tick === 1;
+            frame.direction = tick === 3 ? -1 : 0;
+          }
           const inputTick = room.tick + INPUT_DELAY + 1;
           host.emit("match:input", {
             matchId: room.matchId,
@@ -271,6 +284,11 @@ describe("Yuta through two actual Socket.IO clients", () => {
           app.rooms.pump();
           const steps = await Promise.all(packets);
           duoHits += m.hits.filter((h) => h.move.startsWith("yutaDuo:")).length;
+          beamContacts.push(
+            ...m.hits
+              .filter((h) => h.move.startsWith("yutaPureLoveBeam:"))
+              .map((h) => h.move),
+          );
           fullCaptureCuts += m.hits.filter((h) =>
             h.move.startsWith("yutaFullCaptureCut:"),
           ).length;
@@ -301,10 +319,19 @@ describe("Yuta through two actual Socket.IO clients", () => {
           }
           if (a.state === "attack") moves.add(a.moveId);
           routes ||= a.yuta!.copy.routes.length === 2;
-          memory ||= a.yuta!.copy.last === "sky" && a.yuta!.copy.ready > 0;
-          cooperation ||= a.yuta!.rika.context === "sky";
+          memory ||= a.yuta!.copy.last === "dhruv" && a.yuta!.copy.ready > 0;
+          cooperation ||= a.yuta!.rika.context === "dhruv";
           domain ||= m.yutaScene?.kind === "domain";
           jacob ||= m.yutaScene?.kind === "domain" && m.yutaScene.tick >= 493;
+        }
+        if (scenario === "beamFull") {
+          expect(beamContacts).toHaveLength(4);
+          expect(new Set(beamContacts).size).toBe(4);
+          expect(a.yuta!.beam.active).toBeNull();
+          expect(a.yuta!.rika.phase).toBe("following");
+          expect(a.yuta!.manifest.remaining).toBeGreaterThan(0);
+          expect(m.yutaRelayScene).toBeUndefined();
+          return;
         }
         if (scenario === "manifest") {
           expect(duoHits).toBeGreaterThan(0);
@@ -324,16 +351,21 @@ describe("Yuta through two actual Socket.IO clients", () => {
         if (
           scenario === "capture" ||
           scenario === "disconnect" ||
+          scenario === "loveBurst" ||
           scenario === "manifestCapture"
         ) {
           const report = a.yuta!.relay.lastCinematic!;
           expect(relayed).toBe(true);
           expect(report.route).toBe(
-            scenario === "manifestCapture" ? "manifestLaunch" : "catapult",
+            scenario === "loveBurst"
+              ? "loveBurst"
+              : scenario === "manifestCapture"
+                ? "manifestLaunch"
+                : "catapult",
           );
           expect(report.reason).toBe("finished");
           expect(report.results).toHaveLength(
-            scenario === "manifestCapture" ? 5 : 6,
+            scenario === "manifestCapture" ? 5 : 4,
           );
           expect(report.results.every((r) => r.grade === "PERFECT")).toBe(true);
           expect(m.yutaRelayScene).toBeUndefined();
@@ -366,8 +398,9 @@ describe("Yuta through two actual Socket.IO clients", () => {
           memory: true,
           cooperation: true,
         });
+        expect(beamContacts).toHaveLength(3);
         for (const id of [
-          "yutaThinIce",
+          "yutaPureLoveBeam",
           "yutaRikaPunch",
           "yutaDhruv",
           "yutaCursedRush",

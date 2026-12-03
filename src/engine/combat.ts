@@ -4,6 +4,7 @@ import type { KaguneId } from "./kagune";
 import { astaMoves } from "./asta";
 import { canStartYutaSpecial, yutaSpecialCommand, yutaSpeechBox, yutaFollowUp } from "./yuta-specials";
 import { beginYutaCopy, releaseYutaCopy, stepYutaCopies, confirmYutaCopy, copiedIds, type CopyTechnique } from "./yuta-copy";
+import { yutaBeamMove, beginYutaBeam, stepYutaBeam, auditYutaBeams } from './yuta-beam';
 import { newYuta, beginRika, clearRika, interruptRika, stepRika, rikaStageBusy, type YutaState } from "./yuta-rika";
 import { inputYutaRelay, stepYutaRelay, yutaRelayContact, yutaPartnerMotion } from "./yuta-relay";
 import {auditYutaCaptures} from "./yuta-capture";
@@ -236,6 +237,7 @@ export class Fighter {
     return this.lookupMove(this.moveId);
   }
   private lookupMove(id: string) {
+    if(this.yuta && id==='yutaPureLoveBeam')return yutaBeamMove(this,id);
     if (id === kirinId && (this.moveId === id ? this.kirinCursed : winged(this)))
       return kirinCurseOpener;
     return (this.asta && isAstaAction(id) ? astaRuntimeMove(this,id) : undefined) ?? curseMove(this, id) ?? this.normalMoves[id] ??
@@ -765,6 +767,7 @@ export class Fighter {
     if(this.yuta)this.yuta.relay.cast++;
     if (this.yuta) beginRika(this, id);
     if (this.yuta) beginYutaCopy(this, id);
+    if (this.yuta) beginYutaBeam(this, id);
     if(this.yuta)beginYutaDuo(this,id);
     if(this.yuta && id==="yutaManifest" && this.match)beginYutaScene(this.match,this,"manifest");
     beginAstaAttack(this, m.astaSword);
@@ -1547,6 +1550,7 @@ export class Match {
   }
   step(inputs: [InputFrame, InputFrame]) {
     this.frame++;
+    auditYutaBeams(this);
     auditYutaRelayScene(this);
     auditYutaCaptures(this);
     if(this.yutaRelayScene){
@@ -1883,7 +1887,7 @@ export class Match {
     stepAstaAntimagic(this);
     this.stepEnergy();
     if (!this.capture && !this.cinematicActive)
-      for (const f of this.fighters) if (f.yuta && !this.temporal.isFrozen(f.id)) { stepYutaCopies(this,f); stepRika(this, f); stepYutaManifest(this,f); stepYutaRelay(this,f); }
+      for (const f of this.fighters) if (f.yuta && !this.temporal.isFrozen(f.id)) { stepYutaCopies(this,f); stepRika(this, f); stepYutaBeam(this,f); stepYutaManifest(this,f); stepYutaRelay(this,f); }
     if (!this.capture) this.stepBenObjects();
     for (const f of this.fighters) f.syncReactionClock(false);
     if (this.capture) {

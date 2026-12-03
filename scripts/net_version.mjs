@@ -6,6 +6,7 @@ const files = [
   "src/engine/yuta-rika.ts",
   "src/engine/yuta-specials.ts",
   "src/engine/yuta-copy.ts",
+  "src/engine/yuta-beam.ts",
   "src/engine/combo-relay.ts",
   "src/engine/yuta-relay.ts",
   "src/engine/yuta-super.ts",

@@ -8,7 +8,6 @@ export type DuoKind =
   | "aerial"
   | "rush"
   | "launch"
-  | "fold"
   | "sweep"
   | "twin";
 export interface YutaDuoAction {
@@ -123,7 +122,6 @@ export function beginYutaDuo(f: Fighter, id: string, queued = false) {
       "yutaRushFinish",
       "yutaRisingCut",
       "yutaExecution",
-      "yutaThinIce",
       "yutaDhruv",
       manifestStrikeId,
     ].includes(id)
@@ -147,19 +145,17 @@ export function beginYutaDuo(f: Fighter, id: string, queued = false) {
               ? "launch"
               : id === "yutaExecution"
                 ? "heavy"
-                : id === "yutaThinIce"
-                  ? "fold"
-                  : id === "yutaDhruv"
-                    ? "sweep"
-                    : id.startsWith("crouch")
-                      ? "overhead"
-                      : id.startsWith("air")
-                        ? "aerial"
-                        : id.endsWith("heavy")
-                          ? "heavy"
-                          : id.endsWith("medium")
-                            ? "cross"
-                            : "jab";
+                : id === "yutaDhruv"
+                  ? "sweep"
+                  : id.startsWith("crouch")
+                    ? "overhead"
+                    : id.startsWith("air")
+                      ? "aerial"
+                      : id.endsWith("heavy")
+                        ? "heavy"
+                        : id.endsWith("medium")
+                          ? "cross"
+                          : "jab";
   const at =
       kind === "twin"
         ? [14, 27]

@@ -50,7 +50,7 @@ export function drawRika(
   const r = f.yuta?.rika;
   if (
     !r ||
-    r.phase === "hidden" ||
+    r.phase === "hidden" || r.phase === 'beam' || !!f.yuta?.beam.active ||
     f.match?.phase !== "fight" ||
     rikaStageBusy(f.match) ||
     !image?.complete ||

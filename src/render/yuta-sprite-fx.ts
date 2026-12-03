@@ -182,7 +182,7 @@ export function drawYutaSpriteImpacts(
     const total = e.total ?? 16,
       age = total - e.life,
       frame = Math.min(5, Math.floor((age * 6) / total)),
-      size = e.yuta.kind === "rika" ? 110 : e.yuta.kind === "sky" ? 96 : 76;
+      size = e.yuta.kind === "rika" ? 110 : 76;
     yutaEffectCel(
       c,
       image,

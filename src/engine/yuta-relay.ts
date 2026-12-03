@@ -32,21 +32,26 @@ export function yutaRelayContact(f: Fighter, id: string) {
     t = f.opponent;
   if (!s || !t) return;
   const companion = id.startsWith("yutaRika") || id.startsWith("yutaDuo:");
+  const beam = id.startsWith("yutaPureLoveBeam");
   creditRelay(
     s.relay,
-    id.startsWith("yutaDuo:")
-      ? `yutaDuo:${s.manifest.duo?.kind ?? "punch"}`
-      : id,
-    `${companion ? "r" + s.rika.serial : s.relay.cast}:${id}`,
-    s.relay.qte
-      ? 1
-      : companion
-        ? 5
-        : id.startsWith("air_")
-          ? 11
-          : id.startsWith("yuta")
-            ? 13
-            : 9,
+    beam
+      ? "yutaPureLoveBeam"
+      : id.startsWith("yutaDuo:")
+        ? `yutaDuo:${s.manifest.duo?.kind ?? "punch"}`
+        : id,
+    `${companion ? "r" + s.rika.serial : s.relay.cast}:${beam ? "beam" : id}`,
+    beam
+      ? 5
+      : s.relay.qte
+        ? 1
+        : companion
+          ? 5
+          : id.startsWith("air_")
+            ? 11
+            : id.startsWith("yuta")
+              ? 13
+              : 9,
   );
   if (id === "yutaCursedSpeech") s.relay.speechUsed = true;
   if (id === "air_yutaLift") s.relay.airLiftUsed = true;
@@ -68,7 +73,6 @@ export function yutaRelayContact(f: Fighter, id: string) {
     !t.airborne &&
     id !== "yutaCursedSpeech" &&
     id !== "yutaExecution" &&
-    id !== "yutaThinIce" &&
     id !== "yutaCursedRush" &&
     !(
       s.manifest.remaining &&

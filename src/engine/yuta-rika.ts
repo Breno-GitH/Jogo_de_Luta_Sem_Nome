@@ -1,6 +1,7 @@
 import type { Fighter, Match } from "./combat";
 import type { Move, Rect, Button } from "./types";
 import type { CommandBuffer } from "./input";
+import { newYutaBeam, finishYutaBeam, type YutaBeamState } from "./yuta-beam";
 import {
   rememberRikaCapture,
   releaseRikaCapture,
@@ -41,7 +42,7 @@ export type RikaPhase =
   | "returning";
 // The manifested partner action has its own finite simulation, never an AI.
 export interface RikaState {
-  phase: RikaPhase | "duo";
+  phase: RikaPhase | "duo" | "beam";
   tick: number;
   cooldown: number;
   serial: number;
@@ -67,6 +68,7 @@ export interface RikaState {
   forcedThrow?: "up" | "back" | "forward";
 }
 export interface YutaState {
+  beam: YutaBeamState;
   grabWatch: { age: number; started: number } | null;
   rika: RikaState;
   copy: YutaCopyState;
@@ -85,6 +87,7 @@ export const rikaStageBusy = (m: Match) =>
   );
 export function newYuta(x: number): YutaState {
   return {
+    beam: newYutaBeam(),
     copy: newYutaCopy(),
     grabWatch: null,
     relay: newComboRelay(),
@@ -204,7 +207,7 @@ export function beginRika(f: Fighter, id: string, relay?: RelayChoice) {
     (r.command === "punch" || !!relay) &&
     target.airborne &&
     target.combo > 0 &&
-    (target.hitLaunch || r.context === "sky" || !!relay) &&
+    (target.hitLaunch || !!relay) &&
     Math.abs(f.x - target.x) <= 260;
   r.struck = r.holding = false;
   r.facing = f.facing;
@@ -246,6 +249,7 @@ export function beginRika(f: Fighter, id: string, relay?: RelayChoice) {
   phase(r, "emerging");
 }
 export function clearRika(f: Fighter) {
+  finishYutaBeam(f);
   clearYutaDuo(f);
   const r = f.yuta?.rika;
   if (!r) return;
@@ -269,6 +273,8 @@ export function clearRika(f: Fighter) {
 export function interruptRika(f: Fighter) {
   const r = f.yuta?.rika;
   if (!r) return;
+  if (f.yuta?.beam.active && (f.state !== "attack" || f.health <= 0))
+    finishYutaBeam(f);
   if (r.holding && ["hitstun", "blockstun", "grabbed"].includes(f.state)) {
     releaseRikaCapture(f, "owner-interrupted");
     phase(r, "recovering");
@@ -361,6 +367,7 @@ export function stepRika(match: Match, f: Fighter) {
     return;
   }
   if (r.cooldown > 0) r.cooldown--;
+  if (r.phase === "beam") return;
   if (r.phase === "hidden") return;
   r.tick++;
   if (r.phase === "emerging") {

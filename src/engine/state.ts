@@ -9,6 +9,8 @@ import { normalizeArenaMode } from "./arenas";
 import { clearOldTournamentHole, createBudokai, createBudokaiSeries } from "./budokai";
 import { createArenaAssists } from "./arena-assists";
 import { createCairo } from "./cairo-areas";
+import {newYutaBeam} from './yuta-beam';
+import {cleanupYutaSequences} from './yuta-cleanup';
 const fighterKeys = [
   "x",
   "y",
@@ -168,6 +170,15 @@ export function restore(state: MatchState, match = new Match()): Match {
       Object.fromEntries(fighterKeys.map((key) => [key, clone(saved[key])])),
     );
     fighter.buffer.restore(saved.buffer);
+    if(fighter.yuta){
+      fighter.yuta.beam??=newYutaBeam();
+      const s=fighter.yuta;
+      if(String(s.copy.last)==='sky'){s.copy.last=null;s.copy.ready=0;s.copy.spent=true;}
+      delete (s.copy.cooldowns as Record<string,number>).sky;
+      if(String(s.rika.context)==='sky')s.rika.context=null;
+      if(s.copy.activeMove==='yutaThinIce'){s.copy.activeMove='';s.copy.released=true;}
+      if(s.manifest.pending?.source==='yutaThinIce')s.manifest.pending=null;
+    }
     if (fighter.stand && saved.stand) fighter.stand.s = clone(saved.stand);
     if (fighter.omnitrix && saved.omnitrix) fighter.omnitrix = { ...fighter.omnitrix, ...clone(saved.omnitrix) };
     return fighter;
@@ -175,6 +186,8 @@ export function restore(state: MatchState, match = new Match()): Match {
   match.data = match.fighters[0].data;
   match.opponentData = match.fighters[1].data;
   match.linkOpponents();
+  const legacy=match.fighters.some(f=>f.moveId==='yutaThinIce'||f.yuta?.relay.qte?.steps.some(s=>s.action==='fold'))||String(match.yutaRelayScene?.route)==='spatial';
+  if(legacy){cleanupYutaSequences(match,'legacy-technique-removed');for(const f of match.fighters)if(f.moveId==='yutaThinIce')f.setState(f.health>0?'idle':'ko');}
   return match;
 }
 export function hashState(state: MatchState) {

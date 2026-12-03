@@ -26,6 +26,7 @@ export interface YutaRelayScene {
   anchor: number;
   floor: number;
   facing: number;
+  qteFacing: number;
   arena: string;
   from: number[];
   impacts: string[];
@@ -35,6 +36,8 @@ export interface YutaRelayScene {
   results: { index: number; grade: string; action: string }[];
   initialCombo: number;
   initialAir: number;
+  energyReserved: number;
+  energySpent: number;
 }
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 const arenaKey = (m: Match) =>
@@ -70,6 +73,8 @@ export function beginYutaRelayScene(
     return false;
   if (b.state === "grabbed" && s.rika.capture?.victim !== b.id) return false;
   const steps = cinematicSteps(route, needsSpeech);
+  const energy = route === "loveBurst" ? 24 : 0;
+  if (a.meter < energy) return false;
   if (route.startsWith("manifest") && !s.manifest.remaining) return false;
   const budget = (action: string) => {
     const beats = relayActions[action as RelayAction].beats.filter(
@@ -86,6 +91,7 @@ export function beginYutaRelayScene(
   const from = positions(a, b),
     floor = Math.max(a.groundY, b.groundY);
   releaseRikaCapture(a, "relay-handoff");
+  a.meter -= energy;
   s.manifest.duo = null;
   s.relay.qte = createRelayQte(
     route,
@@ -108,6 +114,7 @@ export function beginYutaRelayScene(
     anchor: clamp((a.x + b.x) / 2, 350, 930),
     floor,
     facing: a.facing,
+    qteFacing: a.facing,
     arena: arenaKey(m),
     from,
     impacts: [],
@@ -117,6 +124,8 @@ export function beginYutaRelayScene(
     results: [],
     initialCombo: b.combo,
     initialAir: b.comboAirHits,
+    energyReserved: energy,
+    energySpent: 0,
   };
   for (const f of [a, b]) {
     f.setState(f === a ? "grabbing" : "grabbed");
@@ -136,8 +145,8 @@ function place(m: Match, s: YutaRelayScene, values: number[]) {
     b = m.fighters[s.victim],
     r = a.yuta!.rika;
   [a.x, a.y, b.x, b.y, r.x, r.y] = values.map((n) => Math.round(n * 256) / 256);
-  a.facing = s.facing;
-  b.facing = -s.facing;
+  a.facing = Math.sign(b.x - a.x) || s.facing;
+  b.facing = -a.facing;
   r.facing = Math.sign(b.x - r.x) || s.facing;
   a.vx = a.vy = b.vx = b.vy = 0;
   r.tick = s.age;
@@ -179,6 +188,10 @@ export function finishYutaRelayScene(m: Match, reason = "finished") {
     b = m.fighters[c.victim],
     state = a.yuta;
   if (state) {
+    a.meter = Math.min(
+      a.meterMaximum,
+      a.meter + (c.energyReserved ?? 0) - (c.energySpent ?? 0),
+    );
     releaseRikaCapture(a, reason);
     state.relay.lastCinematic = {
       route: c.route,
@@ -285,6 +298,7 @@ export function stepYutaRelayScene(
     if (s.age >= 24) {
       s.phase = "prompt";
       s.age = q.age = 0;
+      s.qteFacing = a.facing;
     }
     return;
   }
@@ -299,7 +313,7 @@ export function stepYutaRelayScene(
   }
   if (s.phase === "prompt") {
     q.age++;
-    const grade = evaluateRelayQte(q, inputs[s.owner], s.facing);
+    const grade = evaluateRelayQte(q, inputs[s.owner], s.qteFacing ?? s.facing);
     if (grade) {
       const step = currentQte(q);
       s.results.push({ index: q.index, grade, action: step.action });
@@ -309,6 +323,7 @@ export function stepYutaRelayScene(
       }
       // Resource and branch availability were settled before presenting this input.
       state.relay.resource = Math.max(0, state.relay.resource - step.cost);
+      if (step.action === "loveBurst") s.energySpent = s.energyReserved;
       if (step.actor !== q.actor) state.relay.count++;
       q.actor = step.actor;
       s.phase = "action";
@@ -369,6 +384,9 @@ export function stepYutaRelayScene(
         s.route === "manifestLaunch"
           ? 4
           : s.route.startsWith("manifest") ||
+              s.route === "capture" ||
+              s.route === "catapult" ||
+              s.route === "loveBurst" ||
               s.route === "total" ||
               (s.route === "speech" && q.steps.length === 4)
             ? 3
@@ -400,6 +418,7 @@ export function stepYutaRelayScene(
       return;
     }
     s.phase = "prompt";
+    s.qteFacing = a.facing;
     s.age = q.age = 0;
     s.from = positions(a, b);
   }
@@ -420,6 +439,8 @@ export function yutaRelayPose(m: Match, f: Fighter) {
     t = s.age;
   if (s.phase !== "action")
     return { clip: f.y < s.floor - 30 ? "jumpApex" : "idle", tick: 0 };
+  const profile = relayActions[step.action as RelayAction];
+  if (profile?.yutaClip) return { clip: profile.yutaClip, tick: t };
   const clips: Record<string, string> = {
     boost:
       s.route.startsWith("manifest") && t >= 25
@@ -435,7 +456,6 @@ export function yutaRelayPose(m: Match, f: Fighter) {
     directional: "air_yutaAdvance",
     downFinal: "air_yutaDive",
     joint: s.route.startsWith("manifest") ? "yutaAcroFinish" : "yutaJointCut",
-    fold: "yutaThinIce",
     speech: "yutaCursedSpeech",
     vault: "yutaVault",
     twinCross: "yutaManifestCross",

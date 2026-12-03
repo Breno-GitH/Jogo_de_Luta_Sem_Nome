@@ -96,6 +96,9 @@ export class FighterPresentation {
       const clip=fighter.moveId.startsWith('air_')?fighter.moveId==='air_light'?'yutaManifestAirLight':fighter.moveId==='air_medium'?'yutaManifestAirCross':'yutaManifestAirHeavy':fighter.moveId==='stand_light'?'yutaManifestLight':fighter.moveId==='stand_medium'?'yutaManifestCross':'yutaManifestHeavy';
       this.animator.update(clip);this.animator.seekTick(fighter.stateFrame);return;
     }
+    if(fighter.yuta?.beam.active&&fighter.state==='attack'&&fighter.moveId==='yutaPureLoveBeam'){
+      this.animator.update(fighter.yuta.beam.active.full?'yutaPureLoveBeamFull':'yutaPureLoveBeam');this.animator.seekTick(fighter.stateFrame);return;
+    }
     if(fighter.yuta?.rika.holding&&fighter.yuta.rika.full&&fighter.state==='attack'){
       const t=fighter.yuta.rika.tick;this.animator.update(t<8?'yutaRikaGrab':'yutaManifestCross');this.animator.seekTick(t<8?t:(t-8)%16);return;
     }

@@ -189,7 +189,7 @@ describe("manifestation is a finite simultaneous duo", () => {
     "yutaRisingCut",
     "yutaExecution",
     "yutaCursedSpeech",
-    "yutaThinIce",
+    "yutaPureLoveBeam",
     "yutaDhruv",
     "yutaRikaPunch",
     "yutaRikaGrab",

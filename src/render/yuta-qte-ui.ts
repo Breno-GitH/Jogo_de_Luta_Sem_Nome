@@ -159,7 +159,7 @@ export function drawYutaQte(
           step.options
             .map(
               (o) =>
-                `${keys.attack[["light", "medium", "heavy"].indexOf(o.button)]}: ${o.action === "rikaSlam" ? "RIKA" : o.action === "joint" ? "DUPLA" : "QUEDA"}`,
+                `${keys.attack[["light", "medium", "heavy"].indexOf(o.button)]}: ${o.action === "doublePredator" ? "CRUZADO" : o.action === "toolBreaker" ? "MANOPLA" : o.action === "rikaSlam" ? "RIKA" : o.action === "joint" ? "DUPLA" : "QUEDA"}`,
             )
             .join(" · "),
           0,

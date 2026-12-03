@@ -1,7 +1,7 @@
 import type { Fighter, Match } from "./combat";
 import type { Move, Point, Rect } from "./types";
 
-export type CopyTechnique = "speech" | "sky" | "dhruv";
+export type CopyTechnique = "speech" | "dhruv";
 export interface DhruvRoute {
   serial: number;
   cast: number;
@@ -25,11 +25,10 @@ export interface YutaCopyState {
   quiet: number;
   routes: DhruvRoute[];
   routeSerial: number;
-  speechMark:number;
+  speechMark: number;
 }
 export const copiedIds: Record<string, CopyTechnique> = {
   yutaCursedSpeech: "speech",
-  yutaThinIce: "sky",
   yutaDhruv: "dhruv",
 };
 export function newYutaCopy(): YutaCopyState {
@@ -41,12 +40,12 @@ export function newYutaCopy(): YutaCopyState {
     last: null,
     ready: 0,
     spent: false,
-    cooldowns: { speech: 0, sky: 0, dhruv: 0 },
+    cooldowns: { speech: 0, dhruv: 0 },
     strain: 0,
     quiet: 0,
     routes: [],
     routeSerial: 0,
-    speechMark:0,
+    speechMark: 0,
   };
 }
 export function memoryReady(f: Fighter) {
@@ -132,7 +131,7 @@ export function confirmYutaCopy(f: Fighter, id: string, cast?: number) {
   )
     return;
   s.ready = Math.max(s.ready, 180);
-  if(technique==="speech")s.speechMark=26;
+  if (technique === "speech") s.speechMark = 26;
 }
 const quantize = (n: number) => Math.round(n * 256) / 256;
 /** Two arcing shikigami routes leave short-lived hazardous trails instead of straight shots. */
@@ -166,9 +165,9 @@ export function stepYutaCopies(match: Match, f: Fighter) {
     return;
   }
   s.clock++;
-  if(s.speechMark>0)s.speechMark--;
+  if (s.speechMark > 0) s.speechMark--;
   if (s.ready > 0) s.ready--;
-  for (const key of ["speech", "sky", "dhruv"] as const)
+  for (const key of ["speech", "dhruv"] as const)
     if (s.cooldowns[key] > 0) s.cooldowns[key]--;
   if (++s.quiet >= 1200) s.strain = 0;
   for (const route of s.routes) {

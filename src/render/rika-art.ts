@@ -17,7 +17,8 @@ export function rikaCombatCel(
   if (image.src.includes("rika-combat-v7") && row === 1 && frame === 4)
     return { cel: cells[2][4], facing: -facing, reference };
   if (
-    image.src.includes("rika-duo-v8") &&
+    (image.src.includes("rika-duo-v8") ||
+      image.src.includes("rika-extreme-v10")) &&
     row === 3 &&
     (frame === 3 || frame === 4)
   )

@@ -98,14 +98,14 @@ describe("manifestation and confirmed Authentic Mutual Love", () => {
   });
   it("manifestation spends collaboration, preserves Super/cooldowns, expires only on active ticks", () => {
     const p = setup();
-    p.a.yuta!.copy.cooldowns.sky = 90;
+    p.a.yuta!.copy.cooldowns.dhruv = 90;
     expect(p.a.attack("yutaManifest")).toBe(true);
     expect(p.a.yuta!.relay.resource).toBe(0);
     expect(p.a.meter).toBe(100);
     for (let t = 0; t < 60; t++) p.step();
     expect(p.m.yutaScene).toBeUndefined();
     expect(p.a.yuta!.manifest.remaining).toBe(720);
-    expect(p.a.yuta!.copy.cooldowns.sky).toBe(90);
+    expect(p.a.yuta!.copy.cooldowns.dhruv).toBe(90);
     p.m.hitstop = 10;
     for (let t = 0; t < 10; t++) p.step();
     expect(p.a.yuta!.manifest.remaining).toBe(720);

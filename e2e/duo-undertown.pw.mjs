@@ -144,7 +144,7 @@ test("continuous duo: nine normals, nine specials, paired capture and a new fini
     "yutaRisingCut",
     "yutaExecution",
     "yutaCursedSpeech",
-    "yutaThinIce",
+    "yutaPureLoveBeam",
     "yutaDhruv",
     "yutaRikaPunch",
     "yutaRikaGrab",

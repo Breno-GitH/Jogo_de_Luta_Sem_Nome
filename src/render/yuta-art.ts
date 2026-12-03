@@ -30,7 +30,7 @@ export function prepareYutaSheet(name: string, image: HTMLImageElement) {
       c.drawImage(
         cel.image,
         x * 256 +
-          (name.includes("acrobatics")
+          (name.includes("acrobatics") || name.includes("extreme-body")
             ? Math.max(
                 4,
                 Math.min(
