@@ -65,7 +65,7 @@ export class GameSession {
     const opponentId = this.tower ? this.route[this.stage] : this.opponentCharacterId;
     this.match = new Match(
       characterById(this.characterId),
-      { ...(this.mode === "training" ? { training: true } : {}), arenaId: this.tower ? arenaForCharacter[opponentId] : this.arenaId ?? arenaForCharacter[opponentId], arenaMode: this.arenaMode },
+      { ...([this.characterId,opponentId].some(id=>String(id)==='pokemon')?{seed:crypto.getRandomValues(new Uint32Array(1))[0]}:{}), ...(this.mode === "training" ? { training: true } : {}), arenaId: this.tower ? arenaForCharacter[opponentId] : this.arenaId ?? arenaForCharacter[opponentId], arenaMode: this.arenaMode },
       characterById(opponentId),
     );
     this.bot = new Bot(

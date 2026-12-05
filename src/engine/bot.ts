@@ -10,6 +10,7 @@ import type { SasukeSpecialId } from "./sasuke-specials";
 import { openStage } from "./arena-layouts";
 import { yutaRelayValid } from "./yuta-relay";
 import {currentQte} from "./combo-relay-qte";
+import {canSwitchPokemon,pokemonHoldTicks,pokemonSwapTicks} from './pokemon-team';
 
 const sasukeCommands: Record<SasukeSpecialId, [number[], Button]> = {
   senbon: [[2, 6], "light"],
@@ -364,7 +365,7 @@ export class Bot {
         return this.choose({ ...neutral(), direction: toward, pressed: ["dash"] }, "perseguir com as asas");
       if (distance < 125 && Math.abs(enemy.y - self.y) < 90)
         return this.choose(
-          { ...neutral(), pressed: [this.chance(0.65) ? "light" : self.omnitrix ? "medium" : "heavy"] },
+          { ...neutral(), pressed: [this.chance(0.65) ? "light" : self.omnitrix || self.pokemon ? "medium" : "heavy"] },
           "cortar no ar",
         );
       return this.choose(
@@ -386,6 +387,24 @@ export class Bot {
         { direction: away, down: enemy.level === "low", pressed: [] },
         "defender ataque percebido",
       );
+    }
+    if(self.pokemon){
+      if(distance>300&&canSwitchPokemon(self)&&this.chance(.12)){
+        const count=1+Math.floor(this.random()*5);
+        for(let i=0;i<count;i++)this.queue.push({...neutral(),pressed:['heavy'],omnitrix:{held:false}});
+        this.queue.push({...neutral(),pressed:['heavy'],omnitrix:{held:true}});
+        for(let i=1;i<pokemonHoldTicks+pokemonSwapTicks;i++)this.queue.push({...neutral(),omnitrix:{held:true}});
+        this.queue.push({...neutral(),omnitrix:{held:false}});
+        this.lastDecision='trocar Pokémon';return this.queue.shift()!;
+      }
+      if(distance<200&&self.canStartSuper()&&this.chance(this.profile.ultimate))return this.choose({...neutral(),pressed:['ultimate']},'invocar Arceus');
+      if(distance>105&&self.meter>=6&&this.chance(this.profile.special)){
+        const family=distance>250?0:Math.floor(this.random()*3);
+        return this.command(family===0?[2,6]:family===1?[2,4]:[2,5,2],this.chance(.5)?'light':'medium',self);
+      }
+      if(distance>self.pokemonForm!.width*.5+70)return this.choose({...neutral(),direction:toward},'aproximar Pokémon');
+      if(distance<70&&!enemy.airborne&&this.chance(this.profile.grab))return this.choose({...neutral(),pressed:['throw']},'agarrar');
+      return this.choose({...neutral(),down:enemy.airborne||this.chance(.25),pressed:[this.chance(.6)?'light':'medium']},'atacar com Pokémon');
     }
     const remaining = enemy.remaining - (now - enemy.frame);
     if (

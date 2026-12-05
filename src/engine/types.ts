@@ -80,7 +80,7 @@ export interface Move {
   visualTiming?: { startup: number; active: number; recovery: number };
   airTeleport?: boolean;
   super?: boolean;
-  special?: "yuta" | "asta" | "knives" | "rush" | "timeStop" | "ki" | "kamehameha" | "teleport" | "pistol" | "gatling" | "bazooka" | SasukeSpecialId | KanekiFamily | import("./xebec-specials").XebecSpecial;
+  special?: "pokemon" | "yuta" | "asta" | "knives" | "rush" | "timeStop" | "ki" | "kamehameha" | "teleport" | "pistol" | "gatling" | "bazooka" | SasukeSpecialId | KanekiFamily | import("./xebec-specials").XebecSpecial;
   gokuStrength?: "light" | "medium" | "heavy";
   beam?: { range: number; radius: number; interval: number; hits: number };
   projectile?: {

@@ -21,6 +21,7 @@ import { pacedCharacter } from "./pace";
 import { xebec, xebecId } from "./xebec";
 import { asta } from "./asta";
 import { yuta } from "./yuta";
+import { pokemon } from "./pokemon";
 export type CharacterId = "samurai" | "dio" | "goku" | "luffy" | "sasuke" | "kaneki" | "ben" | typeof xebecId | "asta" | "yuta";
 export const characters: Record<CharacterId, CharacterData> = {
   yuta,
@@ -58,6 +59,9 @@ export const characters: Record<CharacterId, CharacterData> = {
   } as CharacterData),
 };
 export function characterById(id: string): CharacterData {
+  // Internal simulation prototype. Do not advertise it in selection/Arcade/LAN
+  // until all six original sprite sets and their presentation are validated.
+  if(id === 'pokemon')return pokemon;
   if (!(id in characters) || !Object.hasOwn(characters, id))
     throw new Error(`Unknown character: ${id}`);
   return characters[id as CharacterId];

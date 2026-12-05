@@ -64,6 +64,8 @@ test("Treinamento renders three real form changes and their movement clips", asy
   await page.click("#fight");
   const arena = page.locator("canvas");
   await expect(arena).toHaveAttribute("data-omnitrix-form", "human", { timeout: 30000 });
+  // Transformations are deliberately unavailable during the first-round entrance.
+  await expect(arena).toHaveAttribute("data-match-phase", "fight", { timeout: 15000 });
   for (const id of forms) {
     await activate(page, arena, id, true);
     await photo(arena, `arena-${id}`);

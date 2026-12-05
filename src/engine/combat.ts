@@ -47,6 +47,11 @@ import {
   type FuryState,
 } from "./goku-fury";
 import { CommandBuffer } from "./input";
+import {pokemonForms,type PokemonId} from './pokemon-data';
+import {newPokemonTeam,interruptPokemon,stepPokemonSwitch,type PokemonTeamState} from './pokemon-team';
+import {pokemonSpecialCommand,canStartPokemonSpecial,beginPokemonCast} from './pokemon-specials';
+import {stepPokemonPowers} from './pokemon-combat';
+import {pokemonArceusId,canStartPokemonSuper,beginPokemonSuper,stepPokemonSuper,auditPokemonMatch,type PokemonSuperState} from './pokemon-super';
 import { MOVEMENT_TIMING } from "./movement";
 import { combatPace, pacedCharacter } from "./pace";
 import { antiLightCombo, isLimitedLightNormal, launcherCombo } from "./anti-light-combo";
@@ -170,6 +175,7 @@ export class Fighter {
   omnitrix?: OmnitrixState;
   asta?: AstaState;
   yuta?: YutaState;
+  pokemon?: PokemonTeamState;
   statusEffects?: import("./status-effects").CombatStatus[];
   domination?: { charge: number; powered: boolean; awarded: boolean; spentFrame?: number;
     cast: number; lastWaveCredit: number; finishingPressure?: { frame: number; tick: number } };
@@ -199,6 +205,7 @@ export class Fighter {
     if (data.id === benId) this.omnitrix = newOmnitrix();
     if (data.id === "asta") this.asta = newAsta();
     if (data.id === "yuta") this.yuta = newYuta(x);
+    if (data.id === "pokemon") this.pokemon = newPokemonTeam(undefined,id);
     if (data.id === xebecId) this.domination = { charge: 0, powered: false, awarded: false, cast: 0, lastWaveCredit: 0 };
     this.facing = id === 0 ? 1 : -1;
     // A runtime link, not serializable combat state. Keeping it non-enumerable
@@ -224,10 +231,11 @@ export class Fighter {
     const growth = this.omnitrix?.active === "humungousaur" && this.omnitrix.growth;
     return growth ? benFormBalance.growth[growth.rank].scale : 1;
   }
-  get movementData() { return this.benForm?.movement ?? this.data; }
-  private get normalMoves() { return this.asta ? astaMoves[this.asta.attackSword ?? this.asta.equipped] : this.benForm?.moves ?? this.data.moves; }
-  get grabSequence() { return this.benForm?.grab ?? this.data.grabSequence; }
-  get stageInset() { return Math.max(40, (this.benForm?.width ?? 52) * this.benScale / 2); }
+  get pokemonForm() { return this.pokemon ? pokemonForms[this.pokemon.active] : undefined; }
+  get movementData() { return this.pokemonForm ?? this.benForm?.movement ?? this.data; }
+  private get normalMoves() { return this.asta ? astaMoves[this.asta.attackSword ?? this.asta.equipped] : this.pokemonForm?.moves ?? this.benForm?.moves ?? this.data.moves; }
+  get grabSequence() { return this.pokemonForm?.grabSequence ?? this.benForm?.grab ?? this.data.grabSequence; }
+  get stageInset() { return Math.max(40, (this.pokemonForm?.width ?? this.benForm?.width ?? 52) * this.benScale / 2); }
   get groundY() { return this.match ? supportHeight(this.match.arena, this) : FLOOR; }
   get airborne() {
     if (this.match?.arena.transition || this.match?.arena.falling[this.id]) return true;
@@ -265,6 +273,7 @@ export class Fighter {
     );
   }
   canStartSpecial(id: string) {
+    if (this.pokemon) return canStartPokemonSpecial(this, id);
     if (this.yuta) return canStartYutaSpecial(this, id);
     if(this.asta)return isAstaAction(id)&&canStartAstaSpecial(this,id);
     if (this.data.id === "goku") return canStartGokuSpecial(this, id);
@@ -347,6 +356,7 @@ export class Fighter {
   }
   canStartSuper() {
     if (this.match?.cinematicActive) return false;
+    if (this.pokemon) return canStartPokemonSuper(this);
     if(this.yuta)return canStartYutaDomain(this);
     if (this.asta) return canStartAstaUnion(this);
     if (this.domination) return canStartPandemonium(this);
@@ -403,7 +413,7 @@ export class Fighter {
       this.state === "attack" && this.move
         ? poseAt(this.move, this.stateFrame)
         : undefined;
-    const neutral = this.benForm?.hurtboxes ?? this.data.hurtboxes;
+    const neutral = this.pokemonForm?.hurtboxes ?? this.benForm?.hurtboxes ?? this.data.hurtboxes;
     const jumpPose =
       lift > 0 &&
       this.airborne &&
@@ -534,7 +544,7 @@ export class Fighter {
     );
   }
   pushbox(form = this.benForm, x = this.x, scale = this.benScale): Rect {
-    const w = (form?.width ?? 52) * scale, h = (form?.pushHeight ?? 90) * scale;
+    const w = (form?.width ?? this.pokemonForm?.width ?? 52) * scale, h = (form?.pushHeight ?? this.pokemonForm?.pushHeight ?? 90) * scale;
     return { x: x - w / 2, y: this.y - h, w, h };
   }
   hitbox(): Rect | undefined {
@@ -675,6 +685,7 @@ export class Fighter {
       if (s !== "air") this.asta.airDashTicks = 0;
     }
     this.state = s;
+    if (this.pokemon) interruptPokemon(this);
     if (this.yuta) interruptRika(this);
     this.hakiReaction = undefined;
     if (this.omnitrix && !omnitrixCanBrowse(s)) cancelOmnitrix(this.omnitrix);
@@ -701,7 +712,7 @@ export class Fighter {
     if (id === curseAwaken && !canAwaken(this)) return false;
     if (id === curseRevert ? phase !== "ending" : phase === "ending") return false;
     const m = this.lookupMove(id);
-    if (!m || this.meter < (m.cost ?? 0) || this.omnitrix?.transition) return false;
+    if (!m || this.meter < (m.cost ?? 0) || this.omnitrix?.transition || this.pokemon?.transition) return false;
     const watch = this.omnitrix;
     const ben = m.ben;
     if (ben?.grow && watch?.growthCooldown) return false;
@@ -764,6 +775,7 @@ export class Fighter {
         Math.max(42, Math.min(technique.reach, gap - 7))));
     } else this.kanekiBurrowX = undefined;
     this.moveId = id;
+    if(this.pokemon)beginPokemonCast(this,id);
     if(this.yuta)this.yuta.relay.cast++;
     if (this.yuta) beginRika(this, id);
     if (this.yuta) beginYutaCopy(this, id);
@@ -821,6 +833,11 @@ export class Fighter {
 
   tick(input: InputFrame, frame: number, opponent: Fighter) {
     const previousArenaVx = this.vx;
+    if(this.pokemon){
+      this.buffer.actions=this.buffer.actions.filter(action=>action.button!=='heavy');
+      input={...input,pressed:input.pressed.filter(button=>button!=='heavy')};
+      if(this.pokemon.transition){this.input=neutral();this.buffer.clear();this.stateFrame++;this.vx=0;return;}
+    }
     const chill = this.chill;
     if (chill) {
       if (chill.immune > 0) chill.immune--;
@@ -973,7 +990,7 @@ export class Fighter {
             ? "ssj1_fury"
             : this.data.id === "dio"
               ? "road_roller"
-              : this.yuta ? yutaDomainId : this.asta ? astaUnionId : this.omnitrix ? alienXId : this.data.id === "luffy" ? jetId : this.data.id === "sasuke" ? kirinId : this.data.id === "kaneki" ? centipedeId : this.domination ? pandemoniumId : "ultimate_start";
+              : this.pokemon ? pokemonArceusId : this.yuta ? yutaDomainId : this.asta ? astaUnionId : this.omnitrix ? alienXId : this.data.id === "luffy" ? jetId : this.data.id === "sasuke" ? kirinId : this.data.id === "kaneki" ? centipedeId : this.domination ? pandemoniumId : "ultimate_start";
         const move = this.data.moves[id] ?? this.data.superMoves?.[id];
         if (this.canStartSuper()) {
           this.attack(id);
@@ -983,6 +1000,13 @@ export class Fighter {
         }
         if (!move || this.meter < (move.cost ?? 100))
           this.buffer.consume("ultimate");
+      }
+      if (this.pokemon) {
+        for(const button of ['medium','light'] as const){
+          const id=pokemonSpecialCommand(this,button);if(!id)continue;
+          if(this.attack(id)){this.buffer.consumeSpecial(button);return;}
+          if(free)this.buffer.consumeSpecial(button);
+        }
       }
       if (this.benForm) {
         for (const button of ["medium", "light"] as const) {
@@ -1163,6 +1187,7 @@ export class Fighter {
       }
       if (free || this.state === "attack") {
         for (const b of ["throw", "light", "medium", "heavy"] as const) {
+          if(this.pokemon&&(b==='heavy'||pokemonSpecialCommand(this,b)))continue;
           if(yutaRelayOwned)break;
           if(astaRelayOwned)break;
           if (this.asta && !this.airborne && astaSpecialCommand(this.buffer,b)) continue;
@@ -1459,6 +1484,9 @@ export interface CombatHit {
   combo: number;
 }
 export interface MatchRules {
+  seed?: number;
+  /** Development-only deterministic starter override. Never supplied by remote input. */
+  pokemonStarter?: PokemonId;
   introSkip?: "single" | "both";
   training?: boolean;
   infiniteHealth?: [boolean, boolean];
@@ -1478,7 +1506,8 @@ export class Match {
   astaUnion?: AstaUnionState;
   yutaScene?: YutaScene;
   yutaRelayScene?: YutaRelayScene;
-  get cinematicActive() { return !!(this.yutaRelayScene || this.yutaScene || this.roadRoller || this.fury || this.jetGigant || this.kirin || this.centipede || this.alienX || this.pandemonium || this.astaUnion); }
+  pokemonSuper?: PokemonSuperState;
+  get cinematicActive() { return !!(this.pokemonSuper || this.yutaRelayScene || this.yutaScene || this.roadRoller || this.fury || this.jetGigant || this.kirin || this.centipede || this.alienX || this.pandemonium || this.astaUnion); }
   temporal = new TemporalController();
   projectiles: KnifeProjectile[] = [];
   kiProjectiles: KiProjectile[] = [];
@@ -1515,7 +1544,11 @@ export class Match {
       new Fighter(opponentData, 1, 880),
     ];
     this.linkOpponents();
+    this.initializePokemonTeams();
     this.beginIntro(true);
+  }
+  private initializePokemonTeams(){
+    for(const f of this.fighters)if(f.pokemon)f.pokemon=newPokemonTeam(this.rules.seed, f.id,this.round,this.rules.pokemonStarter);
   }
   /** First-round performances share one clock; later rounds only announce. */
   private beginIntro(full: boolean) {
@@ -1550,6 +1583,7 @@ export class Match {
   }
   step(inputs: [InputFrame, InputFrame]) {
     this.frame++;
+    auditPokemonMatch(this);
     auditYutaBeams(this);
     auditYutaRelayScene(this);
     auditYutaCaptures(this);
@@ -1608,6 +1642,7 @@ export class Match {
           ];
           this.fighters.forEach((f, i) => (f.meter = meter[i]));
           this.linkOpponents();
+          this.initializePokemonTeams();
           this.timer = 99 * 60;
           this.arena = createArena(this.arena.id, this.arena.mode);
           // A real finishing hit leaves hitstop behind. It cannot advance during
@@ -1627,6 +1662,7 @@ export class Match {
       for (const f of this.fighters) f.stand?.tick(f);
       return;
     }
+    this.fighters.forEach((fighter,seat)=>stepPokemonSwitch(this,fighter,inputs[seat]));
     this.fighters.forEach((fighter, seat) => {
       const watch = fighter.omnitrix;
       if (!watch) return;
@@ -1650,6 +1686,10 @@ export class Match {
         return true;
       });
     });
+    if(this.pokemonSuper){
+      stepPokemonSuper(this,(a,b,value,final)=>{const amount=this.damage(b,value,final?0:1);b.combo++;this.recordHit(a,b,pokemonArceusId,amount);this.effect('power',b.x,b.y-80,12);});
+      if(!this.pokemonSuper)this.checkRoundEnd();return;
+    }
     if(this.yutaScene){
       stepYutaScene(this,(a,b,value,final)=>{const amount=this.damage(b,value,final?0:1);b.combo++;this.recordHit(a,b,yutaDomainId,amount);this.effect("power",b.x,b.y-80,12);});
       if(!this.yutaScene)this.checkRoundEnd();
@@ -1886,6 +1926,7 @@ export class Match {
     this.stepProjectiles();
     stepAstaAntimagic(this);
     this.stepEnergy();
+    if(!this.capture&&!this.cinematicActive)for(const f of this.fighters)if(f.pokemon&&!this.temporal.isFrozen(f.id))stepPokemonPowers(this,f);
     if (!this.capture && !this.cinematicActive)
       for (const f of this.fighters) if (f.yuta && !this.temporal.isFrozen(f.id)) { stepYutaCopies(this,f); stepRika(this, f); stepYutaBeam(this,f); stepYutaManifest(this,f); stepYutaRelay(this,f); }
     if (!this.capture) this.stepBenObjects();
@@ -1904,6 +1945,9 @@ export class Match {
   }
 
   yutaContactAllowed(f: Fighter, volume: Rect, grab = false) {
+    return this.scriptedContactAllowed(f,volume,grab);
+  }
+  scriptedContactAllowed(f: Fighter, volume: Rect, grab = false) {
     const target = this.fighters[1-f.id];
     return f.health > 0 && target.health > 0 && !target.knockedDown && !target.invulnerable &&
       !this.capture && !this.cinematicActive &&
@@ -1912,9 +1956,12 @@ export class Match {
   }
   /** Reuse guard, scaling, juggle limits, hitstop, stats and temporal deferral for companion contacts. */
   applyYutaContact(f: Fighter, move: Move, id: string, volume: Rect, direction: number) {
+    return this.applyScriptedContact(f,move,id,volume,direction);
+  }
+  applyScriptedContact(f: Fighter, move: Move, id: string, volume: Rect, direction: number) {
     const target = this.fighters[1-f.id];
     const previous=this.hitSerial;
-    if (this.yutaContactAllowed(f, volume)) this.resolveImpact(f, target, move, id, volume, direction);
+    if (this.scriptedContactAllowed(f, volume)) this.resolveImpact(f, target, move, id, volume, direction);
     const hit=this.hits.at(-1);return hit && hit.serial>previous?hit:undefined;
   }
   /** Once the starter grabbed the victim, finishing the throw is not another collision attempt. */
@@ -1964,7 +2011,7 @@ export class Match {
     const blocked =
       guarding &&
       m.level !== "throw" &&
-      (!isSuperMove(m) || m.kind === pandemoniumId || m.kind === astaUnionId || m.kind === yutaDomainId) &&
+      (!isSuperMove(m) || m.kind === pokemonArceusId || m.kind === pandemoniumId || m.kind === astaUnionId || m.kind === yutaDomainId) &&
       (m.level !== "low" || target.input.down) &&
       (m.level !== "high" || !target.input.down);
     if (blocked && limitedLight) {
@@ -1972,6 +2019,7 @@ export class Match {
       target.controlFrames = 0;
     }
     if(m.kind===yutaDomainId&&!blocked){beginYutaScene(this,f,"domain");return;}
+    if(m.kind===pokemonArceusId&&!blocked){beginPokemonSuper(this,f);return;}
     if ((m.kind === pandemoniumId || m.kind === astaUnionId) && !blocked) {
       this.effect("power", impact ? impact.x + impact.w / 2 : target.x,
         impact ? impact.y + impact.h / 2 : target.y - 90, 12);
@@ -2994,6 +3042,10 @@ export class Match {
     return true;
   }
 
+  placePokemonForm(fighter:Fighter,to:PokemonId,x:number){
+    const form=pokemonForms[to],box={x:x-form.width/2,y:fighter.y-form.height,w:form.width,h:form.height};
+    return !this.benWalls().some(w=>this.benWallSolid(w)&&shapeHitsRect(benObjectShape(w.object,w.field),box));
+  }
   private placeBenBody(fighter: Fighter, rival: Fighter, form: BenForm, allowPush = false) {
     const half = form.width / 2, inset = Math.max(40, half);
     let x = Math.max(inset, Math.min(1280 - inset, fighter.x));

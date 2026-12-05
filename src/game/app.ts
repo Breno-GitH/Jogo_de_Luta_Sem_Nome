@@ -69,7 +69,7 @@ export class GameApp {
     dashOnDirection: true,
     gamepad: true,
     introduction: () => (this.online?.match ?? this.session?.match)?.phase === "intro",
-    omnitrix: () => (this.online?.match?.fighters[this.online.seat]?.data.id ?? this.session?.characterId) === "ben",
+    omnitrix: () => ["ben", "pokemon"].includes(this.online?.match?.fighters[this.online.seat]?.data.id ?? this.session?.characterId ?? ""),
     bindings: this.preferences.bindings,
     active: () =>
       ["fight", "onlineFight"].includes(this.screen) && this.overlay.hidden,

@@ -6,6 +6,7 @@ import {
 } from "node:crypto";
 import { Match } from "../src/engine/combat";
 import {cleanupYutaSequences} from "../src/engine/yuta-cleanup";
+import {finishPokemonSuper} from "../src/engine/pokemon-super";
 import { characterById } from "../src/engine/characters";
 import { validArena, validArenaMode, normalizeArenaMode, type ArenaId, type ArenaMode } from "../src/engine/arenas";
 import { neutral, type InputFrame } from "../src/engine/types";
@@ -324,7 +325,7 @@ export class Rooms {
   private newMatch(room: Room) {
     return new Match(
       characterById(room.players[0]!.character!),
-      { introSkip: "both", arenaId: room.arenaId, arenaMode: room.arenaMode },
+      { ...([room.players[0]!.character,room.players[1]!.character].some(id=>String(id)==='pokemon')?{seed:randomInt(0,0x100000000)}:{}), introSkip: "both", arenaId: room.arenaId, arenaMode: room.arenaMode },
       characterById(room.players[1]!.character!),
     );
   }
@@ -477,7 +478,7 @@ export class Rooms {
     }
   }
   private close(room: Room, winner: Seat | null, reason: EndPacket["reason"]) {
-    if(room.match)cleanupYutaSequences(room.match,reason);
+    if(room.match){cleanupYutaSequences(room.match,reason);finishPokemonSuper(room.match);for(const f of room.match.fighters)if(f.pokemon){f.pokemon.holdTicks=0;f.pokemon.held=f.pokemon.latched=false;delete f.pokemon.transition;delete f.pokemon.cast;f.pokemon.shots=[];if(f.state==='taunt')f.setState('idle');}}
     room.status = "closed";
     room.updated = this.now();
     room.result = {

@@ -1,6 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const files = [
+  "src/engine/pokemon.ts",
+  "src/engine/pokemon-data.ts",
+  "src/engine/pokemon-team.ts",
+  "src/engine/pokemon-specials.ts",
+  "src/engine/pokemon-combat.ts",
+  "src/engine/pokemon-super.ts",
   "src/engine/yuta.ts",
   "src/engine/yuta-normals.ts",
   "src/engine/yuta-rika.ts",

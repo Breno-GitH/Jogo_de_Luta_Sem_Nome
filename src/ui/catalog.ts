@@ -101,11 +101,11 @@ export function fighterHero(id: CharacterId) {
   const c = fighterInfo(id);
   return `<div class="hero-sprite">${fighterPortrait(id, c.name, true)}</div><div><span class="eyebrow">SEU LUTADOR</span><h2>${c.name}</h2><p>${c.style}</p><small class="availability">${c.status}</small>${id === "sasuke" ? `<p class="hint">${curseDescription}</p>` : ""}</div>`;
 }
-export function controlsContent(b: Bindings, id?: CharacterId) {
+export function controlsContent(b: Bindings, id?: CharacterId | 'pokemon') {
   return `<div class="controls-list">${Object.entries(b)
     .map(
       ([action, code]) =>
-        `<span><kbd>${keyLabel(code)}</kbd> ${id === benId && action === "heavy" ? "Omnitrix" : id === benId && action === "ultimate" ? "Alien X (reservado)" : actionNames[action as keyof Bindings]}</span>`,
+        `<span><kbd>${keyLabel(code)}</kbd> ${id === "pokemon" && action === "heavy" ? "Trocar Pokémon" : id === "pokemon" && action === "taunt" ? "Incentivar" : id === "pokemon" && action === "ultimate" ? "Arceus" : id === benId && action === "heavy" ? "Omnitrix" : id === benId && action === "ultimate" ? "Alien X (reservado)" : actionNames[action as keyof Bindings]}</span>`,
     )
     .join(
       "",
@@ -124,10 +124,19 @@ export const actionNames: Record<keyof Bindings, string> = {
   throw: "Agarrar",
   taunt: "Provocar",
 };
-export function movesContent(id: CharacterId, b: Bindings) {
+export function movesContent(id: CharacterId | 'pokemon', b: Bindings) {
   const [light, medium, heavy] = [b.light, b.medium, b.heavy].map(keyLabel);
   const atk = `${light} / ${medium} / ${heavy}`;
-  const moves: Record<CharacterId, string[]> = {
+  const moves: Record<CharacterId | 'pokemon', string[]> = {
+    pokemon: [
+      `Ataques|${light} / ${medium} em pé, agachado e no ar. ${heavy} fica reservado à equipe.`,
+      `Troca|Toque ${heavy} para destacar o próximo Pokémon. Segure ${heavy} para confirmar a seleção. A troca tem preparação e cooldown, sem recuperar vida ou energia.`,
+      `Controle USB|Y / △: toque para navegar, segure para confirmar. J/K usam os botões de ataque configurados.`,
+      `Especiais|↓ →, ↓ ← ou ↓ ↓ + ${light} / ${medium}. A técnica depende do Pokémon ativo.`,
+      `Time|Pikachu · Charizard · Greninja · Lucario · Gengar · Snorlax`,
+      `Incentivo|${keyLabel(b.taunt)} · Ash incentiva o Pokémon ativo.`,
+      `Arceus|${keyLabel(b.ultimate)} · uma barra · abertura precisa atingir o adversário.`,
+    ],
     yuta: [
       `Em pé|${light} Corte Curto · ${medium} Corte Diagonal · ${heavy} Corte Reforçado`,
       `Agachado|${light} Corte Baixo · ${medium} Varredura · ${heavy} Corte Ascendente`,

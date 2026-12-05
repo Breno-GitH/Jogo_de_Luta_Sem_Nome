@@ -11,6 +11,7 @@ import { createArenaAssists } from "./arena-assists";
 import { createCairo } from "./cairo-areas";
 import {newYutaBeam} from './yuta-beam';
 import {cleanupYutaSequences} from './yuta-cleanup';
+import {newPokemonTeam} from './pokemon-team';
 const fighterKeys = [
   "x",
   "y",
@@ -58,6 +59,7 @@ const fighterKeys = [
   "domination",
   "asta",
   "yuta",
+  "pokemon",
   "statusEffects",
   "hakiReaction",
   "homeX",
@@ -94,6 +96,7 @@ const matchKeys = [
   "astaUnion",
   "yutaScene",
   "yutaRelayScene",
+  "pokemonSuper",
   "hits",
   "hitSerial",
   "arena",
@@ -170,6 +173,7 @@ export function restore(state: MatchState, match = new Match()): Match {
       Object.fromEntries(fighterKeys.map((key) => [key, clone(saved[key])])),
     );
     fighter.buffer.restore(saved.buffer);
+    if(fighter.data.id==='pokemon'&&!fighter.pokemon)fighter.pokemon=newPokemonTeam(match.rules.seed,id,match.round,match.rules.pokemonStarter);
     if(fighter.yuta){
       fighter.yuta.beam??=newYutaBeam();
       const s=fighter.yuta;
