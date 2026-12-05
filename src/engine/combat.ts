@@ -549,6 +549,8 @@ export class Fighter {
   }
   attackShapes(previousX = this.x): AttackShape[] {
     const m = this.move;
+    // Nail damage belongs to the traveling projectile, never a zero-area body contact.
+    if (this.johnny && m && !m.box.w && !m.box.h) return [];
     if (
       this.state !== "attack" ||
       !m ||

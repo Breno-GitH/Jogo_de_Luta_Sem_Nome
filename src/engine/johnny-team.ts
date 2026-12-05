@@ -42,6 +42,7 @@ export function newJohnny(x: number, facing: number): JohnnyTeam {
 }
 export function canStartJohnny(f: Fighter, id: string) {
   const s = f.johnny;
+  if (!f.data.specialMoves?.[id]) return false;
   if (!s || s.nails < (johnnyNailCosts[id] ?? 0)) return false;
   if (id === "johnnyTea" && (s.teaCooldown > 0 || f.airborne)) return false;
   return (

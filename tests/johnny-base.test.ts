@@ -98,6 +98,35 @@ describe("Johnny: crawling reference without a superjump", () => {
   });
 });
 describe("Johnny base combat and deterministic resources", () => {
+  it("never exposes an invisible body hitbox for a nail shot", () => {
+    const { a } = setup();
+    for (const id of [
+      "stand_light",
+      "stand_medium",
+      "crouch_medium",
+      "air_light",
+      "air_medium",
+      "johnnyNailBullet",
+    ]) {
+      a.setState("idle");
+      expect(a.attack(id)).toBe(true);
+      a.stateFrame = a.move!.startup;
+      expect(a.attackShapes()).toEqual([]);
+    }
+    expect(a.canStartSpecial("notAJohnnyTechnique")).toBe(false);
+  });
+  it("clears outgoing shots when the round stops or the owner is KOed", () => {
+    for (const ending of ["intro", "ko"]) {
+      const { a, m, step } = setup();
+      a.attack("johnnyNailBullet");
+      for (let i = 0; i < 13; i++) step();
+      expect(a.johnny!.shots.length).toBeGreaterThan(0);
+      if (ending === "intro") m.phase = "intro";
+      else a.health = 0;
+      step();
+      expect(a.johnny!.shots).toEqual([]);
+    }
+  });
   it.each([1, -1])(
     "Nail Bullet requires physical contact and hits once, side %s",
     (side) => {

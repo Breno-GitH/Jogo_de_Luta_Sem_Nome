@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
-const out = "docs/characters/johnny/evidence/base";
+const out = process.env.MSFD_JOHNNY_EVIDENCE_DIR ?? "docs/characters/johnny/evidence/base";
 mkdirSync(out, { recursive: true });
 const save = async (page, name) =>
   writeFileSync(
