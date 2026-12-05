@@ -35,6 +35,7 @@ export const arenas: ArenaInfo[] = [
   { id: "clover", name: "Exame dos Cavaleiros Reais", origin: "Black Clover", description: "Campo de cristais · arena central e abismos laterais", hazard: "Cristais reativos" },
 ];
 export const arenaForCharacter: Record<string, ArenaId> = {
+  johnny: 'cairo',
   samurai: "dojo", dio: "cairo", goku: "budokai", luffy: "enies",
   sasuke: "uchiha", kaneki: "anteiku", ben: "undertown", xebec: "godvalley", asta: "clover", yuta: "dojo",
 };

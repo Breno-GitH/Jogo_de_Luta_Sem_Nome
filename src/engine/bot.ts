@@ -162,6 +162,9 @@ export class Bot {
       return match.capture ? this.chainInput(match, self) : neutral();
     }
     if (match.hitstop > 0) return neutral();
+    if (self.johnny && self.johnny.nails <= 2 && self.canStartSpecial('johnnyTea') &&
+        Math.abs(self.x-self.opponent!.x)>220 && this.queue.length===0)
+      return this.command([2,5,2],'light',self);
     const qte=self.yuta?.relay.qte;
     if(qte&&!["finished","miss"].includes(qte.phase)){
       if(qte.phase==="prompt"&&qte.age>=Math.floor(currentQte(qte).duration/2)){
@@ -707,6 +710,8 @@ export class Bot {
         "variar distância",
       );
     const roll = this.random();
+    if(self.johnny&&self.johnny.nails===0)
+      return this.choose({...neutral(),down:!self.airborne&&roll<.45,pressed:[!self.airborne&&roll<.45?'light':'heavy']},'ataque sem gastar unhas');
     const button: Button =
       roll < 0.48 ? "light" : roll < 0.78 ? "medium" : "heavy";
     return this.choose(

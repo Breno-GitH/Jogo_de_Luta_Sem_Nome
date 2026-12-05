@@ -13,6 +13,9 @@ export const roster: {
   status: string;
   prototype?: boolean;
 }[] = [
+  { id: 'johnny', name: 'Johnny Joestar & Gyro Zeppeli',
+    style: 'Dupla de Steel Ball Run. Rastejamento, Nail Bullets e cobertura de Gyro.',
+    status: 'Base jogável · nove normais · dez unhas · Nail Bullet · chá' },
   {
     id: "yuta", name: "Yuta Okkotsu",
     style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
@@ -128,6 +131,13 @@ export function movesContent(id: CharacterId, b: Bindings) {
   const [light, medium, heavy] = [b.light, b.medium, b.heavy].map(keyLabel);
   const atk = `${light} / ${medium} / ${heavy}`;
   const moves: Record<CharacterId, string[]> = {
+    johnny: [
+      `Movimento|Avanço e recuo com os braços. W executa um impulso curto; não há superpulo. Shift faz uma arrancada baixa.`,
+      `Unhas|Dez disparos. ${light}/${medium} em pé e no ar gastam uma unha; agachado, ${medium} dispara baixo.`,
+      `Corpo a corpo|${light} agachado e ${heavy} não gastam unhas. U inicia um agarrão próximo.`,
+      `Nail Bullet|↓ → + ${light}: disparo concentrado, uma unha, preparação e recuperação próprias.`,
+      `Chá de ervas|↓ ↓ + ${light}: recupera quatro unhas e até 4% de vida ao beber. Recarga de 18 s; cura limitada por round. Pode ser interrompido.`,
+    ],
     yuta: [
       `Em pé|${light} Corte Curto · ${medium} Corte Diagonal · ${heavy} Corte Reforçado`,
       `Agachado|${light} Corte Baixo · ${medium} Varredura · ${heavy} Corte Ascendente`,

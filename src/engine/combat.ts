@@ -1,6 +1,8 @@
 import { createIntro, advanceIntro, entranceAge, entranceProfile, entranceRoot, introStage, type IntroState } from "./entrances";
 import {unionSwordChanges, unionContacts} from "./asta-super-acts";
 import type { KaguneId } from "./kagune";
+import { newJohnny, beginJohnny, canStartJohnny, stepJohnny, auditJohnnyTeam, johnnySpecialCommand, type JohnnyTeam } from './johnny-team';
+import { johnnyNailCosts } from './johnny';
 import { astaMoves } from "./asta";
 import { canStartYutaSpecial, yutaSpecialCommand, yutaSpeechBox, yutaFollowUp } from "./yuta-specials";
 import { beginYutaCopy, releaseYutaCopy, stepYutaCopies, confirmYutaCopy, copiedIds, type CopyTechnique } from "./yuta-copy";
@@ -170,6 +172,7 @@ export class Fighter {
   omnitrix?: OmnitrixState;
   asta?: AstaState;
   yuta?: YutaState;
+  johnny?: JohnnyTeam;
   statusEffects?: import("./status-effects").CombatStatus[];
   domination?: { charge: number; powered: boolean; awarded: boolean; spentFrame?: number;
     cast: number; lastWaveCredit: number; finishingPressure?: { frame: number; tick: number } };
@@ -201,6 +204,7 @@ export class Fighter {
     if (data.id === "yuta") this.yuta = newYuta(x);
     if (data.id === xebecId) this.domination = { charge: 0, powered: false, awarded: false, cast: 0, lastWaveCredit: 0 };
     this.facing = id === 0 ? 1 : -1;
+    if (data.id === 'johnny') this.johnny = newJohnny(x, this.facing);
     // A runtime link, not serializable combat state. Keeping it non-enumerable
     // avoids a cycle when inspecting/replaying a complete Match as JSON.
     Object.defineProperty(this, "opponent", {
@@ -265,6 +269,7 @@ export class Fighter {
     );
   }
   canStartSpecial(id: string) {
+    if (this.johnny) return canStartJohnny(this, id);
     if (this.yuta) return canStartYutaSpecial(this, id);
     if(this.asta)return isAstaAction(id)&&canStartAstaSpecial(this,id);
     if (this.data.id === "goku") return canStartGokuSpecial(this, id);
@@ -534,6 +539,7 @@ export class Fighter {
     );
   }
   pushbox(form = this.benForm, x = this.x, scale = this.benScale): Rect {
+    if (this.johnny) return { x: x - 37, y: this.y - 49, w: 74, h: 49 };
     const w = (form?.width ?? 52) * scale, h = (form?.pushHeight ?? 90) * scale;
     return { x: x - w / 2, y: this.y - h, w, h };
   }
@@ -696,6 +702,7 @@ export class Fighter {
     }
   }
   attack(id: string) {
+    if (this.johnny && this.johnny.nails < (johnnyNailCosts[id] ?? 0)) return false;
     if(this.yuta?.manifest.remaining&&id==='yutaManifest')id=manifestStrikeId;
     const phase = this.sasukeCurse?.phase;
     if (id === curseAwaken && !canAwaken(this)) return false;
@@ -764,6 +771,7 @@ export class Fighter {
         Math.max(42, Math.min(technique.reach, gap - 7))));
     } else this.kanekiBurrowX = undefined;
     this.moveId = id;
+    if (this.johnny) beginJohnny(this, id);
     if(this.yuta)this.yuta.relay.cast++;
     if (this.yuta) beginRika(this, id);
     if (this.yuta) beginYutaCopy(this, id);
@@ -1014,6 +1022,17 @@ export class Fighter {
         if (follow && this.buffer.actions.some(a => a.button === follow.button) && this.attack(follow.id)) {
           this.buffer.consume(follow.button);
           return;
+        }
+      }
+      if (this.johnny) {
+        for (const button of ['heavy', 'medium', 'light'] as const) {
+          const id = johnnySpecialCommand(this.buffer, button);
+          if (!id) continue;
+          if ((free || canCancel('special')) && this.attack(id)) {
+            this.buffer.consumeSpecial(button); return;
+          }
+          if (free) this.buffer.consumeSpecial(button);
+          break;
         }
       }
       if (this.data.id === "kaneki") {
@@ -1550,6 +1569,7 @@ export class Match {
   }
   step(inputs: [InputFrame, InputFrame]) {
     this.frame++;
+    auditJohnnyTeam(this);
     auditYutaBeams(this);
     auditYutaRelayScene(this);
     auditYutaCaptures(this);
@@ -1887,6 +1907,8 @@ export class Match {
     stepAstaAntimagic(this);
     this.stepEnergy();
     if (!this.capture && !this.cinematicActive)
+      for (const f of this.fighters) stepJohnny(f, this);
+    if (!this.capture && !this.cinematicActive)
       for (const f of this.fighters) if (f.yuta && !this.temporal.isFrozen(f.id)) { stepYutaCopies(this,f); stepRika(this, f); stepYutaBeam(this,f); stepYutaManifest(this,f); stepYutaRelay(this,f); }
     if (!this.capture) this.stepBenObjects();
     for (const f of this.fighters) f.syncReactionClock(false);
@@ -1912,6 +1934,10 @@ export class Match {
   }
   /** Reuse guard, scaling, juggle limits, hitstop, stats and temporal deferral for companion contacts. */
   applyYutaContact(f: Fighter, move: Move, id: string, volume: Rect, direction: number) {
+    return this.applyCompanionContact(f, move, id, volume, direction);
+  }
+  /** Physical auxiliary contacts share the exact guard/scaling/juggle rules. */
+  applyCompanionContact(f: Fighter, move: Move, id: string, volume: Rect, direction: number) {
     const target = this.fighters[1-f.id];
     const previous=this.hitSerial;
     if (this.yutaContactAllowed(f, volume)) this.resolveImpact(f, target, move, id, volume, direction);
