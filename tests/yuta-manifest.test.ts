@@ -323,8 +323,8 @@ describe("manifestation is a finite simultaneous duo", () => {
         remaining = p.s.manifest.remaining;
       scene.tick = 85;
       const r = yutaCinemaRika(scene, { x: 500, y: 580 }, { x: 700, y: 580 });
-      expect(r.sheet).toBe("rika-queen-v9");
-      expect(r.height).toBeGreaterThan(250);
+      expect(r.sheet).toBe("rika-colossal-lunge-v5");
+      expect(r.height / 130).toBeGreaterThanOrEqual(3.5);
       scene.tick = 0;
       for (let t = 0; t < 1000 && p.m.yutaScene; t++) p.step();
       expect(p.hits.filter((h) => h.move === "yutaDomain")).toHaveLength(

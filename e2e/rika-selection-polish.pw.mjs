@@ -6,7 +6,7 @@ async function shot(page,name){const data=await page.locator('canvas').first().e
 test('selection fits Asta and Xebec without clipping at desktop, compact and mobile sizes',async({page})=>{
   test.setTimeout(120000);const results=[];
   for(const width of [1440,940,600,390]){
-    await page.setViewportSize({width,height:1000});await page.goto('./');await page.locator('#training').click();
+    await page.setViewportSize({width,height:1000});await page.goto('./',{waitUntil:'domcontentloaded'});await page.locator('#training').click();
     await page.locator('.character-card[data-character="asta"]').scrollIntoViewIfNeeded();
     const metrics=await page.evaluate(async()=>{
       const result=[];
@@ -20,6 +20,7 @@ test('selection fits Asta and Xebec without clipping at desktop, compact and mob
     });
     for(const m of metrics){expect(m.ink.left,m.id+width).toBeGreaterThanOrEqual(0);expect(m.ink.top,m.id+width).toBeGreaterThanOrEqual(2);expect(m.ink.right,m.id+width).toBeLessThanOrEqual(m.window.width);expect(m.ink.bottom,m.id+width).toBeLessThanOrEqual(m.window.height-2);expect(m.ink.height/m.window.height).toBeGreaterThan(.75);}
     expect(metrics[0].ink.height/metrics[1].ink.height).toBeGreaterThan(.85);expect(metrics[0].ink.height/metrics[1].ink.height).toBeLessThan(1.15);
+    for(const id of ['asta','xebec']){await page.locator('.character-card[data-character="'+id+'"]').scrollIntoViewIfNeeded();await page.locator('.character-card[data-character="'+id+'"]').screenshot({path:out+'/selection-'+id+'-'+width+'.png'});}
     await page.locator('.character-grid').screenshot({path:`${out}/selection-${width}.png`});results.push({width,metrics});
     await page.getByRole('radio',{name:'Selecionar Asta',exact:true}).check();await expect(page.getByRole('radio',{name:'Selecionar Asta',exact:true})).toBeChecked();await page.getByRole('radio',{name:'Selecionar Rocks D. Xebec',exact:true}).check();await expect(page.getByRole('radio',{name:'Selecionar Rocks D. Xebec',exact:true})).toBeChecked();
   }
@@ -27,7 +28,7 @@ test('selection fits Asta and Xebec without clipping at desktop, compact and mob
 });
 test('giant Rika atlas and complete normal/manifested Super render with safe mirrored registration',async({page})=>{
   test.setTimeout(180000);const errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().includes('/sprites/yuta/'))missing.push(r.url());});
-  await page.goto('./art/arenas.html');await expect(page.locator('canvas').first()).toHaveAttribute('data-ready','true',{timeout:120000});await page.evaluate(()=>window.arenaLab.pause());
+  await page.goto('./art/arenas.html',{waitUntil:'domcontentloaded'});await expect(page.locator('canvas').first()).toHaveAttribute('data-ready','true',{timeout:120000});await page.evaluate(()=>window.arenaLab.pause());
   const results=[];
   for(const full of [false,true])for(const side of [1,-1]){
     await page.evaluate(({full,side})=>{const l=window.arenaLab;l.reset('dojo','yuta','samurai');l.match.arena.mode='classico';const[a,b]=l.match.fighters;a.x=640-side*55;b.x=640+side*55;a.facing=side;b.facing=-side;a.meter=100;a.yuta.relay.resource=100;if(full){a.attack('yutaManifest');l.advance(60);}window.healthBeforeRika=b.health;a.attack('yutaDomain');for(let t=0;t<100&&!l.match.yutaScene;t++)l.advance();if(!l.match.yutaScene)throw Error('Unconfirmed domain');window.remainingRika=a.yuta.manifest.remaining;},{full,side});

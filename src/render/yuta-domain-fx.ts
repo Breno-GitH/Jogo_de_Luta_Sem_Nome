@@ -2,7 +2,7 @@ import type { Match, Fighter } from "../engine/combat";
 import { domainBeats } from "../engine/yuta-super";
 import { yutaDomainPhase, yutaCinemaRika } from "../engine/yuta-super-acts";
 import { registerArenaSheet } from "./arena-registration";
-import { rikaCombatCel } from "./rika-art";
+import { drawRikaV5Pose } from "./rika-v5-art";
 import { yutaEffectCel } from "./yuta-sprite-fx";
 
 type Images = Map<string, HTMLImageElement>;
@@ -21,26 +21,7 @@ export function yutaSceneCamera(m: Match) {
     phase = yutaDomainPhase(t),
     a = m.fighters[s.attacker],
     b = m.fighters[s.victim];
-  const scale =
-    s.kind === "manifest"
-      ? 1.07
-      : phase === "domain"
-        ? 1.04
-        : phase === "assault"
-          ? 1.1
-          : phase === "rika"
-            ? 1.12
-            : phase === "onslaught"
-              ? 1.07
-              : phase === "duo"
-                ? t < 270
-                  ? 1.16
-                  : 1.08
-                : phase === "restraint"
-                  ? 1.2
-                  : phase === "jacob"
-                    ? 1
-                    : 1.03;
+  const scale = s.kind === "manifest" ? 1.07 : phase === "assault" ? 1.025 : 1;
   const focus = (a.x + b.x) / 2,
     half = 640 / scale;
   return {
@@ -109,28 +90,26 @@ export function drawYutaSceneCompanion(
   const a = m.fighters[s.attacker],
     b = m.fighters[s.victim],
     pose = yutaCinemaRika(s, a, b);
-  const image = images.get(`yuta/${pose.sheet}.png`);
-  if (!image?.complete || !image.naturalWidth) return;
-  const chosen = rikaCombatCel(
-      image,
-      pose.row,
-      pose.frame,
-      Math.sign(b.x - pose.x) || s.facing,
-    ),
-    cel = chosen.cel,
-    scale = (s.kind === "manifest" ? 230 : pose.height) / chosen.reference;
   c.save();
-  c.translate(pose.x, pose.y);
-  c.scale(chosen.facing, 1);
-  c.globalAlpha =
-    s.kind === "manifest" ? clamp((s.tick - 12) / 12) : pose.alpha;
+  if (s.kind === "domain" && s.tick < 22) {
+    const revealed = Math.min(1, (s.tick + 4) / 26);
+    c.beginPath();
+    c.rect(
+      -300,
+      pose.y - pose.height * revealed,
+      1880,
+      pose.height * revealed + 120,
+    );
+    c.clip();
+  }
   if (s.tick >= 493 && s.tick < 501) c.filter = "brightness(.18)";
-  c.drawImage(
-    cel.image,
-    -cel.pivot * scale,
-    -cel.height * scale,
-    cel.width * scale,
-    cel.height * scale,
+  drawRikaV5Pose(
+    c,
+    images,
+    pose,
+    pose.x,
+    pose.y,
+    Math.sign(b.x - pose.x) || s.facing,
   );
   c.restore();
 }

@@ -148,7 +148,7 @@ export const relayActions: Record<RelayAction, RelayActionProfile> = {
   },
   toolBreaker: {
     duration: 62,
-    yutaClip: "yutaToolBreaker",
+    yutaClip: "yutaSwordReversal",
     camera: { scale: 1.15, y: 360 },
     rika: {
       row: 3,
@@ -398,7 +398,7 @@ function final(cost = 35): RelayQteStep {
         action: "toolBreaker",
         button: "heavy",
         direction: "any",
-        label: "MANOPLA DE SENDAI",
+        label: "CORTES DE RETORNO",
       },
     ],
   };
@@ -509,7 +509,7 @@ export function cinematicSteps(
         "yuta",
         "toolBreaker",
         "light",
-        "MANOPLA — INTERCEPTAÇÃO",
+        "KATANA — INTERCEPTAÇÃO",
         25,
         "up",
         24,
@@ -537,7 +537,7 @@ export function cinematicSteps(
     ];
   if (family === "tool")
     return [
-      q("yuta", "toolBreaker", "medium", "MANOPLA DE SENDAI", 20),
+      q("yuta", "toolBreaker", "medium", "CORTES DE RETORNO", 20),
       q("rika", "doublePredator", "light", "DOUBLE PREDATOR", 25),
       final(35),
     ];
@@ -565,7 +565,7 @@ export function cinematicSteps(
         "yuta",
         "toolBreaker",
         "medium",
-        "MANOPLA — QUEBRA DE RITMO",
+        "KATANA — QUEBRA DE RITMO",
         25,
         "forward",
         22,

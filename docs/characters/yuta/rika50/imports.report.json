@@ -1,0 +1,194 @@
+[
+  {
+    "file": "rika-normal-life-v5.png",
+    "width": 1086,
+    "height": 1448,
+    "fringe": 290767,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-travel-v5.png",
+    "width": 1199,
+    "height": 1312,
+    "fringe": 302541,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-strikes-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 159149,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-heavy-v5.png",
+    "width": 1312,
+    "height": 1199,
+    "fringe": 228311,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-claws-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 227685,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-grab-v5.png",
+    "width": 1312,
+    "height": 1199,
+    "fringe": 643890,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-throw-v5.png",
+    "width": 1330,
+    "height": 1182,
+    "fringe": 240922,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-relay-v5.png",
+    "width": 1330,
+    "height": 1182,
+    "fringe": 152420,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-manifest-life-v5.png",
+    "width": 1199,
+    "height": 1312,
+    "fringe": 334195,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-manifest-claws-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 153054,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-manifest-coordination-v5.png",
+    "width": 1312,
+    "height": 1199,
+    "fringe": 623848,
+    "specks": 1,
+    "neon": 0
+  },
+  {
+    "file": "rika-manifest-capture-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 120654,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-awakening-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 362441,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-lunge-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 259105,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-claws-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 134509,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-capture-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 138601,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "extreme-body-v50.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 158565,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-manifest-aerial-v5.png",
+    "width": 1312,
+    "height": 1199,
+    "fringe": 282278,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-normal-beam-v5.png",
+    "width": 1199,
+    "height": 1312,
+    "fringe": 216839,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-manifest-beam-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 409634,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-throw-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 77838,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-hammer-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 134668,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-joint-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 97608,
+    "specks": 0,
+    "neon": 0
+  },
+  {
+    "file": "rika-colossal-climax-v5.png",
+    "width": 1536,
+    "height": 1024,
+    "fringe": 134158,
+    "specks": 0,
+    "neon": 0
+  }
+]

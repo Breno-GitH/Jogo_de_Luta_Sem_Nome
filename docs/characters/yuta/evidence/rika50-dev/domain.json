@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "damage": 386,
+      "remaining": 0,
+      "before": 0,
+      "states": [
+        "idle",
+        "hitstun"
+      ],
+      "ended": true
+    },
+    {
+      "damage": 386,
+      "remaining": 0,
+      "before": 0,
+      "states": [
+        "idle",
+        "hitstun"
+      ],
+      "ended": true
+    },
+    {
+      "damage": 386,
+      "remaining": 679,
+      "before": 679,
+      "states": [
+        "idle",
+        "hitstun"
+      ],
+      "ended": true
+    },
+    {
+      "damage": 386,
+      "remaining": 679,
+      "before": 679,
+      "states": [
+        "idle",
+        "hitstun"
+      ],
+      "ended": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

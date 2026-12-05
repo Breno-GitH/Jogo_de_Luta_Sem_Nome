@@ -241,5 +241,40 @@
     "publication": "evidence/yuta40-xampp/publication.json",
     "validatedForMain": true,
     "integrationPullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22"
+  },
+  "stage50": {
+    "name": "Rika 5.0 — reconstrução visual",
+    "date": "2026-12-04",
+    "modelApprovedByUser": true,
+    "newRikaCels": 228,
+    "newRikaAtlases": 23,
+    "correctedYutaCels": 24,
+    "gauntletsRemoved": true,
+    "normalHeight": 210,
+    "manifestHeight": 270,
+    "colossalHeight": [
+      520,
+      620
+    ],
+    "engineVersion": "39eaa76cc966aa69c217eefa",
+    "simulationTests": 213,
+    "twoActualLANClients": true,
+    "devBrowserTests": 7,
+    "atlasAudit": "evidence/rika50-art/registration.json",
+    "gameEvidence": "evidence/rika50-game",
+    "finalEvidence": "evidence/rika50-final",
+    "onlyNewRikaAtlasesLoaded": true,
+    "oneRikaPerRenderedFrame": true,
+    "pureLoveBeam": "normal and manifested, 3 / 4 finite pulses",
+    "jacobsLadderPreserved": true,
+    "superDamage": 386,
+    "selectionWidths": [
+      1440,
+      940,
+      600,
+      390
+    ],
+    "gamepad": "browser USB-equivalent inputs; physical device not connected",
+    "publicationStatus": "Local validation passed; XAMPP publication pending"
   }
 }

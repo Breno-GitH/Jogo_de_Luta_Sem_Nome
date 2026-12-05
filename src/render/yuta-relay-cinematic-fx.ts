@@ -1,6 +1,7 @@
 import type { Match } from "../engine/combat";
 import { currentQte } from "../engine/combo-relay-qte";
-import { rikaCombatCel } from "./rika-art";
+import { drawRikaV5Pose, sixFrame } from "./rika-v5-art";
+import { rikaRelayV5Pose } from "./rika-v5-poses";
 import { yutaEffectCel } from "./yuta-sprite-fx";
 import {
   relayActions,
@@ -46,7 +47,7 @@ export function drawYutaRelayCompanion(
   if (s.phase === "action" && step.action === "loveBurst") {
     drawBeamRika(
       c,
-      images.get("yuta/rika-beam-v10.png"),
+      images.get("yuta/rika-normal-beam-v5.png"),
       { x: r.x + s.facing * 108, y: s.floor - 92 },
       s.facing,
       false,
@@ -57,103 +58,34 @@ export function drawYutaRelayCompanion(
     );
     return;
   }
-  const profile = relayActions[step.action as RelayAction],
-    pose = profile?.rika;
-  if (s.phase === "action" && pose) {
-    const img = images.get("yuta/rika-extreme-v10.png");
-    if (!img?.complete || !img.naturalWidth) return;
-    let age = t,
-      index = 0;
-    for (; index < pose.holds.length - 1 && age >= pose.holds[index]; index++)
-      age -= pose.holds[index];
-    const selected = rikaCombatCel(img, pose.row, pose.frames[index], r.facing),
-      cel = selected.cel,
-      scale = pose.height / selected.reference;
-    c.save();
-    c.imageSmoothingEnabled = false;
-    c.translate(r.x, r.y);
-    c.scale(selected.facing, 1);
-    c.drawImage(
-      cel.image,
-      -cel.pivot * scale,
-      -cel.height * scale,
-      cel.width * scale,
-      cel.height * scale,
-    );
-    c.restore();
-    return;
-  }
-  let sheet = "rika-v3",
-    row = 1,
-    frame = 0;
-  if (s.phase === "entry") {
-    row = 0;
-    frame = Math.min(5, Math.floor(t / 4));
-  } else if (s.phase === "release") {
-    row = 0;
-    frame = Math.max(0, 5 - Math.floor(t / 3));
-  } else if (s.phase === "action") {
-    if (step.action === "boost") {
-      sheet = "rika-relay-v5";
-      row = 3;
-      frame = Math.min(5, Math.floor(t / 7));
-    } else if (step.action === "catchThrow") {
-      sheet = "rika-combat-v7";
-      row = 1;
-      frame = Math.min(5, Math.floor(t / 8));
-    } else if (step.action === "uppercut" && step.actor === "rika") {
-      sheet = "rika-combat-v7";
-      row = 0;
-      frame = Math.min(5, Math.floor(t / 7));
-    } else if (step.action === "grip" || step.action === "joint") {
-      sheet = "rika-combat-v7";
-      row = 3;
-      frame = Math.min(5, Math.floor(t / 10));
-    } else if (step.action === "rikaSlam") {
-      sheet = "rika-relay-v5";
-      row = 2;
-      frame = Math.min(5, Math.floor(t / 8));
-    } else {
-      sheet = "rika-relay-v5";
-      row = 1;
-      frame = 1;
-    }
-  }
-  if (s.route.startsWith("manifest") && s.phase === "action") {
-    sheet = "rika-duo-v8";
-    row =
-      step.action === "boost"
-        ? 1
-        : step.action === "carousel" || step.action === "grip"
-          ? 3
-          : step.action === "rikaSlam" || step.action === "joint"
-            ? 2
-            : 0;
-    frame = Math.min(5, Math.floor(t / (step.action === "carousel" ? 10 : 8)));
-  }
-  const img = images.get(`yuta/${sheet}.png`);
-  if (!img?.complete || !img.naturalWidth) return;
-  const selected = rikaCombatCel(img, row, frame, r.facing),
-    cel = selected.cel,
-    scale = 195 / selected.reference;
-  c.save();
-  c.imageSmoothingEnabled = false;
-  c.translate(Math.round(r.x), Math.round(r.y));
-  c.scale(selected.facing, 1);
-  c.globalAlpha =
-    s.phase === "entry"
-      ? Math.min(1, t / 10)
-      : s.phase === "release"
-        ? Math.max(0, 1 - t / 18)
-        : 1;
-  c.drawImage(
-    cel.image,
-    -cel.pivot * scale,
-    -cel.height * scale,
-    cel.width * scale,
-    cel.height * scale,
-  );
-  c.restore();
+  let pose =
+    s.phase === "action"
+      ? rikaRelayV5Pose(
+          step.action,
+          t,
+          relayActions[step.action as RelayAction].duration,
+        )
+      : {
+          sheet: "rika-normal-life-v5",
+          frame: Math.floor(t / 7) % 6,
+          height: 210,
+          alpha: 1,
+        };
+  if (s.phase === "entry")
+    pose = {
+      sheet: "rika-normal-life-v5",
+      frame: sixFrame(t, 24, 6),
+      height: 210,
+      alpha: Math.min(1, t / 10),
+    };
+  if (s.phase === "release")
+    pose = {
+      sheet: "rika-normal-travel-v5",
+      frame: sixFrame(t, 18, 6),
+      height: 210,
+      alpha: Math.max(0, 1 - t / 18),
+    };
+  drawRikaV5Pose(c, images, pose, r.x, r.y, r.facing);
 }
 export function drawYutaRelayEffects(
   c: CanvasRenderingContext2D,
@@ -205,7 +137,7 @@ export function drawYutaRelayEffects(
           c.stroke();
         }
         c.restore();
-      } else if (step.action !== "loveBurst" && step.action !== "toolBreaker")
+      } else if (step.action !== "loveBurst")
         yutaEffectCel(
           c,
           images.get("yuta/slashes-v4.png"),
