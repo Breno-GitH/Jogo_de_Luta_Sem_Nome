@@ -94,9 +94,9 @@ import { xebecAnimations } from "./xebec-animations";
 import { drawAstaAntimagic,drawAstaWaves,astaWeaponHidden } from "./asta-antimagic-fx";
 import { astaAnimations } from "./asta-animations";
 import { yutaAnimations } from "./yuta-animations";
-import { johnnyAnimations, gyroAnimations } from './johnny-animations';
+import { johnnyAnimations, gyroAnimations, tuskAnimations } from './johnny-animations';
 import { prepareJohnnySheet } from './johnny-art';
-import { drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud } from './johnny-fx';
+import { drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals } from './johnny-fx';
 import { prepareYutaSheet } from "./yuta-art";
 import { drawYutaTechniques, yutaTechniqueCamera } from "./yuta-copy-fx";
 import { rikaV5Sheets, rikaV5Grid } from "./rika-v5-art";
@@ -195,7 +195,7 @@ export class Renderer {
       xebecAnimations,
       astaAnimations,
       yutaAnimations,
-      johnnyAnimations, gyroAnimations,
+      johnnyAnimations, gyroAnimations, ...tuskAnimations,
       ...Object.values(entranceAnimationSets),
       ...benAnimationSets,
       ...previewAnimations,
@@ -855,7 +855,7 @@ export class Renderer {
       const kagunes = this.presentations[i].kagunes(f);
       drawEntranceBehind(c,f,this.effects);
       drawYutaEntrance(c, f, this.sprites);
-      if(f.johnny) { drawJohnnyPartner(c,f,this.yutaSheets); drawJohnnyShots(c,f); }
+      if(f.johnny && !match.cinematicActive) { drawJohnnyPartner(c,f,this.yutaSheets); drawJohnnyShots(c,f); drawJohnnyPortals(c,f,this.yutaSheets); }
       if (!match.cinematicActive) drawRika(c, f, this.sprites);
       const kakujaActor = centipede?.attacker === i;
       for (const pose of kagunes)
@@ -986,6 +986,7 @@ export class Renderer {
         drawSasukeCurseFX(c, f);
       }
       c.restore();
+      if(f.johnny && !match.cinematicActive) drawJohnnyPortals(c,f,this.yutaSheets,true);
       if (xebecEffects && f.domination && !pandemonium)
         drawXebecCharge(c, f, match.frame, sprite.sheet, this.presentations[i].animator.frame());
       if (!kakujaActor)

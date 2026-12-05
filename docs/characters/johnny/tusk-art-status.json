@@ -1,0 +1,61 @@
+{
+  "status": "masters v2 explicitly approved by the user; own animated atlases integrated",
+  "rejected": [
+    {
+      "file": "exec-4fbb0383-35ff-4d07-a0ed-e6b015557cae.png",
+      "reason": "Explicitly rejected by the user for insufficient likeness on 2026-12-05.",
+      "mayIntegrate": false,
+      "mayAnimate": false,
+      "mayUseAsReference": false
+    }
+  ],
+  "anatomicalCorrections": {
+    "ACT1": "Axolotl-like body, correct long drooping ear flaps, pointed beak, four heart tethers, no generic angry chibi redesign.",
+    "ACT2": "Large helmet, curved antenna with hollow blue barrels, purple segmented spine, cylindrical pincer forearms and rounded lower pod. No human hands, long legs or walking shoes.",
+    "ACT3": "Oversized helmet embedded in upper trunk, long central fin, exposed rods, blue belly capsule, spike-ended hands and feet. No human neck or small helmet on a human torso.",
+    "ACT4": "Face mounted low in hollow upper shell, correct horseshoe and star apertures, articulated hands, separate hanging strings of oval pendants with connectors and visible gaps. No bodybuilder chest, generic fists, solid leaf skirt or scale mail."
+  },
+  "references": [
+    {
+      "url": "https://jojoasbr.bn-ent.net/character/character.php?chara=a3yxj4rf",
+      "origin": "Official Bandai Namco character artwork",
+      "usage": "anatomical reference only"
+    },
+    {
+      "url": "https://jojowiki.com/File:Tusk_ACT1_ASB.png",
+      "origin": "All-Star Battle promotional render hosted by JoJoWiki",
+      "usage": "private reference only; not imported as game art"
+    },
+    {
+      "url": "https://jojowiki.com/File:Tusk_ACT2_ASB.png",
+      "origin": "All-Star Battle promotional render hosted by JoJoWiki",
+      "usage": "private reference only; not imported as game art"
+    },
+    {
+      "url": "https://jojowiki.com/File:Tusk_ACT3_ASB.png",
+      "origin": "All-Star Battle promotional render hosted by JoJoWiki",
+      "usage": "private reference only; not imported as game art"
+    },
+    {
+      "url": "https://jojowiki.com/File:Tusk_ACT4_ASB.png",
+      "origin": "All-Star Battle promotional render hosted by JoJoWiki",
+      "usage": "private reference only; not imported as game art"
+    },
+    {
+      "url": "https://jojowiki.com/File:TuskAct4ASBConcept.png",
+      "origin": "All-Star Battle front/back character concept reference hosted by JoJoWiki",
+      "usage": "private reference only; not imported as game art"
+    }
+  ],
+  "integration": "ACT1/2/3 animations are integrated into physical special attacks. ACT4 atlas is prepared for the later Super stage, never summoned by normals or specials.",
+  "approvedMaster": {
+    "files": [
+      "art/johnny/tusk-models-v2/act1.png",
+      "art/johnny/tusk-models-v2/act2.png",
+      "art/johnny/tusk-models-v2/act3.png",
+      "art/johnny/tusk-models-v2/act4.png"
+    ],
+    "answer": "Sim, seguir com esses modelos",
+    "date": "2026-12-05"
+  }
+}

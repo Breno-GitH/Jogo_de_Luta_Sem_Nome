@@ -11,6 +11,7 @@ import { createArenaAssists } from "./arena-assists";
 import { createCairo } from "./cairo-areas";
 import {newYutaBeam} from './yuta-beam';
 import {cleanupYutaSequences} from './yuta-cleanup';
+import {newJohnnyPowers} from './johnny-powers';
 const fighterKeys = [
   "x",
   "y",
@@ -171,6 +172,7 @@ export function restore(state: MatchState, match = new Match()): Match {
       Object.fromEntries(fighterKeys.map((key) => [key, clone(saved[key])])),
     );
     fighter.buffer.restore(saved.buffer);
+    if (fighter.johnny) fighter.johnny.powers ??= newJohnnyPowers();
     if(fighter.yuta){
       fighter.yuta.beam??=newYutaBeam();
       const s=fighter.yuta;

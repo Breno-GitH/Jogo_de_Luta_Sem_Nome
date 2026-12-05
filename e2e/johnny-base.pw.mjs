@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
-const out = process.env.MSFD_JOHNNY_EVIDENCE_DIR ?? "docs/characters/johnny/evidence/base";
+const out =
+  process.env.MSFD_JOHNNY_EVIDENCE_DIR ??
+  "docs/characters/johnny/evidence/base";
 mkdirSync(out, { recursive: true });
 const save = async (page, name) =>
   writeFileSync(
@@ -146,7 +148,9 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
             a = data[k + 3];
           if (a < 24) continue;
           body++;
-          if (data[k] > 220 && data[k + 1] < 40 && data[k + 2] < 60) red++;
+          // ACT3 has canonical red shoulder stars. Detect the pure-red matte,
+          // rather than rejecting the actual red paint in those opaque details.
+          if (data[k] > 240 && data[k + 1] < 30 && data[k + 2] < 45) red++;
           if (x % 256 < 2 || x % 256 > 253 || y % 256 < 2 || y % 256 > 253)
             margin++;
         }
@@ -154,7 +158,26 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
     }
     return rows;
   });
-  expect(audit.length).toBe(6);
+  writeFileSync(`${out}/atlas-audit.json`, JSON.stringify(audit, null, 2));
+  expect(audit.map((s) => s.name).sort()).toEqual(
+    [
+      "air-v1",
+      "combat-v1",
+      "crossfire-v2",
+      "gyro-v2",
+      "movement-v1",
+      "portals-v2",
+      "reactions-v1",
+      "specials-v2",
+      "tea-v2",
+      "tusk-act1-v2",
+      "tusk-act2-v2",
+      "tusk-act3-v2",
+      "tusk-act4-v2",
+    ]
+      .map((s) => `johnny/${s}.png`)
+      .sort(),
+  );
   expect(
     audit.every((s) => s.red === 0 && s.margin === 0 && s.body > 2000),
   ).toBe(true);

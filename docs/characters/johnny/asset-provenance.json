@@ -84,6 +84,87 @@
       "thirdPartySpriteImport": false,
       "promptFile": "docs/characters/johnny/sprite-prompts.json",
       "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/specials-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/portals-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/crossfire-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/gyro-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tea-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act1-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act2-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act3-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act4-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
     }
   ]
 }

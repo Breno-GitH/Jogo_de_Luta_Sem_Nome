@@ -9,8 +9,9 @@ const cel = (
   frames: number[],
   durations: number[],
   loop = false,
+  version = 1,
 ): AnimationClip => ({
-  sheet: `johnny/${sheet}-v1.png`,
+  sheet: `johnny/${sheet}-v${version}.png`,
   frames,
   durations,
   ticks: 1,
@@ -84,25 +85,84 @@ export const johnnyAnimations: AnimationData = {
     victory: movement(0),
     entrance: movement(1),
     johnnyNailBullet: attack("combat", 0, 12, 1, 24),
-    johnnyTea: cel("tea", seq(0), [8, 10, 10, 8, 12, 14]),
+    johnnyNailBarrage: cel("specials", seq(0), [10, 9, 8, 9, 12, 16], false, 2),
+    johnnyGoldenDrill: cel(
+      "specials",
+      seq(6),
+      [14, 13, 1, 12, 12, 12],
+      false,
+      2,
+    ),
+    johnnyTrackingHole: cel(
+      "specials",
+      seq(12),
+      [11, 11, 1, 10, 10, 10],
+      false,
+      2,
+    ),
+    johnnyWormhole: cel(
+      "portals",
+      seq(0, 12),
+      [5, 4, 4, 4, 3, 2, 4, 4, 5, 5, 5, 6],
+      false,
+      2,
+    ),
+    johnnyCrossfire: cel("crossfire", seq(0), [12, 13, 4, 4, 18, 18], false, 2),
+    johnnyGoldenTandem: cel(
+      "specials",
+      seq(18),
+      [12, 11, 5, 4, 16, 19],
+      false,
+      2,
+    ),
+    johnnyTea: cel("tea", seq(0), [8, 10, 10, 8, 12, 14], false, 2),
   },
 };
 export const gyroAnimations: AnimationData = {
-  sheet: "johnny/gyro-v1.png",
+  sheet: "johnny/gyro-v2.png",
   frameWidth: 256,
   frameHeight: 256,
   columns: 6,
   pivot: { x: 128, y: 224 },
   scale: 1,
   clips: {
-    idle: cel("gyro", seq(0), [8, 8, 8, 8, 8, 8], true),
-    forward: cel("gyro", seq(6), [6, 6, 6, 6, 6, 6], true),
-    backward: cel("gyro", seq(12), [6, 6, 6, 6, 6, 6], true),
-    throw: cel("gyro", seq(18), [4, 5, 4, 4, 7, 8]),
-    cover: cel("gyro", seq(24), [4, 4, 5, 5, 5, 6]),
-    tea: cel("tea", seq(6), [8, 10, 10, 8, 12, 14]),
+    idle: cel("gyro", seq(0), [8, 8, 8, 8, 8, 8], true, 2),
+    forward: cel("gyro", seq(6), [6, 6, 6, 6, 6, 6], true, 2),
+    backward: cel("gyro", seq(12), [6, 6, 6, 6, 6, 6], true, 2),
+    throw: cel("gyro", seq(18), [4, 5, 4, 4, 7, 8], false, 2),
+    cover: cel("gyro", seq(24), [4, 4, 5, 5, 5, 6], false, 2),
+    tea: cel("tea", seq(6), [8, 10, 10, 8, 12, 14], false, 2),
   },
 };
+export const tuskAnimations: AnimationData[] = [1, 2, 3, 4].map((act) => ({
+  sheet: `johnny/tusk-act${act}-v2.png`,
+  frameWidth: 256,
+  frameHeight: 256,
+  columns: 6,
+  pivot: { x: 128, y: 224 },
+  scale: 1,
+  clips: {
+    idle: cel(`tusk-act${act}`, seq(0), [7, 7, 7, 7, 7, 7], true, 2),
+    appear: cel(`tusk-act${act}`, seq(6), [2, 2, 2, 2, 2, 2], false, 2),
+    cast: cel(
+      `tusk-act${act}`,
+      seq(act === 3 ? 6 : 12),
+      [4, 4, 4, 4, 4, 4],
+      true,
+      2,
+    ),
+    withdraw: cel(
+      `tusk-act${act}`,
+      seq(6).reverse(),
+      [3, 3, 3, 3, 3, 3],
+      false,
+      2,
+    ),
+    ...(act === 4
+      ? { ora: cel("tusk-act4", seq(18), [2, 2, 2, 2, 2, 2], true, 2) }
+      : {}),
+  },
+}));
 /** All animation timing follows the fixed simulation clock, including LAN restores. */
 export function tickJohnnyAnimation(f: Fighter, a: Animator) {
   let clip: string,

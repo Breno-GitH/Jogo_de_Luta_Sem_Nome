@@ -1,8 +1,8 @@
-# Johnny Joestar & Gyro Zeppeli — etapa 1
+# Johnny Joestar & Gyro Zeppeli — base e técnicas
 
 Branch: `codex/johnny-gyro-dupla-v1`. Base preservada: `main` em `42c7875`.
 
-Esta entrega estabelece a base jogável e incorpora a referência de movimentação indicada em 05/12/2026. O personagem completo do pedido de Steel Ball Run permanece em desenvolvimento. ACT2/ACT3, as duas Steel Balls físicas, Slow Dancer/Valkyrie, as rotas avançadas e a Super de ACT4 ainda não estão implementados nesta etapa.
+Esta entrega estabelece a base jogável e incorpora a referência de movimentação indicada em 05/12/2026. A base foi ampliada com oito especiais, Steel Balls físicas e ACT1/2/3. Slow Dancer/Valkyrie, as rotas avançadas e a Super de ACT4 permanecem para as etapas seguintes. O personagem completo do pedido de Steel Ball Run continua em desenvolvimento.
 
 ## Movimentação
 
@@ -33,9 +33,19 @@ Os seis atlases são registrados uma vez no carregamento, isolando o corpo de ca
 
 ## Próximas etapas do pedido original
 
-1. Steel Balls físicas finitas, especiais restantes, Tusk ACT1/2/3 e portais com saídas válidas.
+1. Finalizar a nona entrada especial com Slow Dancer na etapa de montaria.
 2. Slow Dancer, montaria temporária e fuga após o segundo golpe confirmado de um combo sofrido.
 3. Cooperações avançadas, Valkyrie, ACT4 e Infinite Rotation com abertura confirmada, restauração segura e arte própria.
 4. Validação dessas novas ações, multiplayer, balanceamento, navegador e publicação por etapa.
 
 Não considerar esta base como a conclusão do personagem completo.
+
+## Técnicas e Tusk — etapa atual
+
+Os quatro modelos v2 foram aprovados explicitamente pelo usuário em 05/12/2026. A sheet rejeitada não foi importada. ACT1/2/3 agora usam atlases próprios em golpes reais; a biblioteca de ACT4 fica preparada para a Super da etapa final, sem aparecer em normais/especiais.
+
+Há oito especiais executáveis. A nona entrada, Slow Dancer, permanece bloqueada até a etapa de montaria para não oferecer um comando sem apresentação funcional. Nail Barrage gasta três unhas e dispara em três momentos; Drill gasta duas e tem preparação maior; Tracking Hole exige contato do projétil com o chão, avisa por 12 ticks, percorre no máximo 245 px e expira; ACT3 permite frente/trás/cima curta, respeitando paredes, corpos, terreno e bordas. Crossfire usa um braço parcial próprio entre dois portais, com unhas e uma esfera física se disponível.
+
+Gyro dispõe de exatamente duas Steel Balls na simulação. Seus novos sprites e os do chá têm mãos/holsters vazios: as esferas são desenhadas separadamente nas mesmas coordenadas que colidem. Preparação, lançamento, ricochete, retorno e recuperação são serializados. Só a ida pode atingir. Golden Spin Tandem gasta duas unhas e 35 de Spin, combina dois disparos e uma esfera disponível, e oferece até quatro coberturas de normais comandados durante quatro segundos, sem renovar a duração. Recarga de 12 segundos.
+
+Os treze atlases ativos foram auditados no navegador: pivôs comuns, alpha e margens preservados. As estrelas vermelhas legítimas de ACT3 são diferenciadas do matte vermelho de recorte. `evidence/powers/` contém capturas de execução real dos seis novos ataques e o resultado da medição de 180 frames. Essa medição avalia tempo de simulação/renderização na máquina de teste; não representa uma garantia de FPS em outros computadores.

@@ -1945,6 +1945,9 @@ export class Match {
     if (this.yutaContactAllowed(f, volume)) this.resolveImpact(f, target, move, id, volume, direction);
     const hit=this.hits.at(-1);return hit && hit.serial>previous?hit:undefined;
   }
+  companionObstacle(volume:Rect) {
+    return this.benWalls().some(w=>this.benWallSolid(w)&&shapeHitsRect(benObjectShape(w.object,w.field),volume));
+  }
   /** Once the starter grabbed the victim, finishing the throw is not another collision attempt. */
   applyYutaCapturedContact(f:Fighter,move:Move,id:string,direction:number){
     const c=f.yuta?.rika.capture;if(!c||c.victim===f.id||c.impacts.includes(id))return;

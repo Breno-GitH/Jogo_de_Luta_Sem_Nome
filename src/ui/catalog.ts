@@ -15,7 +15,7 @@ export const roster: {
 }[] = [
   { id: 'johnny', name: 'Johnny Joestar & Gyro Zeppeli',
     style: 'Dupla de Steel Ball Run. Rastejamento, Nail Bullets e cobertura de Gyro.',
-    status: 'Base jogável · nove normais · dez unhas · Nail Bullet · chá' },
+      status: 'ACT1–3 · Steel Balls físicas · portais · oito especiais' },
   {
     id: "yuta", name: "Yuta Okkotsu",
     style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
@@ -136,6 +136,13 @@ export function movesContent(id: CharacterId, b: Bindings) {
       `Unhas|Dez disparos. ${light}/${medium} em pé e no ar gastam uma unha; agachado, ${medium} dispara baixo.`,
       `Corpo a corpo|${light} agachado e ${heavy} não gastam unhas. U inicia um agarrão próximo.`,
       `Nail Bullet|↓ → + ${light}: disparo concentrado, uma unha, preparação e recuperação próprias.`,
+        `Nail Barrage|↓ → + ${medium}: três unhas em cadência e uma Steel Ball disponível de Gyro.`,
+        `Golden Rectangle Drill|↓ → + ${heavy}: duas unhas, preparação longa e disparo perfurante reforçado pelo Spin.`,
+        `Tracking Hole|↓ ← + ${light}: uma unha de ACT2 abre um buraco rotatório ao tocar o chão. Até dois; percurso e duração limitados. Pode ser defendido baixo.`,
+        `Wormhole Travel|↓ ← + ${medium}: uma unha. Escolha frente, trás ou cima durante a preparação. ACT3 só sai em uma posição próxima e livre; recarga e recuperação impedem evasão infinita.`,
+        `Spatial Crossfire|↓ ← + ${heavy}: duas unhas disparadas pelo braço de Johnny através de um portal; Gyro encaminha uma Steel Ball disponível pela mesma passagem.`,
+        `Steel Balls|Duas esferas físicas. Cada uma precisa sair, colidir ou ricochetear e voltar à mão de Gyro antes de ser reutilizada. O retorno não causa dano.`,
+        `Golden Spin Tandem|↓↓ + ${heavy}: duas unhas e 35 de Spin. Disparos e Steel Ball coordenados; por quatro segundos, até quatro normais comandados podem receber cobertura, se houver esfera disponível. Recarga de 12 s.`,
       `Chá de ervas|↓ ↓ + ${light}: recupera quatro unhas e até 4% de vida ao beber. Recarga de 18 s; cura limitada por round. Pode ser interrompido.`,
     ],
     yuta: [

@@ -1,4 +1,5 @@
 import type { CharacterData, Move, Rect } from "./types";
+import { johnnySpecialMoves, johnnySpecialNails } from "./johnny-specials";
 
 export const johnnyId = "johnny";
 /** Low, arm-driven movement. W is a short evasive impulse, never a superjump. */
@@ -52,7 +53,7 @@ export const johnnyNailCosts: Record<string, number> = {
   crouch_medium: 1,
   air_light: 1,
   air_medium: 1,
-  johnnyNailBullet: 1,
+  ...johnnySpecialNails,
 };
 export const johnny: CharacterData = {
   id: johnnyId,
@@ -102,31 +103,7 @@ export const johnny: CharacterData = {
       cancels: [],
     },
   },
-  specialMoves: {
-    johnnyNailBullet: {
-      ...nailNormal(2),
-      special: "johnny",
-      commandClip: "johnnyNailBullet",
-      startup: 12,
-      active: 1,
-      recovery: 24,
-      damage: 35,
-      stun: 20,
-      push: 7,
-      rank: 3,
-      cancels: [],
-    },
-    johnnyTea: {
-      ...nailNormal(1),
-      special: "johnny",
-      commandClip: "johnnyTea",
-      startup: 35,
-      active: 1,
-      recovery: 26,
-      damage: 0,
-      cancels: [],
-    },
-  },
+  specialMoves: johnnySpecialMoves,
   grabSequence: {
     startFromContact: true,
     duration: 34,

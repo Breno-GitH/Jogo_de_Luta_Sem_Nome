@@ -1,7 +1,7 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const base=new URL(process.argv[2]??'http://localhost/2025/Jogo_de_Luta_Sem_Nome/');
-const names=['movement-v1.png','combat-v1.png','reactions-v1.png','air-v1.png','gyro-v1.png','tea-v1.png','base.png'];
+const names=(await readdir(new URL('../public/sprites/johnny/',import.meta.url))).filter(name=>name.endsWith('.png')).sort();
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const build=await(await fetch(new URL('build-info.json',base),{cache:'no-store'})).json();
 const proof=[];

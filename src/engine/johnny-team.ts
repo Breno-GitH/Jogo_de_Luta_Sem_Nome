@@ -1,9 +1,24 @@
 import type { Fighter, Match } from "./combat";
 import type { CommandBuffer } from "./input";
-import type { Button, Move } from "./types";
+import type { Button } from "./types";
 import { johnnyNailCosts } from "./johnny";
+import {
+  johnnyCommand,
+  johnnyTechniques,
+  isJohnnySpecial,
+} from "./johnny-specials";
+import {
+  newJohnnyPowers,
+  beginJohnnyPower,
+  stepJohnnyPowers,
+  stepJohnnyNails,
+  type JohnnyPowers,
+} from "./johnny-powers";
 
 export interface JohnnyShot {
+  cast?: number;
+  kind?: "nail" | "drill" | "holeSeed" | "crossfire";
+  pierced?: boolean;
   id: number;
   move: string;
   x: number;
@@ -15,6 +30,7 @@ export interface JohnnyShot {
   direction: number;
 }
 export interface JohnnyTeam {
+  powers: JohnnyPowers;
   nails: number;
   cast: number;
   released: boolean;
@@ -31,6 +47,7 @@ export interface JohnnyTeam {
 }
 export function newJohnny(x: number, facing: number): JohnnyTeam {
   return {
+    powers: newJohnnyPowers(),
     nails: 10,
     cast: 0,
     released: false,
@@ -44,6 +61,22 @@ export function canStartJohnny(f: Fighter, id: string) {
   const s = f.johnny;
   if (!f.data.specialMoves?.[id]) return false;
   if (!s || s.nails < (johnnyNailCosts[id] ?? 0)) return false;
+  if (isJohnnySpecial(id) && !johnnyTechniques[id].air && f.airborne)
+    return false;
+  if (f.meter < (f.data.specialMoves[id].cost ?? 0)) return false;
+  const p = s.powers;
+  if (id === "johnnyWormhole" && p.wormholeCooldown > 0) return false;
+  if (id === "johnnyTrackingHole" && p.holes.length >= 2) return false;
+  if (
+    id === "johnnyGoldenTandem" &&
+    (p.tandem.remaining > 0 ||
+      p.tandemCooldown > 0 ||
+      !p.balls.some((b) => b.phase === "available"))
+  )
+    return false;
+  if (id === "johnnySlowDancer") return false;
+  if (id === "johnnyTea" && p.balls.some((b) => b.phase !== "available"))
+    return false;
   if (id === "johnnyTea" && (s.teaCooldown > 0 || f.airborne)) return false;
   return (
     ![
@@ -63,53 +96,57 @@ export function canStartJohnny(f: Fighter, id: string) {
   );
 }
 export function johnnySpecialCommand(buffer: CommandBuffer, b: Button) {
-  const command = buffer.gokuSpecial(b, 24, 6, 24, 2);
-  if (command === "ki" && b === "light") return "johnnyNailBullet";
-  if (command === "teleport" && b === "light") return "johnnyTea";
-  // A short neutral release after the second S is still the same double-tap.
-  // Keep this allowance local; never change other characters' motion priorities.
-  if (b !== "light") return;
-  const action = buffer.actions.find((a) => a.button === b);
-  if (!action) return;
-  const history = buffer.directions.filter(
-    (d) =>
-      d.frame <= action.frame &&
-      action.frame - d.frame <= 24 &&
-      (d.serial ?? 0) <= (action.serial ?? Infinity),
-  );
-  if (history.at(-1)?.value === 5) history.pop();
-  const tail = history.slice(-3);
-  if (
-    tail.length === 3 &&
-    tail[0].value === 2 &&
-    tail[1].value === 5 &&
-    tail[2].value === 2 &&
-    tail[2].frame - tail[0].frame <= 24 &&
-    action.frame - tail[2].frame <= 6 &&
-    (tail[2].serial ?? tail[2].frame) - (tail[1].serial ?? tail[1].frame) >= 2
-  )
-    return "johnnyTea";
+  return johnnyCommand(buffer, b);
 }
 export function beginJohnny(f: Fighter, id: string) {
   const s = f.johnny!;
   s.nails -= johnnyNailCosts[id] ?? 0;
   s.cast++;
   s.released = false;
+  beginJohnnyPower(f, id);
   if (id === "johnnyTea") s.teaCooldown = 18 * 60;
 }
 const clamp = (x: number) => Math.max(45, Math.min(1235, x));
 export function auditJohnnyTeam(match: Match) {
+  for (const f of match.fighters)
+    if (f.johnny) f.johnny.powers ??= newJohnnyPowers();
   if (
     match.phase !== "fight" ||
     match.capture ||
     match.cinematicActive ||
     match.arena.transition
   )
-    for (const f of match.fighters) if (f.johnny) f.johnny.shots = [];
+    for (const f of match.fighters)
+      if (f.johnny) {
+        const p = f.johnny.powers;
+        f.johnny.shots = [];
+        p.holes = [];
+        p.portal = null;
+        p.crossfire = null;
+        p.tusk = null;
+        for (const ball of p.balls)
+          if (ball.phase === "flight" || ball.phase === "windup") {
+            ball.phase = "return";
+            ball.age = 0;
+          }
+      }
   for (const f of match.fighters)
     if (f.johnny && f.health <= 0) {
       f.johnny.shots = [];
       f.johnny.gyro.mode = "cover";
+      const p = f.johnny.powers;
+      p.holes = [];
+      p.portal = null;
+      p.crossfire = null;
+      p.tusk = null;
+      p.tandem.remaining = 0;
+      for (const ball of p.balls) {
+        ball.phase = "available";
+        ball.age = 0;
+        ball.x =
+          f.johnny.gyro.x + f.johnny.gyro.facing * (ball.slot === 0 ? -7 : 20);
+        ball.y = f.johnny.gyro.y - 58;
+      }
     }
 }
 /** Fixed simulation tick, also serialized. Presentation never advances these resources. */
@@ -141,6 +178,11 @@ export function stepJohnny(f: Fighter, match: Match) {
           : "idle";
   g.tick = g.mode === mode ? g.tick + 1 : 0;
   g.mode = mode;
+  if (
+    mode === "throw" &&
+    s.powers.balls.some((b) => b.phase === "windup" && b.cast === s.cast)
+  )
+    g.tick = Math.max(0, f.stateFrame - ((f.move?.startup ?? 0) + 4 - 13));
   if (f.health <= 0) {
     s.shots = [];
     return;
@@ -161,7 +203,10 @@ export function stepJohnny(f: Fighter, match: Match) {
       );
       f.health += Math.max(0, heal);
       s.healedThisRound += Math.max(0, heal);
-    } else if (johnnyNailCosts[f.moveId]) {
+    } else if (
+      johnnyNailCosts[f.moveId] &&
+      (!isJohnnySpecial(f.moveId) || f.moveId === "johnnyNailBullet")
+    ) {
       s.shots.push({
         id: s.cast,
         move: f.moveId,
@@ -175,31 +220,6 @@ export function stepJohnny(f: Fighter, match: Match) {
       });
     }
   }
-  s.shots = s.shots.filter((p) => {
-    p.previousX = p.x;
-    p.x += p.vx;
-    p.y += p.vy;
-    p.life--;
-    const move = f.data.moves[p.move] ?? f.data.specialMoves?.[p.move];
-    if (!move || p.life <= 0 || p.x < 0 || p.x > 1280) return false;
-    const volume = {
-      x: Math.min(p.previousX, p.x) - 5,
-      y: p.y - 5,
-      w: Math.abs(p.x - p.previousX) + 10,
-      h: 10,
-    };
-    const contact: Move = {
-      ...move,
-      kind: "johnnyNail",
-      box: volume,
-      cancels: [],
-    };
-    return !match.applyCompanionContact(
-      f,
-      contact,
-      p.id === s.cast ? p.move : `johnnyNail:${p.id}`,
-      volume,
-      p.direction,
-    );
-  });
+  stepJohnnyPowers(f, match);
+  stepJohnnyNails(f, match);
 }

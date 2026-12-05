@@ -35,12 +35,10 @@ describe("Johnny through two actual LAN clients", () => {
           .emitWithAck("room:create", { version: ENGINE_VERSION });
       expect(
         (
-          await guest
-            .timeout(1500)
-            .emitWithAck("room:join", {
-              code: made.data.room.code,
-              version: ENGINE_VERSION,
-            })
+          await guest.timeout(1500).emitWithAck("room:join", {
+            code: made.data.room.code,
+            version: ENGINE_VERSION,
+          })
         ).ok,
       ).toBe(true);
       for (const [s, character] of [
@@ -69,7 +67,7 @@ describe("Johnny through two actual LAN clients", () => {
       a.x = 400;
       m.fighters[1].x = 850;
       a.health = 700;
-      a.johnny!.nails = 2;
+      a.johnny!.nails = 4;
       const syncs = players.map(
         (s) =>
           new Promise<StartPacket>((resolve) => s.once("match:start", resolve)),
@@ -80,7 +78,7 @@ describe("Johnny through two actual LAN clients", () => {
       const copies = (await Promise.all(syncs)).map((p) => restore(p.state));
       const seen = new Set<string>();
       let lowest = 580;
-      for (let tick = 1; tick <= 240; tick++) {
+      for (let tick = 1; tick <= 420; tick++) {
         // Exercise the real server's input rate limit at a normal client cadence.
         if (tick % 10 === 0)
           await new Promise((resolve) => setTimeout(resolve, 100));
@@ -90,6 +88,15 @@ describe("Johnny through two actual LAN clients", () => {
         if (tick > 90 && tick < 115) frame.direction = 1;
         if (tick === 125) frame.pressed = ["jump"];
         if (tick === 167) frame.pressed = ["light"];
+        if ([211, 281, 351].includes(tick)) frame.down = true;
+        if ([212, 282, 352].includes(tick)) {
+          frame.down = true;
+          frame.direction = tick === 212 ? 1 : -1;
+        }
+        if ([213, 283, 353].includes(tick)) {
+          frame.direction = tick === 213 ? 1 : -1;
+          frame.pressed = [tick === 353 ? "heavy" : "medium"];
+        }
         const packets = players.map(
           (s) =>
             new Promise<StepPacket>((resolve) => s.once("match:step", resolve)),
@@ -130,7 +137,10 @@ describe("Johnny through two actual LAN clients", () => {
       }
       expect(seen.has("johnnyTea")).toBe(true);
       expect(seen.has("stand_light")).toBe(true);
-      expect(a.johnny!.nails).toBe(5);
+      expect(seen.has("johnnyNailBarrage")).toBe(true);
+      expect(seen.has("johnnyWormhole")).toBe(true);
+      expect(seen.has("johnnyCrossfire")).toBe(true);
+      expect(a.johnny!.nails).toBe(1);
       expect(a.health).toBe(739);
       expect(580 - lowest).toBeGreaterThan(20);
       expect(580 - lowest).toBeLessThan(55);

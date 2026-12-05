@@ -32,3 +32,16 @@ As imagens `idle`, `crawl-forward`, `crawl-backward`, `low-dash`, `short-hop`, `
 
 Esta é a etapa inicial jogável. Steel Balls físicas, Tusk ACT2/3, especiais restantes, cavalos, rotas avançadas e Super ACT4 permanecem pendentes; não houve integração desses sistemas à `main` nem declaração de personagem completo.
 
+## XAMPP
+
+A publicação do código 4232f422e9287b7d63e735c8b45c95f56157bd51, motor 97bbc30c97bbd1e20106e911, foi verificada em http://localhost/2025/Jogo_de_Luta_Sem_Nome/ e http://localhost/2025/M.S.F.D/. Em cada endereço, 295 arquivos do aplicativo/arenas coincidem por SHA-256 com o build, e backend/Socket.IO respondem com a mesma versão. Os sete PNGs próprios de Johnny também coincidem entre fonte, pacote e Apache. Os dois testes Chrome passaram novamente contra o XAMPP final; capturas em deployment/msfd-work/johnny-final-browser. A revisão final passou 52 testes de Johnny, rede, combate e BOT.
+
+## Técnicas e modelos aprovados — 05/12/2026
+
+Implementados oito especiais, ACT1/2/3 animados, duas Steel Balls físicas, Tracking Hole, portais ACT3 e Tandem com contatos físicos e recursos finitos. Slow Dancer continua bloqueado até sua etapa dedicada; ACT4 está preparado em atlas próprio, sem ser usado fora da futura Super. O personagem completo ainda não foi entregue.
+
+Os 23 testes específicos de poderes cobrem as nove entradas de comando (montaria ainda bloqueada), consumo, interrupções, três tiros da rajada, origem das Steel Balls, retorno, defesa nas duas orientações, limites e vida dos buracos, saída segura dos portais, obstáculos, impulso curto, cooldown, Tandem e restauração de snapshots ativos. Os testes LAN usam dois clientes Socket.IO reais por 420 frames, comparando o hash a cada frame, incluindo rajada, ACT3 e Crossfire. As rotinas de dano compartilham defesa, scaling e limites de combo do motor.
+
+TypeScript e build Vite de produção passaram. O conjunto de regressão inclui base/poderes/rede de Johnny, combate, movimento, capturas de Yuta, Ben, Kaneki e BOT. Os testes Chrome de teclado, auditoria dos treze atlases e execução dos novos golpes passaram em execuções separadas. Uma tentativa de navegador foi interrompida por reload de desenvolvimento durante formatação; foi repetida com arquivos estáveis e passou. A verificação anterior que confundia estrelas vermelhas de ACT3 com matte foi corrigida para identificar somente vermelho puro de recorte; não se removeu o detalhe legítimo do personagem.
+
+Capturas reais e medições estão em `evidence/powers/`. Em 180 frames locais de simulação/renderização, mediana de 0,8 ms, p95 de 1,1 ms e máximo de 11,1 ms. Isso não mede refresh de monitor nem latência de rede e não garante a mesma performance em outras máquinas. O aviso Vite de chunks acima de 500 kB permanece. As duas falhas preexistentes de entrada de Yuta em `tests/entrances.test.ts`, documentadas na base, não foram alteradas; não se declara suíte global inteiramente verde.
