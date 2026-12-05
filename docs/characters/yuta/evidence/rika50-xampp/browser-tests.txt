@@ -1,0 +1,16 @@
+
+Running 7 tests using 1 worker
+
+(node:6536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\rika-selection-polish.pw.mjs:6:1 › selection fits Asta and Xebec without clipping at desktop, compact and mobile sizes (15.4s)
+  ok 2 e2e\rika-selection-polish.pw.mjs:29:1 › giant Rika atlas and complete normal/manifested Super render with safe mirrored registration (53.3s)
+  ok 3 e2e\rika50.pw.mjs:8:1 › Rika 5.0: only new atlases, exactly one body, contact frames and permanent manifested presence (29.4s)
+  ok 4 e2e\rika50.pw.mjs:62:1 › other fighters and every arena still load and render after the Rika replacement (23.8s)
+  ok 5 e2e\yuta-manifest.pw.mjs:15:1 › normal game: U throw completes, manifestation has paired strikes and movement still responds (37.1s)
+  ok 6 e2e\yuta40.pw.mjs:78:1 › Yuta 4.0 real renderer: beam variants, extreme routes, safe failure and preserved Jacob (1.5m)
+  ok 7 e2e\yuta40.pw.mjs:389:1 › actual keyboard: down-back K and both QTE input schemes remain playable (46.7s)
+
+  7 passed (5.0m)

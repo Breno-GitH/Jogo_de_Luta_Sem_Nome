@@ -1,0 +1,9 @@
+
+ RUN  v5.0.5 C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome
+
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  21:51:49
+   Duration  160.04s (tests 99%, import 1%, transform 1%)
+

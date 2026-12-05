@@ -3,6 +3,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 const out=process.env.MSFD_RIKA50_EVIDENCE??'docs/characters/yuta/evidence/rika50-final';
 mkdirSync(out,{recursive:true});
 const registry=JSON.parse(readFileSync('docs/characters/yuta/evidence/rika50-art/registration.json','utf8'));
+if(registry.length!==23||registry.some(r=>!r.file||r.metrics.some(m=>m.i===undefined||m.hash===undefined)))throw Error('Rika audit requires its own 23-atlas registration report');
 const hashes=registry.flatMap(r=>r.metrics.map(m=>[m.width+'x'+m.height+':'+m.hash,{file:r.file,frame:m.i}]));
 async function shot(page,name){const png=await page.locator('canvas').first().evaluate(c=>c.toDataURL());writeFileSync(out+'/'+name+'.png',Buffer.from(png.split(',')[1],'base64'));}
 test('Rika 5.0: only new atlases, exactly one body, contact frames and permanent manifested presence',async({page})=>{
@@ -45,6 +46,8 @@ test('Rika 5.0: only new atlases, exactly one body, contact frames and permanent
    for(let t=0;t<150;t++){const draws=window.step50();maxBodies=Math.max(maxBodies,draws.length);if(draws.length>1)throw Error('Duplicate grab body');if(a.yuta.rika.holding){held=true;holdDraw=draws[0];}}
    return{full,held,maxBodies,holdDraw,states:l.match.fighters.map(f=>f.state)};
   },full);expect(result.held).toBe(true);expect(result.states).not.toContain('grabbed');expect(result.states).not.toContain('grabbing');reports.push(result);
+  await page.evaluate(full=>{window.base50(full);const l=window.arenaLab,a=l.match.fighters[0];a.attack('yutaRikaGrab');for(let t=0;t<100&&(!a.yuta.rika.holding||a.yuta.rika.tick<6);t++)window.step50();if(!a.yuta.rika.holding)throw Error('Missing confirmed capture');},full);
+  await shot(page,'capture-'+(full?'manifest':'normal'));
  }
  const paired=await page.evaluate(()=>{
   window.base50(true);const l=window.arenaLab,a=l.match.fighters[0];let frames=0,duo=0;const sheets=new Set();

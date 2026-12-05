@@ -45,3 +45,5 @@ Essas verificações técnicas não substituem o julgamento artístico do usuár
 5. Gerar build:lan e verificar os dois endereços Apache com scripts/check-msfd-publication.mjs.
 
 O gamepad foi testado por entradas equivalentes no navegador. Não foi conectado um controle USB físico nesta validação.
+
+Uma execução adicional da prova de captura foi invalidada por um conflito entre os nomes dos relatórios dos inspetores de Yuta e Rika. O relatório de Yuta passou a usar yuta-body-registration.json, o registro dos 23 atlases de Rika foi restaurado e a prova foi reexecutada. O teste agora recusa explicitamente um relatório com esquema incorreto.
