@@ -58,6 +58,7 @@ const fighterKeys = [
   "domination",
   "asta",
   "yuta",
+  "johnny",
   "statusEffects",
   "hakiReaction",
   "homeX",

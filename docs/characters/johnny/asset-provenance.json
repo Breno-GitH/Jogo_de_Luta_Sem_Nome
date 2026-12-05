@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "created": "2026-12-05",
+  "status": "original project artwork; character implementation in progress",
+  "references": [
+    {
+      "url": "https://www.youtube.com/watch?v=XOdC5G4B-fc",
+      "author": "Dry.",
+      "status": "motion reference only; no extracted assets"
+    },
+    {
+      "url": "https://jojo-portal.com/anime/sbr/character/01/",
+      "status": "official identity reference only"
+    },
+    {
+      "url": "https://jojo-portal.com/anime/sbr/character/02/",
+      "status": "official identity reference only"
+    },
+    {
+      "source": "User-supplied Johnny and Gyro manga images",
+      "status": "design reference only; not redistributed as gameplay sprites"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/sprites/johnny/movement-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/combat-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/reactions-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/air-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/tea-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/base.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    }
+  ]
+}

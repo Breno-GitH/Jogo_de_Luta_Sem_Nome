@@ -1,4 +1,5 @@
 import type { Fighter } from "../engine/combat";
+import { tickJohnnyAnimation } from './johnny-animations';
 import { yutaScenePose } from "../engine/yuta-super";
 import {yutaRelayPose} from "../engine/yuta-relay-cinematic";
 import { entranceAnimationSets, seekEntrance } from "./entrance-animations";
@@ -76,6 +77,7 @@ export class FighterPresentation {
   }
 
   tick(fighter: Fighter, preview?: Animator) {
+    if (fighter.johnny && !preview) { tickJohnnyAnimation(fighter,this.animator); return; }
     if (preview) {
       this.animator = preview;
       return;
