@@ -1,0 +1,95 @@
+{
+  "result": [
+    {
+      "arena": "dojo",
+      "pair": [
+        "asta",
+        "xebec"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "budokai",
+      "pair": [
+        "goku",
+        "dio"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "cairo",
+      "pair": [
+        "kaneki",
+        "sasuke"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "enies",
+      "pair": [
+        "ben",
+        "samurai"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "uchiha",
+      "pair": [
+        "asta",
+        "xebec"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "anteiku",
+      "pair": [
+        "goku",
+        "dio"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "undertown",
+      "pair": [
+        "kaneki",
+        "sasuke"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "godvalley",
+      "pair": [
+        "ben",
+        "samurai"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    },
+    {
+      "arena": "clover",
+      "pair": [
+        "asta",
+        "xebec"
+      ],
+      "opaque": 921600,
+      "pixels": 921600,
+      "finite": true
+    }
+  ],
+  "errors": []
+}

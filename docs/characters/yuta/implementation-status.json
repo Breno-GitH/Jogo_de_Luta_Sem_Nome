@@ -241,5 +241,78 @@
     "publication": "evidence/yuta40-xampp/publication.json",
     "validatedForMain": true,
     "integrationPullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/22"
+  },
+  "stage50": {
+    "name": "Rika 5.0 — reconstrução visual",
+    "date": "2026-12-04",
+    "modelApprovedByUser": true,
+    "newRikaCels": 228,
+    "newRikaAtlases": 23,
+    "correctedYutaCels": 6,
+    "gauntletsRemoved": true,
+    "normalHeight": 210,
+    "manifestHeight": 270,
+    "colossalHeight": [
+      520,
+      620
+    ],
+    "engineVersion": "39eaa76cc966aa69c217eefa",
+    "simulationTests": 213,
+    "twoActualLANClients": true,
+    "devBrowserTests": 7,
+    "atlasAudit": "evidence/rika50-art/registration.json",
+    "gameEvidence": "evidence/rika50-game",
+    "finalEvidence": "evidence/rika50-final",
+    "onlyNewRikaAtlasesLoaded": true,
+    "oneRikaPerRenderedFrame": true,
+    "pureLoveBeam": "normal and manifested, 3 / 4 finite pulses",
+    "jacobsLadderPreserved": true,
+    "superDamage": 386,
+    "selectionWidths": [
+      1440,
+      940,
+      600,
+      390
+    ],
+    "gamepad": "browser USB-equivalent inputs; physical device not connected",
+    "publicationStatus": "Both Apache addresses, backend and Socket.IO verified",
+    "yutaAtlasCels": 24,
+    "publishedBrowserTests": 7,
+    "typescript": "passed",
+    "productionBuild": "passed",
+    "xamppBuild": "passed",
+    "publishedFilesPerAddress": 295,
+    "publishedSourceCommit": "b419edaf500def9e489f9276c0b11aae6152a5db",
+    "xamppEvidence": "evidence/rika50-xampp",
+    "renderMs": {
+      "beamNormal": {
+        "median": 1.7999999970197678,
+        "p95": 2.5,
+        "max": 3.5
+      },
+      "beamFull": {
+        "median": 2,
+        "p95": 2.7999999970197678,
+        "max": 3.4000000059604645
+      },
+      "catapult": {
+        "median": 1.699999988079071,
+        "p95": 2.9000000059604645,
+        "max": 7.5
+      },
+      "loveBurst": {
+        "median": 2.0999999940395355,
+        "p95": 6,
+        "max": 38.29999999701977
+      },
+      "tool": {
+        "median": 2,
+        "p95": 3.2000000029802322,
+        "max": 28.799999997019768
+      }
+    },
+    "validatedForMain": true,
+    "integrationPullRequest": "https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/23",
+    "qaReportCorrection": "Yuta and Rika audit reports separated; additional capture proof rerun passed"
   }
 }

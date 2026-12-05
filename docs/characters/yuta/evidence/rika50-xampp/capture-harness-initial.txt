@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+(node:4552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 e2e\rika50.pw.mjs:8:1 › Rika 5.0: only new atlases, exactly one body, contact frames and permanent manifested presence (22.2s)
+
+
+  1) e2e\rika50.pw.mjs:8:1 › Rika 5.0: only new atlases, exactly one body, contact frames and permanent manifested presence 
+
+    Error: page.evaluate: Error: Missing beam body
+        at eval (eval at evaluate (:370:30), <anonymous>:13:61)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (eval at evaluate (:370:30), <anonymous>:13:61)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\e2e\rika50.pw.mjs:33:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\rika50.pw.mjs-Rika-5-0-onl-b7f4c-rmanent-manifested-presence\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\rika50.pw.mjs-Rika-5-0-onl-b7f4c-rmanent-manifested-presence\error-context.md
+
+  1 failed
+    e2e\rika50.pw.mjs:8:1 › Rika 5.0: only new atlases, exactly one body, contact frames and permanent manifested presence 

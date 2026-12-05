@@ -1,0 +1,185 @@
+{
+  "loaded": [
+    "yuta/rika-normal-life-v5.png",
+    "yuta/rika-normal-travel-v5.png",
+    "yuta/rika-normal-strikes-v5.png",
+    "yuta/rika-normal-heavy-v5.png",
+    "yuta/rika-normal-claws-v5.png",
+    "yuta/rika-normal-grab-v5.png",
+    "yuta/rika-normal-throw-v5.png",
+    "yuta/rika-normal-relay-v5.png",
+    "yuta/rika-manifest-life-v5.png",
+    "yuta/rika-manifest-claws-v5.png",
+    "yuta/rika-manifest-coordination-v5.png",
+    "yuta/rika-manifest-capture-v5.png",
+    "yuta/rika-manifest-aerial-v5.png",
+    "yuta/rika-colossal-awakening-v5.png",
+    "yuta/rika-colossal-lunge-v5.png",
+    "yuta/rika-colossal-claws-v5.png",
+    "yuta/rika-colossal-capture-v5.png",
+    "yuta/rika-colossal-throw-v5.png",
+    "yuta/rika-colossal-hammer-v5.png",
+    "yuta/rika-colossal-joint-v5.png",
+    "yuta/rika-colossal-climax-v5.png",
+    "yuta/rika-normal-beam-v5.png",
+    "yuta/rika-manifest-beam-v5.png"
+  ],
+  "reports": [
+    {
+      "full": false,
+      "side": 1,
+      "samples": [
+        {
+          "t": 40,
+          "draws": [
+            {
+              "file": "rika-normal-beam-v5.png",
+              "frame": 6,
+              "args": [
+                -227.62622950819673,
+                -85.0327868852459,
+                261.6393442622951,
+                170.0655737704918
+              ]
+            }
+          ]
+        }
+      ],
+      "remaining": 0,
+      "phase": "hidden"
+    },
+    {
+      "full": false,
+      "side": -1,
+      "samples": [
+        {
+          "t": 40,
+          "draws": [
+            {
+              "file": "rika-normal-beam-v5.png",
+              "frame": 6,
+              "args": [
+                -227.62622950819673,
+                -85.0327868852459,
+                261.6393442622951,
+                170.0655737704918
+              ]
+            }
+          ]
+        }
+      ],
+      "remaining": 0,
+      "phase": "hidden"
+    },
+    {
+      "full": true,
+      "side": 1,
+      "samples": [
+        {
+          "t": 40,
+          "draws": [
+            {
+              "file": "rika-manifest-beam-v5.png",
+              "frame": 7,
+              "args": [
+                -396.64338842975206,
+                -172.44297520661158,
+                543.3471074380166,
+                249.91735537190084
+              ]
+            }
+          ]
+        }
+      ],
+      "remaining": 606,
+      "phase": "following"
+    },
+    {
+      "full": true,
+      "side": -1,
+      "samples": [
+        {
+          "t": 40,
+          "draws": [
+            {
+              "file": "rika-manifest-beam-v5.png",
+              "frame": 7,
+              "args": [
+                -396.64338842975206,
+                -172.44297520661158,
+                543.3471074380166,
+                249.91735537190084
+              ]
+            }
+          ]
+        }
+      ],
+      "remaining": 606,
+      "phase": "following"
+    },
+    {
+      "full": false,
+      "held": true,
+      "maxBodies": 1,
+      "holdDraw": {
+        "file": "rika-normal-throw-v5.png",
+        "frame": 5,
+        "args": [
+          -118,
+          -206,
+          215,
+          208
+        ]
+      },
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "full": true,
+      "held": true,
+      "maxBodies": 1,
+      "holdDraw": {
+        "file": "rika-manifest-aerial-v5.png",
+        "frame": 9,
+        "args": [
+          -144,
+          -266,
+          365,
+          261
+        ]
+      },
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "frames": 195,
+      "duo": 93,
+      "sheets": [
+        "rika-manifest-claws-v5.png",
+        "rika-manifest-life-v5.png",
+        "rika-manifest-coordination-v5.png"
+      ]
+    },
+    {
+      "maxBodies": 1,
+      "sheets": [
+        "rika-colossal-awakening-v5.png",
+        "rika-colossal-lunge-v5.png",
+        "rika-colossal-claws-v5.png",
+        "rika-colossal-capture-v5.png",
+        "rika-colossal-throw-v5.png",
+        "rika-colossal-joint-v5.png",
+        "rika-colossal-hammer-v5.png",
+        "rika-colossal-climax-v5.png",
+        "rika-manifest-life-v5.png"
+      ],
+      "ended": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

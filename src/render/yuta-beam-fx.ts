@@ -5,7 +5,7 @@ import {
   beamPhase,
   beamVolume,
 } from "../engine/yuta-beam";
-import { registerArenaSheet } from "./arena-registration";
+import { rikaV5Cel } from "./rika-v5-art";
 
 export function beamCel(
   full: boolean,
@@ -17,7 +17,7 @@ export function beamCel(
   const phase =
     age < startup ? "charge" : age < startup + active ? "fire" : "recovery";
   return {
-    row: (full ? 2 : 0) + (phase === "charge" ? 0 : 1),
+    row: phase === "charge" ? 0 : 1,
     frame:
       phase === "charge"
         ? Math.min(5, Math.floor((age / startup) * 6))
@@ -30,16 +30,16 @@ export function beamCel(
 }
 // Mouth coordinates are relative to each registered body cel, not to a stale follower position.
 const mouthX = [
-    [0.83, 0.84, 0.86, 0.86, 0.86, 0.87],
-    [0.87, 0.87, 0.85, 0.85, 0.82, 0.82],
-    [0.83, 0.82, 0.84, 0.85, 0.86, 0.87],
-    [0.86, 0.86, 0.84, 0.83, 0.83, 0.83],
+    [0.63, 0.64, 0.7, 0.72, 0.75, 0.84],
+    [0.87, 0.855, 0.78, 0.76, 0.7, 0.67],
+    [0.62, 0.64, 0.65, 0.67, 0.68, 0.7],
+    [0.73, 0.73, 0.73, 0.7, 0.62, 0.62],
   ],
   mouthY = [
-    [0.34, 0.34, 0.34, 0.35, 0.36, 0.36],
-    [0.33, 0.33, 0.34, 0.34, 0.34, 0.34],
-    [0.35, 0.35, 0.35, 0.36, 0.36, 0.36],
-    [0.34, 0.34, 0.35, 0.35, 0.35, 0.35],
+    [0.38, 0.4, 0.41, 0.47, 0.47, 0.5],
+    [0.5, 0.5, 0.5, 0.45, 0.37, 0.38],
+    [0.38, 0.4, 0.44, 0.47, 0.55, 0.68],
+    [0.69, 0.69, 0.61, 0.52, 0.46, 0.42],
   ];
 export function drawBeamRika(
   c: CanvasRenderingContext2D,
@@ -55,9 +55,10 @@ export function drawBeamRika(
 ) {
   if (!image?.complete || !image.naturalWidth) return;
   const pose = beamCel(full, age, startup, active, recovery),
-    cells = registerArenaSheet(image, 6, 4),
-    cel = cells[pose.row][pose.frame],
-    scale = 210 / cells[0][0].height;
+    selected = rikaV5Cel(image, pose.row * 6 + pose.frame),
+    cel = selected.cel,
+    scale = (full ? 270 : 210) / selected.reference,
+    mouthRow = (full ? 2 : 0) + pose.row;
   c.save();
   c.imageSmoothingEnabled = false;
   c.globalAlpha = alpha;
@@ -65,8 +66,8 @@ export function drawBeamRika(
   c.scale(facing, 1);
   c.drawImage(
     cel.image,
-    -cel.width * mouthX[pose.row][pose.frame] * scale,
-    -cel.height * mouthY[pose.row][pose.frame] * scale,
+    -cel.width * mouthX[mouthRow][pose.frame] * scale,
+    -cel.height * mouthY[mouthRow][pose.frame] * scale,
     cel.width * scale,
     cel.height * scale,
   );
@@ -132,7 +133,14 @@ export function drawLoveEnergy(
     const envelope = fire ? Math.min(1, (a + 1) / 3) : tail,
       finalPulse = a >= active - 5 ? 1.12 : 1,
       w = radius * envelope * finalPulse * (1 + Math.sin(age * 1.8) * 0.07);
-    const flare = c.createRadialGradient(-3, 0, 1, 0, 0, w * (full ? 2.25 : 1.9));
+    const flare = c.createRadialGradient(
+      -3,
+      0,
+      1,
+      0,
+      0,
+      w * (full ? 2.25 : 1.9),
+    );
     flare.addColorStop(0, "#fffef5");
     flare.addColorStop(0.28, "#fff1f8");
     flare.addColorStop(0.58, "#e7a8e2a0");
@@ -158,7 +166,8 @@ export function drawLoveEnergy(
           x = (range * t) / 24,
           y =
             (side ? 1 : -1) *
-            ((t === 24 ? 0.2 : t === 23 ? 0.6 : 1) * w *
+            ((t === 24 ? 0.2 : t === 23 ? 0.6 : 1) *
+              w *
               (0.75 +
                 Math.sin(t * 0.7 + age * 1.1 + seed) * 0.1 +
                 Math.cos(t * 1.4 - age) * 0.08));
@@ -214,7 +223,7 @@ export function drawYutaBeam(
           );
     drawBeamRika(
       c,
-      images.get("yuta/rika-beam-v10.png"),
+      images.get(`yuta/rika-${cast.full ? "manifest" : "normal"}-beam-v5.png`),
       o,
       cast.facing,
       cast.full,

@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:5744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\rika50.pw.mjs:9:1 › Rika 5.0: only new atlases, exactly one body, contact frames and permanent manifested presence (26.6s)
+
+  1 passed (29.4s)

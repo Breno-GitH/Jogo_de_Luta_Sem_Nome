@@ -172,23 +172,23 @@ export const yutaAnimations: AnimationData = {
     },
     yutaCycloneSword: {
       ...cel("call", frames(0, 6), 1, false, [8, 10, 13, 13, 10, 8]),
-      sheet: "yuta/extreme-body-v10.png",
+      sheet: "yuta/extreme-body-v50.png",
     },
     yutaCatapultLaunch: {
       ...cel("call", frames(6, 6), 1, false, [10, 12, 8, 12, 10, 8]),
-      sheet: "yuta/extreme-body-v10.png",
+      sheet: "yuta/extreme-body-v50.png",
     },
     yutaPredatorCross: {
       ...cel("call", [6, 8, 9, 8, 10, 11], 1, false, [12, 12, 12, 12, 10, 10]),
-      sheet: "yuta/extreme-body-v10.png",
+      sheet: "yuta/extreme-body-v50.png",
     },
-    yutaToolBreaker: {
+    yutaSwordReversal: {
       ...cel("call", frames(12, 6), 1, false, [10, 11, 10, 14, 9, 8]),
-      sheet: "yuta/extreme-body-v10.png",
+      sheet: "yuta/extreme-body-v50.png",
     },
     yutaFallingExecution: {
       ...cel("call", frames(18, 6), 1, false, [10, 10, 12, 12, 16, 12]),
-      sheet: "yuta/extreme-body-v10.png",
+      sheet: "yuta/extreme-body-v50.png",
     },
     yutaRikaPunch: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
     yutaRikaGrab: cel("call", frames(0, 6), 1, false, [5, 5, 4, 1, 12, 8]),
@@ -301,7 +301,7 @@ export const yutaSheetLayout: Record<
   { rows: number; reference: number; airborne?: boolean }
 > = {
   "yuta/beam-body-v10.png": { rows: 4, reference: 235 },
-  "yuta/extreme-body-v10.png": { rows: 4, reference: 225 },
+  "yuta/extreme-body-v50.png": { rows: 4, reference: 225 },
   "yuta/acrobatics-v8.png": { rows: 4, reference: 220 },
   "yuta/katana-v4.png": { rows: 5, reference: 220 },
   "yuta/relay-body-v5.png": { rows: 4, reference: 235, airborne: false },

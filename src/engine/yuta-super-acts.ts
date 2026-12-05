@@ -72,23 +72,23 @@ const track: number[][] = [
   [96, 90, 580, 165, 570],
   [112, 200, 500, 130, 530],
   [130, 90, 440, 160, 450],
-  [146, 40, 580, 200, 310],
-  [164, -100, 580, 155, 290],
+  [146, 40, 580, 200, 490],
+  [164, -100, 580, 155, 470],
   [184, 80, 310, 145, 345],
   [205, 160, 390, 70, 400],
   [234, 20, 310, 95, 300],
-  [250, -40, 350, -20, 270],
+  [250, -40, 350, -20, 430],
   [268, 70, 295, 130, 320],
-  [286, 140, 430, 60, 460],
+  [286, 140, 430, 60, 570],
   [304, 30, 550, 100, 545],
-  [333, -160, 580, 90, 400],
-  [354, -80, 580, 155, 500],
+  [333, -160, 580, 90, 480],
+  [354, -80, 580, 155, 580],
   [374, 100, 580, 165, 560],
   [392, 220, 500, 145, 520],
   [414, -160, 580, 145, 570],
   [424, -175, 580, 155, 470],
-  [446, -175, 580, 155, 405],
-  [468, -175, 580, 155, 405],
+  [446, -175, 580, 155, 470],
+  [468, -175, 580, 155, 470],
   [493, -175, 580, 155, 480],
   [530, -175, 580, 155, 570],
   [548, -175, 580, 155, 580],
@@ -222,84 +222,62 @@ export function yutaCinemaRika(
   b: { x: number; y: number },
 ) {
   const t = s.tick,
-    p = yutaDomainPhase(t),
     side = s.facing;
-  const height =
-    p === "onslaught"
-      ? 350
-      : p === "rika"
-        ? 315
-        : p === "duo"
-          ? 285
-          : p === "restraint"
-            ? 330
-            : p === "jacob"
-              ? 310
-              : 255;
-  let row = 0,
-    frame = 0,
-    x = b.x - side * 130,
-    y = Math.max(b.y + 24, height + 210);
-  if (p === "domain") {
-    x = a.x - side * 105;
-    y = a.y - 20;
-    frame = t < 25 ? 0 : 1;
-  }
-  if (p === "assault") {
-    frame = t < 72 ? 1 : t < 80 ? 3 : t < 88 ? 4 : 5;
-  }
-  if (p === "rika") {
-    row = t < 175 ? 1 : 0;
-    frame =
-      t < 145 ? 0 : t < 155 ? 1 : t < 169 ? 3 : t < 175 ? 4 : t < 198 ? 1 : 4;
-  }
-  if (p === "duo") {
-    x = b.x + side * 145;
-    row = t < 260 ? 0 : 2;
-    frame =
-      t < 230 ? 1 : t < 240 ? 4 : t < 260 ? 5 : t < 278 ? 1 : t < 290 ? 2 : 3;
-  }
-  if (p === "onslaught") {
-    row = t < 342 ? 1 : 2;
-    frame =
-      t < 325
-        ? 0
-        : t < 337
-          ? 2
-          : t < 342
-            ? 3
-            : t < 350
-              ? 1
-              : t < 362
-                ? 2
-                : t < 405
-                  ? 4
-                  : 3;
-  }
-  if (p === "restraint") {
-    row = 1;
-    frame = t < 438 ? 1 : 2;
-  }
-  if (p === "jacob") {
-    row = 2;
-    frame = 5;
-    x = b.x - side * 165;
-  }
-  if (p === "return") {
-    row = 0;
-    frame = 0;
-    x = a.x - side * 100;
-    y = a.y - 30;
-  }
+  if (s.kind === "manifest")
+    return {
+      sheet: "rika-manifest-life-v5",
+      frame: Math.min(5, Math.floor(t / 10)),
+      x: a.x - side * 76,
+      y: a.y - 35,
+      height: 270,
+      alpha: Math.max(0, Math.min(1, (t - 12) / 12)),
+    };
+  const shots: [number, number, string, number, number][] = [
+    [0, 56, "awakening", 520, -1],
+    [56, 119, "lunge", 560, 84],
+    [119, 155, "claws", 560, 146],
+    [155, 180, "capture", 560, 164],
+    [180, 213, "throw", 560, 205],
+    [213, 260, "joint", 520, 250],
+    [260, 309, "hammer", 560, 286],
+    [309, 342, "capture", 600, 333],
+    [342, 379, "hammer", 620, 354],
+    [379, 424, "claws", 620, 414],
+    [424, 468, "capture", 600, 446],
+    [468, 548, "climax", 620, -1],
+    [548, 601, "awakening", 520, -1],
+  ];
+  const [from, to, action, height, impact] =
+    shots.find(([from, to]) => t >= from && t < to) ?? shots[shots.length - 1];
+  const local = t - from,
+    duration = to - from;
+  const frame =
+    impact < 0
+      ? Math.min(5, Math.floor((local / duration) * 6))
+      : t < impact
+        ? Math.min(2, Math.floor((local / Math.max(1, impact - from)) * 3))
+        : 3 +
+          Math.min(
+            2,
+            Math.floor(((t - impact) / Math.max(1, to - impact)) * 3),
+          );
   return {
-    sheet: "rika-queen-v9",
-    row,
-    frame,
-    x,
-    y,
+    sheet: "rika-colossal-" + action + "-v5",
+    frame: t >= 548 ? 5 - frame : frame,
+    x:
+      t < 56
+        ? a.x + side * 35
+        : Math.max(390, Math.min(890, b.x - side * height * 0.28)),
+    y:
+      Math.min(720, Math.max(620, height + 90)) -
+      (action === "hammer"
+        ? 170 *
+          Math.min(1, Math.max(0, (t - impact + 12) / 12)) *
+          Math.min(1, (to - t) / 10)
+        : 0),
     height,
     alpha:
-      p === "return"
+      t >= 548
         ? Math.max(0, 1 - (t - 548) / 45)
         : s.manifested
           ? 1
