@@ -96,6 +96,7 @@ import { astaAnimations } from "./asta-animations";
 import { yutaAnimations } from "./yuta-animations";
 import { johnnyAnimations, gyroAnimations, tuskAnimations } from './johnny-animations';
 import { prepareJohnnySheet } from './johnny-art';
+import {slowDancerAnimations,valkyrieAnimations,johnnyBodyYOffset} from './johnny-horse-animations';
 import { drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals } from './johnny-fx';
 import { prepareYutaSheet } from "./yuta-art";
 import { drawYutaTechniques, yutaTechniqueCamera } from "./yuta-copy-fx";
@@ -195,7 +196,7 @@ export class Renderer {
       xebecAnimations,
       astaAnimations,
       yutaAnimations,
-      johnnyAnimations, gyroAnimations, ...tuskAnimations,
+      johnnyAnimations, gyroAnimations, ...tuskAnimations, slowDancerAnimations,valkyrieAnimations,
       ...Object.values(entranceAnimationSets),
       ...benAnimationSets,
       ...previewAnimations,
@@ -861,7 +862,7 @@ export class Renderer {
       for (const pose of kagunes)
         if (pose.layer === "behind" || kakujaActor) drawKagune(c, pose, f.facing as 1 | -1);
       c.save();
-      c.translate(this.presentations[i].renderRootX(f), Math.round(f.y));
+      c.translate(this.presentations[i].renderRootX(f), Math.round(f.y + johnnyBodyYOffset(f)));
       const sprite = this.presentations[i].animator.sprite();
       c.scale(f.facing * sprite.scale, sprite.scale);
       const ghostDepth = benGhostDepth(f);
@@ -1302,7 +1303,7 @@ export class Renderer {
       }
       if (f.domination) drawDomination(c, f.domination, x, m.frame);
       if (f.asta) drawAstaSwordHud(c,f,x);
-      if (f.johnny) drawJohnnyHud(c,f,x,this.chainKeys[0]);
+      if (f.johnny) drawJohnnyHud(c,f,x,this.chainKeys[0],this.chainKeys[1]);
       if (f.yuta) {
         drawYutaCollaboration(c,f,x,this.chainKeys);
       }

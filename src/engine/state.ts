@@ -12,6 +12,7 @@ import { createCairo } from "./cairo-areas";
 import {newYutaBeam} from './yuta-beam';
 import {cleanupYutaSequences} from './yuta-cleanup';
 import {newJohnnyPowers} from './johnny-powers';
+import {newJohnnyHorse} from './johnny-horse';
 const fighterKeys = [
   "x",
   "y",
@@ -172,7 +173,7 @@ export function restore(state: MatchState, match = new Match()): Match {
       Object.fromEntries(fighterKeys.map((key) => [key, clone(saved[key])])),
     );
     fighter.buffer.restore(saved.buffer);
-    if (fighter.johnny) fighter.johnny.powers ??= newJohnnyPowers();
+    if (fighter.johnny) {fighter.johnny.powers ??= newJohnnyPowers();fighter.johnny.horse??=newJohnnyHorse();}
     if(fighter.yuta){
       fighter.yuta.beam??=newYutaBeam();
       const s=fighter.yuta;

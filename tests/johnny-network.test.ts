@@ -67,6 +67,7 @@ describe("Johnny through two actual LAN clients", () => {
       a.x = 400;
       m.fighters[1].x = 850;
       a.health = 700;
+      a.meter = 100;
       a.johnny!.nails = 4;
       const syncs = players.map(
         (s) =>
@@ -77,12 +78,16 @@ describe("Johnny through two actual LAN clients", () => {
         .emitWithAck("match:sync", { matchId: room.matchId });
       const copies = (await Promise.all(syncs)).map((p) => restore(p.state));
       const seen = new Set<string>();
+      const horsePhases = new Set<string>();
+      let firstHorseHit = false,
+        secondHorseHit = false;
       let lowest = 580;
-      for (let tick = 1; tick <= 420; tick++) {
+      for (let tick = 1; tick <= 900; tick++) {
         // Exercise the real server's input rate limit at a normal client cadence.
         if (tick % 10 === 0)
           await new Promise((resolve) => setTimeout(resolve, 100));
         const frame: InputFrame = neutral();
+        const opponentFrame: InputFrame = neutral();
         if (tick === 1 || tick === 4) frame.down = true;
         if (tick === 4) frame.pressed = ["light"];
         if (tick > 90 && tick < 115) frame.direction = 1;
@@ -97,6 +102,25 @@ describe("Johnny through two actual LAN clients", () => {
           frame.direction = tick === 213 ? 1 : -1;
           frame.pressed = [tick === 353 ? "heavy" : "medium"];
         }
+        if (tick === 451 || tick === 454) frame.down = true;
+        if (tick === 454) frame.pressed = ["medium"];
+        if (tick === 545) frame.pressed = ["light"];
+        if (tick >= 560 && tick < 790 && a.johnny!.horse.phase === "mounted") {
+          const enemy = m.fighters[1];
+          if (Math.abs(enemy.x - a.x) > 110) opponentFrame.direction = -1;
+          else if (!firstHorseHit && ["idle", "walk"].includes(enemy.state)) {
+            opponentFrame.pressed = ["light"];
+            firstHorseHit = true;
+          } else if (
+            firstHorseHit &&
+            !secondHorseHit &&
+            a.johnny!.horse.comboHits === 1 &&
+            enemy.canCancel("medium")
+          ) {
+            opponentFrame.pressed = ["medium"];
+            secondHorseHit = true;
+          }
+        }
         const packets = players.map(
           (s) =>
             new Promise<StepPacket>((resolve) => s.once("match:step", resolve)),
@@ -110,7 +134,7 @@ describe("Johnny through two actual LAN clients", () => {
         guest.emit("match:input", {
           matchId: room.matchId,
           tick: inputTick,
-          input: neutral(),
+          input: opponentFrame,
         });
         await Promise.all(
           players.map(
@@ -133,6 +157,7 @@ describe("Johnny through two actual LAN clients", () => {
           expect(p.hash).toBe(updates[0].hash);
         });
         if (a.state === "attack") seen.add(a.moveId);
+        horsePhases.add(a.johnny!.horse.phase);
         lowest = Math.min(lowest, a.y);
       }
       expect(seen.has("johnnyTea")).toBe(true);
@@ -140,8 +165,12 @@ describe("Johnny through two actual LAN clients", () => {
       expect(seen.has("johnnyNailBarrage")).toBe(true);
       expect(seen.has("johnnyWormhole")).toBe(true);
       expect(seen.has("johnnyCrossfire")).toBe(true);
-      expect(a.johnny!.nails).toBe(1);
-      expect(a.health).toBe(739);
+      expect(seen.has("johnnySlowDancer")).toBe(true);
+      expect(horsePhases.has("mounted")).toBe(true);
+      expect(horsePhases.has("panic")).toBe(true);
+      expect(a.johnny!.nails).toBe(0);
+      expect(a.health).toBeLessThan(739);
+      expect(a.health).toBeGreaterThan(0);
       expect(580 - lowest).toBeGreaterThan(20);
       expect(580 - lowest).toBeLessThan(55);
       expect(a.johnny!.teaCooldown).toBeGreaterThan(0);

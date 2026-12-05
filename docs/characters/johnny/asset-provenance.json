@@ -19,6 +19,10 @@
     {
       "source": "User-supplied Johnny and Gyro manga images",
       "status": "design reference only; not redistributed as gameplay sprites"
+    },
+    {
+      "status": "Official Gyro/Valkyrie mounted anatomy study only; no extracted game sprites",
+      "url": "https://jojoasbr.bn-ent.net/character/character.php?chara=a2sbpxq8"
     }
   ],
   "assets": [
@@ -165,6 +169,51 @@
       "path": "public/sprites/johnny/tusk-act4-v2.png",
       "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
       "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/slow-dancer-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mounted-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mount-transitions-v2.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mounted-reactions-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/valkyrie-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
     }
   ]
 }

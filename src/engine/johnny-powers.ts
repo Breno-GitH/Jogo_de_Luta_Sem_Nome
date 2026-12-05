@@ -5,6 +5,11 @@ import { hasMainFloor } from "./arena-layouts";
 import { mainFloorHeight, resolveArenaObstacles } from "./arena-terrain";
 import { johnnyTechniques, isJohnnySpecial } from "./johnny-specials";
 import type { JohnnyShot } from "./johnny-team";
+import {
+  mountedJohnnyAttack,
+  johnnyMounted,
+  mountedNailVector,
+} from "./johnny-horse";
 
 export interface SteelBall {
   slot: 0 | 1;
@@ -115,7 +120,7 @@ export function gyroReleaseHand(f: Fighter) {
               : [28, -76];
   return { x: g.x + g.facing * x, y: g.y + y };
 }
-function terrainBlocked(match: Match, volume: Rect) {
+export function johnnySolid(match: Match, volume: Rect) {
   return (
     match.companionObstacle(volume) ||
     match.arena.terrain.some(
@@ -156,7 +161,7 @@ export function safeJohnnyExit(f: Fighter, requested: number) {
     const body = probe.pushbox();
     if (
       Math.abs(probe.x - next) > 0.01 ||
-      terrainBlocked(match, body) ||
+      johnnySolid(match, body) ||
       overlaps(body, f.opponent!.pushbox())
     )
       break;
@@ -268,8 +273,12 @@ function firePowerNail(f: Fighter, id: string, index: number) {
   const x =
     kind === "crossfire" && portal
       ? portal.x + f.facing * 32
-      : f.x + f.facing * 36;
-  const y = kind === "crossfire" && portal ? portal.y : f.y - 51;
+      : f.x + f.facing * (johnnyMounted(f) ? 50 : 36);
+  const y =
+    kind === "crossfire" && portal
+      ? portal.y
+      : f.y - (johnnyMounted(f) ? 145 : 51);
+  const speed = kind === "drill" ? 15 : 13;
   s.shots.push({
     id: s.cast * 10 + index,
     cast: s.cast,
@@ -279,8 +288,9 @@ function firePowerNail(f: Fighter, id: string, index: number) {
     y,
     previousX: x,
     direction: f.facing,
-    vx: (kind === "drill" ? 15 : 13) * f.facing,
-    vy: kind === "holeSeed" ? 5.2 : 0,
+    ...(johnnyMounted(f)
+      ? mountedNailVector(f, x, y, speed)
+      : { vx: speed * f.facing, vy: kind === "holeSeed" ? 5.2 : 0 }),
     life: kind === "drill" ? 38 : 40,
   });
 }
@@ -429,6 +439,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       ball.x = portal.x + portal.direction * 16;
       ball.y = portal.y;
       ball.previousX = ball.x;
+      ball.previousY = ball.y;
     }
     const volume = {
       x: Math.min(ball.x, ball.previousX) - 8,
@@ -436,7 +447,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       w: Math.abs(ball.x - ball.previousX) + 16,
       h: Math.abs(ball.y - ball.previousY) + 16,
     };
-    if (ball.x < 12 || ball.x > 1268 || terrainBlocked(match, volume)) {
+    if (ball.x < 12 || ball.x > 1268 || johnnySolid(match, volume)) {
       if (ball.bounces++ === 0) {
         ball.x = ball.previousX;
         ball.vx *= -0.8;
@@ -495,7 +506,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       w: Math.abs(h.x - old) + 30,
       h: 25,
     };
-    if (terrainBlocked(match, volume)) return false;
+    if (johnnySolid(match, volume)) return false;
     if (h.age < 12) return true;
     const move: Move = {
       startup: 0,
@@ -525,10 +536,14 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
   const s = f.johnny!;
   s.shots = s.shots.filter((p: JohnnyShot) => {
     p.previousX = p.x;
+    p.previousY = p.y;
     p.x += p.vx;
     p.y += p.vy;
     p.life--;
-    const move = f.data.moves[p.move] ?? f.data.specialMoves?.[p.move];
+    const move =
+      (p.variant === "mounted" ? mountedJohnnyAttack(p.move) : undefined) ??
+      f.data.moves[p.move] ??
+      f.data.specialMoves?.[p.move];
     if (!move || p.life <= 0 || p.x < 0 || p.x > 1280) return false;
     if (
       p.kind === "holeSeed" &&
@@ -541,11 +556,11 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
     const radius = p.kind === "drill" ? 9 : 5,
       volume = {
         x: Math.min(p.previousX, p.x) - radius,
-        y: p.y - radius,
+        y: Math.min(p.previousY, p.y) - radius,
         w: Math.abs(p.x - p.previousX) + radius * 2,
-        h: radius * 2,
+        h: Math.abs(p.y - p.previousY) + radius * 2,
       };
-    if (terrainBlocked(match, volume)) return false;
+    if (johnnySolid(match, volume)) return false;
     if (p.pierced) return true;
     const contact = { ...move, kind: "johnnyNail", box: volume, cancels: [] };
     const hit = match.applyCompanionContact(

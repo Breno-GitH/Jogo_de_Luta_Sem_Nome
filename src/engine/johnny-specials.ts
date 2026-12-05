@@ -99,9 +99,9 @@ export const johnnyTechniques = {
     button: "medium",
     nails: 0,
     act: 1,
-    startup: 35,
+    startup: 108,
     active: 1,
-    recovery: 20,
+    recovery: 12,
     damage: 0,
     releases: [],
     air: false,
@@ -143,6 +143,7 @@ export const johnnySpecialMoves: Record<string, Move> = Object.fromEntries(
       commandClip: id,
       hitstop: id === "johnnyGoldenDrill" ? 7 : 4,
       ...(id === "johnnyGoldenTandem" ? { cost: 35 } : {}),
+      ...(id === "johnnySlowDancer" ? { cost: 20 } : {}),
       ...(id === "johnnyWormhole"
         ? { invulnerable: { from: 13, to: 24 } }
         : {}),

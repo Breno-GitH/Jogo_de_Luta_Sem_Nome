@@ -137,6 +137,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
       rows = [];
     for (const [name, image] of sprites) {
       if (!name.startsWith("johnny/")) continue;
+      const celWidth=name==='johnny/slow-dancer-v1.png'?384:256;
       const c = image.getContext("2d"),
         data = c.getImageData(0, 0, image.width, image.height).data;
       let red = 0,
@@ -151,7 +152,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
           // ACT3 has canonical red shoulder stars. Detect the pure-red matte,
           // rather than rejecting the actual red paint in those opaque details.
           if (data[k] > 240 && data[k + 1] < 30 && data[k + 2] < 45) red++;
-          if (x % 256 < 2 || x % 256 > 253 || y % 256 < 2 || y % 256 > 253)
+          if (x % celWidth < 2 || x % celWidth > celWidth-3 || y % 256 < 2 || y % 256 > 253)
             margin++;
         }
       rows.push({ name, red, margin, body });
@@ -174,6 +175,11 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
       "tusk-act2-v2",
       "tusk-act3-v2",
       "tusk-act4-v2",
+      "slow-dancer-v1",
+      "mounted-v1",
+      "mount-transitions-v2",
+      "mounted-reactions-v1",
+      "valkyrie-v1",
     ]
       .map((s) => `johnny/${s}.png`)
       .sort(),

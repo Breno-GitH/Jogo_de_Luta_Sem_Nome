@@ -5,6 +5,7 @@ const files = [
   'src/engine/johnny-team.ts',
   'src/engine/johnny-specials.ts',
   'src/engine/johnny-powers.ts',
+  'src/engine/johnny-horse.ts',
   "src/engine/yuta.ts",
   "src/engine/yuta-normals.ts",
   "src/engine/yuta-rika.ts",

@@ -3,6 +3,7 @@ import {unionSwordChanges, unionContacts} from "./asta-super-acts";
 import type { KaguneId } from "./kagune";
 import { newJohnny, beginJohnny, canStartJohnny, stepJohnny, auditJohnnyTeam, johnnySpecialCommand, type JohnnyTeam } from './johnny-team';
 import { johnnyNailCosts } from './johnny';
+import {johnnyMounted,johnnyHorseMovement,johnnyHorseMove,johnnyHorseHurtboxes,johnnyReceivedHit,johnnyHorseNailCost} from './johnny-horse';
 import { astaMoves } from "./asta";
 import { canStartYutaSpecial, yutaSpecialCommand, yutaSpeechBox, yutaFollowUp } from "./yuta-specials";
 import { beginYutaCopy, releaseYutaCopy, stepYutaCopies, confirmYutaCopy, copiedIds, type CopyTechnique } from "./yuta-copy";
@@ -228,10 +229,10 @@ export class Fighter {
     const growth = this.omnitrix?.active === "humungousaur" && this.omnitrix.growth;
     return growth ? benFormBalance.growth[growth.rank].scale : 1;
   }
-  get movementData() { return this.benForm?.movement ?? this.data; }
+  get movementData() { return johnnyMounted(this)?johnnyHorseMovement(this.data):this.benForm?.movement ?? this.data; }
   private get normalMoves() { return this.asta ? astaMoves[this.asta.attackSword ?? this.asta.equipped] : this.benForm?.moves ?? this.data.moves; }
   get grabSequence() { return this.benForm?.grab ?? this.data.grabSequence; }
-  get stageInset() { return Math.max(40, (this.benForm?.width ?? 52) * this.benScale / 2); }
+  get stageInset() { return johnnyMounted(this)?105:Math.max(40, (this.benForm?.width ?? 52) * this.benScale / 2); }
   get groundY() { return this.match ? supportHeight(this.match.arena, this) : FLOOR; }
   get airborne() {
     if (this.match?.arena.transition || this.match?.arena.falling[this.id]) return true;
@@ -241,6 +242,7 @@ export class Fighter {
     return this.lookupMove(this.moveId);
   }
   private lookupMove(id: string) {
+    const horse=this.johnny&&johnnyHorseMove(this,id);if(horse)return horse;
     if(this.yuta && id==='yutaPureLoveBeam')return yutaBeamMove(this,id);
     if (id === kirinId && (this.moveId === id ? this.kirinCursed : winged(this)))
       return kirinCurseOpener;
@@ -401,6 +403,7 @@ export class Fighter {
   }
   hurtboxes(): Rect[] {
     if (this.match?.arena.falling[this.id]) return [];
+    const horse=johnnyHorseHurtboxes(this);if(horse)return horse;
     if (gokuInvisible(this)) return [];
     if (planetoid(this)) return [worldRect({ x: -50, y: -118, w: 105, h: 116 }, this.x, this.y, this.facing)];
     const lift = this.stand?.s.ownerLiftFrame ?? -1;
@@ -539,6 +542,7 @@ export class Fighter {
     );
   }
   pushbox(form = this.benForm, x = this.x, scale = this.benScale): Rect {
+    if(johnnyMounted(this))return {x:x-69,y:this.y-100,w:138,h:100};
     if (this.johnny) return { x: x - 37, y: this.y - 49, w: 74, h: 49 };
     const w = (form?.width ?? 52) * scale, h = (form?.pushHeight ?? 90) * scale;
     return { x: x - w / 2, y: this.y - h, w, h };
@@ -704,7 +708,8 @@ export class Fighter {
     }
   }
   attack(id: string) {
-    if (this.johnny && this.johnny.nails < (johnnyNailCosts[id] ?? 0)) return false;
+    if(this.johnny?.horse.fall || johnnyMounted(this)&&id==='throw')return false;
+    if (this.johnny && this.johnny.nails < (johnnyHorseNailCost(this,id) ?? johnnyNailCosts[id] ?? 0)) return false;
     if(this.yuta?.manifest.remaining&&id==='yutaManifest')id=manifestStrikeId;
     const phase = this.sasukeCurse?.phase;
     if (id === curseAwaken && !canAwaken(this)) return false;
@@ -3078,6 +3083,7 @@ export class Match {
     damage: number,
     blocked = false,
   ) {
+    if(!attacker.move?.super)johnnyReceivedHit(this,victim,damage,blocked);
     this.hits.push({
       serial: ++this.hitSerial,
       frame: this.combatFrame,

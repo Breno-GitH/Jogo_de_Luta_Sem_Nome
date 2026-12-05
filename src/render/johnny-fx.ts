@@ -2,8 +2,10 @@ import type { Fighter } from "../engine/combat";
 import { Animator } from "./animator";
 import { gyroAnimations, tuskAnimations } from "./johnny-animations";
 import { ballHome } from "../engine/johnny-powers";
+import { slowDancerAnimations } from "./johnny-horse-animations";
 
 const gyroAnim = new Animator(gyroAnimations);
+const horseAnim = new Animator(slowDancerAnimations);
 const tuskAnim = tuskAnimations.map((data) => new Animator(data));
 type Sheets = Map<string, HTMLImageElement | HTMLCanvasElement>;
 function body(
@@ -74,6 +76,32 @@ export function drawJohnnyPartner(
 ) {
   const s = f.johnny;
   if (!s) return;
+  const h = s.horse;
+  if (h && h.phase !== "absent" && h.phase !== "mounted") {
+    const clip =
+      h.phase === "panic"
+        ? h.tick <= 10
+          ? "rear"
+          : "panic"
+        : h.phase === "mounting"
+          ? "trot"
+          : "gallop";
+    horseAnim.update(clip);
+    horseAnim.seekTick(
+      h.phase === "mounting"
+        ? 0
+        : h.phase === "panic" && h.tick > 10
+          ? h.tick - 10
+          : h.tick,
+    );
+    c.save();
+    c.fillStyle = "#0005";
+    c.beginPath();
+    c.ellipse(h.x, h.y + 5, 70, 11, 0, 0, 7);
+    c.fill();
+    body(c, sheets, horseAnim, h.x, h.y, h.facing);
+    c.restore();
+  }
   const g = s.gyro;
   const clip =
     f.state === "attack" && f.moveId === "johnnyTea"
@@ -124,7 +152,7 @@ export function drawJohnnyPartner(
       sheets,
       a,
       f.x - f.facing * (t.act === 1 ? 35 : 42),
-      f.y - (t.act === 1 ? 25 : 30),
+      f.y - (h?.phase === "mounted" ? 115 : t.act === 1 ? 25 : 30),
       f.facing,
     );
     c.restore();
@@ -228,7 +256,10 @@ export function drawJohnnyPortals(
     const t = f.stateFrame;
     if (t < 28) {
       c.save();
-      c.translate(f.x + 32 * f.facing, f.y - 48);
+      c.translate(
+        f.x + (f.johnny?.horse.phase === "mounted" ? 50 : 32) * f.facing,
+        f.y - (f.johnny?.horse.phase === "mounted" ? 145 : 48),
+      );
       c.rotate(t * 0.09);
       c.strokeStyle = "#e3c66d";
       c.lineWidth = 1.5;
@@ -243,24 +274,28 @@ export function drawJohnnyShots(c: CanvasRenderingContext2D, f: Fighter) {
   c.save();
   for (const p of f.johnny.shots) {
     const drill = p.kind === "drill";
+    c.save();
+    c.translate(Math.round(p.x), Math.round(p.y));
+    c.rotate(Math.atan2(p.vy, p.vx));
     c.strokeStyle = "#c4eff4";
     c.lineWidth = drill ? 4 : 2;
     c.beginPath();
-    c.moveTo(p.x - p.direction * 15, p.y);
-    c.lineTo(p.x, p.y);
+    c.moveTo(-15, 0);
+    c.lineTo(0, 0);
     c.stroke();
     c.fillStyle = "#fff0b5";
     c.fillRect(
-      Math.round(p.x) - (drill ? 6 : 3),
-      Math.round(p.y) - (drill ? 4 : 2),
+      -(drill ? 6 : 3),
+      -(drill ? 4 : 2),
       drill ? 13 : 7,
       drill ? 8 : 4,
     );
     c.strokeStyle = "#d2ab4c";
     c.lineWidth = 1;
     c.beginPath();
-    c.ellipse(p.x - 5 * p.direction, p.y, 4, 7, p.life * 0.5, 0, Math.PI * 2);
+    c.ellipse(-5, 0, 4, 7, p.life * 0.5, 0, Math.PI * 2);
     c.stroke();
+    c.restore();
   }
   c.restore();
 }
@@ -269,12 +304,13 @@ export function drawJohnnyHud(
   f: Fighter,
   x: number,
   light = "J",
+  medium = "K",
 ) {
   const s = f.johnny;
   if (!s) return;
   c.save();
   c.fillStyle = "#14202de6";
-  c.fillRect(x, 646, 320, 36);
+  c.fillRect(x, 646, 320, s.horse.cooldown ? 52 : 36);
   c.font = "10px monospace";
   c.fillStyle = "#e5d8f6";
   c.fillText(`UNHAS ${s.nails}/10`, x + 5, 658);
@@ -307,6 +343,16 @@ export function drawJohnnyHud(
       c.fillStyle = "#bdb5d8";
       c.fillText(`ACT3 ${Math.ceil(p.wormholeCooldown / 60)}s`, x + 226, 675);
     }
+  }
+  if (s.horse.cooldown) {
+    c.fillStyle = "#ddcba4";
+    c.fillText(
+      s.horse.phase === "mounted"
+        ? `SLOW DANCER ${Math.ceil(s.horse.remaining / 60)}s · ↓↓${medium} DESMONTAR`
+        : `SLOW DANCER · ${Math.ceil(s.horse.cooldown / 60)}s`,
+      x + 5,
+      691,
+    );
   }
   c.restore();
 }

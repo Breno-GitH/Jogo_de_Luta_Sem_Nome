@@ -77,7 +77,6 @@ export class FighterPresentation {
   }
 
   tick(fighter: Fighter, preview?: Animator) {
-    if (fighter.johnny && !preview) { tickJohnnyAnimation(fighter,this.animator); return; }
     if (preview) {
       this.animator = preview;
       return;
@@ -143,6 +142,7 @@ export class FighterPresentation {
       this.animator.seekTick(pose?.tick ?? fighter.stateFrame);
       return;
     }
+    if (fighter.johnny && !preview) { tickJohnnyAnimation(fighter,this.animator); return; }
     if (fighter.asta) {
       const sword=astaVisualSword(fighter);
       if(this.astaSword!==sword){this.animator=new Animator(astaAnimation(sword));this.astaSword=sword;}

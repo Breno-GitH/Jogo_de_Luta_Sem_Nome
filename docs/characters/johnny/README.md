@@ -2,7 +2,7 @@
 
 Branch: `codex/johnny-gyro-dupla-v1`. Base preservada: `main` em `42c7875`.
 
-Esta entrega estabelece a base jogável e incorpora a referência de movimentação indicada em 05/12/2026. A base foi ampliada com oito especiais, Steel Balls físicas e ACT1/2/3. Slow Dancer/Valkyrie, as rotas avançadas e a Super de ACT4 permanecem para as etapas seguintes. O personagem completo do pedido de Steel Ball Run continua em desenvolvimento.
+Esta entrega estabelece a base jogável e incorpora a referência de movimentação indicada em 05/12/2026. A base foi ampliada com nove especiais, Steel Balls físicas, ACT1/2/3 e Slow Dancer com combate montado e fuga instintiva. A participação de Valkyrie nas rotas avançadas e a Super de ACT4 permanecem para a etapa final. O personagem completo do pedido de Steel Ball Run continua em desenvolvimento.
 
 ## Movimentação
 
@@ -40,7 +40,7 @@ Os seis atlases são registrados uma vez no carregamento, isolando o corpo de ca
 
 Não considerar esta base como a conclusão do personagem completo.
 
-## Técnicas e Tusk — etapa atual
+## Técnicas e Tusk — etapa 2
 
 Os quatro modelos v2 foram aprovados explicitamente pelo usuário em 05/12/2026. A sheet rejeitada não foi importada. ACT1/2/3 agora usam atlases próprios em golpes reais; a biblioteca de ACT4 fica preparada para a Super da etapa final, sem aparecer em normais/especiais.
 
@@ -49,3 +49,17 @@ Há oito especiais executáveis. A nona entrada, Slow Dancer, permanece bloquead
 Gyro dispõe de exatamente duas Steel Balls na simulação. Seus novos sprites e os do chá têm mãos/holsters vazios: as esferas são desenhadas separadamente nas mesmas coordenadas que colidem. Preparação, lançamento, ricochete, retorno e recuperação são serializados. Só a ida pode atingir. Golden Spin Tandem gasta duas unhas e 35 de Spin, combina dois disparos e uma esfera disponível, e oferece até quatro coberturas de normais comandados durante quatro segundos, sem renovar a duração. Recarga de 12 segundos.
 
 Os treze atlases ativos foram auditados no navegador: pivôs comuns, alpha e margens preservados. As estrelas vermelhas legítimas de ACT3 são diferenciadas do matte vermelho de recorte. `evidence/powers/` contém capturas de execução real dos seis novos ataques e o resultado da medição de 180 frames. Essa medição avalia tempo de simulação/renderização na máquina de teste; não representa uma garantia de FPS em outros computadores.
+
+## Slow Dancer — etapa 3
+
+`↓↓K` está funcional: custa 20 de Spin, exige uma borda com acesso firme e espaço livre, traz o cavalo fisicamente e anima Johnny puxando o corpo para a sela. A montaria dura 300 ticks de combate ativo e tem cooldown de 900 ticks desde a chamada. Hitstop e cenas confirmadas respeitam o relógio da simulação. O mesmo comando permite desmontar sem pagar novamente. Terrenos sem acesso firme pela borda, como o abismo de Clover, não permitem chamar o cavalo através do vazio.
+
+Há nove variações de normais montados, com três famílias corporais: tiro leve, rajada e investida. Os tiros partem da mão elevada e miram uma vez, seguindo uma trajetória física; não perseguem o alvo. Movimento, dash, hurtboxes e pushbox acompanham a nova forma. Chá, Tracking Hole e portais exigem desmontar; os ataques de unha/Spin permanecem disponíveis. O impulso voluntário de W continua abaixo de 55 px.
+
+No segundo contato não bloqueado de um mesmo combo, Johnny cai mantendo vida, stun, combo e velocidade recebida. Slow Dancer avisa por dez ticks antes de fugir. Sua colisão física pode atingir uma única vez por 14 de dano base e admite defesa/esquiva. Não há ataque extra de Gyro no pânico. Recuperação real zera a contagem; golpes de combos separados não somam dois. KO, captura, fim de round e viagem de arena limpam a montaria sem modificar a captura do motor.
+
+Os cinco atlases novos incluem entrada/corrida/pânico, combate montado, defesa/dano, transições e Valkyrie. A participação ofensiva de Valkyrie pertence às rotas da etapa 4; seu atlas está preparado. Slow Dancer usa células de 384×256 para acomodar as caudas do galope sem reduzir a personagem. Os demais mantêm 256×256, com escala fixa e pivôs definidos. Os recortes temporários são liberados depois de preparar o atlas para evitar uma segunda cópia de cada cel em memória.
+
+`evidence/horse/` contém capturas reais, execução verificada e `mount-combo-panic.webm`: 260 frames de comandos simulados pelo motor no navegador, incluindo chamada, montaria, combo recebido e fuga. A medição de 180 frames via `requestAnimationFrame` em Chrome local de produção registrou aproximadamente 60,8 FPS médios, intervalo p95 de 16,8 ms e custo de simulação/desenho p95 de 2,5 ms. Houve um intervalo máximo de 150 ms; a medição não representa garantia de ausência de quedas em qualquer máquina.
+
+As seis rotas cooperativas avançadas e a Super Infinite Rotation continuam pendentes. Esta etapa não declara o personagem completo nem integra a branch à `main`.

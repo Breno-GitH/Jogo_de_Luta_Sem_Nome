@@ -3,7 +3,7 @@ import { registerArenaSheet } from "./arena-registration";
 const cache = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
 const layouts: Record<
   string,
-  { rows: number; reference: number; target: number }
+  { rows: number; reference: number; target: number; width?: number }
 > = {
   "johnny/movement-v1.png": { rows: 5, reference: 174, target: 74 },
   "johnny/combat-v1.png": { rows: 5, reference: 174, target: 74 },
@@ -20,6 +20,16 @@ const layouts: Record<
   "johnny/tusk-act2-v2.png": { rows: 3, reference: 272, target: 76 },
   "johnny/tusk-act3-v2.png": { rows: 3, reference: 275, target: 112 },
   "johnny/tusk-act4-v2.png": { rows: 4, reference: 240, target: 190 },
+  "johnny/slow-dancer-v1.png": {
+    rows: 4,
+    reference: 0,
+    target: 152,
+    width: 384,
+  },
+  "johnny/mounted-v1.png": { rows: 5, reference: 0, target: 195 },
+  "johnny/mount-transitions-v2.png": { rows: 3, reference: 0, target: 74 },
+  "johnny/mounted-reactions-v1.png": { rows: 3, reference: 0, target: 195 },
+  "johnny/valkyrie-v1.png": { rows: 2, reference: 0, target: 202 },
 };
 /** Load-time alpha registration; cels share a pivot, without rotating or stretching body parts. */
 export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
@@ -27,9 +37,11 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
   if (!layout) return;
   const found = cache.get(image);
   if (found) return found;
-  const rows = registerArenaSheet(image, 6, layout.rows),
+  // The prepared atlas is the cache; do not also retain all temporary full-resolution cels.
+  const rows = registerArenaSheet(image, 6, layout.rows, false),
     atlas = document.createElement("canvas");
-  atlas.width = 1536;
+  const width = layout.width ?? 256;
+  atlas.width = 6 * width;
   atlas.height = 256 * layout.rows;
   const c = atlas.getContext("2d")!;
   c.imageSmoothingEnabled = false;
@@ -38,14 +50,14 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
       const scale =
         name.includes("tea") && y === 1
           ? 135 / 442
-          : layout.target / layout.reference;
+          : layout.target / (layout.reference || rows[0][0].height);
       c.save();
       c.beginPath();
-      c.rect(x * 256, y * 256, 256, 256);
+      c.rect(x * width, y * 256, width, 256);
       c.clip();
       c.drawImage(
         cel.image,
-        x * 256 + 128 - Math.round(cel.pivot * scale),
+        x * width + width / 2 - Math.round(cel.pivot * scale),
         y * 256 + 224 - Math.round(cel.height * scale),
         Math.round(cel.width * scale),
         Math.round(cel.height * scale),

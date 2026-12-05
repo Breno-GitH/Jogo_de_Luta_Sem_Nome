@@ -15,7 +15,7 @@ export const roster: {
 }[] = [
   { id: 'johnny', name: 'Johnny Joestar & Gyro Zeppeli',
     style: 'Dupla de Steel Ball Run. Rastejamento, Nail Bullets e cobertura de Gyro.',
-      status: 'ACT1–3 · Steel Balls físicas · portais · oito especiais' },
+      status: 'ACT1–3 · Steel Balls · portais · Slow Dancer · nove especiais' },
   {
     id: "yuta", name: "Yuta Okkotsu",
     style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
@@ -142,6 +142,9 @@ export function movesContent(id: CharacterId, b: Bindings) {
         `Wormhole Travel|↓ ← + ${medium}: uma unha. Escolha frente, trás ou cima durante a preparação. ACT3 só sai em uma posição próxima e livre; recarga e recuperação impedem evasão infinita.`,
         `Spatial Crossfire|↓ ← + ${heavy}: duas unhas disparadas pelo braço de Johnny através de um portal; Gyro encaminha uma Steel Ball disponível pela mesma passagem.`,
         `Steel Balls|Duas esferas físicas. Cada uma precisa sair, colidir ou ricochetear e voltar à mão de Gyro antes de ser reutilizada. O retorno não causa dano.`,
+        `Slow Dancer|↓↓ + ${medium}: 20 de Spin, entrada por uma borda com piso livre e até cinco segundos montado. Mais velocidade, hurtboxes maiores, disparos elevados e investida em ${heavy}. Use o mesmo comando para desmontar sem pagar de novo. Recarga de 15 s desde a chamada.`,
+        `Combate montado|${light} gasta uma unha; ${medium} dispara duas; ${heavy} avança com o cavalo. Nail Bullet, Barrage, Drill e Tandem continuam disponíveis. Chá, portais e Tracking Hole exigem desmontar.`,
+        `Fuga instintiva|O segundo golpe confirmado do mesmo combo derruba Johnny da sela, mantendo dano, stun e knockback. Após o aviso, o cavalo pode atingir uma vez por contato físico; é possível defender ou evitar. Agarrões e Supers confirmadas encerram a montaria com segurança.`,
         `Golden Spin Tandem|↓↓ + ${heavy}: duas unhas e 35 de Spin. Disparos e Steel Ball coordenados; por quatro segundos, até quatro normais comandados podem receber cobertura, se houver esfera disponível. Recarga de 12 s.`,
       `Chá de ervas|↓ ↓ + ${light}: recupera quatro unhas e até 4% de vida ao beber. Recarga de 18 s; cura limitada por round. Pode ser interrompido.`,
     ],

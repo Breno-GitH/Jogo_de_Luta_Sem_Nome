@@ -1,6 +1,10 @@
 import type { AnimationData, AnimationClip } from "./animator";
 import type { Fighter } from "../engine/combat";
 import { Animator } from "./animator";
+import {
+  johnnyMountedClips,
+  johnnyMountedPose,
+} from "./johnny-horse-animations";
 
 const seq = (start: number, n = 6) =>
   Array.from({ length: n }, (_, i) => start + i);
@@ -47,6 +51,7 @@ export const johnnyAnimations: AnimationData = {
   pivot: { x: 128, y: 224 },
   scale: 1,
   clips: {
+    ...johnnyMountedClips,
     idle: movement(0),
     walkForward: movement(1, [5, 5, 5, 5, 5, 5]),
     walkBack: movement(2, [6, 6, 6, 6, 6, 6]),
@@ -165,6 +170,12 @@ export const tuskAnimations: AnimationData[] = [1, 2, 3, 4].map((act) => ({
 }));
 /** All animation timing follows the fixed simulation clock, including LAN restores. */
 export function tickJohnnyAnimation(f: Fighter, a: Animator) {
+  const horse = johnnyMountedPose(f);
+  if (horse) {
+    a.update(horse.clip);
+    a.seekTick(horse.tick);
+    return;
+  }
   let clip: string,
     tick = f.stateFrame;
   if (f.state === "attack") clip = f.moveId;

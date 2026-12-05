@@ -82,9 +82,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
           const t = johnnyTechniques[id as keyof typeof johnnyTechniques];
           return t.family === family && t.button === button;
         })!;
-        if (id === "johnnySlowDancer")
-          expect(a.moveId).not.toBe(id); // Mount is gated until its dedicated stage is implemented.
-        else expect(a.moveId).toBe(id);
+        expect(a.moveId).toBe(id);
       }
     },
   );
