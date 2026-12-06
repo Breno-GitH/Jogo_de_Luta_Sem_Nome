@@ -101,3 +101,8 @@ Dois clientes Socket.IO locais reais reproduzem assistência e Super sem inputs 
 
 
 Resultado do rework antes de publicar: **336 testes em 15 arquivos aprovados**, incluindo testes de rede por dois clientes Socket.IO e a regressão de QTE/domínio/manifestação de Yuta. TypeScript aprovado. A primeira bateria de Chrome de produção passou nos quatro testes de assistência/mix-up, recarga parcial, escala/Super compacta e auditoria de sprites. A publicação final também é conferida pelo commit servido, hashes dos arquivos e testes reais de navegador.
+
+
+Validação real no XAMPP: os dez cenários de Chrome foram aprovados. Nove passaram na primeira bateria; o teste legado de especiais tentava iniciar Golden Spiral a 500px, acima do limite novo de 440px. Ele foi corrigido para verificar a assistência em média distância e também a recusa fora do alcance sem gastar munição ou Spin; a repetição desse teste passou. Não houve mudança adicional de gameplay para acomodar o teste.
+
+Os dois endereços Apache serviram o commit de gameplay `006a864d607007d80f5ad52197ba9cbbfb377c3b`, motor `207443922128d8bd827e10ce`: 295 arquivos conferidos por SHA-256, 25 PNGs de Johnny iguais à fonte/build e backend/Socket.IO ativos. A atualização posterior deste teste e do registro é republicada com o mesmo motor. Chrome mediu aproximadamente 60,8 FPS no ensaio de montaria, p95 de simulação/desenho de 1,9ms; é uma medição local, não garantia para outro hardware. Os JSONs e vídeos dessa execução ficam em `deployment/msfd-work/johnny-v2-xampp-browser/`; as evidências versionadas de gameplay permanecem em `evidence/rework-v2/`.

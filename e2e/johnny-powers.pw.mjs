@@ -37,7 +37,7 @@ test("approved Tusk models execute the real special attacks, portals and two phy
         m.arena.mode = "classico";
         m.rules.arenaMode = "classico";
         a.x = 400;
-        b.x = 900;
+        b.x = id === "johnnyGoldenTandem" ? 600 : 900;
         a.meter = 100;
         const started = a.attack(id);
         l.advance(tick);
@@ -53,6 +53,8 @@ test("approved Tusk models execute the real special attacks, portals and two phy
             y: b.y,
           })),
           holes: a.johnny.powers.holes.length,
+          distance: Math.abs(a.x - b.x),
+          assist: a.johnny.assist.phase,
           png: document.querySelector("canvas").toDataURL(),
         };
       },
@@ -68,7 +70,25 @@ test("approved Tusk models execute the real special attacks, portals and two phy
     expect(result.clip).toBe(id);
     expect(result.balls).toHaveLength(2);
     expect(result.act).toBeLessThan(4);
+    if (id === "johnnyGoldenTandem") {
+      expect(result.distance).toBeLessThanOrEqual(440);
+      expect(result.assist).not.toBe("absent");
+    }
+    if (id === "johnnyNailBarrage") expect(result.assist).toBe("absent");
   }
+  const distantTandem = await page.evaluate(() => {
+    const l = window.arenaLab;
+    l.reset("dojo", "johnny", "samurai");
+    l.pause();
+    const [a, b] = l.match.fighters;
+    a.x = 400;
+    b.x = 900;
+    a.meter = 100;
+    const started = a.attack("johnnyGoldenTandem");
+    l.advance(25);
+    return { started, nails: a.johnny.nails, meter: a.meter, assist: a.johnny.assist.phase };
+  });
+  expect(distantTandem).toEqual({ started: false, nails: 10, meter: 100, assist: "absent" });
   const timing = await page.evaluate(() => {
     const l = window.arenaLab;
     l.reset("dojo", "johnny", "samurai");
@@ -91,7 +111,7 @@ test("approved Tusk models execute the real special attacks, portals and two phy
   });
   writeFileSync(
     `${out}/special-execution.json`,
-    JSON.stringify({ records, timing, errors }, null, 2),
+    JSON.stringify({ records, distantTandem, timing, errors }, null, 2),
   );
   expect(errors).toEqual([]);
   // This measures CPU render/simulation time; it does not claim monitor refresh or LAN latency.

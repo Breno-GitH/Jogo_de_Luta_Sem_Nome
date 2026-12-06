@@ -1,0 +1,43 @@
+{
+  "testedGameplayCommit": "006a864d607007d80f5ad52197ba9cbbfb377c3b",
+  "engine": "207443922128d8bd827e10ce",
+  "unitAndLan": {
+    "files": 15,
+    "passed": 336,
+    "twoSocketIoClients": true
+  },
+  "typescript": "passed",
+  "buildLan": "passed",
+  "chrome": {
+    "passedScenarios": 10,
+    "firstRunPassed": 9,
+    "correctedLegacyTestPassed": 1,
+    "correction": "Golden Spiral at medium range; distant request must refuse without spending resources",
+    "gameplayChangedForTest": false
+  },
+  "apache": {
+    "urls": [
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+      "http://localhost/2025/M.S.F.D/"
+    ],
+    "sha256FilesPerUrl": 295,
+    "johnnyPngs": 25,
+    "socketIo": "verified"
+  },
+  "atlasCount": 22,
+  "act4ToHumanHeightRatio": 1.4076923076923078,
+  "super": {
+    "unmountedFramesFromR": 245,
+    "mountedFramesFromR": 247,
+    "uniqueImpacts": 8,
+    "neutralDamage": 335,
+    "qte": false
+  },
+  "limits": [
+    "No physical USB controller connected",
+    "LAN clients ran locally, not on separate computers",
+    "Two inherited Yuta entrance test failures remain documented; full repository suite not claimed green",
+    "Existing bundle-size warning remains"
+  ],
+  "localFinalEvidence": "deployment/msfd-work/johnny-v2-xampp-browser/"
+}
