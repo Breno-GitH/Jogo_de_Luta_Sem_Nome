@@ -30,3 +30,12 @@ JoJoWiki foi consultada como índice secundário para localizar nomes, ACTs, Spi
 ## Regras de adaptação
 
 Chá que recupera vida, quantidades de munição, cooldowns, impulso aéreo curto, fuga da montaria, orçamento de combos e coreografias cooperativas são regras do jogo. A ficha final de cada ação deve distinguir a referência narrativa da regra criada para o M.S.F.D.
+
+
+## Rework 2.0 — referências e adaptação
+
+- [ASBR, página oficial de Johnny](https://jojoasbr.bn-ent.net/character/character.php?chara=a3yxj4rf): Tusk ACT1–4, montagem e composição do personagem. O anexo de ACT4 fornecido pelo usuário orienta ombreiras, máscara baixa, mãos azuis e segmentos pendentes. A arte final continua original; o tamanho é comparado a Samurai em pé no motor.
+- [Movelist de Erron Black — Kamidogu](https://www.kamidogu.com/mortal-kombat-11/erron-black/): postura Locked and Loaded, recarga de uma ou várias unidades e opções de cancelamento. Fonte secundária para estudar decisões de recursos, sem copiar sprites, armas ou números de MK11.
+- [Notas oficiais de MK11 — WB Games](https://mortalkombatgamessupport.wbgames.com/hc/en-us/articles/360033654594--Official-MK11-PS4-XB1-Patch-Notes-8-7-19): tratamento da orientação dos disparos de Locked and Loaded. A defesa de Johnny foi verificada pela direção física do projétil, incluindo a saída oposta de ACT3.
+
+A recarga de até quatro unhas por uso, intervalos de 14 ticks, cancelamento com recuperação, cura de 4%, assistências temporárias, custos e coreografia compacta são escolhas de gameplay do M.S.F.D. Não são descritas como regras literais do mangá nem como reprodução exata do kit de Erron Black.

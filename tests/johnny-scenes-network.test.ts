@@ -1,4 +1,4 @@
-import { johnnyScene, johnnyExpected } from "../src/engine/johnny-scenes";
+import { johnnyScene } from "../src/engine/johnny-scenes";
 import { describe, it, expect } from "vitest";
 import { io, type Socket } from "socket.io-client";
 import { createGameServer } from "../server/server";
@@ -11,8 +11,8 @@ import {
 import { neutral, type InputFrame } from "../src/engine/types";
 import { restore, snapshot, hashState } from "../src/engine/state";
 describe("Johnny through two actual LAN clients", () => {
-  it.each(["relay", "super"] as const)(
-    "replicates %s choreography, QTE grades, impacts and cleanup over two sockets",
+  it.each(["assist", "super"] as const)(
+    "replicates %s physical assistance or compact Super, impacts and cleanup over two sockets",
     async (mode) => {
       const app = createGameServer({ autoTick: false }),
         players: Socket[] = [];
@@ -93,23 +93,19 @@ describe("Johnny through two actual LAN clients", () => {
           const frame: InputFrame = neutral(),
             opponentFrame: InputFrame = neutral(),
             scene = johnnyScene(m);
-          if (tick === 1)
-            frame.pressed = [mode === "super" ? "ultimate" : "medium"];
-          if (a.johnny!.relay.offer && !began)
-            frame.pressed = ["light", "medium"];
-          if (scene) {
-            began = true;
-            if (scene.phase === "prompt" && scene.age === 14) {
-              const q = johnnyExpected(scene)!;
-              frame.pressed = [q.button];
-              if (q.direction === "up") frame.up = true;
-              if (q.direction === "down") frame.down = true;
-              if (q.direction === "forward")
-                frame.direction = scene.facing as 1 | -1;
-              if (q.direction === "back")
-                frame.direction = -scene.facing as 1 | -1;
-            }
+          if (mode === "super" && tick === 1) frame.pressed = ["ultimate"];
+          if (mode === "assist" && tick === 1) frame.down = true;
+          if (mode === "assist" && tick === 2) {
+            frame.down = true;
+            frame.direction = 1;
           }
+          if (mode === "assist" && tick === 3) {
+            frame.direction = 1;
+            frame.pressed = ["medium"];
+          }
+          if (scene) began = true;
+          if (mode === "assist" && a.johnny!.assist.phase === "action")
+            began = true;
           const packets = players.map(
             (s) =>
               new Promise<StepPacket>((resolve) =>
@@ -148,20 +144,20 @@ describe("Johnny through two actual LAN clients", () => {
             expect(p.hash).toBe(updates[0].hash);
           });
           for (const h of m.hits)
-            if (h.move.startsWith("johnnyScene:")) {
+            if (h.move.startsWith("johnnySuper:")) {
               expect(impacts.has(h.move)).toBe(false);
               impacts.add(h.move);
             }
-          if (began && !johnnyScene(m)) break;
+          if (mode === "super" && began && !johnnyScene(m)) break;
+          if (mode === "assist" && began && a.johnny!.assist.phase === "absent")
+            break;
         }
         expect(began).toBe(true);
-        expect(a.johnny!.relay.last?.reason).toBe("finished");
-        expect(impacts.size).toBe(mode === "super" ? 10 : 3);
+        if (mode === "super") {
+          expect(a.johnny!.lastSuper?.reason).toBe("finished");
+          expect(impacts.size).toBe(8);
+        } else expect(a.johnny!.assist.phase).toBe("absent");
         expect(m.fighters[1].state).not.toBe("grabbed");
-        if (mode === "relay")
-          expect(
-            a.johnny!.relay.last?.results.every((x) => x === "PERFECT"),
-          ).toBe(true);
         copies.forEach((c) => expect(c.fighters[0].johnny).toEqual(a.johnny));
       } finally {
         players.forEach((s) => s.disconnect());

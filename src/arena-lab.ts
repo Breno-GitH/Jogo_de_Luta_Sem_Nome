@@ -174,7 +174,7 @@ let previous = performance.now(), accumulator = 0;
 function loop(now: number) {
   accumulator += Math.min(100, now - previous); previous = now;
   while (accumulator >= 1000 / 60) {
-    if (running) { advance(1, { direction: held.has("a") ? -1 : held.has("d") ? 1 : 0, down: held.has("s"), pressed }); pressed = []; }
+    if (running) { advance(1, { direction: held.has("a") ? -1 : held.has("d") ? 1 : 0, down: held.has("s"), up:held.has("w"), pressed }); pressed = []; }
     accumulator -= 1000 / 60;
   }
   requestAnimationFrame(loop);

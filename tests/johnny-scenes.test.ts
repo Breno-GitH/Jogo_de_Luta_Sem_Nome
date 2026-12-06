@@ -1,55 +1,28 @@
-import type { ArenaId } from "../src/engine/arenas";
-import { GamepadInput } from "../src/engine/gamepad";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { Match } from "../src/engine/combat";
-import { johnny } from "../src/engine/johnny";
 import { characters } from "../src/engine/characters";
-import { neutral, type InputFrame, type Move } from "../src/engine/types";
-import {
-  johnnyRoutes,
-  johnnySuperId,
-  spinActions,
-  type JohnnyRoute,
-} from "../src/engine/johnny-scene-data";
+import { johnny } from "../src/engine/johnny";
+import { neutral, type InputFrame } from "../src/engine/types";
+import { snapshot, restore, hashState } from "../src/engine/state";
 import {
   johnnyScene,
-  johnnyExpected,
   beginJohnnyScene,
   cleanupJohnnyScene,
 } from "../src/engine/johnny-scenes";
-import { snapshot, restore, hashState } from "../src/engine/state";
-import { Bot } from "../src/engine/bot";
-import { FighterPresentation } from "../src/render/presentation";
-import { johnnyAnimations } from "../src/render/johnny-animations";
-const strike: Move = {
-  startup: 0,
-  active: 1,
-  recovery: 0,
-  damage: 30,
-  stun: 30,
-  blockstun: 12,
-  push: 2,
-  launch: 0,
-  rank: 2,
-  level: "mid",
-  box: { x: 0, y: 0, w: 40, h: 80 },
-  cancels: [],
-  hitstop: 3,
-};
-function setup(
-  side = 1,
-  arena: ArenaId = "dojo",
-  opponent = characters.samurai,
-) {
+import { johnnySuperId, johnnyMixups } from "../src/engine/johnny-scene-data";
+import { requestJohnnyAssist } from "../src/engine/johnny-assist";
+import { reloadTiming } from "../src/engine/johnny-reload";
+import { canJohnnyFollow } from "../src/engine/johnny-combos";
+function setup(side = 1, gap = 200) {
   const m = new Match(
     johnny,
-    { training: true, arenaId: arena, arenaMode: "classico" },
-    opponent,
+    { training: true, arenaId: "dojo", arenaMode: "classico" },
+    characters.samurai,
   );
   m.phase = "fight";
   const [a, b] = m.fighters;
   a.x = side === 1 ? 400 : 880;
-  b.x = a.x + 110 * side;
+  b.x = a.x + gap * side;
   a.facing = side;
   b.facing = -side;
   a.meter = 100;
@@ -58,345 +31,403 @@ function setup(
       { ...neutral(), ...i },
       { ...neutral(), ...other },
     ]);
-  return { m, a, b, step };
-}
-function confirmed(s: ReturnType<typeof setup>, route: JohnnyRoute) {
-  const { m, a, b } = s;
-  if (route === "horseback") {
-    a.johnny!.horse.phase = "mounted";
-    a.johnny!.horse.remaining = 230;
-  }
-  a.input = {
-    ...neutral(),
-    up: route === "launcher",
-    down: route === "predator",
-    direction: route === "spiral" ? (-a.facing as 1 | -1) : 0,
+  const ticks = (
+    n: number,
+    i: Partial<InputFrame> = {},
+    other: Partial<InputFrame> = {},
+  ) => {
+    for (let j = 0; j < n; j++) step(i, other);
   };
-  m.applyCompanionContact(
-    a,
-    strike,
-    route === "ambush" ? "johnnyCrossfire" : "stand_medium",
-    { x: b.x - 20, y: b.y - 100, w: 40, h: 90 },
-    a.facing,
-  );
-  expect(a.johnny!.relay.offer?.route).toBe(route);
-  return s;
+  return { m, a, b, step, ticks };
 }
-function answer(m: Match, good = false): InputFrame {
-  const s = johnnyScene(m);
-  if (!s || s.phase !== "prompt" || s.age < (good ? 5 : 17)) return neutral();
-  const q = johnnyExpected(s)!,
-    i: InputFrame = { ...neutral(), pressed: [q.button] };
-  if (q.direction === "up") i.up = true;
-  if (q.direction === "down") i.down = true;
-  if (q.direction === "forward") i.direction = s.facing as 1 | -1;
-  if (q.direction === "back") i.direction = -s.facing as 1 | -1;
-  return i;
-}
-describe("Johnny cooperative choreography and ACT4", () => {
-  it.each([
-    "samurai",
-    "goku",
-    "dio",
-    "yuta",
-    "kaneki",
-    "asta",
-    "xebec",
-    "ben",
-  ] as const)(
-    "releases %s in Classic and Chaotic without disturbing their own fighter state",
-    (id) => {
-      for (const arenaMode of ["classico", "interativo"] as const) {
-        const s = setup(1, "dojo", characters[id]);
-        s.m.rules.arenaMode = arenaMode;
-        s.m.arena.mode = arenaMode;
-        confirmed(s, "ricochet");
-        s.step({ pressed: ["light", "medium"] });
-        for (let t = 0; t < 650 && johnnyScene(s.m); t++) s.step(answer(s.m));
-        expect(s.a.johnny!.relay.last?.reason).toBe("finished");
-        expect(s.b.state).not.toBe("grabbed");
-        for (let t = 0; t < 80; t++) s.step();
-        expect(s.b.state).toBe("idle");
+describe("Johnny 2.0: manual zoner resources, physical assists, no relay captures", () => {
+  it("neutral has no Gyro, no independent AI offense and no relay state", () => {
+    const s = setup();
+    s.ticks(300);
+    expect(s.a.johnny!.assist.phase).toBe("absent");
+    expect(s.b.health).toBe(1000);
+    expect(s.a.johnny).not.toHaveProperty("relay");
+    expect(johnnyScene(s.m)).toBeFalsy();
+  });
+  it.each([1, -1])(
+    "enters physically from an edge and exits after a single called action, facing %s",
+    (side) => {
+      const s = setup(side);
+      s.a.attack("johnnyNailBarrage");
+      const g = s.a.johnny!.gyro;
+      let last = g.x,
+        maxStep = 0;
+      const phases = new Set<string>();
+      for (let t = 0; t < 260; t++) {
+        s.step();
+        maxStep = Math.max(maxStep, Math.abs(g.x - last));
+        last = g.x;
+        phases.add(s.a.johnny!.assist.phase);
+        expect(s.a.johnny!.powers.balls).toHaveLength(2);
       }
+      expect(maxStep).toBeLessThanOrEqual(23.01);
+      expect([...phases]).toEqual(
+        expect.arrayContaining([
+          "enter",
+          "action",
+          "recover",
+          "exit",
+          "absent",
+        ]),
+      );
     },
   );
-  it("accepts J then K within six ticks without needing both keyboard edges in one frame", () => {
-    const s = confirmed(setup(), "ricochet");
-    s.step({ pressed: ["light"] });
-    s.step();
-    s.step({ pressed: ["medium"] });
-    expect(johnnyScene(s.m)?.route).toBe("ricochet");
+  it("long-range nails work without calling Gyro for every shot", () => {
+    const s = setup(1, 600);
+    s.a.attack("johnnyNailBarrage");
+    s.ticks(80);
+    expect(s.a.johnny!.assist.phase).toBe("absent");
+    expect(s.a.johnny!.nails).toBe(7);
   });
-  it("cannot activate ACT4 by calling a relay without a confirmed Super contact", () => {
+  it("backdash calls a blockable retreat ball but never breaks a confirmed hitstun", () => {
     const s = setup();
-    expect(beginJohnnyScene(s.m, s.a, "super")).toBe(false);
+    s.step({ direction: -1, pressed: ["dash"] });
+    expect(s.a.johnny!.assist.kind).toBe("retreat");
+    expect(s.a.johnny!.assist.phase).toBe("enter");
+    const q = setup();
+    q.a.setState("hitstun");
+    q.a.stun = 40;
+    q.step({ direction: -1, pressed: ["dash"] });
+    expect(q.a.johnny!.assist.phase).toBe("absent");
   });
-  it("cannot escape damage recovery by accepting a stale offer or an interrupted Super projectile", () => {
-    const s = confirmed(setup(), "ricochet");
+  it("interrupts an unlaunched assistance without deleting legitimate projectiles already released", () => {
+    const s = setup();
+    s.a.attack("johnnyNailBarrage");
+    s.ticks(5);
+    s.a.setState("hitstun");
+    s.a.stun = 40;
+    s.ticks(80);
+    expect(s.a.johnny!.powers.balls.every((x) => x.phase === "available")).toBe(
+      true,
+    );
+    expect(s.b.health).toBe(1000);
+    const q = setup(1, 350);
+    q.a.attack("johnnyNailBarrage");
+    for (let t = 0; t < 100 && !q.a.johnny!.assist.launched; t++) q.step();
+    const ball = q.a.johnny!.powers.balls.find((x) => x.phase === "flight");
+    expect(ball).toBeTruthy();
+    q.a.setState("hitstun");
+    q.a.stun = 40;
+    q.step();
+    expect(ball!.age).toBeGreaterThan(0);
+  });
+  it("two balls must physically return and cooldown prevents overlapping assists", () => {
+    const s = setup();
+    s.a.attack("johnnyNailBarrage");
+    expect(requestJohnnyAssist(s.a, "launcher")).toBe(false);
+    let flight = false,
+      returning = false;
+    for (let t = 0; t < 260; t++) {
+      s.step();
+      flight ||= s.a.johnny!.powers.balls.some((x) => x.phase === "flight");
+      returning ||= s.a.johnny!.powers.balls.some((x) => x.phase === "return");
+    }
+    expect(flight && returning).toBe(true);
+    expect(s.a.johnny!.powers.balls.every((x) => x.phase === "available")).toBe(
+      true,
+    );
+  });
+  it.each([1, 2, 4])(
+    "reload can recover %s nails and cancel without finishing ingestion",
+    (n) => {
+      const s = setup(1, 600);
+      s.a.johnny!.nails = 0;
+      s.a.health = 700;
+      s.a.attack("johnnyTea");
+      s.ticks(reloadTiming.prepare + reloadTiming.interval * n);
+      expect(s.a.johnny!.nails).toBe(n);
+      expect(s.a.health).toBe(700);
+      s.step({ direction: -1 });
+      s.ticks(14);
+      expect(s.a.johnny!.nails).toBe(n);
+      expect(s.a.johnny!.reload.phase).toBe("off");
+      expect(s.a.johnny!.assist.phase).toBe("absent");
+    },
+  );
+  it("incomplete sip and damage interruption grant no fractional ammo or heal", () => {
+    const s = setup();
+    s.a.johnny!.nails = 0;
+    s.a.health = 700;
+    s.a.attack("johnnyTea");
+    s.ticks(31);
     s.a.setState("hitstun");
     s.a.stun = 30;
-    s.step({ pressed: ["light", "medium"] });
-    expect(johnnyScene(s.m)).toBeFalsy();
-    const c = setup();
-    c.b.x = 650;
-    c.a.attack(johnnySuperId);
-    for (let t = 0; t < 31; t++) c.step();
-    expect(c.a.johnny!.shots.length).toBeGreaterThan(0);
-    c.a.setState("hitstun");
-    c.a.stun = 30;
-    for (let t = 0; t < 30; t++) c.step();
-    expect(johnnyScene(c.m)).toBeFalsy();
-    expect(c.b.health).toBe(c.b.data.health);
+    s.ticks(45);
+    expect(s.a.johnny!.nails).toBe(0);
+    expect(s.a.health).toBe(700);
+    expect(s.a.johnny!.reload.phase).toBe("off");
   });
-  it("executes the mirrored ACT4 Super with identical damage and safe release", () => {
-    const s = setup(-1);
-    s.step({ pressed: ["ultimate"] });
-    let began = false;
-    for (let t = 0; t < 650; t++) {
-      s.step();
-      if (johnnyScene(s.m)) began = true;
-      if (began && !johnnyScene(s.m)) break;
-    }
-    expect(began).toBe(true);
-    expect(s.a.johnny!.relay.last?.damage).toBe(335);
-    expect(s.b.state).not.toBe("grabbed");
+  it("ingestion heals 4% only after all four intervals; healing cooldown does not prohibit ammo reload", () => {
+    const s = setup(1, 600);
+    s.a.johnny!.nails = 0;
+    s.a.health = 700;
+    s.a.attack("johnnyTea");
+    s.ticks(80);
+    expect(s.a.johnny!.nails).toBe(4);
+    expect(s.a.health).toBe(739);
+    expect(s.a.johnny!.teaCooldown).toBeGreaterThan(1000);
+    s.ticks(14);
+    s.a.johnny!.nails = 0;
+    expect(s.a.canStartSpecial("johnnyTea")).toBe(true);
+    s.a.attack("johnnyTea");
+    s.ticks(80);
+    expect(s.a.johnny!.nails).toBe(4);
+    expect(s.a.health).toBe(739);
   });
-  it("USB controller semantic inputs resolve directional prompts without keyboard-only keys", () => {
-    const s = confirmed(setup(), "launcher"),
-      buttons = Array.from({ length: 16 }, () => ({
-        pressed: false,
-        value: 0,
-        touched: false,
-      })),
-      pad = {
-        index: 0,
-        id: "Standard USB Controller",
-        mapping: "standard",
-        connected: true,
-        axes: [0, 0],
-        buttons,
-      },
-      controller = new GamepadInput();
-    vi.stubGlobal("navigator", { getGamepads: () => [pad] });
-    try {
-      controller.sample();
-      s.step({ pressed: ["light", "medium"] });
-      for (let t = 0; t < 650 && johnnyScene(s.m); t++) {
-        const scene = johnnyScene(s.m)!;
-        buttons.forEach((x) => {
-          x.pressed = false;
-        });
-        pad.axes = [0, 0];
-        if (scene.phase === "prompt" && scene.age === 17) {
-          const q = johnnyExpected(scene)!;
-          buttons[{ light: 0, medium: 2, heavy: 3 }[q.button]].pressed = true;
-          if (q.direction === "up") pad.axes[1] = -1;
-          if (q.direction === "down") pad.axes[1] = 1;
-        }
-        s.step(controller.sample());
-      }
-      expect(s.a.johnny!.relay.last?.results).toEqual([
-        "PERFECT",
-        "PERFECT",
-        "PERFECT",
-      ]);
-      expect(controller.keys).toEqual(["A", "X", "Y"]);
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
-  it("requires a confirmed starter, resources and free combo budget", () => {
+  it("ammo is capped at ten and round healing at twelve percent", () => {
     const s = setup();
-    expect(beginJohnnyScene(s.m, s.a, "ricochet")).toBe(false);
-    confirmed(s, "ricochet");
-    s.a.meter = 0;
-    expect(beginJohnnyScene(s.m, s.a, "ricochet")).toBe(false);
-    s.a.meter = 100;
-    s.b.combo = 10;
-    expect(beginJohnnyScene(s.m, s.a, "ricochet")).toBe(false);
+    s.a.health = 400;
+    for (let i = 0; i < 5; i++) {
+      s.a.johnny!.teaCooldown = 0;
+      s.a.attack("johnnyTea");
+      s.ticks(95);
+    }
+    expect(s.a.johnny!.nails).toBe(10);
+    expect(s.a.johnny!.healedThisRound).toBe(118);
   });
-  it.each(Object.keys(johnnyRoutes) as JohnnyRoute[])(
-    "%s: only successful manual QTEs authorize the distinct impacts",
-    (route) => {
-      const s = confirmed(setup(), route),
-        { m, a, b, step } = s,
-        initial = b.health;
-      a.johnny!.gyro.x = 20;
-      step({ pressed: ["light", "medium"] });
-      expect(johnnyScene(m)?.route).toBe(route);
-      const hits: typeof m.hits = [],
-        clips = new Set<string>();
-      const view = new FighterPresentation(johnnyAnimations);
-      for (let t = 0; t < 700 && johnnyScene(m); t++) {
-        step(answer(m));
-        hits.push(...m.hits);
-        view.tick(a);
-        clips.add(view.animator.clipName);
+  it("zero nails retains physical attacks, launcher call and defensive movement", () => {
+    const s = setup();
+    s.a.johnny!.nails = 0;
+    expect(s.a.attack("stand_light")).toBe(false);
+    expect(s.a.attack("crouch_heavy")).toBe(true);
+    expect(s.a.johnny!.assist.kind).toBe("launcher");
+    expect(s.a.johnny!.assist.phase).toBe("enter");
+  });
+  it.each(Object.keys(johnnyMixups) as (keyof typeof johnnyMixups)[])(
+    "%s is physical gameplay with free movement and normal collisions, never a captive route",
+    (name) => {
+      const s = setup();
+      if (name === "horseback") {
+        s.a.johnny!.horse.phase = "mounted";
+        s.a.johnny!.horse.remaining = 250;
       }
-      expect(johnnyScene(m)).toBeFalsy();
-      expect(a.johnny!.relay.last?.reason).toBe("finished");
-      expect(a.johnny!.relay.last?.results.every((x) => x === "PERFECT")).toBe(
-        true,
-      );
-      const expected = johnnyRoutes[route].steps.flatMap(
-        (x) => spinActions[x.action].beats,
-      ).length;
-      expect(hits).toHaveLength(expected);
-      expect(new Set(hits.map((x) => x.move)).size).toBe(expected);
-      expect(initial - b.health).toBe(a.johnny!.relay.last!.damage);
-      expect(clips.size).toBeGreaterThanOrEqual(3);
-      expect(b.state).not.toBe("grabbed");
-      expect(a.state).not.toBe("cinematic");
-      expect(b.combo).toBeLessThanOrEqual(11);
-      expect(b.comboAirHits).toBeLessThanOrEqual(6);
-      expect(a.johnny!.powers.balls).toHaveLength(2);
-      if (route === "horseback") expect(a.johnny!.horse.remaining).toBe(230);
+      expect(s.a.attack(johnnyMixups[name].starter)).toBe(true);
+      let hits = 0;
+      for (let t = 0; t < 150; t++) {
+        s.step(t > 90 ? { direction: -1 } : {});
+        hits += s.m.hits.length;
+        expect(johnnyScene(s.m)).toBeFalsy();
+        expect(s.b.state).not.toBe("grabbed");
+        expect(s.a.state).not.toBe("cinematic");
+      }
+      expect(s.a.x).toBeLessThan(400);
+      if (name !== "launcher") expect(hits).toBeGreaterThan(0);
     },
   );
   it.each([1, -1])(
-    "GOOD cannot become MISS with a distant Gyro, airborne victim and reversed side %s",
+    "portal shot can be blocked from its true incoming side %s",
     (side) => {
-      const s = confirmed(setup(side), "launcher");
-      s.a.johnny!.gyro.x = side === 1 ? 20 : 1260;
-      s.b.y -= 90;
-      s.b.vy = 12;
-      s.step({ pressed: ["light", "medium"] });
-      for (let t = 0; t < 650 && johnnyScene(s.m); t++)
-        s.step(answer(s.m, true));
-      expect(s.a.johnny!.relay.last?.results).toEqual(["GOOD", "GOOD", "GOOD"]);
-      expect(s.a.johnny!.relay.last?.damage).toBeGreaterThan(0);
-    },
-  );
-  it.each(["dojo", "cairo", "budokai"])(
-    "%s: a corner starter stages within the arena and releases after an input timeout",
-    (arena) => {
-      const s = setup(1, arena as ArenaId);
-      s.a.x = 1080;
-      s.b.x = 1220;
-      confirmed(s, "predator");
-      s.step({ pressed: ["light", "medium"] });
+      const s = setup(side, 190);
+      s.a.attack("johnnyCrossfire");
+      const portal = s.a.johnny!.powers.crossfire!;
+      expect(portal.direction).toBe(-side);
       const hp = s.b.health;
-      for (let t = 0; t < 200 && johnnyScene(s.m); t++) {
-        s.step();
-        expect(s.a.x).toBeGreaterThan(0);
-        expect(s.b.x).toBeLessThan(1280);
+      s.ticks(24);
+      let blocked = 0;
+      for (let t = 0; t < 17; t++) {
+        s.step({}, { direction: -side as 1 | -1 });
+        blocked += s.m.hits.filter((x) => x.blocked).length;
       }
+      expect(blocked).toBeGreaterThan(0);
       expect(s.b.health).toBe(hp);
-      expect(s.a.johnny!.relay.last?.reason).toBe("miss");
-      expect(s.b.state).not.toBe("grabbed");
     },
   );
-  it("wrong buttons do no damage; previous approved damage remains after a later MISS", () => {
-    const s = confirmed(setup(), "ricochet");
-    s.step({ pressed: ["light", "medium"] });
-    for (let t = 0; t < 250; t++) {
-      const q = johnnyScene(s.m);
-      if (!q) break;
-      if (q.step === 1 && q.phase === "prompt") {
-        s.step({ pressed: ["light"] });
+  it("wrong-side guard can be hit by the visibly telegraphed crossfire", () => {
+    const s = setup(1, 190);
+    s.a.attack("johnnyCrossfire");
+    s.ticks(24);
+    s.ticks(17, {}, { direction: 1 });
+    expect(s.b.health).toBeLessThan(1000);
+  });
+  it("ascending assist genuinely intercepts a jump and opens a manual cancel while the victim uses ordinary hitstun", () => {
+    const s = setup(1, 200);
+    s.a.attack("crouch_heavy");
+    let hit = false;
+    for (let t = 0; t < 110; t++) {
+      s.step({}, t === 30 ? { pressed: ["jump"] } : {});
+      if (s.m.hits.some((h) => h.move.startsWith("johnnySteelBall:"))) {
+        hit = true;
+        expect(s.b.state).toBe("hitstun");
+        expect(s.b.vy).toBeLessThan(0);
+        expect(canJohnnyFollow(s.a, "special")).toBe(true);
+        expect(s.a.attack("johnnyGoldenDrill")).toBe(true);
         break;
       }
-      s.step(answer(s.m));
     }
-    const damage = s.a.johnny!.relay.scene!.damage;
-    expect(damage).toBeGreaterThan(0);
-    const hp = s.b.health;
-    for (let t = 0; t < 60; t++) s.step();
-    expect(s.b.health).toBe(hp);
-    expect(s.a.johnny!.relay.last?.results).toEqual(["PERFECT", "MISS"]);
+    expect(hit).toBe(true);
+    expect(johnnyScene(s.m)).toBeFalsy();
   });
-  it("forbids a second continuation in the same combo and cleans captures idempotently", () => {
-    const s = confirmed(setup(), "ricochet");
+  it("J plus K after a confirmed nail never accepts a relay or captures the target", () => {
+    const s = setup(1, 120);
+    s.a.attack("stand_medium");
+    for (let t = 0; t < 45 && !s.m.hits.length; t++) s.step();
     s.step({ pressed: ["light", "medium"] });
-    const scene = johnnyScene(s.m)!;
-    cleanupJohnnyScene(s.m, scene, "test");
-    cleanupJohnnyScene(s.m, scene, "test");
+    expect(s.a.johnny).not.toHaveProperty("relay");
     expect(s.b.state).not.toBe("grabbed");
-    expect(s.a.state).not.toBe("cinematic");
-    expect(s.a.johnny!.relay.used).toBe(true);
-    expect(beginJohnnyScene(s.m, s.a, "ricochet")).toBe(false);
+    expect(s.m.cinematicActive).toBe(false);
   });
-  it.each(["ko", "round", "arena", "timeout"])(
-    "%s interruption restores states without repeating damage",
-    (reason) => {
-      const s = confirmed(setup(), "ricochet");
-      s.step({ pressed: ["light", "medium"] });
-      if (reason === "ko") s.a.health = 0;
-      if (reason === "round") s.m.phase = "roundEnd";
-      if (reason === "arena") s.m.arena.id = "cairo";
-      if (reason === "timeout") johnnyScene(s.m)!.clock = 900;
-      const hp = s.b.health;
+  it("repeated normal attack inputs cannot exceed the global combo budgets or create negative ammunition", () => {
+    const s = setup(1, 100);
+    for (let t = 0; t < 550; t++) {
+      s.step({
+        down: t % 60 < 20,
+        pressed: t % 14 === 0 ? ["light"] : t % 19 === 0 ? ["heavy"] : [],
+      });
+      expect(s.b.combo).toBeLessThanOrEqual(11);
+      expect(s.b.comboAirHits).toBeLessThanOrEqual(6);
+      expect(s.a.johnny!.nails).toBeGreaterThanOrEqual(0);
+      expect(s.b.state).not.toBe("grabbed");
+    }
+  });
+  it("a player-selected diagonal nail genuinely extends a confirmed ascending Steel Ball combo", () => {
+    const s = setup(1, 200);
+    s.a.attack("crouch_heavy");
+    let confirmed = false,
+      continued = false;
+    for (let t = 0; t < 120; t++) {
+      s.step({}, t === 30 ? { pressed: ["jump"] } : {});
+      if (
+        !confirmed &&
+        s.m.hits.some((x) => x.move.startsWith("johnnySteelBall:"))
+      ) {
+        confirmed = true;
+        s.a.input.up = true;
+        expect(s.a.attack("stand_light")).toBe(true);
+      } else if (confirmed && s.m.hits.some((x) => x.move === "stand_light")) {
+        continued = true;
+        expect(s.b.combo).toBeGreaterThan(1);
+        break;
+      }
+    }
+    expect(continued).toBe(true);
+    expect(johnnyScene(s.m)).toBeFalsy();
+  });
+  it("manual jump after an assist remains a short impulse, without the generic launcher chase or a superjump", () => {
+    const s = setup(1, 200);
+    s.a.attack("crouch_heavy");
+    for (let t = 0; t < 100; t++) {
+      s.step({}, t === 30 ? { pressed: ["jump"] } : {});
+      if (canJohnnyFollow(s.a, "jump")) break;
+    }
+    expect(canJohnnyFollow(s.a, "jump")).toBe(true);
+    s.step({ up: true, pressed: ["jump"] });
+    expect(s.a.airChaseTicks).toBe(0);
+    let top = s.a.y;
+    for (let i = 0; i < 35; i++) {
       s.step();
-      expect(johnnyScene(s.m)).toBeFalsy();
-      expect(s.b.health).toBe(hp);
+      top = Math.min(top, s.a.y);
+    }
+    expect(580 - top).toBeLessThan(55);
+  });
+  it('W plus an attack selects a diagonal shot instead of queuing a jump; W alone still hops',()=>{const s=setup();s.step({up:true,pressed:['jump','light']});expect(s.a.moveId).toBe('stand_light');expect(s.a.johnny!.aim).toBe(-1);s.ticks(7);expect(s.a.johnny!.shots[0].vy).toBeLessThan(0);expect(s.a.y).toBe(580);});
+  it("confirmed assistance can open one normal cancel, without refreshing stun by a scene", () => {
+    const s = setup(1, 200);
+    s.a.attack("johnnyGoldenTandem");
+    let available = false;
+    for (let t = 0; t < 130; t++) {
+      s.step();
+      if (canJohnnyFollow(s.a, "special")) {
+        available = true;
+        expect(s.a.attack("johnnyGoldenDrill")).toBe(true);
+        break;
+      }
+    }
+    expect(available).toBe(true);
+    expect(s.a.johnny!.combo.used).toBe(true);
+    expect(s.a.johnny!.combo.window).toBe(0);
+  });
+  it.each([1, -1])(
+    "Super has a short blocked/whiffable starter and a finite, scaled ACT4 sequence, side %s",
+    (side) => {
+      const s = setup(side, 110);
+      s.step({ pressed: ["ultimate"] });
+      let began = false;
+      for (let t = 0; t < 270; t++) {
+        s.step();
+        if (johnnyScene(s.m)) began = true;
+        if (s.a.johnny!.lastSuper) break;
+      }
+      expect(began).toBe(true);
+      expect(s.a.johnny!.lastSuper?.damage).toBe(335);
+      expect(s.a.johnny!.lastSuper?.hits).toBe(8);
+      expect(s.a.johnny!.lastSuper!.clock).toBeLessThan(225);
       expect(s.b.state).not.toBe("grabbed");
     },
   );
   it.each([true, false])(
-    "Super opener is physical: blocked=%s, no unavoidable cinematic",
+    "no Super capture when blocked=%s or outside range",
     (blocked) => {
-      const { m, a, b, step } = setup();
-      a.attack(johnnySuperId);
-      const hp = b.health;
-      if (!blocked) b.x = 1000;
-      for (let t = 0; t < 100; t++) step({}, blocked ? { direction: 1 } : {});
-      expect(johnnyScene(m)).toBeFalsy();
-      expect(b.health).toBe(hp);
-      expect(a.meter).toBe(0);
-      expect(a.johnny!.nails).toBe(9);
+      const s = setup(1, blocked ? 110 : 600);
+      s.step({ pressed: ["ultimate"] });
+      s.ticks(100, {}, blocked ? { direction: 1 } : {});
+      expect(johnnyScene(s.m)).toBeFalsy();
+      expect(s.b.health).toBe(1000);
+      expect(s.a.johnny!.lastSuper).toBeNull();
     },
   );
-  it.each([false, true])(
-    "valid Super runs all six phases and releases mounted=%s",
-    (mounted) => {
-      const { m, a, b, step } = setup();
-      if (mounted) {
-        a.johnny!.horse.phase = "mounted";
-        a.johnny!.horse.remaining = 200;
-      }
-      step({ pressed: ["ultimate"] });
-      let began = false;
-      const hits: typeof m.hits = [];
-      const view = new FighterPresentation(johnnyAnimations),
-        clips = new Set<string>();
-      for (let t = 0; t < 650; t++) {
-        step();
-        if (johnnyScene(m)) began = true;
-        hits.push(...m.hits);
-        view.tick(a);
-        clips.add(view.animator.clipName);
-        if (began && !johnnyScene(m)) break;
-      }
-      expect(began).toBe(true);
-      expect(a.johnny!.relay.last?.route).toBe("super");
-      expect(hits).toHaveLength(10);
-      expect(b.data.health - b.health).toBe(335);
-      expect(clips.has("horseDash")).toBe(true);
-      expect(b.state).not.toBe("grabbed");
-      expect(a.johnny!.horse.phase).toBe(mounted ? "mounted" : "absent");
-    },
-  );
-  it("snapshot restore retains input grade, unique impacts, two balls, positions and camera phase", () => {
-    const { m, step } = confirmed(setup(), "spiral");
-    step({ pressed: ["light", "medium"] });
-    let copy: Match | undefined;
-    for (let t = 0; t < 650 && johnnyScene(m); t++) {
-      const i = answer(m);
-      m.step([i, neutral()]);
-      if (copy) {
-        copy.step([i, neutral()]);
-        expect(hashState(snapshot(copy))).toBe(hashState(snapshot(m)));
-      }
-      if (t === 65) copy = restore(snapshot(m));
+  it("cleanup is idempotent for KO, timeout and interruption", () => {
+    for (const reason of ["ko", "timeout", "round"]) {
+      const s = setup(1, 110);
+      s.step({ pressed: ["ultimate"] });
+      for (let i = 0; i < 60 && !johnnyScene(s.m); i++) s.step();
+      const scene = johnnyScene(s.m)!;
+      expect(scene).toBeTruthy();
+      if (reason === "ko") s.a.health = 0;
+      if (reason === "timeout") scene.clock = 400;
+      if (reason === "round") s.m.phase = "roundEnd";
+      s.step();
+      cleanupJohnnyScene(s.m, scene);
+      expect(johnnyScene(s.m)).toBeFalsy();
+      expect(s.b.state).not.toBe("grabbed");
     }
-    expect(copy).toBeTruthy();
-    expect(johnnyScene(copy!)).toBeFalsy();
   });
-  it("BOT uses the same semantic J/K/L and directional QTE inputs", () => {
-    const { m, a, step } = confirmed(setup(), "launcher");
-    const bot = new Bot("hard", 22, 0);
-    step({ pressed: ["light", "medium"] });
-    for (let t = 0; t < 650 && johnnyScene(m); t++) step(bot.sample(m));
-    expect(a.johnny!.relay.last?.reason).toBe("finished");
+  it("Super snapshot restore reproduces all poses, unique impacts and release in both simulations", () => {
+    const s = setup(1, 110);
+    s.step({ pressed: ["ultimate"] });
+    let copy = restore(snapshot(s.m));
+    for (let t = 0; t < 270; t++) {
+      const i = neutral();
+      s.m.step([i, i]);
+      copy.step([i, i]);
+      expect(hashState(snapshot(copy))).toBe(hashState(snapshot(s.m)));
+      if (t === 100) copy = restore(snapshot(copy));
+      if (s.a.johnny!.lastSuper) break;
+    }
+    expect(copy.fighters[0].johnny!.lastSuper?.hits).toBe(8);
+  });
+  it("old relay captures are safely released when loading an older local snapshot", () => {
+    const s = setup(),
+      state = snapshot(s.m);
+    state.fighters[0].state = "cinematic";
+    state.fighters[1].state = "grabbed";
+    (state.fighters[0].johnny as unknown as Record<string, unknown>).relay = {
+      scene: { owner: 0, victim: 1 },
+    };
+    state.fighters[0].johnny!.powers.balls[0].phase="cinematic";
+    const copy = restore(state);
+    expect(copy.fighters[0].johnny!.powers.balls[0].phase).toBe("return");
+    expect(
+      copy.fighters.every((x) => !["grabbed", "cinematic"].includes(x.state)),
+    ).toBe(true);
+    expect(copy.fighters[0].johnny).not.toHaveProperty("relay");
+  });
+  it("manual reload and physical assist restore deterministically without relay fields", () => {
+    const s = setup();
+    s.a.attack("johnnyNailBarrage");
+    let c = restore(snapshot(s.m));
+    for (let t = 0; t < 250; t++) {
+      const input =
+        t === 100 ? { ...neutral(), direction: -1 as const } : neutral();
+      s.m.step([input, neutral()]);
+      c.step([input, neutral()]);
+      expect(hashState(snapshot(c))).toBe(hashState(snapshot(s.m)));
+      if (t === 70) c = restore(snapshot(c));
+    }
+    expect(c.fighters[0].johnny).not.toHaveProperty("relay");
   });
 });

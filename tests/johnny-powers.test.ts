@@ -119,7 +119,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
       const { a, p, step } = setup(side);
       a.attack("johnnyNailBarrage");
       let fired = false;
-      for (let t = 0; t < 40; t++) {
+      for (let t = 0; t < 100; t++) {
         step();
         const ball = p.balls.find((b) => b.phase === "flight");
         if (ball) {
@@ -241,18 +241,18 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     expect(a.x).toBeCloseTo(start);
     expect(p.portal).toBeNull();
   });
-  it("Golden Tandem spends meter once, adds only manually triggered finite ball attacks, and cannot refresh", () => {
+  it("Golden Spiral spends meter once for one finite physical assistance and cannot refresh", () => {
     const { a, p, step } = setup();
     a.meter = 100;
     a.attack("johnnyGoldenTandem");
     expect(a.meter).toBe(65);
     for (let t = 0; t < 55; t++) step();
-    expect(p.tandem.remaining).toBeGreaterThan(200);
-    expect(p.tandem.bonusLeft).toBe(4);
+    expect(p.tandem.remaining).toBeGreaterThan(100);
+    expect(p.tandem.bonusLeft).toBe(0);
     expect(a.canStartSpecial("johnnyGoldenTandem")).toBe(false);
     a.attack("stand_heavy");
     for (let t = 0; t < 35; t++) step();
-    expect(p.tandem.bonusLeft).toBe(3);
+    expect(p.tandem.bonusLeft).toBe(0);
     for (let t = 0; t < 280; t++) step();
     expect(p.tandem.remaining).toBe(0);
     expect(p.balls).toHaveLength(2);

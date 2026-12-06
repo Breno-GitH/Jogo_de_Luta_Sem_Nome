@@ -91,7 +91,7 @@ test("Johnny movement reference: real menu, keyboard, crawl, retreat and short h
   await page.waitForTimeout(60);
   await page.keyboard.up("s");
   await page.keyboard.press("j");
-  await expect(c).toHaveAttribute("data-animation", "johnnyTea");
+  await expect(c).toHaveAttribute("data-animation", /tea(Prepare|Sip)/);
   await page.waitForTimeout(500);
   await save(page, "tea");
   const video = await page.evaluate(async () => {
@@ -137,7 +137,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
       rows = [];
     for (const [name, image] of sprites) {
       if (!name.startsWith("johnny/")) continue;
-      const celWidth=name==='johnny/slow-dancer-v1.png'?384:name==='johnny/act4-super-v1.png'?512:256,celHeight=name==='johnny/act4-super-v1.png'?384:256;
+      const celWidth=name==='johnny/slow-dancer-v1.png'?384:/johnny\/act4-(super-v1|impact-v2)\.png/.test(name)?512:256,celHeight=/johnny\/act4-(super-v1|impact-v2)\.png/.test(name)?384:256;
       const c = image.getContext("2d"),
         data = c.getImageData(0, 0, image.width, image.height).data;
       let red = 0,
@@ -163,6 +163,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
   expect(audit.map((s) => s.name).sort()).toEqual(
     [
       "act4-super-v1",
+      "act4-impact-v2",
       "gyro-relay-v1",
       "johnny-relay-v1",
       "air-v1",

@@ -85,3 +85,19 @@ npx playwright test e2e/johnny-base.pw.mjs e2e/johnny-powers.pw.mjs e2e/johnny-h
 Os resultados finais de navegador/XAMPP e os números de desempenho ficam nos JSONs de evidência. O aviso de chunks acima de 500 kB permanece na build. As duas falhas herdadas da entrada de Yuta, já reproduzidas em `main` e descritas acima, não foram alteradas; não se afirma que a suíte inteira do repositório está verde. A entrega fica na branch/PR, sem merge ou push forçado na `main`.
 
 Resultado final do conjunto automatizado: **255 testes em 12 arquivos aprovados**, incluindo 37 testes novos de coreografia e dois cenários novos por Socket.IO. TypeScript aprovado. Os 21 atlases ativos passaram na auditoria do navegador. O teste inicial de teclado foi ajustado para observar o primeiro frame do prompt por RAF; a janela de gameplay não foi ampliada para fazê-lo passar.
+
+
+## Johnny 2.0 — substitui a identidade de dupla/QTE da versão 1
+
+Gyro permanente e todos os QTEs de Johnny foram retirados do runtime. Os antigos testes de notas/aceite/captura deram lugar a testes dos seis conceitos em combate físico, assistência temporária, entrada/saída, interrupção antes/depois do lançamento, defesa direcional do portal, anti-aéreo real, janelas manuais de cancelamento e limites de combo. A classe de QTE e os estados de Yuta/Rika não foram removidos.
+
+A recarga foi validada antes do primeiro intervalo, após uma, duas e quatro unhas, cancelada voluntariamente, interrompida por dano e concluída com cura. Foram preservados teto de munição, teto de cura por round e cooldown de cura independente da recarga parcial.
+
+A nova Super foi validada nos dois lados, com defesa/whiff, KO/timeout/interrupção, restauração de snapshots e duração finita. No navegador, 245 frames desde a ativação em curta distância, oito impactos distintos, 335 de dano neutro e ausência de cavalo duplicado. ACT4 neutro registrado com 183px, comparado a Samurai com 130px: razão 1,408; ambos sob a mesma câmera. A forma elevada do uppercut usa desenho próprio, sem esticar o sprite de gameplay.
+
+A auditoria de 22 atlases ativos passou após acrescentar os 12 cels originais de ACT4. As margens da mão elevada foram corrigidas por geração de imagem antes da integração. Prompts e procedência foram registrados. Evidências atuais ficam em `evidence/rework-v2/`; as pastas anteriores são histórico da versão 1, não demonstrações do rework.
+
+Dois clientes Socket.IO locais reais reproduzem assistência e Super sem inputs de QTE, comparando hash por frame. Também foi preservado o teste LAN anterior de 900 frames, com movimento, munição, chá, montaria e pânico. Não se afirma teste físico em dois computadores nem com controle USB conectado.
+
+
+Resultado do rework antes de publicar: **336 testes em 15 arquivos aprovados**, incluindo testes de rede por dois clientes Socket.IO e a regressão de QTE/domínio/manifestação de Yuta. TypeScript aprovado. A primeira bateria de Chrome de produção passou nos quatro testes de assistência/mix-up, recarga parcial, escala/Super compacta e auditoria de sprites. A publicação final também é conferida pelo commit servido, hashes dos arquivos e testes reais de navegador.

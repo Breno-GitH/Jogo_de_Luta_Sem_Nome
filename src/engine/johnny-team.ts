@@ -1,4 +1,23 @@
-import { newJohnnyRelay, type JohnnyRelay } from "./johnny-scenes";
+import type { JohnnyScene } from "./johnny-scenes";
+import {
+  newJohnnyAssist,
+  stepJohnnyAssist,
+  assistReady,
+  cancelJohnnyAssist,
+  type JohnnyAssist,
+} from "./johnny-assist";
+import {
+  newJohnnyReload,
+  beginJohnnyReload,
+  type JohnnyReload,
+} from "./johnny-reload";
+import {
+  newJohnnyCombo,
+  stepJohnnyCombo,
+  canJohnnyFollow,
+  johnnyAimVector,
+  type JohnnyCombo,
+} from "./johnny-combos";
 import { johnnySuperId } from "./johnny-scene-data";
 import type { Fighter, Match } from "./combat";
 import type { CommandBuffer } from "./input";
@@ -46,10 +65,28 @@ export interface JohnnyShot {
   direction: number;
 }
 export interface JohnnyTeam {
-  relay: JohnnyRelay;
+  cinema: JohnnyScene | null;
+  impacts: { x: number; y: number; life: number; kind: string }[];
+  lastSuper: null | {
+    reason: string;
+    damage: number;
+    hits: number;
+    clock: number;
+  };
+  assist: JohnnyAssist;
+  reload: JohnnyReload;
+  combo: JohnnyCombo;
+  prelude: null | {
+    x: number;
+    y: number;
+    facing: number;
+    tick: number;
+    phase: "approach" | "exit";
+  };
   horse: JohnnyHorse;
   powers: JohnnyPowers;
   nails: number;
+  aim: number;
   cast: number;
   released: boolean;
   teaCooldown: number;
@@ -65,15 +102,28 @@ export interface JohnnyTeam {
 }
 export function newJohnny(x: number, facing: number): JohnnyTeam {
   return {
-    relay: newJohnnyRelay(),
+    cinema: null,
+    lastSuper: null,
+    impacts: [],
+    assist: newJohnnyAssist(),
+    reload: newJohnnyReload(),
+    combo: newJohnnyCombo(),
+    prelude: null,
     horse: newJohnnyHorse(),
     powers: newJohnnyPowers(),
     nails: 10,
+    aim: 0,
     cast: 0,
     released: false,
     teaCooldown: 0,
     healedThisRound: 0,
-    gyro: { x: x - facing * 82, y: 580, facing, mode: "idle", tick: 0 },
+    gyro: {
+      x: facing === 1 ? -100 : 1380,
+      y: 580,
+      facing,
+      mode: "idle",
+      tick: 0,
+    },
     shots: [],
   };
 }
@@ -106,15 +156,16 @@ export function canStartJohnny(f: Fighter, id: string) {
   if (id === "johnnyTrackingHole" && p.holes.length >= 2) return false;
   if (
     id === "johnnyGoldenTandem" &&
-    (p.tandem.remaining > 0 ||
+    (!assistReady(f) ||
+      Math.abs(f.x - f.opponent!.x) > 440 ||
+      p.tandem.remaining > 0 ||
       p.tandemCooldown > 0 ||
       !p.balls.some((b) => b.phase === "available"))
   )
     return false;
   if (id === "johnnySlowDancer" && !canJohnnyMount(f)) return false;
-  if (id === "johnnyTea" && p.balls.some((b) => b.phase !== "available"))
+  if (id === "johnnyTea" && (f.airborne || s.reload.phase !== "off"))
     return false;
-  if (id === "johnnyTea" && (s.teaCooldown > 0 || f.airborne)) return false;
   return (
     ![
       "hitstun",
@@ -128,7 +179,9 @@ export function canStartJohnny(f: Fighter, id: string) {
       "victory",
       "defeat",
     ].includes(f.state) &&
-    (f.state !== "attack" || f.canSpecialCancel()) &&
+    (f.state !== "attack" ||
+      f.canSpecialCancel() ||
+      canJohnnyFollow(f, "special")) &&
     !f.match?.cinematicActive
   );
 }
@@ -141,11 +194,24 @@ export function beginJohnny(f: Fighter, id: string) {
     id === johnnySuperId
       ? 1
       : (johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0);
+  s.aim = f.input.up ? -1 : f.airborne && f.input.down ? 1 : 0;
   s.cast++;
   s.released = false;
   beginJohnnyHorse(f, id);
   beginJohnnyPower(f, id);
-  if (id === "johnnyTea") s.teaCooldown = 18 * 60;
+  if (id === "johnnyTea") beginJohnnyReload(f);
+  if (s.combo.window) {
+    s.combo.window = 0;
+    s.combo.used = true;
+  }
+  if (id === johnnySuperId && !johnnyMounted(f))
+    s.prelude = {
+      x: f.facing === 1 ? -145 : 1425,
+      y: f.groundY,
+      facing: f.facing,
+      tick: 0,
+      phase: "approach",
+    };
 }
 const clamp = (x: number) => Math.max(45, Math.min(1235, x));
 export function auditJohnnyTeam(match: Match) {
@@ -161,8 +227,11 @@ export function auditJohnnyTeam(match: Match) {
     johnnyStageMoving(match)
   )
     for (const f of match.fighters)
-      if (f.johnny && !f.johnny.relay?.scene) {
+      if (f.johnny && !f.johnny.cinema) {
         cleanupJohnnyHorse(f);
+        cancelJohnnyAssist(f);
+        f.johnny.reload.phase = "off";
+        f.johnny.prelude = null;
         const p = f.johnny.powers;
         f.johnny.shots = [];
         p.holes = [];
@@ -180,6 +249,9 @@ export function auditJohnnyTeam(match: Match) {
       cleanupJohnnyHorse(f);
       f.johnny.shots = [];
       f.johnny.gyro.mode = "cover";
+      f.johnny.assist.phase = "absent";
+      f.johnny.reload.phase = "off";
+      f.johnny.prelude = null;
       const p = f.johnny.powers;
       p.holes = [];
       p.portal = null;
@@ -201,40 +273,18 @@ export function stepJohnny(f: Fighter, match: Match) {
   if (!s || match.temporal.isFrozen(f.id)) return;
   stepJohnnyHorse(f, match);
   if (s.teaCooldown > 0) s.teaCooldown--;
-  const g = s.gyro,
-    oldX = g.x;
-  const desired = clamp(
-    f.x -
-      f.facing *
-        ((f.moveId === "johnnyTea" && f.state === "attack") ||
-        s.horse.phase === "mounting"
-          ? 48
-          : 82),
-  );
-  g.x =
-    Math.round((g.x + Math.max(-5.6, Math.min(5.6, desired - g.x))) * 256) /
-    256;
-  g.y = Number.isFinite(f.groundY) ? f.groundY : f.y;
-  g.facing = f.facing;
-  const mode =
-    ["hitstun", "blockstun", "grabbing", "grabbed"].includes(f.state) ||
-    f.guardIntent ||
-    s.horse.phase === "mounting"
-      ? "cover"
-      : f.state === "attack"
-        ? "throw"
-        : Math.abs(g.x - oldX) > 0.2
-          ? (g.x - oldX) * f.facing > 0
-            ? "forward"
-            : "backward"
-          : "idle";
-  g.tick = g.mode === mode ? g.tick + 1 : 0;
-  g.mode = mode;
-  if (
-    mode === "throw" &&
-    s.powers.balls.some((b) => b.phase === "windup" && b.cast === s.cast)
-  )
-    g.tick = Math.max(0, f.stateFrame - ((f.move?.startup ?? 0) + 4 - 13));
+  s.impacts = s.impacts.filter((x) => --x.life > 0);
+  stepJohnnyCombo(f);
+  stepJohnnyAssist(f, match);
+  if (s.prelude) {
+    const p = s.prelude;
+    p.tick++;
+    if (f.moveId !== johnnySuperId || f.state !== "attack") p.phase = "exit";
+    if (p.phase === "approach") {
+      p.x += Math.sign(f.x - p.x) * Math.min(24, Math.abs(f.x - p.x));
+    } else p.x -= p.facing * 24;
+    if (p.x < -160 || p.x > 1440 || p.tick > 125) s.prelude = null;
+  }
   if (f.health <= 0) {
     s.shots = [];
     return;
@@ -262,15 +312,7 @@ export function stepJohnny(f: Fighter, match: Match) {
         direction: f.facing,
       });
     } else if (f.moveId === "johnnyTea") {
-      // Only the actual ingestion frame grants resources; interruptions get nothing.
-      s.nails = Math.min(10, s.nails + 4);
-      const heal = Math.min(
-        Math.round(f.data.health * 0.04),
-        Math.round(f.data.health * 0.12) - s.healedThisRound,
-        f.data.health - f.health,
-      );
-      f.health += Math.max(0, heal);
-      s.healedThisRound += Math.max(0, heal);
+      // Reload posture owns each completed sip and the independent healing cooldown.
     } else if (
       johnnyNailCosts[f.moveId] &&
       (!s.horse.castMounted || f.moveId === "johnnyNailBullet") &&
@@ -288,7 +330,7 @@ export function stepJohnny(f: Fighter, match: Match) {
         y,
         ...(johnnyMounted(f)
           ? mountedNailVector(f, x, y, 13)
-          : { vx: 13 * f.facing, vy: f.moveId === "air_medium" ? 3.1 : 0 }),
+          : johnnyAimVector(f.facing, 13, s.aim, f.moveId === "air_medium")),
         life: 38,
         direction: f.facing,
       });

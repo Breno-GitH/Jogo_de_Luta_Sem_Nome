@@ -1,4 +1,4 @@
-import {johnnySceneCamera,drawJohnnySceneCompanions,drawJohnnySceneEffects,drawJohnnySceneUi} from './johnny-scene-fx';
+import {johnnySceneCamera,drawJohnnySceneCompanions,drawJohnnySceneEffects,drawJohnnySuperLabel} from './johnny-scene-fx';
 import {johnnyScene} from '../engine/johnny-scenes';
 import { entranceAnimationSets } from "./entrance-animations";
 import { entranceAge, introStage } from "../engine/entrances";
@@ -452,7 +452,9 @@ export class Renderer {
     this.canvas.dataset.qteDirection=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.direction??"";
     this.canvas.dataset.qteResult=self.yuta?.relay.qte?.result??"";
     this.canvas.dataset.johnnyScene=johnnyScene(match)?.phase??"";
-    this.canvas.dataset.johnnyRoute=johnnyScene(match)?.route??"";
+    this.canvas.dataset.johnnyAssist=self.johnny?.assist.phase??"";
+    this.canvas.dataset.johnnyRoute=self.johnny?.combo.route??"";
+    this.canvas.dataset.johnnyReload=String(self.johnny?.reload.loaded??"");
     this.canvas.dataset.relayScene=match.yutaRelayScene?.phase??"";
     this.canvas.dataset.relayRoute=match.yutaRelayScene?.route??"";
     this.canvas.dataset.yutaScene=match.yutaScene?.kind??"";
@@ -1055,7 +1057,7 @@ export class Renderer {
     drawYutaRelayEffects(c,match,this.sprites);
     drawYutaQte(c,match,this.relayControls);
     drawJohnnySceneEffects(c,match,this.yutaSheets);
-    drawJohnnySceneUi(c,match,this.relayControls);
+    drawJohnnySuperLabel(c,match);
     if (this.effects && !match.yutaScene) drawAssistEffects(c, match);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {

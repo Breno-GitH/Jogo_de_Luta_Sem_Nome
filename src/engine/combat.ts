@@ -1,5 +1,7 @@
+import {inputJohnnyReload} from './johnny-reload';
+import {canJohnnyFollow,confirmJohnnyRoute} from './johnny-combos';
 import {johnnySuperId} from './johnny-scene-data';
-import {canJohnnySuper,johnnyScene,auditJohnnyScenes,inputJohnnyRelay,stepJohnnyScene,beginJohnnyScene,offerJohnnyRelay,johnnyApprovedBeat,type JohnnyScene} from './johnny-scenes';
+import {canJohnnySuper,johnnyScene,auditJohnnyScenes,stepJohnnyScene,beginJohnnyScene,johnnyApprovedBeat,type JohnnyScene} from './johnny-scenes';
 import type {SpinBeat} from './johnny-scene-data';
 import { createIntro, advanceIntro, entranceAge, entranceProfile, entranceRoot, introStage, type IntroState } from "./entrances";
 import {unionSwordChanges, unionContacts} from "./asta-super-acts";
@@ -503,6 +505,7 @@ export class Fighter {
       : !this.connected;
   }
   canCancel(name: string) {
+    if(this.johnny&&canJohnnyFollow(this,name))return true;
     if (this.data.id === "yuta" && (!this.hitConfirmed || name === "light" && this.moveId!=="yutaCursedSpeech")) return false;
     if (this.asta && (!this.hitConfirmed || name === "light")) return false;
     if (this.benForm && !this.hitConfirmed) return false;
@@ -870,8 +873,10 @@ export class Fighter {
     if (!opponent.combo && this.state !== "attack")
       this.reverseBeatUsed = false;
     this.buffer.push(input, frame, this.facing);
+    if(this.johnny&&input.up&&input.pressed.some(x=>["light","medium","heavy"].includes(x)))this.buffer.consume("jump");
     const astaRelayOwned=!!this.asta?.relay;
     this.stateFrame++;
+    if(this.johnny&&inputJohnnyReload(this,input))return;
     if (this.controlFrames < antiLightCombo.recoveryFrames)
       this.chainAge++;
     if (["idle", "walk", "crouch", "air"].includes(this.state) && !this.knockedDown) {
@@ -1039,7 +1044,7 @@ export class Fighter {
         for (const button of ['heavy', 'medium', 'light'] as const) {
           const id = johnnySpecialCommand(this.buffer, button);
           if (!id) continue;
-          if ((free || canCancel('special')) && this.attack(id)) {
+          if ((free || canCancel('special') || canJohnnyFollow(this,'special')) && this.attack(id)) {
             this.buffer.consumeSpecial(button); return;
           }
           if (free) this.buffer.consumeSpecial(button);
@@ -1181,6 +1186,7 @@ export class Fighter {
             ),
           );
           this.airChaseTicks = this.move?.ben?.cable === "upper" || this.moveId === "frostBreath_medium" ? 15 : this.data.airChaseTicks ?? 8;
+          if(this.johnny){this.vy=this.movementData.jump;this.airChaseTicks=0;this.johnny.combo.window=0;this.johnny.combo.used=true;}
           if (this.stand) {
             this.stand.holdCombo(this);
             this.setState("air", true);
@@ -1581,7 +1587,6 @@ export class Match {
   step(inputs: [InputFrame, InputFrame]) {
     this.frame++;
     auditJohnnyScenes(this);
-    inputJohnnyRelay(this,inputs);
     if(johnnyScene(this)){
       this.hits=[];this.events=this.events.filter(e=>--e.life>0);
       stepJohnnyScene(this,inputs,(s,b,final)=>this.applyJohnnySceneImpact(s,b,final));
@@ -1984,14 +1989,12 @@ export class Match {
     s.hits++;s.damage+=amount;this.recordHit(a,b,`yutaRelay:${q.index}:${q.resolved!.action}`,amount);this.effect("hit",b.x,b.y-70,12);
   }
   applyJohnnySceneImpact(s:JohnnyScene,beat:SpinBeat,final:boolean){
-    const a=this.fighters[s.owner],b=this.fighters[s.victim],key=`${s.step}:${s.age}`;
-    if(johnnyScene(this)!==s||johnnyApprovedBeat(s)!==beat||s.impacts.includes(key))return;
-    if(s.route!=="super"&&(b.combo>=11||beat.air&&b.comboAirHits>=6))return;
-    s.impacts.push(key);
-    const amount=this.damage(b,Math.max(1,Math.round(beat.damage*Math.max(.35,1-(s.route==="super"?s.initialCombo:b.combo)*.065))),final?0:1);
-    b.combo++;if(beat.air)b.comboAirHits++;s.hits++;s.damage+=amount;
-    this.recordHit(a,b,`johnnyScene:${s.route}:${key}`,amount);
-    this.effect("hit",b.x,b.y-60,12);
+    const a=this.fighters[s.owner],b=this.fighters[s.victim];
+    if(johnnyScene(this)!==s||johnnyApprovedBeat(s)!==beat||s.impacts.includes(s.age))return;
+    s.impacts.push(s.age);
+    const amount=this.damage(b,Math.max(1,Math.round(beat.damage*Math.max(.35,1-s.initialCombo*.065))),final?0:1);
+    b.combo++;if(beat.air)b.comboAirHits++;s.damage+=amount;
+    this.recordHit(a,b,`johnnySuper:${s.age}`,amount);this.effect('hit',b.x,b.y-60,10);
   }
   private resolveImpact(
     f: Fighter,
@@ -2010,8 +2013,9 @@ export class Match {
     // victim until they recover. This also protects cornered opponents.
     if (limitedLight && target.lightHitsInCombo >= antiLightCombo.maxHits) return;
     const frozen = this.temporal.isFrozen(target.id);
+    const johnnyProjectile=!!f.johnny&&(m.kind==='johnnyNail'||moveId.startsWith('johnnySteelBall:')||m.kind===johnnySuperId);
     const guarding =
-      target.input.direction === -target.facing &&
+      target.input.direction === (johnnyProjectile?direction:-target.facing) &&
       !target.airborne &&
       ["idle", "walk", "crouch", "landing", "blockstun"].includes(
         target.state,
@@ -2025,11 +2029,12 @@ export class Match {
       (!isSuperMove(m) || m.kind === pandemoniumId || m.kind === astaUnionId || m.kind === yutaDomainId || m.kind === johnnySuperId) &&
       (m.level !== "low" || target.input.down) &&
       (m.level !== "high" || !target.input.down);
+    if(blocked&&johnnyProjectile)target.facing=-direction;
     if (blocked && limitedLight) {
       target.blockLightsInSequence++;
       target.controlFrames = 0;
     }
-    if(m.kind===johnnySuperId&&!blocked){beginJohnnyScene(this,f,"super",true);return;}
+    if(m.kind===johnnySuperId&&!blocked){beginJohnnyScene(this,f,true);return;}
     if(m.kind===yutaDomainId&&!blocked){beginYutaScene(this,f,"domain");return;}
     if ((m.kind === pandemoniumId || m.kind === astaUnionId) && !blocked) {
       this.effect("power", impact ? impact.x + impact.w / 2 : target.x,
@@ -3107,7 +3112,7 @@ export class Match {
     blocked = false,
   ) {
     if(!attacker.move?.super)johnnyReceivedHit(this,victim,damage,blocked);
-    offerJohnnyRelay(this,attacker,victim,move,damage,blocked);
+    confirmJohnnyRoute(this,attacker,victim,move,damage,blocked);
     this.hits.push({
       serial: ++this.hitSerial,
       frame: this.combatFrame,

@@ -11,12 +11,13 @@ const layouts: Record<
     height?: number;
   }
 > = {
+  "johnny/act4-impact-v2.png":{rows:2,reference:0,target:185,width:512,height:384},
   "johnny/johnny-relay-v1.png": { rows: 4, reference: 0, target: 74 },
   "johnny/gyro-relay-v1.png": { rows: 4, reference: 0, target: 135 },
   "johnny/act4-super-v1.png": {
     rows: 4,
     reference: 0,
-    target: 275,
+    target: 185,
     width: 512,
     height: 384,
   },

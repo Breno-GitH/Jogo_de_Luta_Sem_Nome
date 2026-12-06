@@ -38,7 +38,7 @@ describe("Johnny: crawling reference without a superjump", () => {
       const front = a.x;
       for (let n = 0; n < 20; n++) step({ direction: -side as 1 | -1 });
       expect((front - a.x) * side).toBeGreaterThan(25);
-      expect(a.johnny!.gyro.facing).toBe(side);
+      expect(a.johnny!.assist.phase).toBe("absent");
     },
   );
   it("keeps the ordinary hop below 55px even with repeated down/up and dash inputs", () => {
@@ -206,19 +206,19 @@ describe("Johnny base combat and deterministic resources", () => {
     expect(a.johnny!.nails).toBe(2);
     a.setState("hitstun");
     a.stun = 12;
-    for (let n = 0; n < 70; n++) step();
+    for (let n = 0; n < 96; n++) step();
     expect(a.health).toBe(600);
     expect(a.johnny!.nails).toBe(2);
-    expect(a.canStartSpecial("johnnyTea")).toBe(false);
+    expect(a.canStartSpecial("johnnyTea")).toBe(true);
     a.johnny!.teaCooldown = 0;
     a.attack("johnnyTea");
-    for (let n = 0; n < 70; n++) step();
+    for (let n = 0; n < 96; n++) step();
     expect(a.johnny!.nails).toBe(6);
     expect(a.health).toBe(639);
     for (let i = 0; i < 5; i++) {
       a.johnny!.teaCooldown = 0;
       a.attack("johnnyTea");
-      for (let n = 0; n < 70; n++) step();
+      for (let n = 0; n < 96; n++) step();
     }
     expect(a.johnny!.healedThisRound).toBeLessThanOrEqual(
       Math.round(a.data.health * 0.12),

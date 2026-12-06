@@ -53,6 +53,9 @@ export const johnnyAnimations: AnimationData = {
   scale: 1,
   clips: {
     ...johnnyMountedClips,
+    teaPrepare:cel('tea',[0,1],[9,9],false,2),
+    teaSip:cel('tea',[2,3],[7,7],true,2),
+    teaRecover:cel('tea',[4,5],[6,6],false,2),
     johnnyRelayShot: cel("johnny-relay", seq(0), [4, 5, 4, 4, 5, 6]),
     johnnyRelayLow: cel("johnny-relay", seq(6), [4, 4, 4, 4, 6, 6]),
     johnnyRelayAir: cel("johnny-relay", seq(12), [4, 4, 4, 5, 6, 7]),
@@ -100,7 +103,7 @@ export const johnnyAnimations: AnimationData = {
     victory: movement(0),
     entrance: movement(1),
     johnnyNailBullet: attack("combat", 0, 12, 1, 24),
-    johnnyNailBarrage: cel("specials", seq(0), [10, 9, 8, 9, 12, 16], false, 2),
+    johnnyNailBarrage:cel("specials",[0,1,2,3,2,3,4,5],[10,9,4,3,4,3,10,21],false,2),
     johnnyGoldenDrill: cel(
       "specials",
       seq(6),
@@ -190,6 +193,9 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     a.seekTick(scene.tick);
     return;
   }
+  if(f.johnny?.reload.phase!=='off'&&f.johnny?.reload&&f.state==='attack'){
+    const r=f.johnny.reload;a.update(r.phase==='prepare'?'teaPrepare':r.phase==='recover'?'teaRecover':'teaSip');a.seekTick(r.phase==='prepare'?r.tick:r.phase==='recover'?12-r.recovery:r.progress);return;
+  }
   const horse = johnnyMountedPose(f);
   if (horse) {
     a.update(horse.clip);
@@ -234,6 +240,7 @@ export const act4SuperAnimations: AnimationData = {
     reveal: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8]),
     right: cel("act4-super", seq(6), [3, 3, 3, 3, 3, 3], true),
     left: cel("act4-super", seq(12), [3, 3, 3, 3, 3, 3], true),
-    finish: cel("act4-super", seq(18), [8, 8, 8, 8, 8, 8]),
+    upper:cel("act4-impact",seq(0),[2,2,2,3,3,5],false,2),
+    finish:cel("act4-impact",seq(6),[3,3,3,3,3,5],false,2),
   },
 };

@@ -102,16 +102,10 @@ export function johnnyMountedPose(
 export function johnnyBodyYOffset(f: Fighter) {
   const scene = f.match && johnnyScene(f.match);
   if (scene) {
-    if (
-      scene.owner !== f.id ||
-      scene.route !== "super" ||
-      scene.mounted ||
-      scene.phase !== "action"
-    )
+    if (scene.owner !== f.id || scene.mounted || scene.phase === "release")
       return 0;
-    if (scene.age >= 40 && scene.age < 65) return (-70 * (scene.age - 40)) / 25;
-    if (scene.age >= 198 && scene.age < 222)
-      return (-70 * (222 - scene.age)) / 24;
+    if (scene.age >= 14 && scene.age < 36) return (-70 * (scene.age - 14)) / 22;
+    if (scene.age >= 62 && scene.age < 80) return (-70 * (80 - scene.age)) / 18;
     return 0;
   }
   const h = f.johnny?.horse;

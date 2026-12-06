@@ -241,6 +241,14 @@
       "originGame": null,
       "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
       "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/act4-impact-v2.png",
+      "status": "asset original",
+      "creator": "Original project pixel artwork generated using the integrated image tool",
+      "promptFile": "docs/characters/johnny/rework-v2-prompts.json",
+      "thirdPartySpriteImport": false,
+      "changes": "Twelve new complete-body uppercut/heavy-finisher cels based on the previously approved original model. Gutters repaired before integration. 185px canonical registration; no colossal scaling."
     }
   ]
 }

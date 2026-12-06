@@ -1,0 +1,189 @@
+{
+  "rows": [
+    {
+      "route": "ricochet",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 28,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 37,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 47,
+          "blocked": false
+        },
+        {
+          "move": "johnnySteelBall:0:1",
+          "frame": 64,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "ambush",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnyCrossfire",
+          "frame": 25,
+          "blocked": false
+        },
+        {
+          "move": "johnnyCrossfire",
+          "frame": 32,
+          "blocked": false
+        },
+        {
+          "move": "johnnySteelBall:0:1",
+          "frame": 51,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "launcher",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnySteelBall:0:1",
+          "frame": 62,
+          "blocked": false
+        }
+      ],
+      "x": 400,
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "predator",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "crouch_medium",
+          "frame": 20,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "horseback",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 29,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 38,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 47,
+          "blocked": false
+        }
+      ],
+      "x": 105,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "spiral",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnyGoldenTandem",
+          "frame": 32,
+          "blocked": false
+        },
+        {
+          "move": "johnnyGoldenTandem",
+          "frame": 46,
+          "blocked": false
+        },
+        {
+          "move": "johnnySteelBall:0:1",
+          "frame": 66,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    }
+  ],
+  "gyroCalls": 0,
+  "phase": "absent"
+}

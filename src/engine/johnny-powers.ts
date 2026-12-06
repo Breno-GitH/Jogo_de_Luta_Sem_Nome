@@ -1,3 +1,9 @@
+import { johnnyAimVector } from "./johnny-combos";
+import {
+  requestJohnnyAssist,
+  assistHand,
+  type AssistKind,
+} from "./johnny-assist";
 import type { Fighter, Match } from "./combat";
 import type { Rect, Move } from "./types";
 import { overlaps } from "./types";
@@ -13,6 +19,7 @@ import {
 
 export interface SteelBall {
   slot: 0 | 1;
+  style?: AssistKind;
   phase:
     "available" | "windup" | "flight" | "return" | "recovery" | "cinematic";
   x: number;
@@ -105,21 +112,7 @@ export function ballHome(f: Fighter, slot: 0 | 1) {
   return { x: g.x + g.facing * (slot === 0 ? -7 : 20), y: g.y - 58 };
 }
 export function gyroReleaseHand(f: Fighter) {
-  const g = f.johnny!.gyro,
-    t = g.mode === "throw" ? g.tick : 99;
-  const [x, y] =
-    t < 4
-      ? [0, -65]
-      : t < 9
-        ? [-28, -88]
-        : t < 13
-          ? [-26, -123]
-          : t < 17
-            ? [53, -87]
-            : t < 24
-              ? [65, -87]
-              : [28, -76];
-  return { x: g.x + g.facing * x, y: g.y + y };
+  return assistHand(f);
 }
 export function johnnySolid(match: Match, volume: Rect) {
   return (
@@ -174,26 +167,16 @@ export function beginJohnnyPower(f: Fighter, id: string) {
   const s = f.johnny!,
     p = s.powers;
   p.cast = { serial: s.cast, move: id, released: [], ball: false };
-  const wantsBall =
-    ["johnnyNailBarrage", "johnnyCrossfire", "johnnyGoldenTandem"].includes(
-      id,
-    ) ||
-    (p.tandem.remaining > 0 &&
-      p.tandem.bonusLeft > 0 &&
-      /^(stand|crouch|air)_/.test(id));
-  if (wantsBall) {
-    const ball = p.balls.find((b) => b.phase === "available");
-    if (ball) {
-      const home = ballHome(f, ball.slot);
-      Object.assign(ball, {
-        phase: "windup",
-        x: home.x,
-        y: home.y,
-        cast: s.cast,
-        age: 0,
-      });
-    }
-  }
+  let kind: AssistKind | undefined;
+  if (id === "johnnyInfiniteRotation") kind = "coach";
+  else if (id === "johnnyNailBarrage")
+    kind = johnnyMounted(f) ? "horseback" : "ricochet";
+  else if (id === "johnnyCrossfire") kind = "ambush";
+  else if (id === "johnnyGoldenTandem")
+    kind = johnnyMounted(f) ? "horseback" : "spiral";
+  else if (id === "crouch_heavy") kind = "launcher";
+  else if (id === "crouch_medium") kind = "predator";
+  if (kind) requestJohnnyAssist(f, kind);
   if (id === "johnnyTea") return;
   const act = isJohnnySpecial(id) ? johnnyTechniques[id].act : 1;
   p.tusk = { act, mode: "appear", tick: 0, life: 65 };
@@ -211,38 +194,22 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     };
     p.wormholeCooldown = 110;
   }
-  if (id === "johnnyCrossfire")
+  if (id === "johnnyCrossfire") {
+    const target = f.opponent!,
+      gap = (target.x - f.x) * f.facing;
+    let x =
+      gap >= 90 && gap <= 240 ? target.x + 75 * f.facing : f.x + 180 * f.facing;
+    x = clamp(x);
+    if (johnnySolid(f.match!, { x: x - 16, y: f.y - 75, w: 32, h: 60 }))
+      x = safeJohnnyExit(f, f.x + 150 * f.facing);
     p.crossfire = {
       entryX: f.x + 30 * f.facing,
-      x: safeJohnnyExit(f, f.x + 180 * f.facing),
+      x,
       y: f.y - 49,
-      direction: f.facing,
+      direction: x > target.x ? -1 : 1,
       life: 76,
     };
-}
-function throwSteelBall(f: Fighter, crossfire = false) {
-  const s = f.johnny!,
-    p = s.powers,
-    ball = p.balls.find((b) => b.phase === "windup" && b.cast === s.cast);
-  if (!ball) return false;
-  const g = s.gyro,
-    hand = gyroReleaseHand(f);
-  Object.assign(ball, {
-    phase: "flight",
-    x: hand.x,
-    y: hand.y,
-    previousX: hand.x,
-    previousY: hand.y,
-    vx: 12 * g.facing,
-    vy: -0.5,
-    age: 0,
-    bounces: 0,
-    cast: s.cast,
-    hit: false,
-    crossed: false,
-    crossfire,
-  });
-  return true;
+  }
 }
 export function spawnTrackingHole(f: Fighter, x: number) {
   const p = f.johnny!.powers,
@@ -273,7 +240,7 @@ function firePowerNail(f: Fighter, id: string, index: number) {
           : "nail";
   const x =
     kind === "crossfire" && portal
-      ? portal.x + f.facing * 32
+      ? portal.x + portal.direction * 32
       : f.x + f.facing * (johnnyMounted(f) ? 50 : 36);
   const y =
     kind === "crossfire" && portal
@@ -288,10 +255,14 @@ function firePowerNail(f: Fighter, id: string, index: number) {
     x,
     y,
     previousX: x,
-    direction: f.facing,
+    direction: kind === "crossfire" && portal ? portal.direction : f.facing,
     ...(johnnyMounted(f)
       ? mountedNailVector(f, x, y, speed)
-      : { vx: speed * f.facing, vy: kind === "holeSeed" ? 5.2 : 0 }),
+      : kind === "crossfire" && portal
+        ? { vx: speed * portal.direction, vy: 0 }
+        : kind === "holeSeed"
+          ? { vx: speed * f.facing, vy: 5.2 }
+          : johnnyAimVector(f.facing, speed, s.aim)),
     life: kind === "drill" ? 38 : 40,
   });
 }
@@ -320,30 +291,9 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       !p.cast.released.includes(99)
     ) {
       p.cast.released.push(99);
-      p.tandem = { remaining: 240, bonusLeft: 4 };
+      p.tandem = { remaining: 180, bonusLeft: 0 };
       p.tandemCooldown = 720;
     }
-    if (
-      !p.cast.ball &&
-      f.stateFrame >= t.startup + 4 &&
-      ["johnnyNailBarrage", "johnnyCrossfire", "johnnyGoldenTandem"].includes(
-        f.moveId,
-      )
-    ) {
-      p.cast.ball = true;
-      throwSteelBall(f, f.moveId === "johnnyCrossfire");
-    }
-  }
-  if (
-    active &&
-    p.tandem.remaining > 0 &&
-    p.tandem.bonusLeft > 0 &&
-    !p.cast.ball &&
-    /^(stand|crouch|air)_/.test(f.moveId) &&
-    f.stateFrame >= (f.move?.startup ?? 999) + 4
-  ) {
-    p.cast.ball = true;
-    if (throwSteelBall(f)) p.tandem.bonusLeft--;
   }
   if (p.portal) {
     const q = p.portal;
@@ -458,6 +408,16 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       }
       continue; // A reflected sweep must not hit through the obstacle it just struck.
     }
+    if (
+      ball.style === "ricochet" &&
+      ball.y > mainFloorHeight(match.arena, ball.x) - 10 &&
+      ball.bounces === 0
+    ) {
+      ball.y = mainFloorHeight(match.arena, ball.x) - 10;
+      ball.previousY = ball.y;
+      ball.vy = -5.7;
+      ball.bounces++;
+    }
     if (ball.age > 48 || ball.y > f.groundY - 5) {
       ball.phase = "return";
       ball.age = 0;
@@ -467,12 +427,12 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       startup: 0,
       active: 1,
       recovery: 0,
-      damage: p.tandem.remaining ? 31 : 24,
-      stun: 17,
+      damage: ball.style === "spiral" ? 31 : 24,
+      stun: ball.style === "launcher" ? 29 : ball.style === "spiral" ? 25 : 17,
       blockstun: 11,
-      push: 6,
-      launch: 0,
-      level: "mid",
+      push: ball.style === "retreat" ? 10 : 6,
+      launch: ball.style === "launcher" ? -8 : 0,
+      level: ball.style === "predator" ? "high" : "mid",
       rank: 2,
       cancels: [],
       box: volume,
@@ -586,6 +546,6 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       p.pierced = true;
       return true;
     }
-    return !hit && !s.relay.scene;
+    return !hit && !s.cinema;
   });
 }
