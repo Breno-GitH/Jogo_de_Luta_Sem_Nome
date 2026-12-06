@@ -1,3 +1,5 @@
+import {johnnySceneCamera,drawJohnnySceneCompanions,drawJohnnySceneEffects,drawJohnnySceneUi} from './johnny-scene-fx';
+import {johnnyScene} from '../engine/johnny-scenes';
 import { entranceAnimationSets } from "./entrance-animations";
 import { entranceAge, introStage } from "../engine/entrances";
 import { entranceHidden, drawEntranceBehind, drawEntranceFront, drawAstaEntrance, drawEntranceTitles } from "./entrance-fx";
@@ -94,7 +96,7 @@ import { xebecAnimations } from "./xebec-animations";
 import { drawAstaAntimagic,drawAstaWaves,astaWeaponHidden } from "./asta-antimagic-fx";
 import { astaAnimations } from "./asta-animations";
 import { yutaAnimations } from "./yuta-animations";
-import { johnnyAnimations, gyroAnimations, tuskAnimations } from './johnny-animations';
+import { johnnyAnimations, gyroAnimations, tuskAnimations,act4SuperAnimations } from './johnny-animations';
 import { prepareJohnnySheet } from './johnny-art';
 import {slowDancerAnimations,valkyrieAnimations,johnnyBodyYOffset} from './johnny-horse-animations';
 import { drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals } from './johnny-fx';
@@ -196,7 +198,7 @@ export class Renderer {
       xebecAnimations,
       astaAnimations,
       yutaAnimations,
-      johnnyAnimations, gyroAnimations, ...tuskAnimations, slowDancerAnimations,valkyrieAnimations,
+      johnnyAnimations, gyroAnimations, ...tuskAnimations,act4SuperAnimations, slowDancerAnimations,valkyrieAnimations,
       ...Object.values(entranceAnimationSets),
       ...benAnimationSets,
       ...previewAnimations,
@@ -408,7 +410,7 @@ export class Renderer {
         f.state === "attack" && f.moveId === kingWill ? f.stateFrame : -1;
       return tick >= 0 && tick < 96 ? [{ x: f.x, y: f.y, facing: f.facing, tick }] : [];
     });
-    const stagedCamera = yutaRelayCamera(match) ?? yutaSceneCamera(match) ?? unionStage?.camera ?? abyss?.camera ?? cosmicCamera ?? openingCamera ?? kakuja?.camera ?? kirinStage?.camera ?? (jet && jetStage ? jetCamera(jetStage, jet) : furyStage?.camera)
+    const stagedCamera = johnnySceneCamera(match) ?? yutaRelayCamera(match) ?? yutaSceneCamera(match) ?? unionStage?.camera ?? abyss?.camera ?? cosmicCamera ?? openingCamera ?? kakuja?.camera ?? kirinStage?.camera ?? (jet && jetStage ? jetCamera(jetStage, jet) : furyStage?.camera)
       ?? chainCamera ?? (this.effects ? chidoriCamera(match) ?? benCamera ?? yutaTechniqueCamera(match) : undefined);
     const self = match.fighters[this.localSeat],
       other = match.fighters[1 - this.localSeat];
@@ -449,6 +451,8 @@ export class Renderer {
     this.canvas.dataset.qteButton=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.button??"";
     this.canvas.dataset.qteDirection=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.direction??"";
     this.canvas.dataset.qteResult=self.yuta?.relay.qte?.result??"";
+    this.canvas.dataset.johnnyScene=johnnyScene(match)?.phase??"";
+    this.canvas.dataset.johnnyRoute=johnnyScene(match)?.route??"";
     this.canvas.dataset.relayScene=match.yutaRelayScene?.phase??"";
     this.canvas.dataset.relayRoute=match.yutaRelayScene?.route??"";
     this.canvas.dataset.yutaScene=match.yutaScene?.kind??"";
@@ -761,6 +765,7 @@ export class Renderer {
     drawYutaSceneBackground(c,match,this.sprites);
     drawYutaSceneCompanion(c,match,this.sprites);
     drawYutaRelayCompanion(c,match,this.sprites);
+    drawJohnnySceneCompanions(c,match,this.yutaSheets);
     if (match.capture?.kind === "ultimate") {
       c.fillStyle = "#06091388";
       c.fillRect(0, 140, 1280, 460);
@@ -1049,6 +1054,8 @@ export class Renderer {
     drawYutaSceneEffects(c,match,this.sprites);
     drawYutaRelayEffects(c,match,this.sprites);
     drawYutaQte(c,match,this.relayControls);
+    drawJohnnySceneEffects(c,match,this.yutaSheets);
+    drawJohnnySceneUi(c,match,this.relayControls);
     if (this.effects && !match.yutaScene) drawAssistEffects(c, match);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {

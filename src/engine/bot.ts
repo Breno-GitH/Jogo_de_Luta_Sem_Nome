@@ -1,3 +1,4 @@
+import {johnnyScene,johnnyExpected} from './johnny-scenes';
 import profiles from "../data/bot-profiles.json";
 import { astaTechniques, type AstaSpecialId } from "./asta-specials";
 import { neutral, type Button, type InputFrame, type State } from "./types";
@@ -150,6 +151,18 @@ export class Bot {
     const self = match.fighters[this.controlled];
     if (self !== this.actor) this.reset(self);
     if (match.temporal.isFrozen(self.id)) return neutral();
+    const spin=johnnyScene(match);
+    if(spin){
+      if(spin.owner===self.id&&spin.phase==='prompt'&&spin.age===17){
+        const q=johnnyExpected(spin)!,i:InputFrame={...neutral(),pressed:[q.button]};
+        if(q.direction==='up')i.up=true;if(q.direction==='down')i.down=true;
+        if(q.direction==='forward')i.direction=spin.facing as 1|-1;if(q.direction==='back')i.direction=-spin.facing as 1|-1;
+        return i;
+      }return neutral();
+    }
+    if(self.johnny?.relay.offer)return {...neutral(),pressed:['light','medium']};
+    if(self.johnny&&self.canStartSuper()&&Math.abs(self.x-self.opponent!.x)<200)return {...neutral(),pressed:['ultimate']};
+
     if (
       match.phase !== "fight" ||
       match.capture ||

@@ -137,7 +137,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
       rows = [];
     for (const [name, image] of sprites) {
       if (!name.startsWith("johnny/")) continue;
-      const celWidth=name==='johnny/slow-dancer-v1.png'?384:256;
+      const celWidth=name==='johnny/slow-dancer-v1.png'?384:name==='johnny/act4-super-v1.png'?512:256,celHeight=name==='johnny/act4-super-v1.png'?384:256;
       const c = image.getContext("2d"),
         data = c.getImageData(0, 0, image.width, image.height).data;
       let red = 0,
@@ -152,7 +152,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
           // ACT3 has canonical red shoulder stars. Detect the pure-red matte,
           // rather than rejecting the actual red paint in those opaque details.
           if (data[k] > 240 && data[k + 1] < 30 && data[k + 2] < 45) red++;
-          if (x % celWidth < 2 || x % celWidth > celWidth-3 || y % 256 < 2 || y % 256 > 253)
+          if (x % celWidth < 2 || x % celWidth > celWidth-3 || y % celHeight < 2 || y % celHeight > celHeight-3)
             margin++;
         }
       rows.push({ name, red, margin, body });
@@ -162,6 +162,9 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
   writeFileSync(`${out}/atlas-audit.json`, JSON.stringify(audit, null, 2));
   expect(audit.map((s) => s.name).sort()).toEqual(
     [
+      "act4-super-v1",
+      "gyro-relay-v1",
+      "johnny-relay-v1",
       "air-v1",
       "combat-v1",
       "crossfire-v2",

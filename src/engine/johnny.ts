@@ -1,3 +1,4 @@
+import {johnnySuperId,johnnySuperMove} from './johnny-scene-data';
 import type { CharacterData, Move, Rect } from "./types";
 import { johnnySpecialMoves, johnnySpecialNails } from "./johnny-specials";
 
@@ -104,6 +105,7 @@ export const johnny: CharacterData = {
     },
   },
   specialMoves: johnnySpecialMoves,
+  superMoves:{[johnnySuperId]:johnnySuperMove},
   grabSequence: {
     startFromContact: true,
     duration: 34,

@@ -1,3 +1,6 @@
+import {johnnySuperId} from './johnny-scene-data';
+import {canJohnnySuper,johnnyScene,auditJohnnyScenes,inputJohnnyRelay,stepJohnnyScene,beginJohnnyScene,offerJohnnyRelay,johnnyApprovedBeat,type JohnnyScene} from './johnny-scenes';
+import type {SpinBeat} from './johnny-scene-data';
 import { createIntro, advanceIntro, entranceAge, entranceProfile, entranceRoot, introStage, type IntroState } from "./entrances";
 import {unionSwordChanges, unionContacts} from "./asta-super-acts";
 import type { KaguneId } from "./kagune";
@@ -354,6 +357,7 @@ export class Fighter {
   }
   canStartSuper() {
     if (this.match?.cinematicActive) return false;
+    if(this.johnny)return canJohnnySuper(this);
     if(this.yuta)return canStartYutaDomain(this);
     if (this.asta) return canStartAstaUnion(this);
     if (this.domination) return canStartPandemonium(this);
@@ -988,7 +992,7 @@ export class Fighter {
             ? "ssj1_fury"
             : this.data.id === "dio"
               ? "road_roller"
-              : this.yuta ? yutaDomainId : this.asta ? astaUnionId : this.omnitrix ? alienXId : this.data.id === "luffy" ? jetId : this.data.id === "sasuke" ? kirinId : this.data.id === "kaneki" ? centipedeId : this.domination ? pandemoniumId : "ultimate_start";
+              : this.johnny ? johnnySuperId : this.yuta ? yutaDomainId : this.asta ? astaUnionId : this.omnitrix ? alienXId : this.data.id === "luffy" ? jetId : this.data.id === "sasuke" ? kirinId : this.data.id === "kaneki" ? centipedeId : this.domination ? pandemoniumId : "ultimate_start";
         const move = this.data.moves[id] ?? this.data.superMoves?.[id];
         if (this.canStartSuper()) {
           this.attack(id);
@@ -1504,7 +1508,7 @@ export class Match {
   astaUnion?: AstaUnionState;
   yutaScene?: YutaScene;
   yutaRelayScene?: YutaRelayScene;
-  get cinematicActive() { return !!(this.yutaRelayScene || this.yutaScene || this.roadRoller || this.fury || this.jetGigant || this.kirin || this.centipede || this.alienX || this.pandemonium || this.astaUnion); }
+  get cinematicActive() { return !!(johnnyScene(this) || this.yutaRelayScene || this.yutaScene || this.roadRoller || this.fury || this.jetGigant || this.kirin || this.centipede || this.alienX || this.pandemonium || this.astaUnion); }
   temporal = new TemporalController();
   projectiles: KnifeProjectile[] = [];
   kiProjectiles: KiProjectile[] = [];
@@ -1576,6 +1580,14 @@ export class Match {
   }
   step(inputs: [InputFrame, InputFrame]) {
     this.frame++;
+    auditJohnnyScenes(this);
+    inputJohnnyRelay(this,inputs);
+    if(johnnyScene(this)){
+      this.hits=[];this.events=this.events.filter(e=>--e.life>0);
+      stepJohnnyScene(this,inputs,(s,b,final)=>this.applyJohnnySceneImpact(s,b,final));
+      if(!johnnyScene(this))this.checkRoundEnd();
+      return;
+    }
     auditJohnnyTeam(this);
     auditYutaBeams(this);
     auditYutaRelayScene(this);
@@ -1971,6 +1983,16 @@ export class Match {
     const amount=this.damage(b,scaled,final?0:1);b.combo++;if(air)b.comboAirHits++;
     s.hits++;s.damage+=amount;this.recordHit(a,b,`yutaRelay:${q.index}:${q.resolved!.action}`,amount);this.effect("hit",b.x,b.y-70,12);
   }
+  applyJohnnySceneImpact(s:JohnnyScene,beat:SpinBeat,final:boolean){
+    const a=this.fighters[s.owner],b=this.fighters[s.victim],key=`${s.step}:${s.age}`;
+    if(johnnyScene(this)!==s||johnnyApprovedBeat(s)!==beat||s.impacts.includes(key))return;
+    if(s.route!=="super"&&(b.combo>=11||beat.air&&b.comboAirHits>=6))return;
+    s.impacts.push(key);
+    const amount=this.damage(b,Math.max(1,Math.round(beat.damage*Math.max(.35,1-(s.route==="super"?s.initialCombo:b.combo)*.065))),final?0:1);
+    b.combo++;if(beat.air)b.comboAirHits++;s.hits++;s.damage+=amount;
+    this.recordHit(a,b,`johnnyScene:${s.route}:${key}`,amount);
+    this.effect("hit",b.x,b.y-60,12);
+  }
   private resolveImpact(
     f: Fighter,
     target: Fighter,
@@ -2000,13 +2022,14 @@ export class Match {
     const blocked =
       guarding &&
       m.level !== "throw" &&
-      (!isSuperMove(m) || m.kind === pandemoniumId || m.kind === astaUnionId || m.kind === yutaDomainId) &&
+      (!isSuperMove(m) || m.kind === pandemoniumId || m.kind === astaUnionId || m.kind === yutaDomainId || m.kind === johnnySuperId) &&
       (m.level !== "low" || target.input.down) &&
       (m.level !== "high" || !target.input.down);
     if (blocked && limitedLight) {
       target.blockLightsInSequence++;
       target.controlFrames = 0;
     }
+    if(m.kind===johnnySuperId&&!blocked){beginJohnnyScene(this,f,"super",true);return;}
     if(m.kind===yutaDomainId&&!blocked){beginYutaScene(this,f,"domain");return;}
     if ((m.kind === pandemoniumId || m.kind === astaUnionId) && !blocked) {
       this.effect("power", impact ? impact.x + impact.w / 2 : target.x,
@@ -3084,6 +3107,7 @@ export class Match {
     blocked = false,
   ) {
     if(!attacker.move?.super)johnnyReceivedHit(this,victim,damage,blocked);
+    offerJohnnyRelay(this,attacker,victim,move,damage,blocked);
     this.hits.push({
       serial: ++this.hitSerial,
       frame: this.combatFrame,

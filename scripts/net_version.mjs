@@ -6,6 +6,8 @@ const files = [
   'src/engine/johnny-specials.ts',
   'src/engine/johnny-powers.ts',
   'src/engine/johnny-horse.ts',
+  'src/engine/johnny-scenes.ts',
+  'src/engine/johnny-scene-data.ts',
   "src/engine/yuta.ts",
   "src/engine/yuta-normals.ts",
   "src/engine/yuta-rika.ts",

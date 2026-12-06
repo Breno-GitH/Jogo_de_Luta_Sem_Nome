@@ -1,65 +1,50 @@
-# Johnny Joestar & Gyro Zeppeli — base e técnicas
+# Johnny Joestar & Gyro Zeppeli
 
-Branch: `codex/johnny-gyro-dupla-v1`. Base preservada: `main` em `42c7875`.
+Branch: `codex/johnny-gyro-dupla-v1`. A base recente de `main` e os personagens/arenas anteriores foram preservados. Alterações disponíveis no PR #25.
 
-Esta entrega estabelece a base jogável e incorpora a referência de movimentação indicada em 05/12/2026. A base foi ampliada com nove especiais, Steel Balls físicas, ACT1/2/3 e Slow Dancer com combate montado e fuga instintiva. A participação de Valkyrie nas rotas avançadas e a Super de ACT4 permanecem para a etapa final. O personagem completo do pedido de Steel Ball Run continua em desenvolvimento.
+## Combate e movimento
 
-## Movimentação
+Um único lutador, uma barra de vida, Johnny como corpo controlado e Gyro como parceiro permanente na simulação. Seleção, Arcade, VS BOT, Training e LAN usam o mesmo registro `johnny`.
 
-Referência observada no navegador: [Johnny Joestar all acts [JUS] — Dry.](https://www.youtube.com/watch?v=XOdC5G4B-fc). Trechos observados: aproximadamente 00:20–00:41 e 00:56. Johnny permanece baixo, alterna o tronco entre apoio e ataque e mantém as pernas recolhidas/arrastadas. O vídeo é referência de apresentação, não fonte de sprites.
+Johnny avança e recua pelos braços. W produz um impulso curto, abaixo de 55 px; não há superpulo. [A referência de movimento escolhida pelo usuário](https://www.youtube.com/watch?v=XOdC5G4B-fc) orientou a postura, sem extrair sprites. As pernas permanecem passivas nas poses novas.
 
-A adaptação usa apoio dos braços no avanço, impulso das palmas no recuo e arrancadas horizontais. As pernas permanecem passivas nas novas poses. O superpulo do vídeo foi excluído conforme a instrução mais recente. W continua disponível como impulso curto: velocidade vertical inicial -8,1 e gravidade 0,72, sem corrida convencional nem lançamento vertical de dash. Testes limitam a elevação voluntária a menos de 55 pixels. Isso não limita o knockback recebido de outros personagens.
+Nove normais, dez unhas e nove especiais: Nail Bullet, Nail Barrage, Golden Rectangle Drill, Tracking Hole, Wormhole Travel, Spatial Crossfire, chá, Slow Dancer e Golden Spin Tandem. Sem unhas, os golpes físicos continuam disponíveis. Chá repõe quatro unhas e até 4% de vida apenas na ingestão, com recarga de 18 s e teto de cura de 12% por round.
 
-Colisão: hurtbox neutra baixa, 73×65; agachada 87×42; aérea 67×57. Pushbox 74×49. Gyro acompanha com posição e animação próprias, serializadas. Ele permanece apoiado na arena durante o impulso curto de Johnny.
+Gyro usa exatamente duas Steel Balls físicas, com preparação, ida, ricochete limitado, retorno e recuperação. Mãos e holsters dos sprites ficam vazios; a simulação controla as esferas visíveis. O retorno não causa dano. Portais respeitam trajetórias livres, piso, corpos e recarga. Tracking Hole exige contato real com o chão, avisa antes de atingir e expira.
 
-## Base de combate
+## Slow Dancer
 
-- Registro único `johnny`; seleção, Training, VS BOT, Arcade e lista LAN compartilham esse registro.
-- Nove normais com dados próprios, animações corporais próprias e limites globais de combo.
-- Dez unhas, sem regeneração passiva. Normais de disparo custam uma unha; ataques de corpo a corpo continuam disponíveis sem munição.
-- `↓→J`: Nail Bullet, contato físico, orientação, defesa, dano único e recuperação.
-- `↓↓J`: chá; quatro unhas e até 4% de vida no frame de ingestão, 18 segundos de cooldown, teto de cura de 12% por round. Interrupção antes da ingestão não concede recursos.
-- Agarrão próximo utiliza captura confirmada e liberação do motor; testes cobrem as duas orientações perto das paredes.
+`↓↓K` custa 20 de Spin e exige acesso firme pela borda. O cavalo entra, Johnny monta e passa a ter movimento, colisões e nove normais próprios por 300 ticks ativos. Recarga de 900 ticks desde a chamada. O mesmo comando desmonta sem cobrar novamente. Chá e portais exigem desmontar; tiros elevados e investida permanecem disponíveis. W conserva o impulso curto.
 
-O chá usa a premissa canônica de recuperação de unhas como inspiração. Quantidades, cura de vida, cooldown e teto são adaptações de balanceamento do M.S.F.D. A locomoção por impulso curto também é adaptação. Não há ACT4 em ataques normais ou especiais desta etapa.
+O segundo contato não bloqueado do mesmo combo provoca queda sem apagar dano, stun ou knockback. Slow Dancer avisa por dez ticks e foge, podendo atingir fisicamente uma única vez por 14 de dano base, com defesa e esquiva possíveis. Agarrões, Supers adversárias, KO e transições encerram a montaria com segurança.
+
+## Seis rotas cooperativas
+
+Após um starter confirmado, a HUD oferece `J + K`. Os dois botões podem entrar com intervalo de até seis ticks. A rota depende da situação do starter:
+
+- **Golden Ricochet:** sem direção; pressão de Gyro, trajetória de unha e conclusão de Spin.
+- **Wormhole Ambush:** Spatial Crossfire; entrada de ACT3, braço parcial e arremesso de Gyro.
+- **Steel Ball Launcher:** W; Steel Ball ascendente, tiros no impulso curto e perfuração final.
+- **Ground Predator:** S; avanço rastejante, arremesso baixo e ataque pelo chão.
+- **Horseback Crossfire:** montado; Slow Dancer e Valkyrie em deslocamento, alternando esferas e unhas.
+- **Golden Spiral:** trás; preparação de Gyro, disparos em ângulos diferentes e conclusão conjunta.
+
+Custam 25–35 de Spin e duas ou três unhas, com uma rota por combo e recarga de seis segundos ativos. Os QTEs usam somente ataques J/K/L e direções WASD, ou seus equivalentes configurados no controle. O resultado depende apenas da entrada e do tempo. Depois da captura legítima, a coreografia controla os três participantes e aplica cada impacto aprovado uma única vez. Erro não aplica o dano da etapa e libera o alvo; danos anteriores permanecem.
+
+O combate normal continua utilizável sem aceitar QTEs. As rotas respeitam 11 hits, seis contatos aéreos, orçamento de recursos e encerramento finito. Relógio, resultados, posições, Steel Balls e impactos ficam no estado serializado.
+
+## Super R — Infinite Rotation
+
+Custa 100 de Spin e uma unha. O disparo inicial percorre uma distância curta, pode ser defendido e não captura alvos fora do contato. Interromper Johnny impede um projétil residual de iniciar a Super.
+
+A sequência mostra preparação da dupla, chegada e galope de Slow Dancer, retângulo áureo, revelação de Tusk ACT4, Infinite Nail, socos ORA com poses distintas, trajetória rotatória da vítima e encerramento. ACT4 usa uma biblioteca cinematográfica própria, baseada no modelo aprovado; não aparece nos especiais normais. A arena permanece visível e a câmera fica dentro dos limites.
+
+Dano neutro de 335, com scaling calculado na entrada da Super. O valor acompanha os orçamentos atuais de Pandemonium (334), Asta (340) e Kaneki (343), sem importar os movimentos ou a apresentação deles. A entrada exige orçamento de combo suficiente; não reinicia uma sequência infinita. Se Johnny já estava montado, a montaria anterior é preservada com o tempo restante, sem criar outro cavalo. A apresentação no chão usa chegada e saída próprias.
 
 ## Arte e evidências
 
-Modelos e cels são originais produzidos para este projeto. Nenhum sprite de M.U.G.E.N., ASBR ou mangá foi extraído. Prompts estão em `sprite-prompts.json`; fontes e procedência em `asset-provenance.json` e `reference-matrix.md`.
+Os quatro modelos de Tusk v2 aprovados pelo usuário permanecem como base anatômica. A sheet rejeitada não foi integrada. Arte final original do projeto, produzida com geração integrada de imagens, sem extrair sprites de mangá, ASBR ou M.U.G.E.N. Prompts e procedência: `asset-provenance.json`, `scene-prompts-v1.json`, `horse-prompts-v1.json`, `animation-prompts-v2.json` e `reference-matrix.md`.
 
-Os seis atlases são registrados uma vez no carregamento, isolando o corpo de cada célula por alpha, com pivô comum (128,224), escala fixa por biblioteca e renderização sem interpolação. Os componentes quase transparentes dos PNGs de origem não são usados como corpo. `atlas-audit.json` verifica ausência de resíduos vermelhos visíveis e de corpos tocando as bordas das células registradas.
+São 21 atlases ativos, com registro por alpha, escala fixa por biblioteca, pivôs definidos e desenho sem interpolação. Slow Dancer usa células 384×256; ACT4 cinematográfico usa 512×384; os demais, 256×256. Resíduos quase transparentes não entram no corpo registrado; os recortes intermediários são liberados após preparar o atlas.
 
-`evidence/base/` contém capturas do jogo e uma gravação real do teclado. Não são imagens conceituais. O teste de navegador passa pela seleção real, caminha, recua, faz dash, salta pouco, atira e usa chá; o laboratório verifica os atlases e o espelhamento.
-
-## Próximas etapas do pedido original
-
-1. Finalizar a nona entrada especial com Slow Dancer na etapa de montaria.
-2. Slow Dancer, montaria temporária e fuga após o segundo golpe confirmado de um combo sofrido.
-3. Cooperações avançadas, Valkyrie, ACT4 e Infinite Rotation com abertura confirmada, restauração segura e arte própria.
-4. Validação dessas novas ações, multiplayer, balanceamento, navegador e publicação por etapa.
-
-Não considerar esta base como a conclusão do personagem completo.
-
-## Técnicas e Tusk — etapa 2
-
-Os quatro modelos v2 foram aprovados explicitamente pelo usuário em 05/12/2026. A sheet rejeitada não foi importada. ACT1/2/3 agora usam atlases próprios em golpes reais; a biblioteca de ACT4 fica preparada para a Super da etapa final, sem aparecer em normais/especiais.
-
-Há oito especiais executáveis. A nona entrada, Slow Dancer, permanece bloqueada até a etapa de montaria para não oferecer um comando sem apresentação funcional. Nail Barrage gasta três unhas e dispara em três momentos; Drill gasta duas e tem preparação maior; Tracking Hole exige contato do projétil com o chão, avisa por 12 ticks, percorre no máximo 245 px e expira; ACT3 permite frente/trás/cima curta, respeitando paredes, corpos, terreno e bordas. Crossfire usa um braço parcial próprio entre dois portais, com unhas e uma esfera física se disponível.
-
-Gyro dispõe de exatamente duas Steel Balls na simulação. Seus novos sprites e os do chá têm mãos/holsters vazios: as esferas são desenhadas separadamente nas mesmas coordenadas que colidem. Preparação, lançamento, ricochete, retorno e recuperação são serializados. Só a ida pode atingir. Golden Spin Tandem gasta duas unhas e 35 de Spin, combina dois disparos e uma esfera disponível, e oferece até quatro coberturas de normais comandados durante quatro segundos, sem renovar a duração. Recarga de 12 segundos.
-
-Os treze atlases ativos foram auditados no navegador: pivôs comuns, alpha e margens preservados. As estrelas vermelhas legítimas de ACT3 são diferenciadas do matte vermelho de recorte. `evidence/powers/` contém capturas de execução real dos seis novos ataques e o resultado da medição de 180 frames. Essa medição avalia tempo de simulação/renderização na máquina de teste; não representa uma garantia de FPS em outros computadores.
-
-## Slow Dancer — etapa 3
-
-`↓↓K` está funcional: custa 20 de Spin, exige uma borda com acesso firme e espaço livre, traz o cavalo fisicamente e anima Johnny puxando o corpo para a sela. A montaria dura 300 ticks de combate ativo e tem cooldown de 900 ticks desde a chamada. Hitstop e cenas confirmadas respeitam o relógio da simulação. O mesmo comando permite desmontar sem pagar novamente. Terrenos sem acesso firme pela borda, como o abismo de Clover, não permitem chamar o cavalo através do vazio.
-
-Há nove variações de normais montados, com três famílias corporais: tiro leve, rajada e investida. Os tiros partem da mão elevada e miram uma vez, seguindo uma trajetória física; não perseguem o alvo. Movimento, dash, hurtboxes e pushbox acompanham a nova forma. Chá, Tracking Hole e portais exigem desmontar; os ataques de unha/Spin permanecem disponíveis. O impulso voluntário de W continua abaixo de 55 px.
-
-No segundo contato não bloqueado de um mesmo combo, Johnny cai mantendo vida, stun, combo e velocidade recebida. Slow Dancer avisa por dez ticks antes de fugir. Sua colisão física pode atingir uma única vez por 14 de dano base e admite defesa/esquiva. Não há ataque extra de Gyro no pânico. Recuperação real zera a contagem; golpes de combos separados não somam dois. KO, captura, fim de round e viagem de arena limpam a montaria sem modificar a captura do motor.
-
-Os cinco atlases novos incluem entrada/corrida/pânico, combate montado, defesa/dano, transições e Valkyrie. A participação ofensiva de Valkyrie pertence às rotas da etapa 4; seu atlas está preparado. Slow Dancer usa células de 384×256 para acomodar as caudas do galope sem reduzir a personagem. Os demais mantêm 256×256, com escala fixa e pivôs definidos. Os recortes temporários são liberados depois de preparar o atlas para evitar uma segunda cópia de cada cel em memória.
-
-`evidence/horse/` contém capturas reais, execução verificada e `mount-combo-panic.webm`: 260 frames de comandos simulados pelo motor no navegador, incluindo chamada, montaria, combo recebido e fuga. A medição de 180 frames via `requestAnimationFrame` em Chrome local de produção registrou aproximadamente 60,8 FPS médios, intervalo p95 de 16,8 ms e custo de simulação/desenho p95 de 2,5 ms. Houve um intervalo máximo de 150 ms; a medição não representa garantia de ausência de quedas em qualquer máquina.
-
-As seis rotas cooperativas avançadas e a Super Infinite Rotation continuam pendentes. Esta etapa não declara o personagem completo nem integra a branch à `main`.
+`evidence/base/`, `powers/`, `horse/` e `scenes/` contêm capturas e gravações do motor real. `scenes/infinite-rotation.webm` registra a Super; `scenes/execution.json` documenta as seis rotas, resultados, impactos e medição de custo. Consulte `validation.md` para comandos, resultados e limites dos testes. As coreografias, quantidades, cura, duração e regras de combate são adaptações do M.S.F.D., não afirmações de reprodução literal de todas as regras do mangá.

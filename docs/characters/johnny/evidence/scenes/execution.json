@@ -1,0 +1,177 @@
+{
+  "routes": [
+    {
+      "route": "ricochet",
+      "offer": "ricochet",
+      "last": {
+        "route": "ricochet",
+        "reason": "finished",
+        "results": [
+          "PERFECT",
+          "PERFECT",
+          "PERFECT"
+        ],
+        "damage": 82
+      },
+      "clips": [
+        "idle",
+        "johnnyRelayShot",
+        "johnnyRelayLow",
+        "johnnyRelayCharge",
+        "throwRecover"
+      ],
+      "contacts": 3,
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    },
+    {
+      "route": "ambush",
+      "offer": "ambush",
+      "last": {
+        "route": "ambush",
+        "reason": "finished",
+        "results": [
+          "PERFECT",
+          "PERFECT",
+          "PERFECT"
+        ],
+        "damage": 83
+      },
+      "clips": [
+        "idle",
+        "johnnyWormhole",
+        "johnnyCrossfire",
+        "johnnyRelayShot",
+        "throwRecover"
+      ],
+      "contacts": 4,
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    },
+    {
+      "route": "launcher",
+      "offer": "launcher",
+      "last": {
+        "route": "launcher",
+        "reason": "finished",
+        "results": [
+          "PERFECT",
+          "PERFECT",
+          "PERFECT"
+        ],
+        "damage": 93
+      },
+      "clips": [
+        "idle",
+        "johnnyRelayShot",
+        "johnnyRelayAir",
+        "johnnyRelayCharge",
+        "throwRecover"
+      ],
+      "contacts": 4,
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    },
+    {
+      "route": "predator",
+      "offer": "predator",
+      "last": {
+        "route": "predator",
+        "reason": "finished",
+        "results": [
+          "PERFECT",
+          "PERFECT",
+          "PERFECT"
+        ],
+        "damage": 79
+      },
+      "clips": [
+        "idle",
+        "johnnyRelayLow",
+        "throwRecover"
+      ],
+      "contacts": 3,
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    },
+    {
+      "route": "horseback",
+      "offer": "horseback",
+      "last": {
+        "route": "horseback",
+        "reason": "finished",
+        "results": [
+          "PERFECT",
+          "PERFECT",
+          "PERFECT"
+        ],
+        "damage": 93
+      },
+      "clips": [
+        "horseIdle",
+        "horseBarrage",
+        "horseDrill",
+        "horseStop"
+      ],
+      "contacts": 4,
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    },
+    {
+      "route": "spiral",
+      "offer": "spiral",
+      "last": {
+        "route": "spiral",
+        "reason": "finished",
+        "results": [
+          "PERFECT",
+          "PERFECT",
+          "PERFECT",
+          "PERFECT"
+        ],
+        "damage": 100
+      },
+      "clips": [
+        "idle",
+        "johnnyRelayCharge",
+        "johnnyRelayShot",
+        "johnnyRelayLow",
+        "guardHigh"
+      ],
+      "contacts": 5,
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    }
+  ],
+  "super": {
+    "began": true,
+    "last": {
+      "route": "super",
+      "reason": "finished",
+      "results": [],
+      "damage": 335
+    },
+    "contacts": 10,
+    "states": [
+      "throwRecover",
+      "hitstun"
+    ],
+    "timing": {
+      "p95": 2.3999999910593033,
+      "max": 6,
+      "frames": 544
+    }
+  }
+}

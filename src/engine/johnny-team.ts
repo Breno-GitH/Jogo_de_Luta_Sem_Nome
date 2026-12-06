@@ -1,3 +1,5 @@
+import { newJohnnyRelay, type JohnnyRelay } from "./johnny-scenes";
+import { johnnySuperId } from "./johnny-scene-data";
 import type { Fighter, Match } from "./combat";
 import type { CommandBuffer } from "./input";
 import type { Button } from "./types";
@@ -44,6 +46,7 @@ export interface JohnnyShot {
   direction: number;
 }
 export interface JohnnyTeam {
+  relay: JohnnyRelay;
   horse: JohnnyHorse;
   powers: JohnnyPowers;
   nails: number;
@@ -62,6 +65,7 @@ export interface JohnnyTeam {
 }
 export function newJohnny(x: number, facing: number): JohnnyTeam {
   return {
+    relay: newJohnnyRelay(),
     horse: newJohnnyHorse(),
     powers: newJohnnyPowers(),
     nails: 10,
@@ -133,7 +137,10 @@ export function johnnySpecialCommand(buffer: CommandBuffer, b: Button) {
 }
 export function beginJohnny(f: Fighter, id: string) {
   const s = f.johnny!;
-  s.nails -= johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0;
+  s.nails -=
+    id === johnnySuperId
+      ? 1
+      : (johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0);
   s.cast++;
   s.released = false;
   beginJohnnyHorse(f, id);
@@ -154,7 +161,7 @@ export function auditJohnnyTeam(match: Match) {
     johnnyStageMoving(match)
   )
     for (const f of match.fighters)
-      if (f.johnny) {
+      if (f.johnny && !f.johnny.relay?.scene) {
         cleanupJohnnyHorse(f);
         const p = f.johnny.powers;
         f.johnny.shots = [];
@@ -238,7 +245,23 @@ export function stepJohnny(f: Fighter, match: Match) {
     f.stateFrame >= (f.move?.startup ?? Infinity)
   ) {
     s.released = true;
-    if (f.moveId === "johnnyTea") {
+    if (f.moveId === johnnySuperId) {
+      const x = f.x + (johnnyMounted(f) ? 50 : 36) * f.facing,
+        y = f.y - (johnnyMounted(f) ? 145 : 51);
+      s.shots.push({
+        id: s.cast,
+        move: johnnySuperId,
+        x,
+        y,
+        previousX: x,
+        previousY: y,
+        ...(johnnyMounted(f)
+          ? mountedNailVector(f, x, y, 16)
+          : { vx: 16 * f.facing, vy: 0 }),
+        life: 14,
+        direction: f.facing,
+      });
+    } else if (f.moveId === "johnnyTea") {
       // Only the actual ingestion frame grants resources; interruptions get nothing.
       s.nails = Math.min(10, s.nails + 4);
       const heal = Math.min(

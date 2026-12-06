@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created": "2026-12-05",
-  "status": "original project artwork; character implementation in progress",
+  "status": "original project artwork; stages 1–4 integrated and validated in the engine",
   "references": [
     {
       "url": "https://www.youtube.com/watch?v=XOdC5G4B-fc",
@@ -214,6 +214,33 @@
       "originGame": null,
       "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
       "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "path": "public/sprites/johnny/johnny-relay-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-relay-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/act4-super-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
     }
   ]
 }

@@ -59,3 +59,29 @@ Os testes reais de navegador confirmaram teclado, ataques montados, dois contato
 A gravação `evidence/horse/mount-combo-panic.webm` usa 260 frames reais do motor com entradas de jogador. A medição de 180 frames em Chrome local de produção registrou cerca de 60,8 FPS médios, p95 de 16,8 ms entre frames e custo de simulação/desenho p95 de 2,5 ms. O maior intervalo foi 150 ms. Não é uma garantia de desempenho em outros equipamentos. Os PNGs temporários de recorte não ficam duplicados no cache após registrar o atlas.
 
 A etapa 4 continua pendente: rotas cooperativas avançadas, atuação de Valkyrie nessas rotas e Super Infinite Rotation. ACT4 tem arte própria preparada, mas ainda não é uma Super funcional. A branch permanece em PR draft; não há integração na main nem declaração de personagem completo.
+
+
+## Rotas cooperativas e Infinite Rotation — etapa 4
+
+A etapa final substitui os avisos de pendência das etapas anteriores. Seis famílias usam 18 ações com trajetórias e poses distintas, três ou quatro QTEs por rota, confirmação normal do starter e impactos cinematográficos autorizados pela simulação. Acrescentadas três bibliotecas originais de 24 cels: Johnny, Gyro e ACT4 cinematográfico. Valkyrie participa da rota montada.
+
+A Super usa dez impactos únicos em 465 ticks de coreografia, acrescidos de hitstop e encerramento. Custo de 100 de Spin e uma unha; abertura física, defesa, whiff e interrupção verificados. Dano neutro de 335, scaling na entrada; comparação com dados atuais de Xebec (334), Asta (340) e Kaneki (343). ACT4 permanece exclusivo da Super. Não foi criada outra Rika, arena ou sistema de combate independente.
+
+Testes novos cobrem todas as rotas, Perfect/Good/Miss, parceiro distante, vítima aérea, lados invertidos, bordas, recursos, dano único, interrupção da preparação, captura, KO, mudança de arena, timeout, idempotência, snapshot/restore por frame, BOT e entradas de controle USB simuladas pela classe real de gamepad. Não houve teste com um controle USB físico conectado.
+
+O conjunto de regressão reúne os testes de Johnny, combate, movimento, capturas de Yuta, Ben, Kaneki e BOT. Os testes LAN usam dois clientes Socket.IO locais reais, envio com atraso de input e comparação de hash em todos os frames. Foram verificados uma rota com QTE e a Super inteira, além do teste anterior de 900 frames. Isso não mede latência de dois computadores em uma rede física.
+
+Chrome executa as seis rotas com starters reais; captura os prompts, contatos, retângulo áureo, revelação, ORA, Infinite Rotation e retorno. A gravação usa `captureStream` do canvas e um avanço por `requestAnimationFrame`, sem imagens conceituais. Testes separados usam teclado real para J+K, J e R e contam os desenhos de cavalo na Super iniciada no chão ou na sela. A auditoria de 21 atlases verifica alpha e margens; não constitui garantia subjetiva de fidelidade absoluta.
+
+Comandos principais:
+
+```powershell
+npx tsc --noEmit
+npm run build
+npx vitest run tests/johnny-base.test.ts tests/johnny-powers.test.ts tests/johnny-horse.test.ts tests/johnny-scenes.test.ts tests/johnny-network.test.ts tests/johnny-scenes-network.test.ts tests/combat.test.ts tests/movement.test.ts tests/yuta-capture-safety.test.ts tests/ben-combat.test.ts tests/kaneki-combat.test.ts tests/bot.test.ts --maxWorkers=1
+npx playwright test e2e/johnny-base.pw.mjs e2e/johnny-powers.pw.mjs e2e/johnny-horse.pw.mjs e2e/johnny-performance.pw.mjs e2e/johnny-scenes.pw.mjs --workers=1
+```
+
+Os resultados finais de navegador/XAMPP e os números de desempenho ficam nos JSONs de evidência. O aviso de chunks acima de 500 kB permanece na build. As duas falhas herdadas da entrada de Yuta, já reproduzidas em `main` e descritas acima, não foram alteradas; não se afirma que a suíte inteira do repositório está verde. A entrega fica na branch/PR, sem merge ou push forçado na `main`.
+
+Resultado final do conjunto automatizado: **255 testes em 12 arquivos aprovados**, incluindo 37 testes novos de coreografia e dois cenários novos por Socket.IO. TypeScript aprovado. Os 21 atlases ativos passaram na auditoria do navegador. O teste inicial de teclado foi ajustado para observar o primeiro frame do prompt por RAF; a janela de gameplay não foi ampliada para fazê-lo passar.

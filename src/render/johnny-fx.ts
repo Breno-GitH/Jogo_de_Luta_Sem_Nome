@@ -242,6 +242,37 @@ export function drawJohnnyPortals(
       }
     }
   }
+  if (
+    !front &&
+    f.state === "attack" &&
+    f.moveId === "johnnyInfiniteRotation" &&
+    f.stateFrame < 30
+  ) {
+    const mounted = f.johnny?.horse.phase === "mounted",
+      y = f.y - (mounted ? 145 : 51),
+      x = f.x + f.facing * (mounted ? 50 : 36);
+    c.save();
+    c.strokeStyle = "#f4d790";
+    c.globalAlpha = 0.3 + f.stateFrame / 60;
+    c.setLineDash([7, 5]);
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x + f.facing * 200, f.y - 51);
+    c.stroke();
+    c.setLineDash([]);
+    c.beginPath();
+    c.ellipse(
+      x,
+      y,
+      8 + f.stateFrame * 0.25,
+      12 + f.stateFrame * 0.25,
+      f.stateFrame * 0.1,
+      0,
+      7,
+    );
+    c.stroke();
+    c.restore();
+  }
   if (front) return;
   for (const h of p.holes) {
     c.save();

@@ -1,3 +1,4 @@
+import { johnnyScenePose } from "../engine/johnny-scenes";
 import type { AnimationData, AnimationClip } from "./animator";
 import type { Fighter } from "../engine/combat";
 import { Animator } from "./animator";
@@ -52,6 +53,15 @@ export const johnnyAnimations: AnimationData = {
   scale: 1,
   clips: {
     ...johnnyMountedClips,
+    johnnyRelayShot: cel("johnny-relay", seq(0), [4, 5, 4, 4, 5, 6]),
+    johnnyRelayLow: cel("johnny-relay", seq(6), [4, 4, 4, 4, 6, 6]),
+    johnnyRelayAir: cel("johnny-relay", seq(12), [4, 4, 4, 5, 6, 7]),
+    johnnyRelayCharge: cel("johnny-relay", seq(18), [5, 5, 5, 5, 6, 6]),
+    johnnyInfiniteRotation: cel(
+      "johnny-relay",
+      seq(18),
+      [10, 10, 10, 1, 21, 22],
+    ),
     idle: movement(0),
     walkForward: movement(1, [5, 5, 5, 5, 5, 5]),
     walkBack: movement(2, [6, 6, 6, 6, 6, 6]),
@@ -136,6 +146,10 @@ export const gyroAnimations: AnimationData = {
     backward: cel("gyro", seq(12), [6, 6, 6, 6, 6, 6], true, 2),
     throw: cel("gyro", seq(18), [4, 5, 4, 4, 7, 8], false, 2),
     cover: cel("gyro", seq(24), [4, 4, 5, 5, 5, 6], false, 2),
+    gyroRelayLow: cel("gyro-relay", seq(0), [4, 4, 4, 5, 5, 6]),
+    gyroRelayUpper: cel("gyro-relay", seq(6), [4, 4, 4, 5, 5, 6]),
+    gyroRelayCharge: cel("gyro-relay", seq(12), [5, 5, 5, 5, 5, 5], true),
+    gyroRelayDash: cel("gyro-relay", seq(18), [4, 4, 4, 4, 4, 4], true),
     tea: cel("tea", seq(6), [8, 10, 10, 8, 12, 14], false, 2),
   },
 };
@@ -170,6 +184,12 @@ export const tuskAnimations: AnimationData[] = [1, 2, 3, 4].map((act) => ({
 }));
 /** All animation timing follows the fixed simulation clock, including LAN restores. */
 export function tickJohnnyAnimation(f: Fighter, a: Animator) {
+  const scene = johnnyScenePose(f);
+  if (scene) {
+    a.update(scene.clip);
+    a.seekTick(scene.tick);
+    return;
+  }
   const horse = johnnyMountedPose(f);
   if (horse) {
     a.update(horse.clip);
@@ -201,3 +221,19 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
   a.update(clip);
   a.seekTick(tick);
 }
+
+export const act4SuperAnimations: AnimationData = {
+  sheet: "johnny/act4-super-v1.png",
+  frameWidth: 512,
+  frameHeight: 384,
+  columns: 6,
+  pivot: { x: 256, y: 352 },
+  scale: 1,
+  clips: {
+    idle: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8], true),
+    reveal: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8]),
+    right: cel("act4-super", seq(6), [3, 3, 3, 3, 3, 3], true),
+    left: cel("act4-super", seq(12), [3, 3, 3, 3, 3, 3], true),
+    finish: cel("act4-super", seq(18), [8, 8, 8, 8, 8, 8]),
+  },
+};

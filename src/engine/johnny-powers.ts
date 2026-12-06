@@ -13,7 +13,8 @@ import {
 
 export interface SteelBall {
   slot: 0 | 1;
-  phase: "available" | "windup" | "flight" | "return" | "recovery";
+  phase:
+    "available" | "windup" | "flight" | "return" | "recovery" | "cinematic";
   x: number;
   y: number;
   previousX: number;
@@ -543,8 +544,14 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
     const move =
       (p.variant === "mounted" ? mountedJohnnyAttack(p.move) : undefined) ??
       f.data.moves[p.move] ??
-      f.data.specialMoves?.[p.move];
+      f.data.specialMoves?.[p.move] ??
+      f.data.superMoves?.[p.move];
     if (!move || p.life <= 0 || p.x < 0 || p.x > 1280) return false;
+    if (
+      move.super &&
+      (f.state !== "attack" || f.moveId !== p.move || p.id !== s.cast)
+    )
+      return false;
     if (
       p.kind === "holeSeed" &&
       hasMainFloor(match.arena, p.x) &&
@@ -562,7 +569,12 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       };
     if (johnnySolid(match, volume)) return false;
     if (p.pierced) return true;
-    const contact = { ...move, kind: "johnnyNail", box: volume, cancels: [] };
+    const contact = {
+      ...move,
+      kind: move.super ? move.kind : "johnnyNail",
+      box: volume,
+      cancels: [],
+    };
     const hit = match.applyCompanionContact(
       f,
       contact,
@@ -574,6 +586,6 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       p.pierced = true;
       return true;
     }
-    return !hit;
+    return !hit && !s.relay.scene;
   });
 }

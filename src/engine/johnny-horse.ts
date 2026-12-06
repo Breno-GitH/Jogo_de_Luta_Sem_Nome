@@ -44,6 +44,7 @@ export function johnnyStageMoving(m: Match) {
   const a = m.arena;
   return !!(
     a.transition ||
+    a.god?.transition ||
     a.dojo?.transition ||
     a.cairo?.travel ||
     a.ben?.lift ||

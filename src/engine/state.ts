@@ -1,3 +1,4 @@
+import {newJohnnyRelay} from './johnny-scenes';
 import { Match, Fighter, character } from "./combat";
 import type { CommandBuffer } from "./input";
 import { characterById } from "./characters";
@@ -173,7 +174,7 @@ export function restore(state: MatchState, match = new Match()): Match {
       Object.fromEntries(fighterKeys.map((key) => [key, clone(saved[key])])),
     );
     fighter.buffer.restore(saved.buffer);
-    if (fighter.johnny) {fighter.johnny.powers ??= newJohnnyPowers();fighter.johnny.horse??=newJohnnyHorse();}
+    if (fighter.johnny) {fighter.johnny.relay??=newJohnnyRelay();fighter.johnny.powers ??= newJohnnyPowers();fighter.johnny.horse??=newJohnnyHorse();}
     if(fighter.yuta){
       fighter.yuta.beam??=newYutaBeam();
       const s=fighter.yuta;

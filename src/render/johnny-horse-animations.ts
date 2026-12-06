@@ -1,3 +1,4 @@
+import { johnnyScene } from "../engine/johnny-scenes";
 import type { AnimationData, AnimationClip } from "./animator";
 import type { Fighter } from "../engine/combat";
 const row = (r: number) => Array.from({ length: 6 }, (_, i) => r * 6 + i);
@@ -90,6 +91,7 @@ export function johnnyMountedPose(
           ? "horseMedium"
           : "horseHeavy"
       : ({
+          johnnyInfiniteRotation: "horseDrill",
           johnnyNailBullet: "horseBullet",
           johnnyNailBarrage: "horseBarrage",
           johnnyGoldenDrill: "horseDrill",
@@ -98,6 +100,20 @@ export function johnnyMountedPose(
   return { clip: id, tick: f.stateFrame };
 }
 export function johnnyBodyYOffset(f: Fighter) {
+  const scene = f.match && johnnyScene(f.match);
+  if (scene) {
+    if (
+      scene.owner !== f.id ||
+      scene.route !== "super" ||
+      scene.mounted ||
+      scene.phase !== "action"
+    )
+      return 0;
+    if (scene.age >= 40 && scene.age < 65) return (-70 * (scene.age - 40)) / 25;
+    if (scene.age >= 198 && scene.age < 222)
+      return (-70 * (222 - scene.age)) / 24;
+    return 0;
+  }
   const h = f.johnny?.horse;
   return !h
     ? 0

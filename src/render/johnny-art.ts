@@ -3,8 +3,23 @@ import { registerArenaSheet } from "./arena-registration";
 const cache = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
 const layouts: Record<
   string,
-  { rows: number; reference: number; target: number; width?: number }
+  {
+    rows: number;
+    reference: number;
+    target: number;
+    width?: number;
+    height?: number;
+  }
 > = {
+  "johnny/johnny-relay-v1.png": { rows: 4, reference: 0, target: 74 },
+  "johnny/gyro-relay-v1.png": { rows: 4, reference: 0, target: 135 },
+  "johnny/act4-super-v1.png": {
+    rows: 4,
+    reference: 0,
+    target: 275,
+    width: 512,
+    height: 384,
+  },
   "johnny/movement-v1.png": { rows: 5, reference: 174, target: 74 },
   "johnny/combat-v1.png": { rows: 5, reference: 174, target: 74 },
   "johnny/reactions-v1.png": { rows: 5, reference: 174, target: 74 },
@@ -40,9 +55,11 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
   // The prepared atlas is the cache; do not also retain all temporary full-resolution cels.
   const rows = registerArenaSheet(image, 6, layout.rows, false),
     atlas = document.createElement("canvas");
-  const width = layout.width ?? 256;
+  const width = layout.width ?? 256,
+    height = layout.height ?? 256,
+    pivotY = height - 32;
   atlas.width = 6 * width;
-  atlas.height = 256 * layout.rows;
+  atlas.height = height * layout.rows;
   const c = atlas.getContext("2d")!;
   c.imageSmoothingEnabled = false;
   rows.forEach((row, y) =>
@@ -53,12 +70,12 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
           : layout.target / (layout.reference || rows[0][0].height);
       c.save();
       c.beginPath();
-      c.rect(x * width, y * 256, width, 256);
+      c.rect(x * width, y * height, width, height);
       c.clip();
       c.drawImage(
         cel.image,
         x * width + width / 2 - Math.round(cel.pivot * scale),
-        y * 256 + 224 - Math.round(cel.height * scale),
+        y * height + pivotY - Math.round(cel.height * scale),
         Math.round(cel.width * scale),
         Math.round(cel.height * scale),
       );

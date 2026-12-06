@@ -132,6 +132,8 @@ export function movesContent(id: CharacterId, b: Bindings) {
   const atk = `${light} / ${medium} / ${heavy}`;
   const moves: Record<CharacterId, string[]> = {
     johnny: [
+      `Rotas cooperativas|Após um golpe confirmado, J + K aceita a oportunidade. Dispare sem direção para Golden Ricochet; segure W para Launcher, S para Ground Predator, trás para Golden Spiral; Spatial Crossfire abre Wormhole Ambush e montado abre Horseback Crossfire. QTEs usam apenas os ataques e as direções configuradas. Custo de 25–35 Spin e 2–3 unhas, uma rota por combo e 6 s de recarga.`,
+      `Infinite Rotation|R: 100 Spin e uma unha. Disparo de abertura com alcance curto e defesa normal; só o contato válido inicia a sequência de Slow Dancer, retângulo áureo e Tusk ACT4. ACT4 é exclusivo desta Super.`,
       `Movimento|Avanço e recuo com os braços. W executa um impulso curto; não há superpulo. Shift faz uma arrancada baixa.`,
       `Unhas|Dez disparos. ${light}/${medium} em pé e no ar gastam uma unha; agachado, ${medium} dispara baixo.`,
       `Corpo a corpo|${light} agachado e ${heavy} não gastam unhas. U inicia um agarrão próximo.`,
