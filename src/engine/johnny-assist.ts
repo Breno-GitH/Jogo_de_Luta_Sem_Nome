@@ -98,7 +98,9 @@ export function requestJohnnyAssist(f: Fighter, kind: AssistKind) {
     riding: kind === "horseback",
   });
   const g = s.gyro;
-  g.x = facing === 1 ? -85 : 1365;
+  // Start just outside Johnny's immediate reach instead of crossing 1280px.
+  // The 155px approach still has a visible dash and deterministic startup.
+  g.x = target - facing * 155;
   g.y = mainFloorHeight(m.arena, target);
   g.facing = facing;
   g.mode = "forward";
@@ -210,7 +212,9 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
     g.tick = a.tick;
     if (s.powers.balls.some((b) => b.phase !== "available")) return;
     g.x -= a.facing * (a.riding ? 23 : 18);
-    if (g.x < -90 || g.x > 1370) {
+    // A short 155px withdrawal closes the assist instead of keeping Gyro
+    // on screen until he traverses the full stage.
+    if (Math.abs(g.x - a.target) >= 155) {
       a.phase = "absent";
       a.tick = 0;
       g.x = a.facing === 1 ? -100 : 1380;
