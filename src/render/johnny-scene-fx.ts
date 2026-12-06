@@ -9,6 +9,8 @@ type Sheets = Map<string, HTMLImageElement | HTMLCanvasElement>;
 const gyro = new Animator(gyroAnimations),
   horse = new Animator(slowDancerAnimations),
   act4 = new Animator(act4SuperAnimations);
+/** ACT4 2.0 measured ~183px against Samurai 130px. 0.76 targets ~139px. */
+export const ACT4_SCENE_SCALE = 0.76;
 function draw(
   c: CanvasRenderingContext2D,
   sheets: Sheets,
@@ -19,6 +21,7 @@ function draw(
   y: number,
   facing: number,
   alpha = 1,
+  renderScale = 1,
 ) {
   a.update(clip);
   a.seekTick(t);
@@ -28,7 +31,8 @@ function draw(
   c.save();
   c.globalAlpha = alpha;
   c.translate(Math.round(x), Math.round(y));
-  c.scale(facing, 1);
+  // Anchor at the Animator pivot (feet); never scale the world position.
+  c.scale(facing * renderScale, renderScale);
   c.drawImage(
     image,
     s.x,
@@ -118,6 +122,7 @@ export function drawJohnnySceneCompanions(
     s.floor,
     s.facing,
     Math.min(1, (t - 47) / 6, (188 - t) / 7),
+    ACT4_SCENE_SCALE,
   );
 }
 export function drawJohnnySceneEffects(
