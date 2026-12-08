@@ -1,217 +1,93 @@
-import type { Match } from "../engine/combat";
-import { johnnyScene } from "../engine/johnny-scenes";
-import { johnnySuperBeats } from "../engine/johnny-scene-data";
-import { Animator } from "./animator";
-import { gyroAnimations, act4SuperAnimations } from "./johnny-animations";
-import { slowDancerAnimations } from "./johnny-horse-animations";
-import { drawGoldenSpiral } from "./johnny-spin-fx";
-type Sheets = Map<string, HTMLImageElement | HTMLCanvasElement>;
-const gyro = new Animator(gyroAnimations),
-  horse = new Animator(slowDancerAnimations),
-  act4 = new Animator(act4SuperAnimations);
-/** ACT4 2.0 measured ~183px against Samurai 130px. 0.76 targets ~139px. */
-export const ACT4_SCENE_SCALE = 0.76;
-function draw(
-  c: CanvasRenderingContext2D,
-  sheets: Sheets,
-  a: Animator,
-  clip: string,
-  t: number,
-  x: number,
-  y: number,
-  facing: number,
-  alpha = 1,
-  renderScale = 1,
-) {
-  a.update(clip);
-  a.seekTick(t);
-  const s = a.sprite(),
-    image = sheets.get(s.sheet);
-  if (!image) return;
-  c.save();
-  c.globalAlpha = alpha;
-  c.translate(Math.round(x), Math.round(y));
-  // Anchor at the Animator pivot (feet); never scale the world position.
-  c.scale(facing * renderScale, renderScale);
-  c.drawImage(
-    image,
-    s.x,
-    s.y,
-    s.width,
-    s.height,
-    -s.pivot.x,
-    -s.pivot.y,
-    s.width,
-    s.height,
-  );
-  c.restore();
+import type { Match } from '../engine/combat';
+import { johnnyScene } from '../engine/johnny-scenes';
+import { act4ActionAt,johnnySuperActions } from '../engine/johnny-scene-data';
+import { Animator } from './animator';
+import { gyroAnimations,act4SuperAnimations } from './johnny-animations';
+import { slowDancerAnimations } from './johnny-horse-animations';
+import { drawGoldenSpiral } from './johnny-spin-fx';
+type Sheets=Map<string,HTMLImageElement|HTMLCanvasElement>;
+const gyro=new Animator(gyroAnimations),horse=new Animator(slowDancerAnimations),act4=new Animator(act4SuperAnimations);
+/** User-approved reduction, applied equally to every atlas/pose around the feet pivot. */
+export const ACT4_SCENE_SCALE=.76;
+function draw(c:CanvasRenderingContext2D,sheets:Sheets,a:Animator,clip:string,t:number,x:number,y:number,facing:number,alpha=1,renderScale=1){
+  a.update(clip);a.seekTick(t);const s=a.sprite(),image=sheets.get(s.sheet);if(!image)return;
+  c.save();c.globalAlpha=alpha;c.translate(Math.round(x),Math.round(y));c.scale(facing*renderScale,renderScale);
+  c.drawImage(image,s.x,s.y,s.width,s.height,-s.pivot.x,-s.pivot.y,s.width,s.height);c.restore();
 }
-export function johnnySceneCamera(m: Match) {
-  const s = johnnyScene(m);
-  if (!s) return;
-  const a = m.fighters[s.owner],
-    b = m.fighters[s.victim],
-    scale = s.phase === "ora" ? 1.13 : s.phase === "rotation" ? 1.08 : 1.04,
-    half = 640 / scale;
-  return {
-    x: Math.max(half, Math.min(1280 - half, (a.x + b.x) / 2)),
-    y: 360,
-    scale,
-    shakeX: s.hold ? Math.sin(s.clock * 2) * 2 : 0,
-    shakeY: s.hold ? 1 : 0,
-  };
+export function johnnySceneCamera(m:Match){
+  const s=johnnyScene(m);if(!s)return;
+  const a=m.fighters[s.owner],b=m.fighters[s.victim],t=s.age,action=act4ActionAt(t);
+  const scale=s.phase==='reveal'?1.14:s.phase==='heavy'?1.12:s.phase==='ora2'?1.11:s.phase==='thanks'?1.08:s.phase==='rotation'?1.1:1.06;
+  const half=640/scale,focus=s.phase==='thanks'?a.x+45*s.facing:(a.x+b.x)/2;
+  const contact=action&&t>=action.contact&&t<action.contact+Math.min(3,action.weight+1);
+  return{x:Math.max(half,Math.min(1280-half,focus)),y:360,scale,shakeX:contact?Math.sin(s.clock*2.1)*action.weight:0,shakeY:s.hold?Math.min(2,s.hold):0};
 }
-export function drawJohnnySceneCompanions(
-  c: CanvasRenderingContext2D,
-  m: Match,
-  sheets: Sheets,
-) {
-  const s = johnnyScene(m);
-  if (!s) return;
-  const a = m.fighters[s.owner],
-    b = m.fighters[s.victim],
-    g = a.johnny!.gyro,
-    t = s.age;
-  draw(c, sheets, gyro, "gyroRelayCharge", t, g.x, g.y, s.facing);
-  if (!s.mounted && s.phase !== "release") {
-    if (t < 36)
-      draw(
-        c,
-        sheets,
-        horse,
-        "gallop",
-        t,
-        a.johnny!.prelude?.x ?? a.x,
-        s.floor,
-        s.facing,
-      );
-    else if (t >= 62 && t < 90)
-      draw(
-        c,
-        sheets,
-        horse,
-        "gallop",
-        t,
-        a.x - (t - 62) * 22 * s.facing,
-        s.floor,
-        -s.facing,
-      );
+export function drawJohnnySceneCompanions(c:CanvasRenderingContext2D,m:Match,sheets:Sheets){
+  const s=johnnyScene(m);if(!s)return;
+  const a=m.fighters[s.owner],b=m.fighters[s.victim],g=a.johnny!.gyro,t=s.age;
+  if(t<90||t>=290||s.phase==='release')draw(c,sheets,gyro,t<34||t>=290&&t<308?'transfer':t<70?'gyroRelayLow':'backward',t>=290?t-290:t,g.x,g.y,s.facing);
+  if(!s.mounted&&s.phase!=='release'){
+    if(t<34)draw(c,sheets,horse,'gallop',t,a.johnny!.prelude?.x??a.x,s.floor,s.facing);
+    else if(t>=52&&t<82)draw(c,sheets,horse,'gallop',t,a.x-(t-52)*22*s.facing,s.floor,-s.facing);
   }
-  if (s.phase === "release" || t < 47 || t > 185) return;
-  const last = johnnySuperBeats.filter((x) => x.at <= t).at(-1),
-    next = johnnySuperBeats.find((x) => x.at >= t && x.visual !== "nail");
-  const hit = last && t - last.at < 4 ? last : next;
-  const clip =
-    t < 71
-      ? "reveal"
-      : hit?.visual === "upper"
-        ? "upper"
-        : hit?.visual === "finish" || t >= 157
-          ? "finish"
-          : hit?.visual === "left"
-            ? "left"
-            : "right";
-  const tick = t < 71 ? (t - 47) * 1.6 : hit ? Math.max(0, t - hit.at + 9) : 0;
-  draw(
-    c,
-    sheets,
-    act4,
-    clip,
-    tick,
-    b.x - (clip === "upper" ? 80 : 108) * s.facing,
-    s.floor,
-    s.facing,
-    Math.min(1, (t - 47) / 6, (188 - t) / 7),
-    ACT4_SCENE_SCALE,
-  );
+  if(s.phase==='release'||t<58||t>=340)return;
+  const action=act4ActionAt(t);
+  let clip='idle',tick=(t-58)%48,x=b.x-78*s.facing,y=t>=94?Math.min(s.floor,b.y+25):s.floor;
+  if(t<76){clip='reveal';tick=t-58;}
+  else if(action){
+    clip=action.clip;
+    const before=t<=action.contact;
+    const frame=before?Math.min(3,Math.floor(3*(t-action.start)/(action.contact-action.start))):Math.min(5,3+Math.floor(3*(t-action.contact)/(action.end-action.contact)));
+    const data=act4SuperAnimations.clips[clip];
+    tick=(data.durations??[1,1,1,1,1,1]).slice(0,frame).reduce((sum,n)=>sum+n,0);
+    const u=(t-action.start)/(action.end-action.start);
+    x+=(Math.sin(u*Math.PI)*9-5)*s.facing;
+    if(s.phase==='ora2')y-=action.clip.startsWith('pursuit')?Math.sin(u*Math.PI)*24:0;
+  }else if(t>=330){clip='heavy3';tick=5;}
+  draw(c,sheets,act4,clip,tick,x,y,s.facing,Math.min(1,(t-58)/6,(342-t)/6),ACT4_SCENE_SCALE);
 }
-export function drawJohnnySceneEffects(
-  c: CanvasRenderingContext2D,
-  m: Match,
-  _sheets: Sheets,
-) {
-  const s = johnnyScene(m);
-  if (!s || s.phase === "release") return;
-  const a = m.fighters[s.owner],
-    b = m.fighters[s.victim],
-    t = s.age;
-  if (t < 70) {
-    drawGoldenSpiral(
-      c,
-      a.x + 35 * s.facing,
-      a.y - 65,
-      t,
-      28 + Math.sin(t * 0.15) * 6,
-    );
-    c.save();
-    c.strokeStyle = "#ffe6a5";
-    c.lineWidth = 1.5;
-    c.translate(a.x, a.y - 105);
-    c.rotate(t * 0.05);
-    for (let j = 0; j < 3; j++) {
-      const r = 24 + j * 17;
-      c.globalAlpha = 0.5 - j * 0.1;
-      c.strokeRect(-r / 2, -r * 0.809, r, r * 1.618);
+export function drawJohnnySceneEffects(c:CanvasRenderingContext2D,m:Match,_sheets:Sheets){
+  const s=johnnyScene(m);if(!s||s.phase==='release')return;
+  const a=m.fighters[s.owner],b=m.fighters[s.victim],g=a.johnny!.gyro,t=s.age,action=act4ActionAt(t);
+  if(t<60){
+    const flow=Math.min(1,Math.max(0,(t-12)/30));
+    drawGoldenSpiral(c,g.x+28*s.facing,g.y-90,t,18);
+    drawGoldenSpiral(c,g.x+(a.x-g.x)*flow,g.y-90+(a.y-55-g.y+90)*flow,t,14+flow*13);
+    c.save();c.strokeStyle='#eacb77aa';c.lineWidth=1.5;c.translate(a.x+30*s.facing,a.y-70);
+    for(let i=0;i<4;i++){const r=12+i*10;c.beginPath();c.moveTo(-r,-r*.62);c.lineTo(r,-r*.62);c.lineTo(r,r*.62);c.stroke();}
+    c.restore();
+  }
+  if(t>=46&&t<=63){
+    const u=Math.min(1,(t-46)/14),x=a.x+(b.x-a.x)*u,y=a.y-50+(b.y-70-a.y+50)*u;
+    drawGoldenSpiral(c,x,y,t,12);c.save();c.strokeStyle='#fff1bd';c.lineWidth=3;c.beginPath();c.moveTo(x-28*s.facing,y+2);c.lineTo(x,y);c.stroke();c.restore();
+  }
+  if(action&&t>=action.contact&&t<action.contact+Math.min(4,action.weight+1)){
+    const age=t-action.contact,r=12+action.weight*7+age*4;
+    c.save();c.translate(b.x,b.y-action.height);c.strokeStyle=action.weight>1?'#ffe8a2':'#f6e5c4';c.globalAlpha=1-age*.18;c.lineWidth=action.weight>1?3:1.5;
+    for(let j=0;j<6;j++){const theta=j*Math.PI/3+.3; c.beginPath();c.moveTo(Math.cos(theta)*5,Math.sin(theta)*5);c.lineTo(Math.cos(theta)*r,Math.sin(theta)*r);c.stroke();}
+    c.restore();
+    if(action.weight>1)drawGoldenSpiral(c,b.x,b.y-action.height,t,r*.7);
+  }
+  if(['ora','ora2'].includes(s.phase)&&action){
+    c.save();c.strokeStyle='#f6dfb366';c.lineWidth=1;
+    const direction=s.facing,acc=s.phase==='ora2'?2:1;
+    for(let i=0;i<4*acc;i++){const y=b.y-30-i*12,x=b.x-90*direction;c.beginPath();c.moveTo(x-(24+i*4)*direction,y+3);c.lineTo(x+20*direction,y);c.stroke();}
+    c.restore();
+  }
+  if(t>=308){
+    const r=18+Math.min(1,(t-308)/12)*48;
+    drawGoldenSpiral(c,b.x-15*s.facing,b.y-65,t,r);
+    c.save();c.strokeStyle='#c4d6e9';c.globalAlpha=.65;
+    for(let j=0;j<7;j++){
+      const yy=b.y-15-j*15,dx=Math.sin(t*.35+j*.75)*12;
+      c.beginPath();c.ellipse(b.x+dx,yy,19+j,5+j*.4,t*.03+j*.12,0,Math.PI*1.7);c.stroke();
     }
-    c.restore();
-  }
-  if (t >= 60 && t <= 73) {
-    const u = Math.min(1, (t - 60) / 10),
-      x = a.x + (b.x - a.x) * u,
-      y = a.y - 50 + (b.y - 60 - a.y + 50) * u;
-    c.save();
-    c.strokeStyle = "#fff0bd";
-    c.lineWidth = 3;
-    c.beginPath();
-    c.moveTo(x - 25 * s.facing, y);
-    c.lineTo(x, y);
-    c.stroke();
-    c.restore();
-    drawGoldenSpiral(c, x, y, t, 12);
-  }
-  if (s.phase === "rotation") {
-    drawGoldenSpiral(c, b.x, b.y - 55, t, 42 + (t - 157) * 1.1);
-    c.save();
-    c.strokeStyle = "#c3e5ef";
-    c.globalAlpha = 0.65;
-    c.lineWidth = 1.5;
-    for (let j = 0; j < 5; j++) {
-      const w = 24 + j * 9;
-      c.beginPath();
-      c.ellipse(
-        b.x,
-        b.y - 50,
-        w,
-        w * 0.45,
-        Math.sin(t * 0.17 + j),
-        0,
-        Math.PI * 1.8,
-      );
-      c.stroke();
-    }
-    c.restore();
-  }
-  if (s.hold) {
-    c.save();
-    c.translate(b.x, b.y - 65);
-    c.strokeStyle = "#ffefbd";
-    c.lineWidth = 2.5;
-    for (let j = 0; j < 7; j++) {
-      const angle = (j * Math.PI * 2) / 7;
-      c.beginPath();
-      c.moveTo(Math.cos(angle) * 8, Math.sin(angle) * 8);
-      c.lineTo(Math.cos(angle) * 27, Math.sin(angle) * 27);
-      c.stroke();
-    }
+    for(let i=0;i<12;i++){const angle=i*2.4+t*.06,d=(t-320)*3+i%3*7;if(d>0&&d<90){c.fillStyle=i%2?'#e8cb82':'#d9c8e6';c.fillRect(b.x+Math.cos(angle)*d,b.y-65+Math.sin(angle)*d,2,2);}}
     c.restore();
   }
 }
-export function drawJohnnySuperLabel(c: CanvasRenderingContext2D, m: Match) {
-  if (!johnnyScene(m)) return;
-  c.save();
-  c.textAlign = "center";
-  c.font = "bold 15px monospace";
-  c.fillStyle = "#f5deb0";
-  c.fillText("INFINITE ROTATION — TUSK ACT4", 640, 174);
-  c.restore();
+export function drawJohnnySuperLabel(c:CanvasRenderingContext2D,m:Match){
+  const s=johnnyScene(m);if(!s)return;
+  c.save();c.textAlign='center';c.font='bold 15px monospace';c.fillStyle='#f5deb0';
+  c.fillText(s.phase==='thanks'?'ARIGATO, GYRO.':'ARIGATO GYRO — INFINITE ROTATION',640,s.phase==='thanks'?515:174);c.restore();
 }

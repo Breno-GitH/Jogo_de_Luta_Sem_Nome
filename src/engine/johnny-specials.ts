@@ -25,11 +25,11 @@ export const johnnyTechniques = {
     active: 17,
     recovery: 28,
     damage: 26,
-    releases: [19, 26, 33],
+    releases: [17, 24, 34],
     air: true,
   },
   johnnyGoldenDrill: {
-    name: "Golden Rectangle Drill",
+    name: "Golden Rectangle Nail",
     family: 0,
     button: "heavy",
     nails: 2,
@@ -42,7 +42,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyTrackingHole: {
-    name: "Tracking Hole",
+    name: "Wormhole Nails",
     family: 1,
     button: "light",
     nails: 1,
@@ -55,7 +55,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyWormhole: {
-    name: "Wormhole Travel",
+    name: "Wormhole Uppercut / Travel",
     family: 1,
     button: "medium",
     nails: 1,
@@ -110,13 +110,13 @@ export const johnnyTechniques = {
     name: "Golden Spin Tandem",
     family: 2,
     button: "heavy",
-    nails: 2,
+    nails: 0,
     act: 2,
     startup: 23,
     active: 9,
     recovery: 35,
     damage: 32,
-    releases: [23, 34],
+    releases: [],
     air: false,
   },
 } as const;
@@ -144,9 +144,7 @@ export const johnnySpecialMoves: Record<string, Move> = Object.fromEntries(
       hitstop: id === "johnnyGoldenDrill" ? 7 : 4,
       ...(id === "johnnyGoldenTandem" ? { cost: 35 } : {}),
       ...(id === "johnnySlowDancer" ? { cost: 20 } : {}),
-      ...(id === "johnnyWormhole"
-        ? { invulnerable: { from: 13, to: 24 } }
-        : {}),
+
     } satisfies Move,
   ]),
 );

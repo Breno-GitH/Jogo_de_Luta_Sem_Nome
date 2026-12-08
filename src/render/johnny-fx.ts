@@ -137,7 +137,7 @@ export function drawJohnnyPartner(
           : a.phase === "exit"
             ? "backward"
             : a.phase === "action"
-              ? a.kind === "launcher"
+              ? ["retreat","recoil"].includes(a.kind)?"recoil":["transfer","guard","coach"].includes(a.kind)?"transfer":a.kind==="mark"?"mark":a.kind==="ricochet"?"ricochet":a.kind === "launcher"
                 ? "gyroRelayUpper"
                 : ["predator", "ricochet", "retreat"].includes(a.kind)
                   ? "gyroRelayLow"
@@ -153,9 +153,19 @@ export function drawJohnnyPartner(
   for (const ball of p.balls) {
     if (!visible && ball.phase === "available") continue;
     const at = ball.phase === "available" ? ballHome(f, ball.slot) : ball;
-    spinBall(c, at.x, at.y, g.tick + ball.age, ball.phase === "flight");
+    spinBall(c, at.x, at.y, g.tick + ball.age, ["flight","orbit","ricochet"].includes(ball.phase));
+    if(ball.phase==="orbit")drawGoldenSpiral(c,ball.zoneX,ball.zoneY,ball.zoneAge,24);
   }
-  if (p.tusk) {
+  const upper=s.tactics.upper;
+  if(upper){
+    const anim=tuskAnim[2],age=upper.age;
+    anim.update(age<10?'upperAppear':age<17?'upperStrike':'upperReturn');anim.seekTick(age<10?age:age<17?age-10:age-17);
+    drawSpinHole(c,upper.x,upper.y-17,age,true);
+    c.save();c.beginPath();c.rect(upper.x-110,upper.y-190,220,190);c.clip();
+    body(c,sheets,anim,upper.x,upper.y+Math.max(0,10-age)*7,upper.facing);c.restore();
+  }
+  if(s.tactics.glide.active){const age=s.tactics.glide.age;for(let i=0;i<3;i++)drawGoldenSpiral(c,f.x-(i*14)*s.tactics.glide.direction,f.y-8,age+i*6,5+i);}
+  if (p.tusk && !upper) {
     const t = p.tusk,
       a = tuskAnim[t.act - 1];
     a.update(t.mode);
@@ -196,6 +206,11 @@ export function drawJohnnyPortals(
 ) {
   const p = f.johnny?.powers;
   if (!p) return;
+  const tactics=f.johnny!.tactics;
+  if(!front){
+    for(const echo of tactics.echoes)drawSpinHole(c,echo.x,echo.y,echo.age);
+    if(tactics.mark){const q=tactics.mark;drawGoldenSpiral(c,q.x,q.y,f.match?.combatFrame??0,13);}
+  }
   if (p.portal) {
     const q = p.portal,
       t = f.stateFrame;

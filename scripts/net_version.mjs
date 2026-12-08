@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const files = [
   'src/engine/johnny.ts',
   'src/engine/johnny-team.ts',
+  'src/engine/johnny-tactics.ts',
   'src/engine/johnny-specials.ts',
   'src/engine/johnny-powers.ts',
   'src/engine/johnny-horse.ts',

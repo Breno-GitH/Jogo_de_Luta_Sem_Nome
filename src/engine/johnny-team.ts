@@ -1,4 +1,5 @@
 import type { JohnnyScene } from "./johnny-scenes";
+import {newJohnnyTactics,beginJohnnyTactics,stepJohnnyTactics,redirectableNail,type JohnnyTactics} from './johnny-tactics';
 import {
   newJohnnyAssist,
   stepJohnnyAssist,
@@ -49,9 +50,13 @@ import {
 } from "./johnny-powers";
 
 export interface JohnnyShot {
+  redirected?: boolean;
+  low?: boolean;
+  property?: import('./johnny-tactics').SpinProperty;
+  propertySpent?: boolean;
   variant?: "mounted";
   cast?: number;
-  kind?: "nail" | "drill" | "holeSeed" | "crossfire";
+  kind?: "nail" | "drill" | "holeSeed" | "crossfire" | "wormhole";
   pierced?: boolean;
   id: number;
   move: string;
@@ -65,6 +70,7 @@ export interface JohnnyShot {
   direction: number;
 }
 export interface JohnnyTeam {
+  tactics: JohnnyTactics;
   cinema: JohnnyScene | null;
   impacts: { x: number; y: number; life: number; kind: string }[];
   lastSuper: null | {
@@ -102,6 +108,7 @@ export interface JohnnyTeam {
 }
 export function newJohnny(x: number, facing: number): JohnnyTeam {
   return {
+    tactics: newJohnnyTactics(),
     cinema: null,
     lastSuper: null,
     impacts: [],
@@ -130,7 +137,7 @@ export function newJohnny(x: number, facing: number): JohnnyTeam {
 export function canStartJohnny(f: Fighter, id: string) {
   const s = f.johnny;
   if (!f.data.specialMoves?.[id]) return false;
-  if (!s || s.nails < (johnnyNailCosts[id] ?? 0)) return false;
+  if (!s || s.nails < (id==='johnnyTrackingHole'&&redirectableNail(f)?0:(johnnyNailCosts[id] ?? 0))) return false;
   if (isJohnnySpecial(id) && !johnnyTechniques[id].air && f.airborne)
     return false;
   if (
@@ -193,10 +200,11 @@ export function beginJohnny(f: Fighter, id: string) {
   s.nails -=
     id === johnnySuperId
       ? 1
-      : (johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0);
-  s.aim = f.input.up ? -1 : f.airborne && f.input.down ? 1 : 0;
+      : id==='johnnyTrackingHole'&&redirectableNail(f)?0:(johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0);
+  s.aim = f.input.up ? -1 : f.input.down && (isJohnnySpecial(id)||f.airborne) ? 1 : 0;
   s.cast++;
   s.released = false;
+  beginJohnnyTactics(f,id);
   beginJohnnyHorse(f, id);
   beginJohnnyPower(f, id);
   if (id === "johnnyTea") beginJohnnyReload(f);
@@ -276,6 +284,7 @@ export function stepJohnny(f: Fighter, match: Match) {
   s.impacts = s.impacts.filter((x) => --x.life > 0);
   stepJohnnyCombo(f);
   stepJohnnyAssist(f, match);
+  stepJohnnyTactics(f,match);
   if (s.prelude) {
     const p = s.prelude;
     p.tick++;

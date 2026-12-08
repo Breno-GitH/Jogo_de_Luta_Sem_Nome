@@ -53,9 +53,14 @@ export const johnnyAnimations: AnimationData = {
   scale: 1,
   clips: {
     ...johnnyMountedClips,
-    teaPrepare:cel('tea',[0,1],[9,9],false,2),
-    teaSip:cel('tea',[2,3],[7,7],true,2),
-    teaRecover:cel('tea',[4,5],[6,6],false,2),
+    johnnyNailGlide:cel("johnny-techniques",seq(18),[3,2,5,6,6,7],false,3),
+    johnnyAimUp:cel("johnny-techniques",seq(0),[4,4,4,2,10,13],false,3),
+    johnnyAimDown:cel("johnny-techniques",seq(6),[4,4,4,2,10,13],false,3),
+    johnnyUppercut:cel("johnny-techniques",seq(0),[4,4,5,4,12,20],false,3),
+    johnnyArigato:cel("johnny-techniques",[0,1,5],[6,6,6],false,3),
+    teaPrepare:cel('johnny-techniques',[12,13],[9,9],false,3),
+    teaSip:cel('johnny-techniques',[14,15],[7,7],true,3),
+    teaRecover:cel('johnny-techniques',[16,17],[6,6],false,3),
     johnnyRelayShot: cel("johnny-relay", seq(0), [4, 5, 4, 4, 5, 6]),
     johnnyRelayLow: cel("johnny-relay", seq(6), [4, 4, 4, 4, 6, 6]),
     johnnyRelayAir: cel("johnny-relay", seq(12), [4, 4, 4, 5, 6, 7]),
@@ -153,6 +158,10 @@ export const gyroAnimations: AnimationData = {
     gyroRelayUpper: cel("gyro-relay", seq(6), [4, 4, 4, 5, 5, 6]),
     gyroRelayCharge: cel("gyro-relay", seq(12), [5, 5, 5, 5, 5, 5], true),
     gyroRelayDash: cel("gyro-relay", seq(18), [4, 4, 4, 4, 4, 4], true),
+    ricochet:cel("gyro-tactics",seq(0),[2,2,2,2,4,5],false,3),
+    mark:cel("gyro-tactics",seq(6),[4,4,4,4,5,7],false,3),
+    transfer:cel("gyro-tactics",seq(12),[3,3,3,4,5,6],false,3),
+    recoil:cel("gyro-tactics",seq(18),[4,4,4,3,5,7],false,3),
     tea: cel("tea", seq(6), [8, 10, 10, 8, 12, 14], false, 2),
   },
 };
@@ -180,6 +189,7 @@ export const tuskAnimations: AnimationData[] = [1, 2, 3, 4].map((act) => ({
       false,
       2,
     ),
+    ...(act===3?{upperAppear:cel("act3-uppercut",seq(0),[2,2,2,2,2,2],false,3),upperStrike:cel("act3-uppercut",seq(6),[1,1,1,1,1,2],false,3),upperReturn:cel("act3-uppercut",seq(12),[2,2,3,3,3,3],false,3)}:{}),
     ...(act === 4
       ? { ora: cel("tusk-act4", seq(18), [2, 2, 2, 2, 2, 2], true, 2) }
       : {}),
@@ -204,7 +214,12 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
   }
   let clip: string,
     tick = f.stateFrame;
-  if (f.state === "attack") clip = f.moveId;
+  if (f.state === "attack") {
+    clip=f.moveId;
+    if(f.moveId==="johnnyWormhole"&&!f.johnny?.powers.portal)clip="johnnyUppercut";
+    if(f.moveId==="johnnyNailBullet"&&f.johnny?.aim)clip=f.johnny.aim<0?"johnnyAimUp":"johnnyAimDown";
+    if(f.moveId==="johnnyNailBarrage"&&f.johnny?.aim&&f.stateFrame>=22){clip=f.johnny.aim<0?"johnnyAimUp":"johnnyAimDown";tick=f.stateFrame-22;}
+  }
   else if (f.state === "walk" || f.state === "entrance")
     clip = f.vx * f.facing < 0 ? "walkBack" : "walkForward";
   else if (f.state === "dash")
@@ -236,6 +251,7 @@ export const act4SuperAnimations: AnimationData = {
   pivot: { x: 256, y: 352 },
   scale: 1,
   clips: {
+    ...Object.fromEntries(['rush-a','rush-b','pursuit','heavy'].flatMap(group=>Array.from({length:4},(_,row)=>[group==='rush-a'?'rushA'+row:group==='rush-b'?'rushB'+row:group+row,cel('act4-'+group,seq(row*6),[1,1,1,1,1,1],false,3)]))),
     idle: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8], true),
     reveal: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8]),
     right: cel("act4-super", seq(6), [3, 3, 3, 3, 3, 3], true),

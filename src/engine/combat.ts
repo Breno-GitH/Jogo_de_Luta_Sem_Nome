@@ -1,4 +1,5 @@
 import {inputJohnnyReload} from './johnny-reload';
+import {inputJohnnyTactics,driveJohnnyGlide,interceptJohnnyProjectiles,redirectableNail} from './johnny-tactics';
 import {canJohnnyFollow,confirmJohnnyRoute} from './johnny-combos';
 import {johnnySuperId} from './johnny-scene-data';
 import {canJohnnySuper,johnnyScene,auditJohnnyScenes,stepJohnnyScene,beginJohnnyScene,johnnyApprovedBeat,type JohnnyScene} from './johnny-scenes';
@@ -716,7 +717,7 @@ export class Fighter {
   }
   attack(id: string) {
     if(this.johnny?.horse.fall || johnnyMounted(this)&&id==='throw')return false;
-    if (this.johnny && this.johnny.nails < (johnnyHorseNailCost(this,id) ?? johnnyNailCosts[id] ?? 0)) return false;
+    if (this.johnny && this.johnny.nails < (id==="johnnyTrackingHole"&&redirectableNail(this)?0:(johnnyHorseNailCost(this,id) ?? johnnyNailCosts[id] ?? 0))) return false;
     if(this.yuta?.manifest.remaining&&id==='yutaManifest')id=manifestStrikeId;
     const phase = this.sasukeCurse?.phase;
     if (id === curseAwaken && !canAwaken(this)) return false;
@@ -877,6 +878,7 @@ export class Fighter {
     const astaRelayOwned=!!this.asta?.relay;
     this.stateFrame++;
     if(this.johnny&&inputJohnnyReload(this,input))return;
+    if(this.johnny&&inputJohnnyTactics(this,input))return;
     if (this.controlFrames < antiLightCombo.recoveryFrames)
       this.chainAge++;
     if (["idle", "walk", "crouch", "air"].includes(this.state) && !this.knockedDown) {
@@ -1328,6 +1330,7 @@ export class Fighter {
           this.vy = move.hopVelocity ?? 0;
         drivePlanetoid(this);
         if(this.yuta)yutaPartnerMotion(this,input);
+        if(this.johnny)driveJohnnyGlide(this);
         const age = this.stateFrame;
         if (move.ben?.aerialMotion === "dive") {
           if (age === 3 && !this.airborne) this.vy = -8;
@@ -1927,6 +1930,7 @@ export class Match {
       return;
     }
     this.clashXebecWaves();
+    interceptJohnnyProjectiles(this);
     this.stepProjectiles();
     stepAstaAntimagic(this);
     this.stepEnergy();

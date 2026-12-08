@@ -1,4 +1,5 @@
 import {newJohnnyAssist} from './johnny-assist';
+import {newJohnnyTactics} from './johnny-tactics';
 import {newJohnnyReload} from './johnny-reload';
 import {newJohnnyCombo} from './johnny-combos';
 import { Match, Fighter, character } from "./combat";
@@ -176,7 +177,7 @@ export function restore(state: MatchState, match = new Match()): Match {
       Object.fromEntries(fighterKeys.map((key) => [key, clone(saved[key])])),
     );
     fighter.buffer.restore(saved.buffer);
-    if (fighter.johnny) {fighter.johnny.aim??=0;fighter.johnny.assist??=newJohnnyAssist();fighter.johnny.reload??=newJohnnyReload();fighter.johnny.combo??=newJohnnyCombo();fighter.johnny.cinema??=null;fighter.johnny.lastSuper??=null;fighter.johnny.impacts??=[];fighter.johnny.prelude??=null;delete (fighter.johnny as unknown as Record<string,unknown>).relay;fighter.johnny.powers ??= newJohnnyPowers();for(const ball of fighter.johnny.powers.balls)if(ball.phase==="cinematic"){ball.phase="return";ball.age=0;}fighter.johnny.horse??=newJohnnyHorse();}
+    if (fighter.johnny) {fighter.johnny.tactics??=newJohnnyTactics();fighter.johnny.aim??=0;fighter.johnny.assist??=newJohnnyAssist();fighter.johnny.assist.slots??=[];fighter.johnny.assist.releases??=[];fighter.johnny.reload??=newJohnnyReload();fighter.johnny.combo??=newJohnnyCombo();fighter.johnny.cinema??=null;fighter.johnny.lastSuper??=null;fighter.johnny.impacts??=[];fighter.johnny.prelude??=null;delete (fighter.johnny as unknown as Record<string,unknown>).relay;fighter.johnny.powers ??= newJohnnyPowers();for(const ball of fighter.johnny.powers.balls){ball.zoneAge??=0;ball.zoneX??=ball.x;ball.zoneY??=ball.y;ball.pulses??=[];ball.covered??=false;}for(const ball of fighter.johnny.powers.balls)if(ball.phase==="cinematic"){ball.phase="return";ball.age=0;}fighter.johnny.horse??=newJohnnyHorse();}
     if(fighter.yuta){
       fighter.yuta.beam??=newYutaBeam();
       const s=fighter.yuta;

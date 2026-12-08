@@ -9,12 +9,12 @@ import {
   johnnySuperId,
   johnnySuperDuration,
   johnnySuperBeats,
-  type SpinBeat,
+  type SpinBeat,act4ActionAt,johnnySuperActions,johnnySuperHitBudget,johnnySuperAirBudget,
 } from "./johnny-scene-data";
 export interface JohnnyScene {
   owner: number;
   victim: number;
-  phase: "spin" | "reveal" | "ora" | "rotation" | "release";
+  phase: "spin" | "nail" | "reveal" | "upper" | "ora" | "heavy" | "ora2" | "thanks" | "rotation" | "release";
   age: number;
   clock: number;
   hold: number;
@@ -75,8 +75,8 @@ export function canJohnnySuper(a: Fighter) {
     !m.cinematicActive &&
     !johnnyStageMoving(m) &&
     stage(m, a) &&
-    b.combo + 8 <= 11 &&
-    b.comboAirHits + 5 <= 6 &&
+    b.combo + johnnySuperHitBudget <= 11 &&
+    b.comboAirHits + johnnySuperAirBudget <= 6 &&
     (["idle", "walk", "crouch", "dash", "landing"].includes(a.state) ||
       (a.hitConfirmed && a.canSuperCancel()))
   );
@@ -99,8 +99,8 @@ export function beginJohnnyScene(
     m.cinematicActive ||
     a.health <= 0 ||
     b.health <= 0 ||
-    b.combo + 8 > 11 ||
-    b.comboAirHits + 5 > 6 ||
+    b.combo + johnnySuperHitBudget > 11 ||
+    b.comboAirHits + johnnySuperAirBudget > 6 ||
     johnnyStageMoving(m)
   )
     return false;
@@ -170,8 +170,7 @@ export function cleanupJohnnyScene(
     else {
       f.setState("hitstun");
       f.stun = 20;
-      f.vx = s.facing * 8;
-      f.vy = -4;
+      f.knockedDown=true;f.vx=s.facing*4;f.vy=0;
     }
   }
   for (const ball of a.johnny.powers.balls)
@@ -193,7 +192,7 @@ export function auditJohnnyScenes(m: Match) {
     b = m.fighters[s.victim];
   if (
     m.phase !== "fight" ||
-    s.clock > 300 ||
+    s.clock > 480 ||
     key(m) !== s.arena ||
     johnnyStageMoving(m) ||
     a.health <= 0 ||
@@ -205,7 +204,7 @@ export function auditJohnnyScenes(m: Match) {
     cleanupJohnnyScene(
       m,
       s,
-      b.health <= 0 && s.impacts.includes(174) ? "finished" : "interrupted",
+      b.health <= 0 && s.impacts.includes(320) ? "finished" : "interrupted",
     );
 }
 export function johnnyApprovedBeat(s: JohnnyScene): SpinBeat | undefined {
@@ -232,52 +231,23 @@ export function stepJohnnyScene(
   if (s.phase === "release") {
     a.y += (s.floor - a.y) * 0.3;
     b.y += (s.floor - b.y) * 0.3;
-    if (s.age >= 10) cleanupJohnnyScene(m, s, s.reason);
+    if (s.age >= 12) cleanupJohnnyScene(m, s, s.reason);
     return;
   }
-  s.phase =
-    s.age < 47
-      ? "spin"
-      : s.age < 71
-        ? "reveal"
-        : s.age < 157
-          ? "ora"
-          : "rotation";
-  const t = s.age,
-    u = Math.min(1, t / 22),
-    run = t < 47 ? Math.max(0, t - 22) * 1.3 : 32;
-  const target = [
-    s.anchor - 120 * s.facing + run * s.facing,
-    s.floor,
-    s.anchor + 80 * s.facing,
-    s.floor,
-    s.anchor - 175 * s.facing,
-    s.floor,
-  ];
-  if (t < 47) {
-    const p = s.from.map((v, i) => v + (target[i] - v) * u);
-    a.x = p[0];
-    a.y = p[1];
-    b.x = p[2];
-    b.y = p[3];
-    g.x = p[4];
-    g.y = p[5];
-  } else {
-    a.x = s.anchor - 88 * s.facing;
-    a.y = s.floor;
-    g.x = s.anchor - 175 * s.facing;
-    g.y = s.floor;
-    b.x =
-      s.anchor +
-      (80 + (t >= 157 ? Math.cos(t * 0.3) * 22 : Math.sin(t * 0.2) * 10)) *
-        s.facing;
-    b.y =
-      s.floor -
-      (t < 71
-        ? 0
-        : t < 157
-          ? 62 + Math.abs(Math.sin(t * 0.14)) * 18
-          : 45 + Math.sin(t * 0.3) * 22);
+  const t=s.age;
+  s.phase=t<34?'spin':t<58?'nail':t<76?'reveal':t<94?'upper':t<158?'ora':t<218?'heavy':t<290?'ora2':t<308?'thanks':'rotation';
+  const u=Math.min(1,t/20),target=[s.anchor-110*s.facing,s.floor,s.anchor+105*s.facing,s.floor,s.anchor-175*s.facing,s.floor];
+  if(t<58){
+    const p=s.from.map((v,i)=>v+(target[i]-v)*u);
+    a.x=p[0]+Math.max(0,t-30)*.9*s.facing;a.y=p[1];b.x=p[2];b.y=p[3];g.x=p[4];g.y=p[5];
+  }else{
+    a.x=s.anchor-88*s.facing;a.y=s.floor;
+    const travel=t>=198&&t<218?Math.min(1,(t-208)/10):t>=218?1:0;
+    b.x=s.anchor+(105+Math.max(0,travel)*120)*s.facing;
+    b.y=s.floor-(t<76?0:t<94?Math.sin((t-76)/18*Math.PI/2)*85:t<198?70+Math.sin(t*.12)*8:t<218?70+Math.max(0,(t-208))*5:90+Math.sin(t*.19)*8);
+    if(t>=328){const fall=Math.min(1,(t-328)/14);b.x=s.anchor+(225+70*fall)*s.facing;b.y=s.floor-90*(1-fall*fall);}
+    if(t<90){g.x=s.anchor-(175+Math.max(0,t-70)*8)*s.facing;g.y=s.floor;}
+    else if(t>=290){g.x=a.x-(155-110*Math.min(1,(t-290)/12))*s.facing;g.y=s.floor;}
   }
   a.facing = s.facing;
   b.facing = -s.facing;
@@ -289,9 +259,11 @@ export function stepJohnnyScene(
   }
   const beat = johnnyApprovedBeat(s);
   if (beat) {
-    impact(s, beat, beat.at === 174);
-    s.hold = 2;
+    impact(s, beat, beat.at === 320);
+    s.hold = beat.hold??0;
   }
+  const visual=act4ActionAt(t);
+  if(visual?.contact===t)m.effect("hit",b.x,b.y-visual.height,visual.weight>1?9:4);
   if (t >= johnnySuperDuration) {
     s.phase = "release";
     s.reason = "finished";
@@ -303,26 +275,11 @@ export function johnnyScenePose(f: Fighter) {
   if (!s) return;
   if (f.id !== s.owner)
     return {
-      clip: f.data.reactionClips?.damageAir ?? "hitAir",
+      clip: s.age<76?"idle":s.age>=340?"defeat":f.data.reactionClips?.damageAir ?? "hitAir",
       tick: s.age % 12,
     };
   if (s.phase === "release")
     return { clip: s.mounted ? "horseStop" : "idle", tick: s.age };
-  const t = s.age;
-  return {
-    clip: s.mounted
-      ? t < 47
-        ? "horseDash"
-        : "horseDrill"
-      : t < 14
-        ? "johnnyRelayCharge"
-        : t < 36
-          ? "horseMount"
-          : t < 62
-            ? "horseDash"
-            : t < 80
-              ? "horseLeave"
-              : "johnnyRelayCharge",
-    tick: t >= 14 && t < 36 ? t - 14 : t >= 62 && t < 80 ? t - 62 : t,
-  };
+  const t=s.age;
+  return {clip:s.mounted?(t<58?'horseDash':'horseDrill'):t<12?'johnnyRelayCharge':t<34?'horseMount':t<52?'horseDash':t<70?'horseLeave':t>=290&&t<308?'johnnyArigato':'johnnyRelayCharge',tick:t>=12&&t<34?t-12:t>=52&&t<70?t-52:t>=290&&t<308?t-290:t};
 }

@@ -11,6 +11,13 @@ const layouts: Record<
     height?: number;
   }
 > = {
+  "johnny/act4-rush-a-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act4-rush-b-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act4-pursuit-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act4-heavy-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act3-uppercut-v3.png":{rows:3,reference:0,target:112},
+  "johnny/johnny-techniques-v3.png":{rows:4,reference:0,target:74},
+  "johnny/gyro-tactics-v3.png":{rows:4,reference:0,target:135},
   "johnny/act4-impact-v2.png":{rows:2,reference:0,target:185,width:512,height:384},
   "johnny/johnny-relay-v1.png": { rows: 4, reference: 0, target: 74 },
   "johnny/gyro-relay-v1.png": { rows: 4, reference: 0, target: 135 },

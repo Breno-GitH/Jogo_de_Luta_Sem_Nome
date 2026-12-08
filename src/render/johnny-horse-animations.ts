@@ -104,8 +104,8 @@ export function johnnyBodyYOffset(f: Fighter) {
   if (scene) {
     if (scene.owner !== f.id || scene.mounted || scene.phase === "release")
       return 0;
-    if (scene.age >= 14 && scene.age < 36) return (-70 * (scene.age - 14)) / 22;
-    if (scene.age >= 62 && scene.age < 80) return (-70 * (80 - scene.age)) / 18;
+    if (scene.age >= 12 && scene.age < 34) return (-70 * (scene.age - 12)) / 22;
+    if (scene.age >= 52 && scene.age < 70) return (-70 * (70 - scene.age)) / 18;
     return 0;
   }
   const h = f.johnny?.horse;

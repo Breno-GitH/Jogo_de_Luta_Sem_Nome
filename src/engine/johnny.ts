@@ -85,6 +85,7 @@ export const johnny: CharacterData = {
     falling: "hitAir",
   },
   moves: {
+    johnnyNailGlide: {startup:5,active:11,recovery:13,damage:0,stun:0,blockstun:0,push:0,launch:0,rank:1,level:'mid',box:{x:0,y:0,w:0,h:0},cancels:[],cost:6},
     stand_light: nailNormal(1),
     stand_medium: nailNormal(2),
     stand_heavy: normal(3, { x: 17, y: -92, w: 63, h: 68 }, "mid", -5),
