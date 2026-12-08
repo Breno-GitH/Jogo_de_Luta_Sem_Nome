@@ -13,6 +13,9 @@ export const roster: {
   status: string;
   prototype?: boolean;
 }[] = [
+  { id: 'johnny', name: 'Johnny Joestar & Gyro Zeppeli',
+    style: 'Zoner/mix-up. Munição tática, rastejamento, portais e assistências temporárias de Gyro.',
+      status: 'Recarga manual · Gyro contextual · Slow Dancer · Tusk ACT4' },
   {
     id: "yuta", name: "Yuta Okkotsu",
     style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
@@ -128,6 +131,27 @@ export function movesContent(id: CharacterId, b: Bindings) {
   const [light, medium, heavy] = [b.light, b.medium, b.heavy].map(keyLabel);
   const atk = `${light} / ${medium} / ${heavy}`;
   const moves: Record<CharacterId, string[]> = {
+    johnny: [
+      `Assistência de Gyro|Gyro entra só quando chamado por um golpe. Nail Barrage: Golden Ricochet; Spatial Crossfire: Wormhole Ambush; agachado + ${heavy}: Steel Ball Launcher; agachado + ${medium}: Ground Predator; Barrage montado: Horseback Crossfire; ↓↓${heavy}: Golden Spiral. Todos funcionam no combate normal, com trajetórias reais e defesa possível.`,
+      `Cobertura de recuo|Backdash próximo do adversário chama Gyro se estiver disponível; custa 8 de Spin. Pode ser defendido ou evitado e não interrompe combos já confirmados contra Johnny.`,
+      `Confirmações|Uma Steel Ball confirmada abre uma janela curta para cancelar em um ataque normal ou especial; Launcher também permite pular. Uma continuação por combo, sem captura nem comandos em sequência.`,
+      `Infinite Rotation|R: 100 Spin e uma unha. Disparo de abertura com alcance curto e defesa normal; só o contato válido inicia a sequência de Slow Dancer, retângulo áureo e Tusk ACT4. ACT4 é exclusivo desta Super.`,
+      `Movimento|Avanço e recuo com os braços. W executa um impulso curto; não há superpulo. Shift faz uma arrancada baixa.`,
+      `Unhas|Dez disparos. Segure W ao disparar para escolher uma diagonal ascendente; no ar, S permite ângulo descendente. A trajetória não persegue o alvo. ${light}/${medium} em pé e no ar gastam uma unha; agachado, ${medium} dispara baixo.`,
+      `Corpo a corpo|${light} agachado e ${heavy} não gastam unhas. U inicia um agarrão próximo.`,
+      `Nail Bullet|↓ → + ${light}: disparo concentrado, uma unha, preparação e recuperação próprias.`,
+        `Nail Barrage|↓ → + ${medium}: três unhas em cadência e uma Steel Ball disponível de Gyro.`,
+        `Golden Rectangle Drill|↓ → + ${heavy}: duas unhas, preparação longa e disparo perfurante reforçado pelo Spin.`,
+        `Tracking Hole|↓ ← + ${light}: uma unha de ACT2 abre um buraco rotatório ao tocar o chão. Até dois; percurso e duração limitados. Pode ser defendido baixo.`,
+        `Wormhole Travel|↓ ← + ${medium}: uma unha. Escolha frente, trás ou cima durante a preparação. ACT3 só sai em uma posição próxima e livre; recarga e recuperação impedem evasão infinita.`,
+        `Spatial Crossfire|↓ ← + ${heavy}: duas unhas disparadas pelo braço de Johnny através de um portal; a saída avisa o lado do disparo e Gyro cobre outra região com uma esfera física, se disponível.`,
+        `Steel Balls|Duas esferas físicas. Cada uma precisa sair, colidir ou ricochetear e voltar à mão de Gyro antes de ser reutilizada. O retorno não causa dano.`,
+        `Slow Dancer|↓↓ + ${medium}: 20 de Spin, entrada por uma borda com piso livre e até cinco segundos montado. Mais velocidade, hurtboxes maiores, disparos elevados e investida em ${heavy}. Use o mesmo comando para desmontar sem pagar de novo. Recarga de 15 s desde a chamada.`,
+        `Combate montado|${light} gasta uma unha; ${medium} dispara duas; ${heavy} avança com o cavalo. Nail Bullet, Barrage, Drill e Tandem continuam disponíveis. Chá, portais e Tracking Hole exigem desmontar.`,
+        `Fuga instintiva|O segundo golpe confirmado do mesmo combo derruba Johnny da sela, mantendo dano, stun e knockback. Após o aviso, o cavalo pode atingir uma vez por contato físico; é possível defender ou evitar. Agarrões e Supers confirmadas encerram a montaria com segurança.`,
+        `Golden Spin Tandem|↓↓ + ${heavy}: duas unhas e 35 de Spin. Disparos e Steel Ball coordenados; Gyro prepara uma única assistência de Spin; confirme o contato para cancelar em Tusk, pagando a munição do novo golpe. Recarga de 12 s.`,
+      `Chá de ervas|↓ ↓ + ${light}: postura de recarga: uma unha por intervalo completo, até quatro. Movimento ou ataque cancela com recuperação. A ingestão completa cura até 4%; a cura tem recarga independente de 18 s e teto por round.`,
+    ],
     yuta: [
       `Em pé|${light} Corte Curto · ${medium} Corte Diagonal · ${heavy} Corte Reforçado`,
       `Agachado|${light} Corte Baixo · ${medium} Varredura · ${heavy} Corte Ascendente`,

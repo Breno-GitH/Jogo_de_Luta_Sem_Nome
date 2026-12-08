@@ -1,0 +1,35 @@
+{
+  "id": 1,
+  "owner": 0,
+  "victim": 1,
+  "route": "ricochet",
+  "phase": "action",
+  "age": 0,
+  "clock": 42,
+  "hold": 0,
+  "step": 0,
+  "grade": "PERFECT",
+  "results": [
+    "PERFECT"
+  ],
+  "impacts": [],
+  "damage": 0,
+  "hits": 0,
+  "anchor": 490,
+  "floor": 580,
+  "facing": 1,
+  "arena": "[\"dojo\",0,\"hall\",null,null,null,null]",
+  "from": [
+    345,
+    580,
+    555,
+    580,
+    310,
+    580
+  ],
+  "reason": "",
+  "entryTicks": 24,
+  "mounted": false,
+  "initialCombo": 1,
+  "initialAir": 0
+}

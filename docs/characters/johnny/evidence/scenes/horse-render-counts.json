@@ -1,0 +1,50 @@
+[
+  {
+    "mounted": false,
+    "tick": 30,
+    "empty": 1,
+    "ridden": 0
+  },
+  {
+    "mounted": false,
+    "tick": 100,
+    "empty": 0,
+    "ridden": 1
+  },
+  {
+    "mounted": false,
+    "tick": 210,
+    "empty": 1,
+    "ridden": 0
+  },
+  {
+    "mounted": false,
+    "tick": 260,
+    "empty": 0,
+    "ridden": 0
+  },
+  {
+    "mounted": true,
+    "tick": 30,
+    "empty": 0,
+    "ridden": 1
+  },
+  {
+    "mounted": true,
+    "tick": 100,
+    "empty": 0,
+    "ridden": 1
+  },
+  {
+    "mounted": true,
+    "tick": 210,
+    "empty": 0,
+    "ridden": 1
+  },
+  {
+    "mounted": true,
+    "tick": 260,
+    "empty": 0,
+    "ridden": 1
+  }
+]

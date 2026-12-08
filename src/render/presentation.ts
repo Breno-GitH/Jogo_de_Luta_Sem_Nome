@@ -1,4 +1,6 @@
+import {johnnyScenePose} from '../engine/johnny-scenes';
 import type { Fighter } from "../engine/combat";
+import { tickJohnnyAnimation } from './johnny-animations';
 import { yutaScenePose } from "../engine/yuta-super";
 import {yutaRelayPose} from "../engine/yuta-relay-cinematic";
 import { entranceAnimationSets, seekEntrance } from "./entrance-animations";
@@ -102,6 +104,8 @@ export class FighterPresentation {
     if(fighter.yuta?.rika.holding&&fighter.yuta.rika.full&&fighter.state==='attack'){
       const t=fighter.yuta.rika.tick;this.animator.update(t<8?'yutaRikaGrab':'yutaManifestCross');this.animator.seekTick(t<8?t:(t-8)%16);return;
     }
+    const spinPose=johnnyScenePose(fighter);
+    if(spinPose){const clip=[spinPose.clip,"hitAir","damageAir","grabbed","idle"].find(x=>this.animator.hasClip(x))!;this.animator.update(clip);this.animator.seekTick(spinPose.tick);return;}
     const relayPose=fighter.match&&yutaRelayPose(fighter.match,fighter);
     if(relayPose){const clip=[relayPose.clip,'hitAir','damageAir','grabbed','idle'].find(id=>this.animator.hasClip(id))!;this.animator.update(clip);this.animator.seekTick(relayPose.tick);return;}
     const yutaScene=fighter.match?.yutaScene;
@@ -141,6 +145,7 @@ export class FighterPresentation {
       this.animator.seekTick(pose?.tick ?? fighter.stateFrame);
       return;
     }
+    if (fighter.johnny && !preview) { tickJohnnyAnimation(fighter,this.animator); return; }
     if (fighter.asta) {
       const sword=astaVisualSword(fighter);
       if(this.astaSword!==sword){this.animator=new Animator(astaAnimation(sword));this.astaSword=sword;}

@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "created": "2026-12-05",
+  "status": "original project artwork; stages 1–4 integrated and validated in the engine",
+  "references": [
+    {
+      "url": "https://www.youtube.com/watch?v=XOdC5G4B-fc",
+      "author": "Dry.",
+      "status": "motion reference only; no extracted assets"
+    },
+    {
+      "url": "https://jojo-portal.com/anime/sbr/character/01/",
+      "status": "official identity reference only"
+    },
+    {
+      "url": "https://jojo-portal.com/anime/sbr/character/02/",
+      "status": "official identity reference only"
+    },
+    {
+      "source": "User-supplied Johnny and Gyro manga images",
+      "status": "design reference only; not redistributed as gameplay sprites"
+    },
+    {
+      "status": "Official Gyro/Valkyrie mounted anatomy study only; no extracted game sprites",
+      "url": "https://jojoasbr.bn-ent.net/character/character.php?chara=a2sbpxq8"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/sprites/johnny/movement-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/combat-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/reactions-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/air-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/tea-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/base.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/specials-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/portals-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/crossfire-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/gyro-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tea-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act1-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act2-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act3-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act4-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/slow-dancer-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mounted-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mount-transitions-v2.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mounted-reactions-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/valkyrie-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "path": "public/sprites/johnny/johnny-relay-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-relay-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/act4-super-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/act4-impact-v2.png",
+      "status": "asset original",
+      "creator": "Original project pixel artwork generated using the integrated image tool",
+      "promptFile": "docs/characters/johnny/rework-v2-prompts.json",
+      "thirdPartySpriteImport": false,
+      "changes": "Twelve new complete-body uppercut/heavy-finisher cels based on the previously approved original model. Gutters repaired before integration. 185px canonical registration; no colossal scaling."
+    }
+  ]
+}

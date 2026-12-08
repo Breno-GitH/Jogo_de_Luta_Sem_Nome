@@ -1,6 +1,17 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const files = [
+  'src/engine/johnny.ts',
+  'src/engine/johnny-team.ts',
+  'src/engine/johnny-tactics.ts',
+  'src/engine/johnny-specials.ts',
+  'src/engine/johnny-powers.ts',
+  'src/engine/johnny-horse.ts',
+  'src/engine/johnny-scenes.ts',
+  'src/engine/johnny-assist.ts',
+  'src/engine/johnny-reload.ts',
+  'src/engine/johnny-combos.ts',
+  'src/engine/johnny-scene-data.ts',
   "src/engine/yuta.ts",
   "src/engine/yuta-normals.ts",
   "src/engine/yuta-rika.ts",

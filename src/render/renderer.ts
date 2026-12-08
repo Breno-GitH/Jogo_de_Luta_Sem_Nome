@@ -1,3 +1,5 @@
+import {johnnySceneCamera,drawJohnnySceneCompanions,drawJohnnySceneEffects,drawJohnnySuperLabel} from './johnny-scene-fx';
+import {johnnyScene} from '../engine/johnny-scenes';
 import { entranceAnimationSets } from "./entrance-animations";
 import { entranceAge, introStage } from "../engine/entrances";
 import { entranceHidden, drawEntranceBehind, drawEntranceFront, drawAstaEntrance, drawEntranceTitles } from "./entrance-fx";
@@ -94,6 +96,10 @@ import { xebecAnimations } from "./xebec-animations";
 import { drawAstaAntimagic,drawAstaWaves,astaWeaponHidden } from "./asta-antimagic-fx";
 import { astaAnimations } from "./asta-animations";
 import { yutaAnimations } from "./yuta-animations";
+import { johnnyAnimations, gyroAnimations, tuskAnimations,act4SuperAnimations } from './johnny-animations';
+import { prepareJohnnySheet } from './johnny-art';
+import {slowDancerAnimations,valkyrieAnimations,johnnyBodyYOffset} from './johnny-horse-animations';
+import { drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals } from './johnny-fx';
 import { prepareYutaSheet } from "./yuta-art";
 import { drawYutaTechniques, yutaTechniqueCamera } from "./yuta-copy-fx";
 import { rikaV5Sheets, rikaV5Grid } from "./rika-v5-art";
@@ -192,6 +198,7 @@ export class Renderer {
       xebecAnimations,
       astaAnimations,
       yutaAnimations,
+      johnnyAnimations, gyroAnimations, ...tuskAnimations,act4SuperAnimations, slowDancerAnimations,valkyrieAnimations,
       ...Object.values(entranceAnimationSets),
       ...benAnimationSets,
       ...previewAnimations,
@@ -238,6 +245,10 @@ export class Renderer {
     await this.loading;
     if (generation !== this.preparation) return;
     for (const [name, image] of this.sprites) {
+      if (name.startsWith('johnny/')) {
+        const prepared=prepareJohnnySheet(name,image);
+        if(prepared)this.yutaSheets.set(name,prepared);
+      }
       if (name.startsWith("yuta/")) {
         if(rikaV5Sheets.includes(name)){const g=rikaV5Grid(name);registerArenaSheet(image,g.columns,g.rows);}
         const prepared = prepareYutaSheet(name, image);
@@ -319,7 +330,7 @@ export class Renderer {
                 : f.data.id === "sasuke"
                   ? sasukeAnimations
                   : f.data.id === "kaneki" ? kanekiAnimations
-                    : f.data.id === benId ? benArt : f.data.id === xebecId ? xebecAnimations : f.asta ? astaAnimations : f.data.id === "yuta" ? yutaAnimations : metadata,
+                    : f.data.id === benId ? benArt : f.data.id === xebecId ? xebecAnimations : f.asta ? astaAnimations : f.data.id === 'johnny' ? johnnyAnimations : f.data.id === "yuta" ? yutaAnimations : metadata,
         );
         if (f.stand) this.standAnimations.set(f, new Animator(worldAnimations));
       }
@@ -399,7 +410,7 @@ export class Renderer {
         f.state === "attack" && f.moveId === kingWill ? f.stateFrame : -1;
       return tick >= 0 && tick < 96 ? [{ x: f.x, y: f.y, facing: f.facing, tick }] : [];
     });
-    const stagedCamera = yutaRelayCamera(match) ?? yutaSceneCamera(match) ?? unionStage?.camera ?? abyss?.camera ?? cosmicCamera ?? openingCamera ?? kakuja?.camera ?? kirinStage?.camera ?? (jet && jetStage ? jetCamera(jetStage, jet) : furyStage?.camera)
+    const stagedCamera = johnnySceneCamera(match) ?? yutaRelayCamera(match) ?? yutaSceneCamera(match) ?? unionStage?.camera ?? abyss?.camera ?? cosmicCamera ?? openingCamera ?? kakuja?.camera ?? kirinStage?.camera ?? (jet && jetStage ? jetCamera(jetStage, jet) : furyStage?.camera)
       ?? chainCamera ?? (this.effects ? chidoriCamera(match) ?? benCamera ?? yutaTechniqueCamera(match) : undefined);
     const self = match.fighters[this.localSeat],
       other = match.fighters[1 - this.localSeat];
@@ -440,6 +451,10 @@ export class Renderer {
     this.canvas.dataset.qteButton=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.button??"";
     this.canvas.dataset.qteDirection=self.yuta?.relay.qte?.steps[self.yuta.relay.qte.index]?.direction??"";
     this.canvas.dataset.qteResult=self.yuta?.relay.qte?.result??"";
+    this.canvas.dataset.johnnyScene=johnnyScene(match)?.phase??"";
+    this.canvas.dataset.johnnyAssist=self.johnny?.assist.phase??"";
+    this.canvas.dataset.johnnyRoute=self.johnny?.combo.route??"";
+    this.canvas.dataset.johnnyReload=String(self.johnny?.reload.loaded??"");
     this.canvas.dataset.relayScene=match.yutaRelayScene?.phase??"";
     this.canvas.dataset.relayRoute=match.yutaRelayScene?.route??"";
     this.canvas.dataset.yutaScene=match.yutaScene?.kind??"";
@@ -752,6 +767,7 @@ export class Renderer {
     drawYutaSceneBackground(c,match,this.sprites);
     drawYutaSceneCompanion(c,match,this.sprites);
     drawYutaRelayCompanion(c,match,this.sprites);
+    drawJohnnySceneCompanions(c,match,this.yutaSheets);
     if (match.capture?.kind === "ultimate") {
       c.fillStyle = "#06091388";
       c.fillRect(0, 140, 1280, 460);
@@ -847,17 +863,18 @@ export class Renderer {
       const kagunes = this.presentations[i].kagunes(f);
       drawEntranceBehind(c,f,this.effects);
       drawYutaEntrance(c, f, this.sprites);
+      if(f.johnny && !match.cinematicActive) { drawJohnnyPartner(c,f,this.yutaSheets); drawJohnnyShots(c,f); drawJohnnyPortals(c,f,this.yutaSheets); }
       if (!match.cinematicActive) drawRika(c, f, this.sprites);
       const kakujaActor = centipede?.attacker === i;
       for (const pose of kagunes)
         if (pose.layer === "behind" || kakujaActor) drawKagune(c, pose, f.facing as 1 | -1);
       c.save();
-      c.translate(this.presentations[i].renderRootX(f), Math.round(f.y));
+      c.translate(this.presentations[i].renderRootX(f), Math.round(f.y + johnnyBodyYOffset(f)));
       const sprite = this.presentations[i].animator.sprite();
       c.scale(f.facing * sprite.scale, sprite.scale);
       const ghostDepth = benGhostDepth(f);
       if (this.effects && ghostDepth) drawBenGhostGround(c, f, match.frame);
-      if (i === 1 && !kakujaActor && !sprite.player2Sheet && f.data.id !== benId && f.data.id !== "goku" && f.data.id !== xebecId && f.data.id !== "yuta" && !f.asta && !sasukeWingedSheets.has(sprite.sheet))
+      if (i === 1 && !kakujaActor && !sprite.player2Sheet && f.data.id !== benId && f.data.id !== "goku" && f.data.id !== xebecId && f.data.id !== "yuta" && f.data.id !== 'johnny' && !f.asta && !sasukeWingedSheets.has(sprite.sheet))
         c.filter = "hue-rotate(145deg)";
       if(match.arena.budokai?.area === "snake" || match.arena.budokai?.sequence?.kind === "departure" && match.arena.budokai.sequence.tick > 55) c.globalAlpha *= .86;
       const original = this.yutaSheets.get(sprite.sheet) ?? this.sprites.get(
@@ -977,6 +994,7 @@ export class Renderer {
         drawSasukeCurseFX(c, f);
       }
       c.restore();
+      if(f.johnny && !match.cinematicActive) drawJohnnyPortals(c,f,this.yutaSheets,true);
       if (xebecEffects && f.domination && !pandemonium)
         drawXebecCharge(c, f, match.frame, sprite.sheet, this.presentations[i].animator.frame());
       if (!kakujaActor)
@@ -1038,6 +1056,8 @@ export class Renderer {
     drawYutaSceneEffects(c,match,this.sprites);
     drawYutaRelayEffects(c,match,this.sprites);
     drawYutaQte(c,match,this.relayControls);
+    drawJohnnySceneEffects(c,match,this.yutaSheets);
+    drawJohnnySuperLabel(c,match);
     if (this.effects && !match.yutaScene) drawAssistEffects(c, match);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {
@@ -1283,6 +1303,7 @@ export class Renderer {
                 ? `MIL CORTES ${f.meter}%${f.meter >= 100 ? ` · ${this.superKey}` : ""}`
                 : f.data.id === "sasuke"
                   ? `KIRIN · ${f.meter >= kirinConfig.cost ? `PRONTA · ${this.superKey}` : Math.floor(100 * f.meter / kirinConfig.cost) + "%"}`
+                  : f.data.id === 'johnny' ? `SPIN · ${Math.floor(f.meter)}%`
                   : f.data.id === "yuta" ? `ENERGIA AMALDIÇOADA · ${Math.floor(f.meter)}%`
                   : `SUPER ${(f.meter / 100).toFixed(2)} / 2 · ROAD ROLLER · ${this.superKey}`,
           x,
@@ -1291,6 +1312,7 @@ export class Renderer {
       }
       if (f.domination) drawDomination(c, f.domination, x, m.frame);
       if (f.asta) drawAstaSwordHud(c,f,x);
+      if (f.johnny) drawJohnnyHud(c,f,x,this.chainKeys[0],this.chainKeys[1]);
       if (f.yuta) {
         drawYutaCollaboration(c,f,x,this.chainKeys);
       }

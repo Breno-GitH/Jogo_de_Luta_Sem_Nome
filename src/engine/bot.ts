@@ -1,3 +1,4 @@
+import {johnnyScene} from './johnny-scenes';
 import profiles from "../data/bot-profiles.json";
 import { astaTechniques, type AstaSpecialId } from "./asta-specials";
 import { neutral, type Button, type InputFrame, type State } from "./types";
@@ -150,6 +151,23 @@ export class Bot {
     const self = match.fighters[this.controlled];
     if (self !== this.actor) this.reset(self);
     if (match.temporal.isFrozen(self.id)) return neutral();
+    if(johnnyScene(match))return neutral();
+    if(self.johnny){
+      const s=self.johnny,t=s.tactics,age=self.stateFrame,ready=s.assist.phase==='absent'&&!s.assist.cooldown&&self.meter>=8;
+      if(ready&&self.state==='attack'&&age>=5&&age<=7){
+        if(self.moveId==='johnnyNailBarrage')return {...neutral(),up:!!self.opponent?.airborne,pressed:['medium']};
+        if(self.moveId==='johnnyGoldenDrill')return {...neutral(),down:true,pressed:['light']};
+        if(self.moveId==='johnnyTrackingHole')return {...neutral(),pressed:['medium']};
+        if(self.moveId==='johnnyCrossfire')return {...neutral(),pressed:[s.powers.balls.every(b=>b.phase==='available')?'heavy':'medium']};
+      }
+      if(s.tactics.upper?.hit&&ready)return {...neutral(),pressed:['medium']};
+      if(s.tactics.glide.active)return neutral();
+      if(['idle','walk','crouch'].includes(self.state)&&!self.airborne&&!t.glide.cooldown&&self.meter>=6&&s.nails<3&&Math.abs(self.x-self.opponent!.x)<130)return {...neutral(),direction:-self.facing as 1|-1,down:true,pressed:['dash']};
+    }
+
+    if(self.johnny?.reload.phase!=='off'&&self.johnny?.reload){return self.johnny.reload.loaded>=2?{...neutral(),direction:-self.facing as 1|-1}:neutral();}
+    if(self.johnny&&self.canStartSuper()&&Math.abs(self.x-self.opponent!.x)<200)return {...neutral(),pressed:['ultimate']};
+
     if (
       match.phase !== "fight" ||
       match.capture ||
@@ -162,6 +180,9 @@ export class Bot {
       return match.capture ? this.chainInput(match, self) : neutral();
     }
     if (match.hitstop > 0) return neutral();
+    if (self.johnny && self.johnny.nails <= 2 && self.canStartSpecial('johnnyTea') &&
+        Math.abs(self.x-self.opponent!.x)>220 && this.queue.length===0)
+      return this.command([2,5,2],'light',self);
     const qte=self.yuta?.relay.qte;
     if(qte&&!["finished","miss"].includes(qte.phase)){
       if(qte.phase==="prompt"&&qte.age>=Math.floor(currentQte(qte).duration/2)){
@@ -707,6 +728,8 @@ export class Bot {
         "variar distância",
       );
     const roll = this.random();
+    if(self.johnny&&self.johnny.nails===0)
+      return this.choose({...neutral(),down:!self.airborne&&roll<.45,pressed:[!self.airborne&&roll<.45?'light':'heavy']},'ataque sem gastar unhas');
     const button: Button =
       roll < 0.48 ? "light" : roll < 0.78 ? "medium" : "heavy";
     return this.choose(

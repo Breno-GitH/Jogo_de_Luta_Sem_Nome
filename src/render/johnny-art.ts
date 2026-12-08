@@ -1,0 +1,95 @@
+import { registerArenaSheet } from "./arena-registration";
+
+const cache = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+const layouts: Record<
+  string,
+  {
+    rows: number;
+    reference: number;
+    target: number;
+    width?: number;
+    height?: number;
+  }
+> = {
+  "johnny/act4-rush-a-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act4-rush-b-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act4-pursuit-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act4-heavy-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
+  "johnny/act3-uppercut-v3.png":{rows:3,reference:0,target:112},
+  "johnny/johnny-techniques-v3.png":{rows:4,reference:0,target:74},
+  "johnny/gyro-tactics-v3.png":{rows:4,reference:0,target:135},
+  "johnny/act4-impact-v2.png":{rows:2,reference:0,target:185,width:512,height:384},
+  "johnny/johnny-relay-v1.png": { rows: 4, reference: 0, target: 74 },
+  "johnny/gyro-relay-v1.png": { rows: 4, reference: 0, target: 135 },
+  "johnny/act4-super-v1.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/movement-v1.png": { rows: 5, reference: 174, target: 74 },
+  "johnny/combat-v1.png": { rows: 5, reference: 174, target: 74 },
+  "johnny/reactions-v1.png": { rows: 5, reference: 174, target: 74 },
+  "johnny/air-v1.png": { rows: 4, reference: 174, target: 74 },
+  "johnny/gyro-v1.png": { rows: 5, reference: 216, target: 135 },
+  "johnny/tea-v1.png": { rows: 2, reference: 235, target: 74 },
+  "johnny/gyro-v2.png": { rows: 5, reference: 216, target: 135 },
+  "johnny/tea-v2.png": { rows: 2, reference: 235, target: 74 },
+  "johnny/specials-v2.png": { rows: 4, reference: 185, target: 74 },
+  "johnny/portals-v2.png": { rows: 2, reference: 286, target: 74 },
+  "johnny/crossfire-v2.png": { rows: 1, reference: 310, target: 74 },
+  "johnny/tusk-act1-v2.png": { rows: 3, reference: 265, target: 55 },
+  "johnny/tusk-act2-v2.png": { rows: 3, reference: 272, target: 76 },
+  "johnny/tusk-act3-v2.png": { rows: 3, reference: 275, target: 112 },
+  "johnny/tusk-act4-v2.png": { rows: 4, reference: 240, target: 190 },
+  "johnny/slow-dancer-v1.png": {
+    rows: 4,
+    reference: 0,
+    target: 152,
+    width: 384,
+  },
+  "johnny/mounted-v1.png": { rows: 5, reference: 0, target: 195 },
+  "johnny/mount-transitions-v2.png": { rows: 3, reference: 0, target: 74 },
+  "johnny/mounted-reactions-v1.png": { rows: 3, reference: 0, target: 195 },
+  "johnny/valkyrie-v1.png": { rows: 2, reference: 0, target: 202 },
+};
+/** Load-time alpha registration; cels share a pivot, without rotating or stretching body parts. */
+export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
+  const layout = layouts[name];
+  if (!layout) return;
+  const found = cache.get(image);
+  if (found) return found;
+  // The prepared atlas is the cache; do not also retain all temporary full-resolution cels.
+  const rows = registerArenaSheet(image, 6, layout.rows, false),
+    atlas = document.createElement("canvas");
+  const width = layout.width ?? 256,
+    height = layout.height ?? 256,
+    pivotY = height - 32;
+  atlas.width = 6 * width;
+  atlas.height = height * layout.rows;
+  const c = atlas.getContext("2d")!;
+  c.imageSmoothingEnabled = false;
+  rows.forEach((row, y) =>
+    row.forEach((cel, x) => {
+      const scale =
+        name.includes("tea") && y === 1
+          ? 135 / 442
+          : layout.target / (layout.reference || rows[0][0].height);
+      c.save();
+      c.beginPath();
+      c.rect(x * width, y * height, width, height);
+      c.clip();
+      c.drawImage(
+        cel.image,
+        x * width + width / 2 - Math.round(cel.pivot * scale),
+        y * height + pivotY - Math.round(cel.height * scale),
+        Math.round(cel.width * scale),
+        Math.round(cel.height * scale),
+      );
+      c.restore();
+    }),
+  );
+  cache.set(image, atlas);
+  return atlas;
+}

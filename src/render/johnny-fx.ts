@@ -1,0 +1,445 @@
+import { drawGoldenSpiral, drawSpinHole } from "./johnny-spin-fx";
+import type { Fighter } from "../engine/combat";
+import { Animator } from "./animator";
+import { gyroAnimations, tuskAnimations } from "./johnny-animations";
+import { ballHome } from "../engine/johnny-powers";
+import {
+  slowDancerAnimations,
+  valkyrieAnimations,
+} from "./johnny-horse-animations";
+
+const gyroAnim = new Animator(gyroAnimations);
+const horseAnim = new Animator(slowDancerAnimations);
+const valkyrieAnim = new Animator(valkyrieAnimations);
+const tuskAnim = tuskAnimations.map((data) => new Animator(data));
+type Sheets = Map<string, HTMLImageElement | HTMLCanvasElement>;
+function body(
+  c: CanvasRenderingContext2D,
+  sheets: Sheets,
+  a: Animator,
+  x: number,
+  y: number,
+  direction: number,
+) {
+  const s = a.sprite(),
+    image = sheets.get(s.sheet);
+  if (!image) return;
+  c.save();
+  c.translate(Math.round(x), Math.round(y));
+  c.scale(direction, 1);
+  c.drawImage(
+    image,
+    s.x,
+    s.y,
+    s.width,
+    s.height,
+    -s.pivot.x,
+    -s.pivot.y,
+    s.width,
+    s.height,
+  );
+  c.restore();
+}
+function spinBall(
+  c: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  tick: number,
+  moving: boolean,
+) {
+  c.save();
+  c.translate(Math.round(x), Math.round(y));
+  if (moving) {
+    c.strokeStyle = "#d4cf7a66";
+    c.lineWidth = 1;
+    c.beginPath();
+    c.ellipse(0, 0, 12, 8, tick * 0.4, 0, Math.PI * 2);
+    c.stroke();
+  }
+  if (moving) {
+    c.strokeStyle = "#e2c47b99";
+    c.beginPath();
+    c.arc(0, 0, 10, tick * 0.4, tick * 0.4 + 4.2);
+    c.stroke();
+  }
+  c.fillStyle = "#223b2b";
+  c.beginPath();
+  c.arc(0, 0, 7, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = "#75954c";
+  c.beginPath();
+  c.arc(-1, -1, 5.5, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = "#d7d79a";
+  c.lineWidth = 1;
+  c.beginPath();
+  c.ellipse(-1, -1, 2.5, 4, tick * 0.3, 0, Math.PI * 2);
+  c.stroke();
+  c.fillStyle = "#dfedbc";
+  c.fillRect(-3, -4, 2, 2);
+  c.restore();
+}
+/** One serialized partner per owner; no render-side AI and no gameplay hit callbacks. */
+export function drawJohnnyPartner(
+  c: CanvasRenderingContext2D,
+  f: Fighter,
+  sheets: Map<string, HTMLImageElement | HTMLCanvasElement>,
+) {
+  const s = f.johnny;
+  if (!s) return;
+  const h = s.horse;
+  if (h && h.phase !== "absent" && h.phase !== "mounted") {
+    const clip =
+      h.phase === "panic"
+        ? h.tick <= 10
+          ? "rear"
+          : "panic"
+        : h.phase === "mounting"
+          ? "trot"
+          : "gallop";
+    horseAnim.update(clip);
+    horseAnim.seekTick(
+      h.phase === "mounting"
+        ? 0
+        : h.phase === "panic" && h.tick > 10
+          ? h.tick - 10
+          : h.tick,
+    );
+    c.save();
+    c.fillStyle = "#0005";
+    c.beginPath();
+    c.ellipse(h.x, h.y + 5, 70, 11, 0, 0, 7);
+    c.fill();
+    body(c, sheets, horseAnim, h.x, h.y, h.facing);
+    c.restore();
+  }
+  const g = s.gyro;
+  const p = s.powers;
+  if (s.prelude && !s.cinema) {
+    const q = s.prelude;
+    horseAnim.update("gallop");
+    horseAnim.seekTick(q.tick);
+    body(
+      c,
+      sheets,
+      horseAnim,
+      q.x,
+      q.y,
+      q.phase === "exit" ? -q.facing : q.facing,
+    );
+  }
+  const visible = s.assist.phase !== "absent";
+  if (visible) {
+    const a = s.assist,
+      clip =
+        a.phase === "enter"
+          ? "gyroRelayDash"
+          : a.phase === "exit"
+            ? "backward"
+            : a.phase === "action"
+              ? ["retreat","recoil"].includes(a.kind)?"recoil":["transfer","guard","coach"].includes(a.kind)?"transfer":a.kind==="mark"?"mark":a.kind==="ricochet"?"ricochet":a.kind === "launcher"
+                ? "gyroRelayUpper"
+                : ["predator", "ricochet", "retreat"].includes(a.kind)
+                  ? "gyroRelayLow"
+                  : "gyroRelayCharge"
+              : "cover";
+    const animator = a.riding ? valkyrieAnim : gyroAnim;
+    animator.update(
+      a.riding ? (a.phase === "action" ? "throw" : "gallop") : clip,
+    );
+    animator.seekTick(a.tick);
+    body(c, sheets, animator, g.x, g.y, g.facing);
+  }
+  for (const ball of p.balls) {
+    if (!visible && ball.phase === "available") continue;
+    const at = ball.phase === "available" ? ballHome(f, ball.slot) : ball;
+    spinBall(c, at.x, at.y, g.tick + ball.age, ["flight","orbit","ricochet"].includes(ball.phase));
+    if(ball.phase==="orbit")drawGoldenSpiral(c,ball.zoneX,ball.zoneY,ball.zoneAge,24);
+  }
+  const upper=s.tactics.upper;
+  if(upper){
+    const anim=tuskAnim[2],age=upper.age;
+    anim.update(age<10?'upperAppear':age<17?'upperStrike':'upperReturn');anim.seekTick(age<10?age:age<17?age-10:age-17);
+    drawSpinHole(c,upper.x,upper.y-17,age,true);
+    c.save();c.beginPath();c.rect(upper.x-110,upper.y-190,220,190);c.clip();
+    body(c,sheets,anim,upper.x,upper.y+Math.max(0,10-age)*7,upper.facing);c.restore();
+  }
+  if(s.tactics.glide.active){const age=s.tactics.glide.age;for(let i=0;i<3;i++)drawGoldenSpiral(c,f.x-(i*14)*s.tactics.glide.direction,f.y-8,age+i*6,5+i);}
+  if (p.tusk && !upper) {
+    const t = p.tusk,
+      a = tuskAnim[t.act - 1];
+    a.update(t.mode);
+    a.seekTick(t.tick);
+    c.save();
+    c.globalAlpha =
+      t.mode === "appear"
+        ? Math.min(1, 0.3 + t.tick / 12)
+        : t.mode === "withdraw"
+          ? Math.max(0, 1 - t.tick / 18)
+          : 0.94;
+    body(
+      c,
+      sheets,
+      a,
+      f.x - f.facing * (t.act === 1 ? 35 : 42),
+      f.y - (h?.phase === "mounted" ? 115 : t.act === 1 ? 25 : 30),
+      f.facing,
+    );
+    c.restore();
+  }
+}
+function portal(
+  c: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  tick: number,
+  ground = false,
+) {
+  drawSpinHole(c, x, y, tick, ground);
+}
+/** Portals mask the intentionally occluded arm; remote cels never duplicate a visible forearm. */
+export function drawJohnnyPortals(
+  c: CanvasRenderingContext2D,
+  f: Fighter,
+  sheets: Sheets,
+  front = false,
+) {
+  const p = f.johnny?.powers;
+  if (!p) return;
+  const tactics=f.johnny!.tactics;
+  if(!front){
+    for(const echo of tactics.echoes)drawSpinHole(c,echo.x,echo.y,echo.age);
+    if(tactics.mark){const q=tactics.mark;drawGoldenSpiral(c,q.x,q.y,f.match?.combatFrame??0,13);}
+  }
+  if (p.portal) {
+    const q = p.portal,
+      t = f.stateFrame;
+    if (!front) {
+      portal(c, q.fromX, q.fromY - 24, t);
+      portal(c, q.toX, q.toY - (q.up ? 42 : 0) - 24, t);
+    }
+  }
+  if (p.crossfire && f.state === "attack" && f.moveId === "johnnyCrossfire") {
+    const q = p.crossfire,
+      t = f.stateFrame;
+    if (t >= 12 && t <= 33) {
+      if (!front) {
+        portal(c, f.x + 25 * f.facing, f.y - 46, t);
+        portal(c, q.x - 19 * f.facing, q.y, t);
+        const image = sheets.get("johnny/portals-v2.png");
+        if (image) {
+          c.save();
+          c.translate(q.x, q.y + 7);
+          c.scale(q.direction, 1);
+          c.drawImage(image, 0, 256, 256, 256, -128, -224, 256, 256);
+          c.restore();
+        }
+      } else {
+        c.save();
+        c.strokeStyle = "#e4b6e7";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.ellipse(
+          f.x + 25 * f.facing,
+          f.y - 46,
+          12,
+          24,
+          0,
+          -Math.PI * 0.5,
+          Math.PI * 0.5,
+        );
+        c.stroke();
+        c.restore();
+      }
+    }
+  }
+  if (
+    !front &&
+    f.state === "attack" &&
+    f.moveId === "johnnyInfiniteRotation" &&
+    f.stateFrame < 30
+  ) {
+    const mounted = f.johnny?.horse.phase === "mounted",
+      y = f.y - (mounted ? 145 : 51),
+      x = f.x + f.facing * (mounted ? 50 : 36);
+    c.save();
+    c.strokeStyle = "#f4d790";
+    c.globalAlpha = 0.3 + f.stateFrame / 60;
+    c.setLineDash([7, 5]);
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x + f.facing * 200, f.y - 51);
+    c.stroke();
+    c.setLineDash([]);
+    c.beginPath();
+    c.ellipse(
+      x,
+      y,
+      8 + f.stateFrame * 0.25,
+      12 + f.stateFrame * 0.25,
+      f.stateFrame * 0.1,
+      0,
+      7,
+    );
+    c.stroke();
+    c.restore();
+  }
+  if (front) return;
+  for (const h of p.holes) {
+    c.save();
+    c.globalAlpha = h.age < 12 ? 0.5 + h.age / 24 : Math.min(1, h.life / 15);
+    portal(c, h.x, h.y - 1, h.age, true);
+    c.restore();
+  }
+  if (
+    f.state === "attack" &&
+    ["johnnyGoldenDrill", "johnnyGoldenTandem"].includes(f.moveId)
+  ) {
+    const t = f.stateFrame;
+    if (t < 28) {
+      c.save();
+      c.translate(
+        f.x + (f.johnny?.horse.phase === "mounted" ? 50 : 32) * f.facing,
+        f.y - (f.johnny?.horse.phase === "mounted" ? 145 : 48),
+      );
+      c.rotate(t * 0.09);
+      c.strokeStyle = "#e3c66d";
+      c.lineWidth = 1.5;
+      for (let i = 0; i < 3; i++)
+        c.strokeRect(-13 - i * 3, -8 - i * 2, 26 + i * 6, 16 + i * 4);
+      c.restore();
+    }
+  }
+}
+export function drawJohnnyShots(c: CanvasRenderingContext2D, f: Fighter) {
+  if (!f.johnny) return;
+  for (const fx of f.johnny.impacts) {
+    c.save();
+    c.globalAlpha = fx.life / 12;
+    const radius = (12 - fx.life) * 2 + 8;
+    drawGoldenSpiral(
+      c,
+      fx.x,
+      fx.y,
+      12 - fx.life,
+      fx.kind === "drill" ? radius * 1.4 : radius * 0.7,
+    );
+    c.fillStyle = fx.kind === "space" ? "#d6c2f5" : "#ead6a1";
+    for (let k = 0; k < 7; k++) {
+      const a = k * 0.9,
+        x = fx.x + Math.cos(a) * radius,
+        y = fx.y + Math.sin(a) * radius;
+      c.fillRect(Math.round(x), Math.round(y), k % 2 ? 2 : 3, 2);
+    }
+    c.restore();
+  }
+  for (const p of f.johnny.shots) {
+    const drill = p.kind === "drill",
+      t = f.match?.frame ?? 0;
+    c.save();
+    c.translate(Math.round(p.x), Math.round(p.y));
+    c.rotate(Math.atan2(p.vy, p.vx));
+    c.strokeStyle = drill ? "#e6c77888" : "#afd5e588";
+    c.lineWidth = drill ? 4 : 2;
+    c.beginPath();
+    c.moveTo(-30, 0);
+    c.lineTo(-8, 0);
+    c.stroke();
+    c.save();
+    c.scale(1, 0.45 + Math.abs(Math.cos(t * 0.7)) * 0.55);
+    c.fillStyle = "#d5a985";
+    c.strokeStyle = "#432e36";
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(-8, -3);
+    c.lineTo(2, -3);
+    c.lineTo(9, 0);
+    c.lineTo(2, 3);
+    c.lineTo(-8, 3);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.fillStyle = "#fff0d0";
+    c.fillRect(-5, -2, 7, 1);
+    c.restore();
+    c.strokeStyle = drill ? "#efce74" : "#dae6eb";
+    c.lineWidth = 1;
+    for (let j = 0; j < (drill ? 3 : 1); j++) {
+      c.beginPath();
+      c.ellipse(-8 - j * 7, 0, 4, 6 + j, t * 0.4 + j, 0, 6);
+      c.stroke();
+    }
+    c.restore();
+    if (drill) drawGoldenSpiral(c, p.x - 10 * p.direction, p.y, t, 12);
+  }
+}
+export function drawJohnnyHud(
+  c: CanvasRenderingContext2D,
+  f: Fighter,
+  x: number,
+  light = "J",
+  medium = "K",
+) {
+  const s = f.johnny;
+  if (!s) return;
+  c.save();
+  c.fillStyle = "#14202de6";
+  c.fillRect(
+    x,
+    646,
+    320,
+    s.reload.phase !== "off" ? 64 : s.horse.cooldown ? 52 : 36,
+  );
+  c.font = "10px monospace";
+  c.fillStyle = "#e5d8f6";
+  c.fillText(`UNHAS ${s.nails}/10`, x + 5, 658);
+  for (let i = 0; i < 10; i++) {
+    c.fillStyle = i < s.nails ? "#cadff5" : "#344456";
+    c.fillRect(x + 95 + i * 11, 650, 7, 11);
+  }
+  c.fillStyle = s.teaCooldown ? "#acb1c5" : "#e5daab";
+  c.fillText(
+    `CHÁ ↓↓${light} · ${s.teaCooldown ? "CURA " + Math.ceil(s.teaCooldown / 60) + "s" : "CURA OK"}`,
+    x + 5,
+    675,
+  );
+  if (s.reload.phase !== "off") {
+    c.fillStyle = "#67849e";
+    c.fillRect(x + 95, 665, 110, 5);
+    c.fillStyle = "#fff0bc";
+    c.fillRect(x + 95, 665, (110 * s.reload.progress) / 14, 5);
+    c.fillStyle = "#eadba7";
+    c.fillText(`RECARGA ${s.reload.loaded}/4`, x + 95, 682);
+  }
+  c.fillStyle =
+    s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
+  c.fillText(
+    s.assist.phase !== "absent"
+      ? `GYRO ${{ enter: "ENTRANDO", action: "ARREMESSO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
+      : s.assist.cooldown
+        ? `GYRO ${Math.ceil(s.assist.cooldown / 60)}s`
+        : "GYRO PRONTO",
+    x + 210,
+    675,
+  );
+  const p = s.powers;
+  if (p) {
+    c.fillStyle = "#d7dfb4";
+    c.fillText(
+      `STEEL BALLS ${p.balls.filter((b) => b.phase === "available").length}/2`,
+      x + 214,
+      658,
+    );
+  }
+  if (s.horse.cooldown) {
+    c.fillStyle = "#ddcba4";
+    c.fillText(
+      s.horse.phase === "mounted"
+        ? `SLOW DANCER ${Math.ceil(s.horse.remaining / 60)}s · ↓↓${medium} DESMONTAR`
+        : `SLOW DANCER · ${Math.ceil(s.horse.cooldown / 60)}s`,
+      x + 5,
+      691,
+    );
+  }
+  c.restore();
+}

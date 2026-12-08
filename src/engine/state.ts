@@ -1,3 +1,7 @@
+import {newJohnnyAssist} from './johnny-assist';
+import {newJohnnyTactics} from './johnny-tactics';
+import {newJohnnyReload} from './johnny-reload';
+import {newJohnnyCombo} from './johnny-combos';
 import { Match, Fighter, character } from "./combat";
 import type { CommandBuffer } from "./input";
 import { characterById } from "./characters";
@@ -11,6 +15,8 @@ import { createArenaAssists } from "./arena-assists";
 import { createCairo } from "./cairo-areas";
 import {newYutaBeam} from './yuta-beam';
 import {cleanupYutaSequences} from './yuta-cleanup';
+import {newJohnnyPowers} from './johnny-powers';
+import {newJohnnyHorse} from './johnny-horse';
 const fighterKeys = [
   "x",
   "y",
@@ -58,6 +64,7 @@ const fighterKeys = [
   "domination",
   "asta",
   "yuta",
+  "johnny",
   "statusEffects",
   "hakiReaction",
   "homeX",
@@ -170,6 +177,7 @@ export function restore(state: MatchState, match = new Match()): Match {
       Object.fromEntries(fighterKeys.map((key) => [key, clone(saved[key])])),
     );
     fighter.buffer.restore(saved.buffer);
+    if (fighter.johnny) {fighter.johnny.tactics??=newJohnnyTactics();fighter.johnny.aim??=0;fighter.johnny.assist??=newJohnnyAssist();fighter.johnny.assist.slots??=[];fighter.johnny.assist.releases??=[];fighter.johnny.reload??=newJohnnyReload();fighter.johnny.combo??=newJohnnyCombo();fighter.johnny.cinema??=null;fighter.johnny.lastSuper??=null;fighter.johnny.impacts??=[];fighter.johnny.prelude??=null;delete (fighter.johnny as unknown as Record<string,unknown>).relay;fighter.johnny.powers ??= newJohnnyPowers();for(const ball of fighter.johnny.powers.balls){ball.zoneAge??=0;ball.zoneX??=ball.x;ball.zoneY??=ball.y;ball.pulses??=[];ball.covered??=false;}for(const ball of fighter.johnny.powers.balls)if(ball.phase==="cinematic"){ball.phase="return";ball.age=0;}fighter.johnny.horse??=newJohnnyHorse();}
     if(fighter.yuta){
       fighter.yuta.beam??=newYutaBeam();
       const s=fighter.yuta;
@@ -186,6 +194,9 @@ export function restore(state: MatchState, match = new Match()): Match {
   match.data = match.fighters[0].data;
   match.opponentData = match.fighters[1].data;
   match.linkOpponents();
+  const legacyJohnny=state.fighters.some(f=>(f.johnny as unknown as {relay?:{scene?:unknown}})?.relay?.scene);
+  if(legacyJohnny)for(const f of match.fighters)if(['cinematic','grabbed','grabbing'].includes(f.state)){f.setState(f.health>0?'idle':'ko');f.buffer.clear();f.vx=f.vy=0;f.y=f.groundY;}
+
   const legacy=match.fighters.some(f=>f.moveId==='yutaThinIce'||f.yuta?.relay.qte?.steps.some(s=>s.action==='fold'))||String(match.yutaRelayScene?.route)==='spatial';
   if(legacy){cleanupYutaSequences(match,'legacy-technique-removed');for(const f of match.fighters)if(f.moveId==='yutaThinIce')f.setState(f.health>0?'idle':'ko');}
   return match;

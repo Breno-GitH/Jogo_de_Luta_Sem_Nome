@@ -1,0 +1,262 @@
+import { johnnyScenePose } from "../engine/johnny-scenes";
+import type { AnimationData, AnimationClip } from "./animator";
+import type { Fighter } from "../engine/combat";
+import { Animator } from "./animator";
+import {
+  johnnyMountedClips,
+  johnnyMountedPose,
+} from "./johnny-horse-animations";
+
+const seq = (start: number, n = 6) =>
+  Array.from({ length: n }, (_, i) => start + i);
+const cel = (
+  sheet: string,
+  frames: number[],
+  durations: number[],
+  loop = false,
+  version = 1,
+): AnimationClip => ({
+  sheet: `johnny/${sheet}-v${version}.png`,
+  frames,
+  durations,
+  ticks: 1,
+  loop,
+});
+const movement = (row: number, durations = [7, 7, 7, 7, 7, 7], loop = true) =>
+  cel("movement", seq(row * 6), durations, loop);
+const reaction = (
+  frames: number[],
+  durations = frames.map(() => 5),
+  loop = false,
+) => cel("reactions", frames, durations, loop);
+const attack = (
+  sheet: string,
+  row: number,
+  startup: number,
+  active: number,
+  recovery: number,
+) =>
+  cel(sheet, seq(row * 6), [
+    Math.ceil(startup / 2),
+    Math.floor(startup / 2),
+    active,
+    Math.ceil(recovery / 3),
+    Math.ceil(recovery / 3),
+    recovery - 2 * Math.ceil(recovery / 3),
+  ]);
+export const johnnyAnimations: AnimationData = {
+  sheet: "johnny/movement-v1.png",
+  frameWidth: 256,
+  frameHeight: 256,
+  columns: 6,
+  pivot: { x: 128, y: 224 },
+  scale: 1,
+  clips: {
+    ...johnnyMountedClips,
+    johnnyNailGlide:cel("johnny-techniques",seq(18),[3,2,5,6,6,7],false,3),
+    johnnyAimUp:cel("johnny-techniques",seq(0),[4,4,4,2,10,13],false,3),
+    johnnyAimDown:cel("johnny-techniques",seq(6),[4,4,4,2,10,13],false,3),
+    johnnyUppercut:cel("johnny-techniques",seq(0),[4,4,5,4,12,20],false,3),
+    johnnyArigato:cel("johnny-techniques",[0,1,5],[6,6,6],false,3),
+    teaPrepare:cel('johnny-techniques',[12,13],[9,9],false,3),
+    teaSip:cel('johnny-techniques',[14,15],[7,7],true,3),
+    teaRecover:cel('johnny-techniques',[16,17],[6,6],false,3),
+    johnnyRelayShot: cel("johnny-relay", seq(0), [4, 5, 4, 4, 5, 6]),
+    johnnyRelayLow: cel("johnny-relay", seq(6), [4, 4, 4, 4, 6, 6]),
+    johnnyRelayAir: cel("johnny-relay", seq(12), [4, 4, 4, 5, 6, 7]),
+    johnnyRelayCharge: cel("johnny-relay", seq(18), [5, 5, 5, 5, 6, 6]),
+    johnnyInfiniteRotation: cel(
+      "johnny-relay",
+      seq(18),
+      [10, 10, 10, 1, 21, 22],
+    ),
+    idle: movement(0),
+    walkForward: movement(1, [5, 5, 5, 5, 5, 5]),
+    walkBack: movement(2, [6, 6, 6, 6, 6, 6]),
+    dash: movement(3, [2, 2, 2, 2, 2, 2], false),
+    backdash: movement(4, [2, 2, 2, 2, 2, 2], false),
+    crouch: movement(1, [1, 1, 1, 1, 1, 1], false),
+    guardHigh: reaction(seq(0), [3, 3, 4, 4, 4, 5]),
+    guardLow: reaction(seq(6), [3, 3, 4, 4, 4, 5]),
+    hitHigh: reaction([12]),
+    hitMedium: reaction([13]),
+    hitHeavy: reaction([14]),
+    hitLow: reaction([13]),
+    hitAir: reaction([15]),
+    ko: reaction([14, 15, 16, 17], [6, 6, 8, 30]),
+    defeat: reaction([17]),
+    getup: reaction(seq(18), [4, 5, 5, 5, 4, 4]),
+    jumpStart: reaction([24, 25], [3, 3]),
+    jumpRise: reaction([26]),
+    jumpApex: reaction([27]),
+    jumpFall: reaction([28]),
+    landing: reaction([28, 29], [4, 5]),
+    stand_light: attack("combat", 0, 7, 4, 14),
+    stand_medium: attack("combat", 1, 11, 4, 19),
+    stand_heavy: attack("combat", 4, 17, 4, 28),
+    crouch_light: attack("combat", 2, 7, 4, 14),
+    crouch_medium: attack("combat", 3, 11, 4, 19),
+    crouch_heavy: attack("combat", 4, 17, 4, 28),
+    air_light: attack("air", 0, 7, 4, 14),
+    air_medium: attack("air", 1, 11, 4, 19),
+    air_heavy: attack("air", 2, 17, 4, 28),
+    throw: attack("air", 3, 9, 3, 28),
+    grabbing: cel("air", seq(18), [5, 5, 6, 7, 6, 5]),
+    grabbed: reaction([15]),
+    throwRecover: movement(0, [3, 3, 4, 4, 4, 4], false),
+    taunt: movement(0, [7, 7, 7, 7, 7, 7], false),
+    victory: movement(0),
+    entrance: movement(1),
+    johnnyNailBullet: attack("combat", 0, 12, 1, 24),
+    johnnyNailBarrage:cel("specials",[0,1,2,3,2,3,4,5],[10,9,4,3,4,3,10,21],false,2),
+    johnnyGoldenDrill: cel(
+      "specials",
+      seq(6),
+      [14, 13, 1, 12, 12, 12],
+      false,
+      2,
+    ),
+    johnnyTrackingHole: cel(
+      "specials",
+      seq(12),
+      [11, 11, 1, 10, 10, 10],
+      false,
+      2,
+    ),
+    johnnyWormhole: cel(
+      "portals",
+      seq(0, 12),
+      [5, 4, 4, 4, 3, 2, 4, 4, 5, 5, 5, 6],
+      false,
+      2,
+    ),
+    johnnyCrossfire: cel("crossfire", seq(0), [12, 13, 4, 4, 18, 18], false, 2),
+    johnnyGoldenTandem: cel(
+      "specials",
+      seq(18),
+      [12, 11, 5, 4, 16, 19],
+      false,
+      2,
+    ),
+    johnnyTea: cel("tea", seq(0), [8, 10, 10, 8, 12, 14], false, 2),
+  },
+};
+export const gyroAnimations: AnimationData = {
+  sheet: "johnny/gyro-v2.png",
+  frameWidth: 256,
+  frameHeight: 256,
+  columns: 6,
+  pivot: { x: 128, y: 224 },
+  scale: 1,
+  clips: {
+    idle: cel("gyro", seq(0), [8, 8, 8, 8, 8, 8], true, 2),
+    forward: cel("gyro", seq(6), [6, 6, 6, 6, 6, 6], true, 2),
+    backward: cel("gyro", seq(12), [6, 6, 6, 6, 6, 6], true, 2),
+    throw: cel("gyro", seq(18), [4, 5, 4, 4, 7, 8], false, 2),
+    cover: cel("gyro", seq(24), [4, 4, 5, 5, 5, 6], false, 2),
+    gyroRelayLow: cel("gyro-relay", seq(0), [4, 4, 4, 5, 5, 6]),
+    gyroRelayUpper: cel("gyro-relay", seq(6), [4, 4, 4, 5, 5, 6]),
+    gyroRelayCharge: cel("gyro-relay", seq(12), [5, 5, 5, 5, 5, 5], true),
+    gyroRelayDash: cel("gyro-relay", seq(18), [4, 4, 4, 4, 4, 4], true),
+    ricochet:cel("gyro-tactics",seq(0),[2,2,2,2,4,5],false,3),
+    mark:cel("gyro-tactics",seq(6),[4,4,4,4,5,7],false,3),
+    transfer:cel("gyro-tactics",seq(12),[3,3,3,4,5,6],false,3),
+    recoil:cel("gyro-tactics",seq(18),[4,4,4,3,5,7],false,3),
+    tea: cel("tea", seq(6), [8, 10, 10, 8, 12, 14], false, 2),
+  },
+};
+export const tuskAnimations: AnimationData[] = [1, 2, 3, 4].map((act) => ({
+  sheet: `johnny/tusk-act${act}-v2.png`,
+  frameWidth: 256,
+  frameHeight: 256,
+  columns: 6,
+  pivot: { x: 128, y: 224 },
+  scale: 1,
+  clips: {
+    idle: cel(`tusk-act${act}`, seq(0), [7, 7, 7, 7, 7, 7], true, 2),
+    appear: cel(`tusk-act${act}`, seq(6), [2, 2, 2, 2, 2, 2], false, 2),
+    cast: cel(
+      `tusk-act${act}`,
+      seq(act === 3 ? 6 : 12),
+      [4, 4, 4, 4, 4, 4],
+      true,
+      2,
+    ),
+    withdraw: cel(
+      `tusk-act${act}`,
+      seq(6).reverse(),
+      [3, 3, 3, 3, 3, 3],
+      false,
+      2,
+    ),
+    ...(act===3?{upperAppear:cel("act3-uppercut",seq(0),[2,2,2,2,2,2],false,3),upperStrike:cel("act3-uppercut",seq(6),[1,1,1,1,1,2],false,3),upperReturn:cel("act3-uppercut",seq(12),[2,2,3,3,3,3],false,3)}:{}),
+    ...(act === 4
+      ? { ora: cel("tusk-act4", seq(18), [2, 2, 2, 2, 2, 2], true, 2) }
+      : {}),
+  },
+}));
+/** All animation timing follows the fixed simulation clock, including LAN restores. */
+export function tickJohnnyAnimation(f: Fighter, a: Animator) {
+  const scene = johnnyScenePose(f);
+  if (scene) {
+    a.update(scene.clip);
+    a.seekTick(scene.tick);
+    return;
+  }
+  if(f.johnny?.reload.phase!=='off'&&f.johnny?.reload&&f.state==='attack'){
+    const r=f.johnny.reload;a.update(r.phase==='prepare'?'teaPrepare':r.phase==='recover'?'teaRecover':'teaSip');a.seekTick(r.phase==='prepare'?r.tick:r.phase==='recover'?12-r.recovery:r.progress);return;
+  }
+  const horse = johnnyMountedPose(f);
+  if (horse) {
+    a.update(horse.clip);
+    a.seekTick(horse.tick);
+    return;
+  }
+  let clip: string,
+    tick = f.stateFrame;
+  if (f.state === "attack") {
+    clip=f.moveId;
+    if(f.moveId==="johnnyWormhole"&&!f.johnny?.powers.portal)clip="johnnyUppercut";
+    if(f.moveId==="johnnyNailBullet"&&f.johnny?.aim)clip=f.johnny.aim<0?"johnnyAimUp":"johnnyAimDown";
+    if(f.moveId==="johnnyNailBarrage"&&f.johnny?.aim&&f.stateFrame>=22){clip=f.johnny.aim<0?"johnnyAimUp":"johnnyAimDown";tick=f.stateFrame-22;}
+  }
+  else if (f.state === "walk" || f.state === "entrance")
+    clip = f.vx * f.facing < 0 ? "walkBack" : "walkForward";
+  else if (f.state === "dash")
+    clip = f.dashDirection === f.facing ? "dash" : "backdash";
+  else if (f.state === "air")
+    clip = f.vy < -1.5 ? "jumpRise" : f.vy > 1.5 ? "jumpFall" : "jumpApex";
+  else if (f.state === "hitstun")
+    clip =
+      f.knockedDown && !f.airborne
+        ? "defeat"
+        : f.airborne
+          ? "hitAir"
+          : f.reactionStrength > 2
+            ? "hitHeavy"
+            : "hitMedium";
+  else if (f.state === "blockstun" || f.guardIntent)
+    clip = f.crouching ? "guardLow" : "guardHigh";
+  else clip = f.state;
+  if (!a.hasClip(clip)) clip = "idle";
+  a.update(clip);
+  a.seekTick(tick);
+}
+
+export const act4SuperAnimations: AnimationData = {
+  sheet: "johnny/act4-super-v1.png",
+  frameWidth: 512,
+  frameHeight: 384,
+  columns: 6,
+  pivot: { x: 256, y: 352 },
+  scale: 1,
+  clips: {
+    ...Object.fromEntries(['rush-a','rush-b','pursuit','heavy'].flatMap(group=>Array.from({length:4},(_,row)=>[group==='rush-a'?'rushA'+row:group==='rush-b'?'rushB'+row:group+row,cel('act4-'+group,seq(row*6),[1,1,1,1,1,1],false,3)]))),
+    idle: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8], true),
+    reveal: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8]),
+    right: cel("act4-super", seq(6), [3, 3, 3, 3, 3, 3], true),
+    left: cel("act4-super", seq(12), [3, 3, 3, 3, 3, 3], true),
+    upper:cel("act4-impact",seq(0),[2,2,2,3,3,5],false,2),
+    finish:cel("act4-impact",seq(6),[3,3,3,3,3,5],false,2),
+  },
+};
