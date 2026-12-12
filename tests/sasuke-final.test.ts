@@ -34,6 +34,8 @@ describe("Sasuke final integration", () => {
       const { match, a, b, tick } = fight(id, 63, side, cursed);
       b.x = side === 1 ? 1240 : 40;
       a.x = b.x - side * 63;
+      // Sasuke grabs at wrist height; a mounted Johnny has a reachable upper body.
+      if(b.johnny){b.johnny.horse.phase="mounted";b.johnny.horse.remaining=300;b.x=side===1?1000:280;a.x=b.x-side*63;}
       const present = new FighterPresentation(sasukeAnimations);
       tick({ pressed: ["throw"] }, { direction: side });
       expect(a.moveId).toBe("throw");
@@ -61,6 +63,12 @@ describe("Sasuke final integration", () => {
       expect(b.knockedDown).toBe(true);
       expect(b.vx * side).toBeGreaterThan(0);
     }
+  });
+
+  it('Sasuke wrist-height throw misses a crawling Johnny and recovers without a capture',()=>{
+    const {match,a,b,tick}=fight('johnny',63,1,false),hp=b.health;
+    tick({pressed:['throw']});for(let t=0;t<70;t++)tick();
+    expect(match.capture).toBeUndefined();expect(b.health).toBe(hp);expect(a.state).toBe('idle');expect(b.johnny!.horse.phase).toBe('absent');
   });
 
   it.each(["far", "airborne", "corner"] as const)("enforces %s throw contact without phantom damage", scenario => {

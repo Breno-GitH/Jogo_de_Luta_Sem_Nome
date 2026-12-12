@@ -147,7 +147,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       expect(s.a.johnny!.nails).toBe(n);
       expect(s.a.health).toBe(700);
       s.step({ direction: -1 });
-      s.ticks(14);
+      s.ticks(25);
       expect(s.a.johnny!.nails).toBe(n);
       expect(s.a.johnny!.reload.phase).toBe("off");
       expect(s.a.johnny!.assist.phase).toBe("absent");
@@ -197,7 +197,8 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
   it("zero nails retains physical attacks, launcher call and defensive movement", () => {
     const s = setup();
     s.a.johnny!.nails = 0;
-    expect(s.a.attack("stand_light")).toBe(false);
+    expect(s.a.attack("stand_light")).toBe(true);
+    s.a.setState("idle");
     expect(s.a.attack("crouch_heavy")).toBe(true);
     expect(s.a.johnny!.assist.kind).toBe("launcher");
     expect(s.a.johnny!.assist.phase).toBe("enter");
@@ -303,8 +304,8 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       ) {
         confirmed = true;
         s.a.input.up = true;
-        expect(s.a.attack("stand_light")).toBe(true);
-      } else if (confirmed && s.m.hits.some((x) => x.move === "stand_light")) {
+        expect(s.a.attack("johnnyNailBullet")).toBe(true);
+      } else if (confirmed && s.m.hits.some((x) => x.move === "johnnyNailBullet")) {
         continued = true;
         expect(s.b.combo).toBeGreaterThan(1);
         break;
@@ -330,7 +331,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     }
     expect(580 - top).toBeLessThan(55);
   });
-  it('W plus an attack selects a diagonal shot instead of queuing a jump; W alone still hops',()=>{const s=setup();s.step({up:true,pressed:['jump','light']});expect(s.a.moveId).toBe('stand_light');expect(s.a.johnny!.aim).toBe(-1);s.ticks(7);expect(s.a.johnny!.shots[0].vy).toBeLessThan(0);expect(s.a.y).toBe(580);});
+  it('W plus a physical normal does not spend ammunition or queue a jump',()=>{const s=setup();s.step({up:true,pressed:['jump','light']});expect(s.a.moveId).toBe('stand_light');s.ticks(10);expect(s.a.johnny!.shots).toHaveLength(0);expect(s.a.johnny!.nails).toBe(10);expect(s.a.y).toBe(580);});
   it("confirmed assistance can open one normal cancel, without refreshing stun by a scene", () => {
     const s = setup(1, 200);
     s.a.attack("johnnyGoldenTandem");

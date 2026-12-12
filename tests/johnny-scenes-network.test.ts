@@ -126,8 +126,9 @@ describe("Johnny through two actual LAN clients", () => {
             frame.pressed = ["dash"];
           }
           if (mode === "whirl") {
-            if (tick === 1 || tick === 4) frame.down = true;
-            if (tick === 4) frame.pressed = ["heavy"];
+            if (tick === 1) frame.down = true;
+            if (tick === 2){frame.down=true;frame.direction=-1;}
+            if (tick === 3){frame.direction=-1;frame.pressed=['heavy'];}
           }
           if (mode === "uppercut" || mode === "wormhole") {
             const start = mode === "wormhole" ? 65 : 1,

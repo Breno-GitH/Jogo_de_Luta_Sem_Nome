@@ -40,6 +40,7 @@ export function inputJohnnyReload(f: Fighter, input: InputFrame) {
     r.progress = 0;
     return false;
   }
+  if (s.horse.fall > 0 && r.phase === "prepare") return true;
   f.vx = 0;
   r.tick++;
   const recover = () => {

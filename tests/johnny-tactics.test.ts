@@ -131,7 +131,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       for (const n of q.s.shots) seen.add(n.id);
     }
     expect(seen.size).toBe(1);
-    expect(q.s.nails).toBe(7);
+    expect(q.s.nails).toBe(9);
     expect(q.a.state).not.toBe("attack");
   });
   it.each(["guard", "angle", "pierce", "confirm"] as const)(
@@ -163,7 +163,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       }
       expect(found).toBe(property);
       expect(q.s.tactics.transfer).toBeNull();
-      expect(q.s.nails).toBe(8);
+      expect(q.s.nails).toBe(9);
       expect(q.a.meter).toBe(92);
     },
   );
@@ -348,10 +348,10 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(r.a.meter).toBe(100);
   });
   it("Whirling Steel Ball occupies a bounded region, has at most two physical pulses and then returns", () => {
-    const q = setup(1, 205),
+    const q = setup(1, 180),
       contacts: string[] = [],
       centers = new Set<number>();
-    q.a.attack("johnnyGoldenTandem");
+    q.a.attack("johnnyCrossfire");
     let orbit = false;
     for (let t = 0; t < 220; t++) {
       q.step(t > 85 ? { direction: -1 } : {});
@@ -374,11 +374,12 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(new Set(contacts).size).toBe(contacts.length);
     expect(q.p.balls.every((b) => b.phase === "available")).toBe(true);
     expect(q.s.assist.phase).toBe("absent");
-    expect(q.s.nails).toBe(10);
+    expect(q.s.nails).toBe(8);
   });
   it("a distant victim never takes damage from a whirling zone", () => {
     const q = setup(1, 400);
-    q.a.attack("johnnyGoldenTandem");
+    q.a.attack("johnnyCrossfire");
+    q.s.nails=0;
     q.ticks(190);
     expect(q.b.health).toBe(1000);
   });
@@ -478,7 +479,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(input.pressed.length).toBe(1);
     q.step(input);
     expect(q.s.assist.phase).toBe("enter");
-    expect(q.a.meter).toBe(92);
+    expect(q.a.meter).toBe(100-(q.a.data.specialMoves?.[id]?.cost??0)-8);
   });
   it.each(["ko", "roundEnd"])(
     "all unfinished tactics are cleared safely on %s",

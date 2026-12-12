@@ -2,9 +2,32 @@ import type { Fighter, Match } from "./combat";
 import type { CharacterData, Move, Rect } from "./types";
 import { hasMainFloor } from "./arena-layouts";
 import { mainFloorHeight } from "./arena-terrain";
-import { johnnySolid } from "./johnny-powers";
+import { johnnySolid, safeJohnnyExit } from "./johnny-powers";
+import { emitJohnnyNail } from "./johnny-ammo";
 
+export type MountedAction =
+  | "jab"
+  | "frontKick"
+  | "rearKick"
+  | "charge"
+  | "lowShot"
+  | "lowHoof"
+  | "stomp"
+  | "shot"
+  | "barrage"
+  | "precision"
+  | "pursuit"
+  | "evasion"
+  | "crossfire"
+  | "cavalry"
+  | "tea"
+  | "dismount"
+  | null;
 export interface JohnnyHorse {
+  action: MountedAction;
+  direction: number;
+  turn: number;
+  fromFacing: number;
   phase: "absent" | "approach" | "mounting" | "mounted" | "panic" | "leaving";
   x: number;
   y: number;
@@ -22,6 +45,10 @@ export interface JohnnyHorse {
 }
 export function newJohnnyHorse(): JohnnyHorse {
   return {
+    action: null,
+    direction: 1,
+    turn: 0,
+    fromFacing: 1,
     phase: "absent",
     x: 0,
     y: 580,
@@ -89,6 +116,14 @@ export function beginJohnnyHorse(f: Fighter, id: string) {
   const h = f.johnny!.horse;
   h.castMounted = johnnyMounted(f);
   h.released = [];
+  h.action = h.castMounted
+    ? mountedAction(id, f.input.direction === -f.facing && !f.input.down)
+    : null;
+  h.direction = f.input.direction || -f.facing;
+  if (h.castMounted && id === "johnnyTea") {
+    leaveJohnnyHorse(f, false);
+    return;
+  }
   if (id !== "johnnySlowDancer") return;
   if (h.phase === "mounted") {
     leaveJohnnyHorse(f, false);
@@ -119,6 +154,8 @@ export function cleanupJohnnyHorse(f: Fighter) {
   h.castMounted = false;
   h.released = [];
   h.comboHits = 0;
+  h.action = null;
+  h.turn = 0;
 }
 function leaveJohnnyHorse(f: Fighter, panic: boolean) {
   const h = f.johnny!.horse;
@@ -175,85 +212,167 @@ export function johnnyHorseMovement(data: CharacterData) {
   }
   return result;
 }
-const gun = (rank: 1 | 2): Move => ({
-  startup: rank === 1 ? 10 : 18,
-  active: rank === 1 ? 1 : 8,
-  recovery: rank === 1 ? 18 : 27,
-  damage: rank === 1 ? 32 : 27,
-  stun: 18,
-  blockstun: 11,
-  push: 5,
-  launch: 0,
-  rank,
-  level: "mid",
-  cancels: [],
-  box: { x: 0, y: 0, w: 0, h: 0 },
-  hitstop: 4,
+const physical = (
+  startup: number,
+  active: number,
+  recovery: number,
+  damage: number,
+  box: Rect,
+  level = "mid",
+  launch = 0,
+): Move => ({
+  startup,
+  active,
+  recovery,
+  damage,
+  box,
+  level,
+  launch,
+  stun: damage > 50 ? 25 : 19,
+  blockstun: damage > 50 ? 15 : 11,
+  push: damage > 50 ? 9 : 4,
+  rank: damage > 50 ? 3 : damage > 35 ? 2 : 1,
+  cancels: ["special"],
+  hitstop: damage > 50 ? 7 : 4,
 });
-const mountedLight = gun(1),
-  mountedMedium = gun(2);
-const mountedHeavy: Move = {
-  startup: 18,
-  active: 8,
-  recovery: 28,
-  damage: 68,
-  stun: 24,
-  blockstun: 15,
-  push: 9,
-  launch: -4,
-  rank: 3,
-  level: "mid",
+const gun: Move = {
+  ...physical(10, 1, 22, 32, { x: 0, y: 0, w: 0, h: 0 }),
   cancels: [],
-  box: { x: 38, y: -101, w: 72, h: 88 },
-  drive: { from: 8, to: 26, speed: 7.2 },
-  hitstop: 7,
+};
+const normals = {
+  jab: physical(8, 4, 16, 26, { x: 42, y: -163, w: 72, h: 55 }),
+  frontKick: physical(
+    15,
+    6,
+    25,
+    49,
+    { x: 48, y: -124, w: 106, h: 108 },
+    "mid",
+    -4,
+  ),
+  rearKick: physical(
+    17,
+    5,
+    27,
+    55,
+    { x: -147, y: -103, w: 108, h: 89 },
+    "mid",
+    -4,
+  ),
+  charge: {
+    ...physical(18, 8, 28, 68, { x: 45, y: -108, w: 100, h: 99 }, "mid", -4),
+    drive: { from: 10, to: 27, speed: 7.2 },
+  },
+  lowShot: gun,
+  lowHoof: physical(13, 5, 22, 40, { x: 38, y: -39, w: 110, h: 34 }, "low"),
+  stomp: physical(24, 6, 32, 64, { x: 28, y: -82, w: 128, h: 77 }, "mid", -5),
 };
 const dismount: Move = {
-  startup: 0,
-  active: 1,
-  recovery: 24,
-  damage: 0,
-  stun: 0,
-  blockstun: 0,
-  push: 0,
-  launch: 0,
-  rank: 1,
-  level: "mid",
-  cancels: [],
-  box: { x: 0, y: 0, w: 0, h: 0 },
+  ...physical(0, 1, 24, 0, { x: 0, y: 0, w: 0, h: 0 }),
   special: "johnny",
   cost: 0,
+  cancels: [],
 };
-export function mountedJohnnyAttack(id: string) {
-  if (!/^(stand|crouch|air)_/.test(id)) return;
-  return id.endsWith("light")
-    ? mountedLight
-    : id.endsWith("medium")
-      ? mountedMedium
-      : mountedHeavy;
+const evasive: Move = {
+  ...physical(10, 14, 26, 0, { x: 0, y: 0, w: 0, h: 0 }),
+  special: "johnny",
+  cost: 8,
+  cancels: [],
+};
+const cavalry: Move = {
+  ...physical(22, 10, 34, 62, { x: 42, y: -112, w: 106, h: 105 }, "mid", -3),
+  special: "johnny",
+  cost: 35,
+  drive: { from: 12, to: 32, speed: 6.2 },
+  cancels: [],
+};
+export function mountedAction(id: string, rear = false): MountedAction {
+  if (/^(stand|crouch|air)_/.test(id))
+    return id === "crouch_light"
+      ? "lowShot"
+      : id === "crouch_medium"
+        ? "lowHoof"
+        : id === "crouch_heavy"
+          ? "stomp"
+          : id.endsWith("light")
+            ? "jab"
+            : id.endsWith("medium")
+              ? rear
+                ? "rearKick"
+                : "frontKick"
+              : "charge";
+  return (
+    (
+      {
+        johnnyNailBullet: "shot",
+        johnnyNailBarrage: "barrage",
+        johnnyGoldenDrill: "precision",
+        johnnyTrackingHole: "pursuit",
+        johnnyWormhole: "evasion",
+        johnnyCrossfire: "crossfire",
+        johnnyGoldenTandem: "cavalry",
+        johnnyTea: "tea",
+        johnnySlowDancer: "dismount",
+      } as Record<string, MountedAction>
+    )[id] ?? null
+  );
+}
+export function mountedJohnnyAttack(id: string, rear = false) {
+  const action = mountedAction(id, rear);
+  return action && action in normals
+    ? normals[action as keyof typeof normals]
+    : undefined;
 }
 export function johnnyHorseMove(f: Fighter, id: string) {
+  const h = f.johnny?.horse;
+  if (!h) return;
   if (
     id === "johnnySlowDancer" &&
     (johnnyMounted(f) ||
-      (f.johnny?.horse.castMounted && f.state === "attack" && f.moveId === id))
+      (h.castMounted && f.state === "attack" && f.moveId === id))
   )
     return dismount;
-  if (
-    !johnnyMounted(f) &&
-    !(f.johnny?.horse.castMounted && f.state === "attack")
-  )
-    return;
-  return mountedJohnnyAttack(id);
+  if (!johnnyMounted(f) && !(h.castMounted && f.state === "attack")) return;
+  if (id === "johnnyWormhole") return evasive;
+  if (id === "johnnyGoldenTandem") return cavalry;
+  const rear =
+    h.castMounted && f.state === "attack" && f.moveId === id
+      ? h.action === "rearKick"
+      : f.input.direction === -f.facing && !f.input.down;
+  return mountedJohnnyAttack(id, rear);
 }
 export function johnnyHorseNailCost(f: Fighter, id: string) {
   return johnnyMounted(f) && mountedJohnnyAttack(id)
-    ? id.endsWith("light")
+    ? id === "crouch_light"
       ? 1
-      : id.endsWith("medium")
-        ? 2
-        : 0
+      : 0
     : undefined;
+}
+/** Mounted motion remains physical; no invulnerability and no body or obstacle bypass. */
+export function driveJohnnyHorse(f: Fighter) {
+  if (!johnnyMounted(f) || f.state !== "attack") return;
+  const h = f.johnny!.horse,
+    t = f.stateFrame;
+  if (h.action === "evasion")
+    f.vx =
+      t >= 10 && t < 24 ? safeJohnnyExit(f, f.x + h.direction * 6) - f.x : 0;
+  else if (
+    ["shot", "barrage", "precision", "pursuit", "crossfire"].includes(
+      h.action ?? "",
+    )
+  ) {
+    const speed =
+      t > 7 && t < 40
+        ? f.input.direction * (h.action === "precision" ? 1.4 : 2.8)
+        : 0;
+    f.vx = safeJohnnyExit(f, f.x + speed) - f.x;
+  } else if (h.action === "charge" || h.action === "cavalry") {
+    const speed =
+      t >= f.move!.drive!.from && t < f.move!.drive!.to && !f.connected
+        ? f.facing * f.move!.drive!.speed
+        : 0;
+    f.vx = safeJohnnyExit(f, f.x + speed) - f.x;
+  }
 }
 /** Aim once from the elevated fingertip; the nail never homes after release. */
 export function mountedNailVector(
@@ -332,6 +451,11 @@ export function stepJohnnyHorse(f: Fighter, m: Match) {
   if (h.phase === "mounted") {
     h.x = f.x;
     h.y = f.y;
+    if (h.facing !== f.facing) {
+      h.fromFacing = h.facing;
+      h.turn = 10;
+    }
+    if (h.turn) h.turn--;
     h.facing = f.facing;
     if (
       f.combo === 0 ||
@@ -349,30 +473,29 @@ export function stepJohnnyHorse(f: Fighter, m: Match) {
       h.castMounted &&
       mountedJohnnyAttack(f.moveId)
     ) {
-      const release = f.moveId.endsWith("light")
-        ? [10]
-        : f.moveId.endsWith("medium")
-          ? [18, 25]
-          : [];
-      release.forEach((at, i) => {
-        if (f.stateFrame >= at && !h.released.includes(i)) {
-          h.released.push(i);
-          const x = f.x + 50 * f.facing,
-            y = f.y - 145;
-          s.shots.push({
-            id: s.cast * 10 + i,
-            cast: s.cast,
-            move: f.moveId,
-            variant: "mounted",
-            x,
-            y,
-            previousX: x,
-            ...mountedNailVector(f, x, y),
-            life: 38,
-            direction: f.facing,
-          });
-        }
-      });
+      if (
+        f.moveId === "crouch_light" &&
+        f.stateFrame >= 10 &&
+        !h.released.includes(0)
+      ) {
+        h.released.push(0);
+        const x = f.x + 60 * f.facing,
+          y = f.y - 140;
+        emitJohnnyNail(f, {
+          cast: s.cast,
+          move: f.moveId,
+          variant: "mounted",
+          low: true,
+          x,
+          y,
+          previousX: x,
+          previousY: y,
+          vx: 10.5 * f.facing,
+          vy: 8.5,
+          life: 38,
+          direction: f.facing,
+        });
+      }
     }
     return;
   }

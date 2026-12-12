@@ -56,3 +56,28 @@ O vídeo foi observado no navegador em trechos entre 2:23 e 2:53. A página Spin
 Golden Ricochet, Wormhole Mark, Spin Transfer, Golden Guard, a escolha das propriedades da unha, o reaproveitamento de identidade de um projétil, os custos, janelas e a coordenação com Gyro são **regras originais do M.S.F.D. inspiradas nesses estudos**. Golden Guard não é uma reprodução literal da armadura Golden Skin. O chá combina a referência de YBA com a decisão de recarga parcial já existente no projeto.
 
 As sete novas sheets foram produzidas com geração integrada de imagens a partir dos modelos originais aprovados. Os 96 novos cels ofensivos de ACT4 contêm 16 famílias de corpo inteiro; quatro famílias anteriores completam a biblioteca utilizada de 20 ataques. Efeitos de Spin permanecem separados dos corpos. Os prompts e a procedência estão em `rework-v3-prompts.json` e `asset-provenance.json`.
+
+## Rework 5.0 — combate físico, montarias e cooperação
+
+Pesquisa em 12/12/2026. Nenhum sprite, modelo, áudio ou código externo foi importado. As imagens de mangá fornecidas pelo usuário e os modelos originais aprovados continuam guiando a anatomia. O [catálogo oficial da VIZ](https://www.viz.com/jojo-s-bizarre-adventure) foi consultado como fonte editorial; não houve acesso integral aos volumes por essa página. JoJoWiki é uma fonte secundária para localizar as cenas, e não é apresentada como o mangá oficial.
+
+| Fonte consultada | Estudo | Decisão para o jogo |
+|---|---|---|
+| [Johnny — personalidade e relações](https://jojowiki.com/Johnny_Joestar/Personality_and_Relationships), [Tusk ACT4](https://jojowiki.com/Tusk_ACT4) | Desenvolvimento de ACT2/Golden Rectangle contra Sandman; Golden Spin e confrontos com Valentine e Diego | ACT1–3 no combate comum; ACT4 pleno reservado à Super, com a escala já validada. Precisão exige preparação; um disparo usa uma unha |
+| [Spin](https://jojowiki.com/Spin), [Steel Ball](https://jojowiki.com/Steel_Ball), [Gyro](https://jojowiki.com/Gyro_Zeppeli) | Ringo, Wekapipo, aplicações musculares, defesa, tratamento e transferência de rotação; Slow Dancer e Valkyrie | Muscle Control provoca somente deslocamento curto durante hitstun real. Proteção manual intercepta um projétil elegível. Chá, recarga e custos são regras próprias do M.S.F.D. |
+| [Scan](https://jojowiki.com/Scan), [Ball Breaker](https://jojowiki.com/Ball_Breaker) | Scan é uma capacidade temporária ligada ao olho do Cadáver; Ball Breaker manifesta Golden Spin e tem identidade distinta de ACT4 | Estudados, mas não adicionados como habilidades extras nesta entrega. A marca física existente já prepara saídas; acrescentar Scan permanente confundiria sua origem. Ball Breaker exige outra biblioteca própria e não deve substituir ACT4 ou causar envelhecimento irreversível |
+| [ASBR — notas oficiais](https://jojoasbr.bn-ent.net/products/update.php), [vídeos oficiais](https://jojoasbr.bn-ent.net/movie/character.php) | Separação entre estado montado e desmontado, trajetórias de Steel Balls e restrições de portais | Nove variantes montadas, duas esferas rastreadas e deslocamento limitado pelo terreno. Sem copiar números ou arquivos de ASBR |
+
+Algumas páginas JoJoWiki recusaram acesso direto; os conteúdos indexados foram consultados. Essa limitação permanece registrada para não confundir pesquisa secundária com leitura completa dos capítulos.
+
+### Vídeos efetivamente observados
+
+- [Spin rework — Terleyn](https://www.youtube.com/watch?v=XFTQOqfJcNA): 0:45, 1:05 e 1:25–1:31, observando Golden Skin, ocupação compacta de Whirling e ação física/lançamento. Defesa, custos e alcance são adaptados para o motor 2D.
+- [ACT1 — Ordinary Potato](https://www.youtube.com/watch?v=PItoldKVnF0): trechos a partir de 0:48, preparação das mãos e posicionamento para disparos. Não usar sua mobilidade 3D como corrida normal de Johnny.
+- [ACT3 — Dark Minato](https://www.youtube.com/watch?v=PvXkQwSanMw): trechos em 2:24–2:35 e 3:22–3:35, opções de Golden Rectangle, Tea Time e Fingernail Glide. A versão 2D mantém um impulso baixo e cancelamento planejado.
+- [Todos os ACTs — Gagesupersonic](https://www.youtube.com/watch?v=SaStOH3t2ts): observado em 2:46–2:54; lançamento de Steel Balls e comparação do conjunto de ACT2 com ACT1. O próprio vídeo resume ACT2 em vez de demonstrar todas as suas ações.
+- [Todos os ACTs — Infu](https://www.youtube.com/watch?v=Kdt_EuSKjhw): trechos em 2:42 e 5:13–5:43, montaria e distinção de Wormhole Nails em ACT2. Há cortes e comentários; não é tratado como teste completo de cada habilidade.
+- [ACT2 em combate — HephyTV](https://www.youtube.com/shorts/_voAMJPw7xA): trecho inicial da luta, manifestação compacta, preparação de disparo e manutenção de distância. Não copiar o avatar Roblox nem efeitos como assets finais.
+- [Beatdown ACT4 fornecido pelo usuário](https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s): o estudo de 2:23–2:53 realizado no rework 3.0 permanece a referência da Super preservada.
+
+Golden Ricochet, limite de três ações por visita, seleção manual em Tandem, consumo por emissão, duração da montaria, coices, recuperação e presupostos de dano são adaptações originais do M.S.F.D. Os vídeos não justificam hits inevitáveis, recarga automática ou imunidade permanente. As nove novas sheets somam 204 cels de corpo/efeito, com prompts e hashes no registro de procedência.

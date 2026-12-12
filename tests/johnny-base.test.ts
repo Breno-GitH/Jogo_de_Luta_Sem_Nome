@@ -101,10 +101,6 @@ describe("Johnny base combat and deterministic resources", () => {
   it("never exposes an invisible body hitbox for a nail shot", () => {
     const { a } = setup();
     for (const id of [
-      "stand_light",
-      "stand_medium",
-      "crouch_medium",
-      "air_light",
       "air_medium",
       "johnnyNailBullet",
     ]) {
@@ -133,7 +129,7 @@ describe("Johnny base combat and deterministic resources", () => {
       const { a, b, m, step } = setup(side);
       const hp = b.health;
       expect(a.attack("johnnyNailBullet")).toBe(true);
-      expect(a.johnny!.nails).toBe(9);
+      expect(a.johnny!.nails).toBe(10);
       for (let n = 0; n < 11; n++) step();
       expect(b.health).toBe(hp);
       const hits = [];
@@ -144,6 +140,7 @@ describe("Johnny base combat and deterministic resources", () => {
       expect(b.health).toBe(hp - 35);
       expect(hits).toHaveLength(1);
       expect(a.johnny!.shots).toHaveLength(0);
+      expect(a.johnny!.nails).toBe(9);
     },
   );
   it("respects guard and misses targets above the real projectile", () => {
@@ -166,7 +163,7 @@ describe("Johnny base combat and deterministic resources", () => {
     step({ down: true, direction: 1 });
     step({ direction: 1, pressed: ["light"] });
     expect(a.moveId).toBe("johnnyNailBullet");
-    expect(a.johnny!.nails).toBe(9);
+    expect(a.johnny!.nails).toBe(10);
     a.setState("idle");
     a.buffer.clear();
     a.johnny!.nails = 0;

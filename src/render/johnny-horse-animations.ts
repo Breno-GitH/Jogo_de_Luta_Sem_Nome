@@ -16,24 +16,46 @@ const clip = (
 });
 const mounted = (r: number, durations: number[], loop = false) =>
   clip("mounted", row(r), durations, loop);
+const v5 = (
+  sheet: string,
+  r: number,
+  durations: number[],
+  loop = false,
+): AnimationClip => ({
+  sheet: `johnny/${sheet}-v5.png`,
+  frames: row(r),
+  durations,
+  ticks: 1,
+  loop,
+  frameWidth: 384,
+  frameHeight: 320,
+  pivot: { x: 192, y: 288 },
+});
 export const johnnyMountedClips: Record<string, AnimationClip> = {
   horseIdle: mounted(0, [7, 7, 7, 7, 7, 7], true),
-  horseWalk: mounted(1, [4, 4, 4, 4, 4, 4], true),
-  horseDash: mounted(1, [2, 2, 2, 2, 2, 2], true),
-  horseLight: mounted(2, [6, 4, 1, 6, 6, 6]),
-  horseMedium: mounted(3, [9, 9, 7, 1, 13, 14]),
-  horseHeavy: mounted(4, [9, 9, 8, 9, 9, 10]),
+  horseWalk: v5("mounted-motion", 0, [5, 5, 5, 5, 5, 5], true),
+  horseBack: v5("mounted-rider", 3, [5, 5, 5, 5, 5, 5], true),
+  horseDash: v5("mounted-motion", 1, [3, 3, 3, 3, 3, 3], true),
+  horseTurn: v5("mounted-motion", 3, [2, 2, 2, 2, 2, 2]),
+  horseLight: v5("mounted-rider", 0, [4, 4, 4, 5, 5, 6]),
+  horseMedium: v5("mounted-strikes", 0, [8, 7, 6, 8, 8, 9]),
+  horseRear: v5("mounted-strikes", 1, [9, 8, 5, 9, 9, 9]),
+  horseLow: v5("mounted-strikes", 0, [7, 6, 5, 7, 7, 8]),
+  horseStomp: v5("mounted-strikes", 2, [12, 12, 6, 10, 11, 11]),
+  horseHeavy: v5("mounted-strikes", 3, [9, 9, 8, 9, 9, 10]),
+  horseLowShot: v5("mounted-rider", 1, [5, 5, 1, 7, 7, 8]),
+  horseEvasion: v5("mounted-rider", 2, [5, 5, 14, 8, 9, 9]),
   horseBullet: mounted(2, [6, 6, 1, 8, 8, 8]),
   horseBarrage: clip(
     "mounted",
-    [18, 19, 20, 21, 20, 21, 22, 23],
-    [10, 9, 7, 7, 3, 4, 11, 13],
+    [18, 19, 20, 21, 20, 21, 20, 22, 23],
+    [9,8,2,5,2,8,2,10,18],
   ),
   horseDrill: mounted(2, [14, 13, 1, 12, 12, 12]),
-  horseTandem: mounted(3, [12, 11, 5, 4, 16, 19]),
+  horseTandem: v5("mounted-strikes", 3, [11, 11, 10, 11, 11, 12]),
   horseGuard: clip("mounted-reactions", row(0), [3, 3, 4, 5, 5, 6]),
   horseHit: clip("mounted-reactions", row(1), [4, 4, 4, 4, 4, 5]),
-  horseStop: clip("mounted-reactions", row(2), [4, 4, 4, 4, 4, 4]),
+  horseStop: v5("mounted-motion", 3, [4, 4, 4, 4, 4, 4]),
   horseMount: clip("mount-transitions", row(0), [4, 4, 4, 4, 4, 4]),
   horseFall: clip("mount-transitions", row(1), [4, 4, 4, 4, 4, 4]),
   horseLeave: clip("mount-transitions", row(2), [4, 4, 4, 4, 4, 4]),
@@ -57,8 +79,10 @@ export const slowDancerAnimations = library("slow-dancer", {
   rear: clip("slow-dancer", row(3), [2, 2, 2, 2, 2, 2]),
 });
 export const valkyrieAnimations = library("valkyrie", {
-  gallop: clip("valkyrie", row(0), [3, 3, 3, 3, 3, 3], true),
-  throw: clip("valkyrie", row(1), [5, 5, 5, 5, 5, 5]),
+  gallop: v5("valkyrie-actions", 0, [3, 3, 3, 3, 3, 3], true),
+  throw: v5("valkyrie-actions", 1, [6, 6, 6, 9, 6, 6]),
+  exit: v5("valkyrie-actions", 2, [3, 3, 3, 3, 3, 3]),
+  cavalry: v5("valkyrie-actions", 3, [4, 4, 4, 4, 4, 6]),
 });
 export function johnnyMountedPose(
   f: Fighter,
@@ -75,7 +99,9 @@ export function johnnyMountedPose(
   if (h.phase !== "mounted") return;
   let id =
     f.state === "walk"
-      ? "horseWalk"
+      ? f.vx * f.facing < 0
+        ? "horseBack"
+        : "horseWalk"
       : f.state === "dash"
         ? "horseDash"
         : f.state === "hitstun"
@@ -83,19 +109,30 @@ export function johnnyMountedPose(
           : f.state === "blockstun" || f.guardIntent
             ? "horseGuard"
             : "horseIdle";
+  if (h.turn > 0 && f.state !== "attack")
+    return { clip: "horseTurn", tick: 10 - h.turn };
   if (f.state === "attack")
     id = /^(stand|crouch|air)_/.test(f.moveId)
-      ? f.moveId.endsWith("light")
-        ? "horseLight"
-        : f.moveId.endsWith("medium")
-          ? "horseMedium"
-          : "horseHeavy"
+      ? ((
+          {
+            jab: "horseLight",
+            frontKick: "horseMedium",
+            rearKick: "horseRear",
+            lowShot: "horseLowShot",
+            lowHoof: "horseLow",
+            stomp: "horseStomp",
+            charge: "horseHeavy",
+          } as Record<string, string>
+        )[h.action ?? "jab"] ?? "horseHeavy")
       : ({
           johnnyInfiniteRotation: "horseDrill",
           johnnyNailBullet: "horseBullet",
           johnnyNailBarrage: "horseBarrage",
           johnnyGoldenDrill: "horseDrill",
           johnnyGoldenTandem: "horseTandem",
+          johnnyTrackingHole: "horseBullet",
+          johnnyWormhole: "horseEvasion",
+          johnnyCrossfire: "horseBarrage",
         }[f.moveId] ?? "horseIdle");
   return { clip: id, tick: f.stateFrame };
 }

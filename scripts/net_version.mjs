@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const files = [
   'src/engine/johnny.ts',
+  'src/engine/johnny-ammo.ts',
   'src/engine/johnny-team.ts',
   'src/engine/johnny-tactics.ts',
   'src/engine/johnny-specials.ts',

@@ -1,7 +1,7 @@
 {
-  "version": 3,
+  "version": 5,
   "created": "2026-12-05",
-  "status": "Original project artwork; Johnny 3.0 libraries integrated in the engine; validation recorded separately",
+  "status": "Original project artwork; v5 physical/mounted/cooperation libraries integrated; validation logged separately",
   "references": [
     {
       "url": "https://www.youtube.com/watch?v=XOdC5G4B-fc",
@@ -342,6 +342,105 @@
       "sha256": "92232d2df85d88d5ec75f10bb2cf02c1d6ed05038cf12a383532e45d9e8ead3a",
       "cels": 24,
       "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/entrance-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "c7fb9460b7bc78ff2fc1327238ee9ce211532186dd8546c5adebbd0f5de861bd",
+      "cels": 12,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-cooperation-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "635ad60747f3ab25e329a403a9d550deab0b9eb2db6bb4cb4150ef253201bfba",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/johnny-physical-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "40e0d0818ed07c77827b216c68f7df3a9c715063494fed7e98f6f4244d2fad9d",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/mounted-motion-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "4a726cb64cc676684fc91dea81d8424b33c27636685fef855bdff23afda74b86",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/mounted-rider-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "649e066fe1df037e92c37a2ddfe6baee239b9e62a0b329ded0707058a3ea5557",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/mounted-strikes-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "ddb957c7ad797d7561cbf0380c06ebacc0c16274b2ebad04798b4fa8fd47ee6c",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/spin-fx-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "c333310f3004575de7acd9368379d334466a2f2b4f1e89478ec49da5a529598d",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/tusk-physical-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "3e110712160f0bd142c99064463c3bc5a0be450144cce3865cd7d87ceeb04a5a",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/valkyrie-actions-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "7b6e7177961c1da4a772b362f593520ba0537d5987b7ac01d02b8069d1ce9191",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
     }
   ],
   "updated": "2026-12-12"

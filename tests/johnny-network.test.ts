@@ -168,7 +168,8 @@ describe("Johnny through two actual LAN clients", () => {
       expect(seen.has("johnnySlowDancer")).toBe(true);
       expect(horsePhases.has("mounted")).toBe(true);
       expect(horsePhases.has("panic")).toBe(true);
-      expect(a.johnny!.nails).toBe(0);
+      expect(a.johnny!.nails).toBe(3);
+      expect(a.johnny!.ammo.spent).toBe(5);
       expect(a.health).toBeLessThan(739);
       expect(a.health).toBeGreaterThan(0);
       expect(580 - lowest).toBeGreaterThan(20);

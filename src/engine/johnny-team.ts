@@ -1,4 +1,5 @@
 import type { JohnnyScene } from "./johnny-scenes";
+import { emitJohnnyNail, johnnyEntryNails } from "./johnny-ammo";
 import {
   newJohnnyTactics,
   beginJohnnyTactics,
@@ -56,6 +57,7 @@ import {
 } from "./johnny-powers";
 
 export interface JohnnyShot {
+  charged?: boolean;
   redirected?: boolean;
   low?: boolean;
   property?: import("./johnny-tactics").SpinProperty;
@@ -76,6 +78,7 @@ export interface JohnnyShot {
   direction: number;
 }
 export interface JohnnyTeam {
+  ammo: { serial: number; spent: number };
   tactics: JohnnyTactics;
   cinema: JohnnyScene | null;
   impacts: { x: number; y: number; life: number; kind: string }[];
@@ -114,6 +117,7 @@ export interface JohnnyTeam {
 }
 export function newJohnny(x: number, facing: number): JohnnyTeam {
   return {
+    ammo: { serial: 0, spent: 0 },
     tactics: newJohnnyTactics(),
     cinema: null,
     lastSuper: null,
@@ -143,13 +147,7 @@ export function newJohnny(x: number, facing: number): JohnnyTeam {
 export function canStartJohnny(f: Fighter, id: string) {
   const s = f.johnny;
   if (!f.data.specialMoves?.[id]) return false;
-  if (
-    !s ||
-    s.nails <
-      (id === "johnnyTrackingHole" && redirectableNail(f)
-        ? 0
-        : (johnnyNailCosts[id] ?? 0))
-  )
+  if (!s || s.nails < johnnyEntryNails(f, id, !!redirectableNail(f)))
     return false;
   if (isJohnnySpecial(id) && !johnnyTechniques[id].air && f.airborne)
     return false;
@@ -157,30 +155,20 @@ export function canStartJohnny(f: Fighter, id: string) {
     f.meter <
     (id === "johnnySlowDancer" && johnnyMounted(f)
       ? 0
-      : (f.data.specialMoves[id].cost ?? 0))
+      : id === "johnnyWormhole" && johnnyMounted(f) ? 8 : (f.data.specialMoves[id].cost ?? 0))
   )
     return false;
   const p = s.powers;
   if (s.horse.fall > 0) return false;
-  if (
-    johnnyMounted(f) &&
-    [
-      "johnnyTea",
-      "johnnyWormhole",
-      "johnnyCrossfire",
-      "johnnyTrackingHole",
-    ].includes(id)
-  )
-    return false;
   if (id === "johnnyWormhole" && p.wormholeCooldown > 0) return false;
   if (id === "johnnyTrackingHole" && p.holes.length >= 2) return false;
   if (
     id === "johnnyGoldenTandem" &&
-    (!assistReady(f) ||
+    (!assistReady(f, johnnyMounted(f)) ||
       Math.abs(f.x - f.opponent!.x) > 440 ||
       p.tandem.remaining > 0 ||
       p.tandemCooldown > 0 ||
-      !p.balls.some((b) => b.phase === "available"))
+      (!johnnyMounted(f) && !p.balls.some((b) => b.phase === "available")))
   )
     return false;
   if (id === "johnnySlowDancer" && !canJohnnyMount(f)) return false;
@@ -210,12 +198,6 @@ export function johnnySpecialCommand(buffer: CommandBuffer, b: Button) {
 }
 export function beginJohnny(f: Fighter, id: string) {
   const s = f.johnny!;
-  s.nails -=
-    id === johnnySuperId
-      ? 1
-      : id === "johnnyTrackingHole" && redirectableNail(f)
-        ? 0
-        : (johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0);
   s.aim = f.input.up
     ? -1
     : f.input.down && (isJohnnySpecial(id) || f.airborne)
@@ -264,6 +246,7 @@ export function auditJohnnyTeam(match: Match) {
         f.johnny.tactics.glide.active = false;
         f.johnny.tactics.mark = null;
         f.johnny.tactics.transfer = null;
+        f.johnny.tactics.muscle = null;
         f.johnny.tactics.recent = [];
         const p = f.johnny.powers;
         f.johnny.shots = [];
@@ -291,6 +274,7 @@ export function auditJohnnyTeam(match: Match) {
       f.johnny.tactics.glide.active = false;
       f.johnny.tactics.mark = null;
       f.johnny.tactics.transfer = null;
+      f.johnny.tactics.muscle = null;
       const p = f.johnny.powers;
       p.holes = [];
       p.portal = null;
@@ -338,8 +322,8 @@ export function stepJohnny(f: Fighter, match: Match) {
     if (f.moveId === johnnySuperId) {
       const x = f.x + (johnnyMounted(f) ? 50 : 36) * f.facing,
         y = f.y - (johnnyMounted(f) ? 145 : 51);
-      s.shots.push({
-        id: s.cast,
+      emitJohnnyNail(f, {
+        cast: s.cast,
         move: johnnySuperId,
         x,
         y,
@@ -362,8 +346,8 @@ export function stepJohnny(f: Fighter, match: Match) {
         y =
           f.y -
           (johnnyMounted(f) ? 145 : f.moveId === "crouch_medium" ? 19 : 51);
-      s.shots.push({
-        id: s.cast,
+      emitJohnnyNail(f, {
+        cast: s.cast,
         move: f.moveId,
         x,
         previousX: x,

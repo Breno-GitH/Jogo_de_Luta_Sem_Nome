@@ -9,8 +9,52 @@ const layouts: Record<
     target: number;
     width?: number;
     height?: number;
+    rowTargets?: number[];
   }
 > = {
+  "johnny/entrance-v5.png": { rows: 2, reference: 0, target: 74 },
+  "johnny/mounted-strikes-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 195,
+    width: 384,
+    height: 320,
+  },
+  "johnny/mounted-rider-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 195,
+    width: 384,
+    height: 320,
+  },
+  "johnny/mounted-motion-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 195,
+    width: 384,
+    height: 320,
+  },
+  "johnny/valkyrie-actions-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 202,
+    width: 384,
+    height: 320,
+  },
+  "johnny/johnny-physical-v5.png": { rows: 4, reference: 0, target: 74 },
+  "johnny/tusk-physical-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 55,
+    rowTargets: [55, 76, 112, 112],
+  },
+  "johnny/gyro-cooperation-v5.png": { rows: 4, reference: 0, target: 135 },
+  "johnny/spin-fx-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 40,
+    rowTargets: [40, 82, 22, 58],
+  },
   "johnny/act4-rush-a-v3.png": {
     rows: 4,
     reference: 0,
@@ -102,10 +146,17 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
   c.imageSmoothingEnabled = false;
   rows.forEach((row, y) =>
     row.forEach((cel, x) => {
+      const effect = name === "johnny/spin-fx-v5.png";
       const scale =
         name.includes("tea") && y === 1
           ? 135 / 442
-          : layout.target / (layout.reference || rows[0][0].height);
+          : layout.rowTargets
+            ? layout.rowTargets[y] /
+              (effect
+                ? Math.max(...rows[y].map((c) => c.height))
+                : rows[y === 3 && name.includes("tusk-physical") ? 2 : y][0]
+                    .height)
+            : layout.target / (layout.reference || rows[0][0].height);
       c.save();
       c.beginPath();
       c.rect(x * width, y * height, width, height);
@@ -113,7 +164,10 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
       c.drawImage(
         cel.image,
         x * width + width / 2 - Math.round(cel.pivot * scale),
-        y * height + pivotY - Math.round(cel.height * scale),
+        y * height +
+          (effect
+            ? height / 2 - Math.round((cel.height * scale) / 2)
+            : pivotY - Math.round(cel.height * scale)),
         Math.round(cel.width * scale),
         Math.round(cel.height * scale),
       );

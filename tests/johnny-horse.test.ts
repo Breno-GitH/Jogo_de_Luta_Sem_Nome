@@ -202,7 +202,7 @@ describe("Slow Dancer: a temporary mounted combat form", () => {
       const before = a.johnny!.nails;
       expect(a.attack(id)).toBe(true);
       expect(a.johnny!.nails).toBe(
-        before - (id.endsWith("light") ? 1 : id.endsWith("medium") ? 2 : 0),
+        before,
       );
       const ids = new Set<number>();
       for (let n = 0; n < 60; n++) {
@@ -214,8 +214,9 @@ describe("Slow Dancer: a temporary mounted combat form", () => {
         }
       }
       expect(ids.size).toBe(
-        id.endsWith("light") ? 1 : id.endsWith("medium") ? 2 : 0,
+        id === "crouch_light" ? 1 : 0,
       );
+      expect(a.johnny!.nails).toBe(before-(id === "crouch_light"?1:0));
       expect(h.phase).toBe("mounted");
     },
   );
@@ -225,7 +226,7 @@ describe("Slow Dancer: a temporary mounted combat form", () => {
     s.mount();
     b.x = a.x + 250;
     const hp = b.health;
-    a.attack("stand_medium");
+    a.attack("johnnyNailBullet");
     const contacts: typeof m.hits = [];
     for (let t = 0; t < 90; t++) {
       step();

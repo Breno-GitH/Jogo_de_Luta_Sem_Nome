@@ -87,11 +87,11 @@ describe("Johnny ACT1–3: physical special attacks", () => {
       }
     },
   );
-  it("reserves three nails once and releases exactly three distinct barrage shots", () => {
+  it("debits three nails only as three distinct barrage shots are emitted", () => {
     const { a, step } = setup(1, 750),
       seen = new Set<number>();
     expect(a.attack("johnnyNailBarrage")).toBe(true);
-    expect(a.johnny!.nails).toBe(7);
+    expect(a.johnny!.nails).toBe(10);
     for (let t = 0; t < 90; t++) {
       step();
       for (const s of a.johnny!.shots) seen.add(s.id);
@@ -102,9 +102,9 @@ describe("Johnny ACT1–3: physical special attacks", () => {
   });
   it("cannot start a special without its ammunition or cancel an interrupted charge into free shots", () => {
     const { a, step } = setup();
-    a.johnny!.nails = 2;
+    a.johnny!.nails = 0;
     expect(a.attack("johnnyNailBarrage")).toBe(false);
-    expect(a.johnny!.nails).toBe(2);
+    expect(a.johnny!.nails).toBe(0);
     a.johnny!.nails = 10;
     a.attack("johnnyGoldenDrill");
     for (let n = 0; n < 15; n++) step();
@@ -112,7 +112,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     a.stun = 20;
     for (let n = 0; n < 50; n++) step();
     expect(a.johnny!.shots).toHaveLength(0);
-    expect(a.johnny!.nails).toBe(8);
+    expect(a.johnny!.nails).toBe(10);
   });
   it.each([1, -1])(
     "fires a physical ball from Gyro’s authored release hand, facing %s",
@@ -298,7 +298,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
   });
   it("uses only the approved Tusk library and body cels without painted extra balls", () => {
     expect(gyroAnimations.sheet).toBe("johnny/gyro-v2.png");
-    expect(gyroAnimations.clips.tea.sheet).toBe("johnny/tea-v2.png");
+    expect(gyroAnimations.clips.tea.sheet).toBe("johnny/gyro-cooperation-v5.png");
     expect(tuskAnimations).toHaveLength(4);
     for (const [i, data] of tuskAnimations.entries())
       expect(data.sheet).toBe(`johnny/tusk-act${i + 1}-v2.png`);

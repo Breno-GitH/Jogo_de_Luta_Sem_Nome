@@ -9,7 +9,8 @@ import {unionSwordChanges, unionContacts} from "./asta-super-acts";
 import type { KaguneId } from "./kagune";
 import { newJohnny, beginJohnny, canStartJohnny, stepJohnny, auditJohnnyTeam, johnnySpecialCommand, type JohnnyTeam } from './johnny-team';
 import { johnnyNailCosts } from './johnny';
-import {johnnyMounted,johnnyHorseMovement,johnnyHorseMove,johnnyHorseHurtboxes,johnnyReceivedHit,johnnyHorseNailCost} from './johnny-horse';
+import {johnnyEntryNails} from './johnny-ammo';
+import {driveJohnnyHorse,johnnyMounted,johnnyHorseMovement,johnnyHorseMove,johnnyHorseHurtboxes,johnnyReceivedHit,johnnyHorseNailCost} from './johnny-horse';
 import { astaMoves } from "./asta";
 import { canStartYutaSpecial, yutaSpecialCommand, yutaSpeechBox, yutaFollowUp } from "./yuta-specials";
 import { beginYutaCopy, releaseYutaCopy, stepYutaCopies, confirmYutaCopy, copiedIds, type CopyTechnique } from "./yuta-copy";
@@ -717,7 +718,7 @@ export class Fighter {
   }
   attack(id: string) {
     if(this.johnny?.horse.fall || johnnyMounted(this)&&id==='throw')return false;
-    if (this.johnny && this.johnny.nails < (id==="johnnyTrackingHole"&&redirectableNail(this)?0:(johnnyHorseNailCost(this,id) ?? johnnyNailCosts[id] ?? 0))) return false;
+    if (this.johnny && this.johnny.nails < johnnyEntryNails(this,id,!!redirectableNail(this))) return false;
     if(this.yuta?.manifest.remaining&&id==='yutaManifest')id=manifestStrikeId;
     const phase = this.sasukeCurse?.phase;
     if (id === curseAwaken && !canAwaken(this)) return false;
@@ -1330,7 +1331,7 @@ export class Fighter {
           this.vy = move.hopVelocity ?? 0;
         drivePlanetoid(this);
         if(this.yuta)yutaPartnerMotion(this,input);
-        if(this.johnny)driveJohnnyGlide(this);
+        if(this.johnny){driveJohnnyGlide(this);driveJohnnyHorse(this);}
         const age = this.stateFrame;
         if (move.ben?.aerialMotion === "dive") {
           if (age === 3 && !this.airborne) this.vy = -8;

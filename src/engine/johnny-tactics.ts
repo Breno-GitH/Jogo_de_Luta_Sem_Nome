@@ -2,10 +2,11 @@ import type { Fighter, Match } from "./combat";
 import type { InputFrame, Rect } from "./types";
 import { overlaps } from "./types";
 import type { JohnnyShot } from "./johnny-team";
-import { requestJohnnyAssist } from "./johnny-assist";
+import { requestJohnnyAssist, continueJohnnyAssist } from "./johnny-assist";
 import { johnnySolid, safeJohnnyExit } from "./johnny-powers";
 import { mainFloorHeight } from "./arena-terrain";
 import { hasMainFloor } from "./arena-layouts";
+import { canJohnnyFollow } from "./johnny-combos";
 import { johnnyMounted } from "./johnny-horse";
 
 export type SpinProperty = "angle" | "guard" | "pierce" | "confirm";
@@ -34,6 +35,7 @@ export interface JohnnyTactics {
     hit: boolean;
   } | null;
   transfer: { property: SpinProperty; life: number } | null;
+  muscle: { victim: number; remaining: number; direction: number } | null;
   glide: { age: number; direction: number; cooldown: number; active: boolean };
   redirects: number;
   guards: number;
@@ -49,6 +51,7 @@ export const newJohnnyTactics = (): JohnnyTactics => ({
   mark: null,
   upper: null,
   transfer: null,
+  muscle: null,
   glide: { age: 0, direction: 1, cooldown: 0, active: false },
   redirects: 0,
   guards: 0,
@@ -235,14 +238,21 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
     button: "light" | "medium" | "heavy",
     kind: Parameters<typeof requestJohnnyAssist>[1],
   ) => {
-    if (!pressed(button) || f.meter < 8 || !requestJohnnyAssist(f, kind))
+    if (
+      !pressed(button) ||
+      f.meter < 8 ||
+      !(s.assist.phase === "absent"
+        ? requestJohnnyAssist(f, kind)
+        : continueJohnnyAssist(f, kind))
+    )
       return false;
     f.meter -= 8;
     f.buffer.consume(button);
     return true;
   };
   if (f.state === "attack" && f.stateFrame >= 4 && f.stateFrame <= 16) {
-    if (f.moveId === "johnnyNailBarrage") call("medium", "ricochet");
+    if (["johnnyNailBarrage", "johnnyNailBullet"].includes(f.moveId))
+      call("medium", "ricochet");
     if (f.moveId === "johnnyGoldenDrill" && pressed("light")) {
       t.variant = input.up
         ? "up"
@@ -256,7 +266,11 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
     if (f.moveId === "johnnyTrackingHole") call("medium", "mark");
     if (f.moveId === "johnnyCrossfire") {
       if (
-        s.powers.balls.every((b) => b.phase === "available") &&
+        s.powers.balls.every(
+          (b) =>
+            b.phase === "available" ||
+            (b.phase === "windup" && s.assist.slots.includes(b.slot)),
+        ) &&
         input.pressed.includes("heavy")
       )
         call("heavy", "double");
@@ -265,21 +279,72 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   }
   if (t.upper?.hit && pressed("medium")) call("medium", "launcher");
   if (
-    s.assist.kind === "spiral" &&
-    ["action", "recover"].includes(s.assist.phase) &&
-    input.pressed.includes("light") &&
-    Math.abs(s.gyro.x - f.opponent!.x) < 130 &&
-    f.meter >= 6
+    f.state === "attack" &&
+    /^(stand|crouch)_/.test(f.moveId) &&
+    f.hitConfirmed &&
+    input.down &&
+    pressed("medium")
+  )
+    call("medium", "launcher");
+  if (
+    s.assist.phase !== "absent" &&
+    s.assist.phase !== "exit" &&
+    s.assist.age < 145 &&
+    s.assist.context === "tandem"
   ) {
-    s.assist.kind = "recoil";
-    s.assist.phase = "action";
-    s.assist.tick = 0;
-    s.assist.launched = false;
-    s.assist.cooldown = Math.max(180, s.assist.cooldown);
-    f.meter -= 6;
-    f.buffer.consume("light");
+    if (input.pressed.includes("light")) {
+      t.variant = input.up
+        ? "up"
+        : input.down
+          ? "down"
+          : input.direction === -f.facing
+            ? "back"
+            : "neutral";
+      call(
+        "light",
+        Math.abs(s.gyro.x - f.opponent!.x) < 130 ? "recoil" : "transfer",
+      );
+    } else if (input.pressed.includes("medium"))
+      call(
+        "medium",
+        input.down
+          ? "muscle"
+          : s.powers.balls.filter(
+                (b) => b.phase === "available" || b.phase === "windup",
+              ).length === 2
+            ? "double"
+            : "launcher",
+      );
+    else if (
+      input.pressed.includes("heavy") &&
+      f.hitConfirmed &&
+      canJohnnyFollow(f, "heavy")
+    )
+      f.attack("stand_heavy");
+  } else if (
+    s.assist.phase === "recover" &&
+    input.down &&
+    input.pressed.includes("light")
+  )
+    call("light", "mark");
+  if (
+    t.glide.active &&
+    t.glide.age >= 8 &&
+    t.glide.age <= 18 &&
+    input.pressed.includes("light") &&
+    s.nails > 0
+  ) {
+    const direction = t.glide.direction;
+    f.setState("idle");
+    f.buffer.clear();
+    if (f.attack("johnnyNailBullet")) {
+      t.glide.active = true;
+      t.glide.direction = direction;
+      t.glide.age = 9;
+    }
+    return true;
   }
-  // One explicitly selected Barrage cancel: after each release, never refund reserved nails.
+  // One explicitly selected Barrage cancel: only emitted nails have been spent.
   if (
     f.moveId === "johnnyNailBarrage" &&
     f.state === "attack" &&
@@ -298,10 +363,25 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
   t.recent = t.recent.filter((x) => --x.life > 0);
   if (t.mark && --t.mark.life <= 0) t.mark = null;
   if (t.transfer && --t.transfer.life <= 0) t.transfer = null;
+  if (t.muscle) {
+    const v = m.fighters[t.muscle.victim];
+    if (
+      --t.muscle.remaining <= 0 ||
+      !v ||
+      v.state !== "hitstun" ||
+      v.health <= 0 ||
+      johnnyInterrupted(f)
+    )
+      t.muscle = null;
+    else if (!v.airborne) v.vx = 1.6 * t.muscle.direction;
+  }
   if (t.glide.cooldown) t.glide.cooldown--;
   if (t.glide.active) {
     t.glide.age++;
-    if (f.state !== "attack" || f.moveId !== "johnnyNailGlide")
+    if (
+      f.state !== "attack" ||
+      !["johnnyNailGlide", "johnnyNailBullet"].includes(f.moveId)
+    )
       t.glide.active = false;
   }
   if (johnnyInterrupted(f)) {
@@ -323,6 +403,7 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
   if (
     f.state === "attack" &&
     f.moveId === "johnnyWormhole" &&
+    !johnnyMounted(f) &&
     f.stateFrame === 8 &&
     !s.powers.portal
   ) {
@@ -419,7 +500,14 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
 }
 export function driveJohnnyGlide(f: Fighter) {
   const t = f.johnny?.tactics;
-  if (!t?.glide.active || f.moveId !== "johnnyNailGlide") return;
+  if (!t?.glide.active) return;
+  if (f.moveId === "johnnyNailBullet") {
+    f.vx =
+      f.stateFrame < 17
+        ? safeJohnnyExit(f, f.x + 2.5 * t.glide.direction) - f.x
+        : 0;
+    return;
+  }
   const a = f.stateFrame,
     speed = a >= 5 && a < 16 ? 6.5 : a >= 16 && a < 20 ? 2 : 0;
   f.vx = safeJohnnyExit(f, f.x + speed * t.glide.direction) - f.x;

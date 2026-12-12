@@ -40,44 +40,38 @@ function body(
   );
   c.restore();
 }
+/** Pixel-authored primary effects. Timing comes only from the simulation. */
+function pixelSpin(
+  c: CanvasRenderingContext2D,
+  sheets: Sheets,
+  row: number,
+  tick: number,
+  x: number,
+  y: number,
+  size = 1,
+  direction = 1,
+  angle = 0,
+) {
+  const atlas = sheets.get("johnny/spin-fx-v5.png");
+  if (!atlas) return;
+  const frame = Math.min(5, Math.max(0, Math.floor(tick) % 6));
+  const height = [40, 82, 22, 58][row];
+  c.save();
+  c.translate(Math.round(x), Math.round(y));
+  c.rotate(angle);
+  c.scale(direction * size, size);
+  c.drawImage(atlas, frame * 256, row * 256, 256, 256, -128, -128, 256, 256);
+  c.restore();
+}
 function spinBall(
   c: CanvasRenderingContext2D,
+  sheets: Sheets,
   x: number,
   y: number,
   tick: number,
   moving: boolean,
 ) {
-  c.save();
-  c.translate(Math.round(x), Math.round(y));
-  if (moving) {
-    c.strokeStyle = "#d4cf7a66";
-    c.lineWidth = 1;
-    c.beginPath();
-    c.ellipse(0, 0, 12, 8, tick * 0.4, 0, Math.PI * 2);
-    c.stroke();
-  }
-  if (moving) {
-    c.strokeStyle = "#e2c47b99";
-    c.beginPath();
-    c.arc(0, 0, 10, tick * 0.4, tick * 0.4 + 4.2);
-    c.stroke();
-  }
-  c.fillStyle = "#223b2b";
-  c.beginPath();
-  c.arc(0, 0, 7, 0, Math.PI * 2);
-  c.fill();
-  c.fillStyle = "#75954c";
-  c.beginPath();
-  c.arc(-1, -1, 5.5, 0, Math.PI * 2);
-  c.fill();
-  c.strokeStyle = "#d7d79a";
-  c.lineWidth = 1;
-  c.beginPath();
-  c.ellipse(-1, -1, 2.5, 4, tick * 0.3, 0, Math.PI * 2);
-  c.stroke();
-  c.fillStyle = "#dfedbc";
-  c.fillRect(-3, -4, 2, 2);
-  c.restore();
+  pixelSpin(c, sheets, 2, Math.floor(tick / 3), x, y, moving ? 1 : 0.8);
 }
 /** One serialized partner per owner; no render-side AI and no gameplay hit callbacks. */
 export function drawJohnnyPartner(
@@ -141,19 +135,37 @@ export function drawJohnnyPartner(
                 ? "recoil"
                 : ["transfer", "guard", "coach"].includes(a.kind)
                   ? "transfer"
-                  : a.kind === "mark"
-                    ? "mark"
-                    : a.kind === "ricochet" || a.coordinated
-                      ? "ricochet"
-                      : a.kind === "launcher"
-                        ? "gyroRelayUpper"
-                        : ["predator", "ricochet", "retreat"].includes(a.kind)
-                          ? "gyroRelayLow"
-                          : "gyroRelayCharge"
+                  : a.kind === "tea"
+                    ? "tea"
+                    : a.kind === "double"
+                      ? "double"
+                      : a.kind === "spiral"
+                        ? "spiral"
+                        : a.kind === "muscle" || a.kind === "guard"
+                          ? "muscle"
+                          : a.kind === "mark"
+                            ? "mark"
+                            : a.kind === "ricochet" || a.coordinated
+                              ? "ricochet"
+                              : a.kind === "launcher"
+                                ? "gyroRelayUpper"
+                                : ["predator", "ricochet", "retreat"].includes(
+                                      a.kind,
+                                    )
+                                  ? "gyroRelayLow"
+                                  : "gyroRelayCharge"
               : "cover";
     const animator = a.riding ? valkyrieAnim : gyroAnim;
     animator.update(
-      a.riding ? (a.phase === "action" ? "throw" : "gallop") : clip,
+      a.riding
+        ? a.phase === "exit"
+          ? "exit"
+          : a.phase === "action"
+            ? a.kind === "cavalry"
+              ? "cavalry"
+              : "throw"
+            : "gallop"
+        : clip,
     );
     animator.seekTick(a.tick);
     body(c, sheets, animator, g.x, g.y, g.facing);
@@ -163,6 +175,7 @@ export function drawJohnnyPartner(
     const at = ball.phase === "available" ? ballHome(f, ball.slot) : ball;
     spinBall(
       c,
+      sheets,
       at.x,
       at.y,
       g.tick + ball.age,
@@ -179,7 +192,7 @@ export function drawJohnnyPartner(
       age < 10 ? "upperAppear" : age < 17 ? "upperStrike" : "upperReturn",
     );
     anim.seekTick(age < 10 ? age : age < 17 ? age - 10 : age - 17);
-    drawSpinHole(c, upper.x, upper.y - 17, age, true);
+    portal(c, sheets, upper.x, upper.y - 17, age, true);
     c.save();
     c.beginPath();
     c.rect(upper.x - 110, upper.y - 190, 220, 190);
@@ -208,8 +221,19 @@ export function drawJohnnyPartner(
   if (p.tusk && !upper) {
     const t = p.tusk,
       a = tuskAnim[t.act - 1];
-    a.update(t.mode);
-    a.seekTick(t.tick);
+    const physical =
+      f.state === "attack" &&
+      /^(stand|crouch|air)_/.test(f.moveId) &&
+      f.moveId !== "air_medium" &&
+      t.act < 4;
+    a.update(
+      physical
+        ? f.moveId === "air_heavy"
+          ? "descending"
+          : "physical"
+        : t.mode,
+    );
+    a.seekTick(physical ? f.stateFrame : t.tick);
     c.save();
     c.globalAlpha =
       t.mode === "appear"
@@ -221,7 +245,7 @@ export function drawJohnnyPartner(
       c,
       sheets,
       a,
-      f.x - f.facing * (t.act === 1 ? 35 : 42),
+      physical ? f.x + f.facing * 42 : f.x - f.facing * (t.act === 1 ? 35 : 42),
       f.y - (h?.phase === "mounted" ? 115 : t.act === 1 ? 25 : 30),
       f.facing,
     );
@@ -230,12 +254,13 @@ export function drawJohnnyPartner(
 }
 function portal(
   c: CanvasRenderingContext2D,
+  sheets: Sheets,
   x: number,
   y: number,
   tick: number,
   ground = false,
 ) {
-  drawSpinHole(c, x, y, tick, ground);
+  pixelSpin(c, sheets, 1, Math.floor(tick / 3), x, y, ground ? 0.65 : 0.8);
 }
 /** Portals mask the intentionally occluded arm; remote cels never duplicate a visible forearm. */
 export function drawJohnnyPortals(
@@ -249,7 +274,7 @@ export function drawJohnnyPortals(
   const tactics = f.johnny!.tactics;
   if (!front) {
     for (const echo of tactics.echoes)
-      drawSpinHole(c, echo.x, echo.y, echo.age);
+      portal(c, sheets, echo.x, echo.y, echo.age);
     if (tactics.mark) {
       const q = tactics.mark;
       drawGoldenSpiral(c, q.x, q.y, f.match?.combatFrame ?? 0, 13);
@@ -259,8 +284,8 @@ export function drawJohnnyPortals(
     const q = p.portal,
       t = f.stateFrame;
     if (!front) {
-      portal(c, q.fromX, q.fromY - 24, t);
-      portal(c, q.toX, q.toY - (q.up ? 42 : 0) - 24, t);
+      portal(c, sheets, q.fromX, q.fromY - 24, t);
+      portal(c, sheets, q.toX, q.toY - (q.up ? 42 : 0) - 24, t);
     }
   }
   if (p.crossfire && f.state === "attack" && f.moveId === "johnnyCrossfire") {
@@ -268,8 +293,8 @@ export function drawJohnnyPortals(
       t = f.stateFrame;
     if (t >= 12 && t <= 33) {
       if (!front) {
-        portal(c, f.x + 25 * f.facing, f.y - 46, t);
-        portal(c, q.x - 19 * f.facing, q.y, t);
+        portal(c, sheets, f.x + 25 * f.facing, f.y - 46, t);
+        portal(c, sheets, q.x - 19 * f.facing, q.y, t);
         const image = sheets.get("johnny/portals-v2.png");
         if (image) {
           c.save();
@@ -332,7 +357,7 @@ export function drawJohnnyPortals(
   for (const h of p.holes) {
     c.save();
     c.globalAlpha = h.age < 12 ? 0.5 + h.age / 24 : Math.min(1, h.life / 15);
-    portal(c, h.x, h.y - 1, h.age, true);
+    portal(c, sheets, h.x, h.y - 1, h.age, true);
     c.restore();
   }
   if (
@@ -355,66 +380,38 @@ export function drawJohnnyPortals(
     }
   }
 }
-export function drawJohnnyShots(c: CanvasRenderingContext2D, f: Fighter) {
+export function drawJohnnyShots(
+  c: CanvasRenderingContext2D,
+  f: Fighter,
+  sheets: Sheets,
+) {
   if (!f.johnny) return;
-  for (const fx of f.johnny.impacts) {
+  for (const impact of f.johnny.impacts) {
     c.save();
-    c.globalAlpha = fx.life / 12;
-    const radius = (12 - fx.life) * 2 + 8;
-    drawGoldenSpiral(
+    c.globalAlpha = Math.min(1, impact.life / 6);
+    pixelSpin(
       c,
-      fx.x,
-      fx.y,
-      12 - fx.life,
-      fx.kind === "drill" ? radius * 1.4 : radius * 0.7,
+      sheets,
+      3,
+      Math.floor((12 - impact.life) / 2),
+      impact.x,
+      impact.y,
+      impact.kind === "drill" ? 1.3 : 0.8,
     );
-    c.fillStyle = fx.kind === "space" ? "#d6c2f5" : "#ead6a1";
-    for (let k = 0; k < 7; k++) {
-      const a = k * 0.9,
-        x = fx.x + Math.cos(a) * radius,
-        y = fx.y + Math.sin(a) * radius;
-      c.fillRect(Math.round(x), Math.round(y), k % 2 ? 2 : 3, 2);
-    }
     c.restore();
   }
-  for (const p of f.johnny.shots) {
-    const drill = p.kind === "drill",
-      t = f.match?.frame ?? 0;
-    c.save();
-    c.translate(Math.round(p.x), Math.round(p.y));
-    c.rotate(Math.atan2(p.vy, p.vx));
-    c.strokeStyle = drill ? "#e6c77888" : "#afd5e588";
-    c.lineWidth = drill ? 4 : 2;
-    c.beginPath();
-    c.moveTo(-30, 0);
-    c.lineTo(-8, 0);
-    c.stroke();
-    c.save();
-    c.scale(1, 0.45 + Math.abs(Math.cos(t * 0.7)) * 0.55);
-    c.fillStyle = "#d5a985";
-    c.strokeStyle = "#432e36";
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(-8, -3);
-    c.lineTo(2, -3);
-    c.lineTo(9, 0);
-    c.lineTo(2, 3);
-    c.lineTo(-8, 3);
-    c.closePath();
-    c.fill();
-    c.stroke();
-    c.fillStyle = "#fff0d0";
-    c.fillRect(-5, -2, 7, 1);
-    c.restore();
-    c.strokeStyle = drill ? "#efce74" : "#dae6eb";
-    c.lineWidth = 1;
-    for (let j = 0; j < (drill ? 3 : 1); j++) {
-      c.beginPath();
-      c.ellipse(-8 - j * 7, 0, 4, 6 + j, t * 0.4 + j, 0, 6);
-      c.stroke();
-    }
-    c.restore();
-    if (drill) drawGoldenSpiral(c, p.x - 10 * p.direction, p.y, t, 12);
+  for (const nail of f.johnny.shots) {
+    pixelSpin(
+      c,
+      sheets,
+      0,
+      Math.floor((f.match?.combatFrame ?? 0) / 2),
+      nail.x,
+      nail.y,
+      nail.kind === "drill" ? 1 : 0.65,
+      1,
+      Math.atan2(nail.vy, nail.vx),
+    );
   }
 }
 export function drawJohnnyHud(
@@ -471,7 +468,7 @@ export function drawJohnnyHud(
     s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
   c.fillText(
     s.assist.phase !== "absent"
-      ? `GYRO ${s.assist.phase === "action" ? { ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
+      ? `GYRO ${s.assist.phase === "action" ? { ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO", tea: "CHÁ", mount: "MONTARIA", muscle: "CONTROLE", cavalry: "CAVALARIA" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
       : s.assist.cooldown
         ? `GYRO ${Math.ceil(s.assist.cooldown / 60)}s`
         : "GYRO PRONTO",

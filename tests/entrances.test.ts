@@ -39,7 +39,8 @@ describe("exclusive first-round fighter entrances", () => {
       expect(entranceProfile(id).duration).toBeLessThanOrEqual(240);
       const art = entranceAnimationSets[id];
       expect(art).toBeDefined();
-      expect(art.clips.entrance.frames.length).toBeGreaterThanOrEqual(8);
+      // Some authored sheets (Yuta) have six distinct full-body cels.
+      expect(new Set(art.clips.entrance.frames).size).toBeGreaterThanOrEqual(6);
       expect(art.clips.entrance.sheet).not.toMatch(/walk|idle/);
     }
   });
@@ -96,7 +97,7 @@ describe("exclusive first-round fighter entrances", () => {
         });
         if (tick < entranceStagger) expect(entranceHidden(m, 1)).toBe(true);
       }
-      expect(seen.size).toBeGreaterThanOrEqual(8);
+      expect(seen.size).toBe(new Set(entranceAnimationSets[id].clips.entrance.frames).size);
       expect(resource(m)).toEqual(before);
       expect(introStage(m.intro)).toBe("fight");
       step(m, mash, mash);

@@ -212,6 +212,7 @@ export class Renderer {
           if (sheet) sheets.add(sheet);
     }
     const loads: Promise<void>[] = [];
+    sheets.add('johnny/spin-fx-v5.png');
     for (const sheet of arenaEventSheets) sheets.add(sheet);
     for (const id of [...arenaIds, "budokai-world", "budokai-snake", "budokai-earth", "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "cairo-stardust-street", "cairo-stardust-mansion", "cairo-stardust-viaduct", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
@@ -863,7 +864,7 @@ export class Renderer {
       const kagunes = this.presentations[i].kagunes(f);
       drawEntranceBehind(c,f,this.effects);
       drawYutaEntrance(c, f, this.sprites);
-      if(f.johnny && !match.cinematicActive) { drawJohnnyPartner(c,f,this.yutaSheets); drawJohnnyShots(c,f); drawJohnnyPortals(c,f,this.yutaSheets); }
+      if(f.johnny && !match.cinematicActive) { drawJohnnyPartner(c,f,this.yutaSheets); drawJohnnyShots(c,f,this.yutaSheets); drawJohnnyPortals(c,f,this.yutaSheets); }
       if (!match.cinematicActive) drawRika(c, f, this.sprites);
       const kakujaActor = centipede?.attacker === i;
       for (const pose of kagunes)

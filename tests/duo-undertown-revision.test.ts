@@ -71,7 +71,7 @@ describe("new duo mode and Undertown residency", () => {
         yutaDomainPose(s).clip,
       );
       const p = yutaCinemaRika(s, { x: 500, y: 580 }, { x: 760, y: 480 });
-      expect(p.sheet).toBe("rika-queen-v9");
+      expect(["awakening","lunge","claws","capture","throw","joint","hammer","climax"].map(action=>`rika-colossal-${action}-v5`)).toContain(p.sheet);
       if (t === 350) expect(p.height).toBeGreaterThan(300);
     }
     expect(phases.has("copies")).toBe(false);

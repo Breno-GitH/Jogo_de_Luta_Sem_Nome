@@ -1,4 +1,4 @@
-import {johnnySuperId,johnnySuperMove} from './johnny-scene-data';
+import { johnnySuperId, johnnySuperMove } from "./johnny-scene-data";
 import type { CharacterData, Move, Rect } from "./types";
 import { johnnySpecialMoves, johnnySpecialNails } from "./johnny-specials";
 
@@ -44,15 +44,11 @@ function normal(rank: number, box: Rect, level = "mid", launch = 0): Move {
     hitstop: rank + 3,
   };
 }
-/** Projectile normals have no invisible melee hitbox; their real shots resolve separately. */
+/** The aerial medium fires a nail; other ground normals are real physical attacks. */
 const nailNormal = (rank: number, level = "mid"): Move => ({
   ...normal(rank, { x: 0, y: 0, w: 0, h: 0 }, level),
 });
 export const johnnyNailCosts: Record<string, number> = {
-  stand_light: 1,
-  stand_medium: 1,
-  crouch_medium: 1,
-  air_light: 1,
   air_medium: 1,
   ...johnnySpecialNails,
 };
@@ -85,14 +81,28 @@ export const johnny: CharacterData = {
     falling: "hitAir",
   },
   moves: {
-    johnnyNailGlide: {startup:5,active:11,recovery:13,damage:0,stun:0,blockstun:0,push:0,launch:0,rank:1,level:'mid',box:{x:0,y:0,w:0,h:0},cancels:[],cost:6},
-    stand_light: nailNormal(1),
-    stand_medium: nailNormal(2),
+    johnnyNailGlide: {
+      startup: 5,
+      active: 11,
+      recovery: 13,
+      damage: 0,
+      stun: 0,
+      blockstun: 0,
+      push: 0,
+      launch: 0,
+      rank: 1,
+      level: "mid",
+      box: { x: 0, y: 0, w: 0, h: 0 },
+      cancels: [],
+      cost: 6,
+    },
+    stand_light: normal(1, { x: 17, y: -65, w: 54, h: 50 }),
+    stand_medium: normal(2, { x: 24, y: -82, w: 78, h: 67 }),
     stand_heavy: normal(3, { x: 17, y: -92, w: 63, h: 68 }, "mid", -5),
     crouch_light: normal(1, { x: 16, y: -41, w: 45, h: 34 }, "low"),
-    crouch_medium: nailNormal(2, "low"),
+    crouch_medium: normal(2, { x: 20, y: -36, w: 82, h: 31 }, "low"),
     crouch_heavy: normal(3, { x: 13, y: -97, w: 58, h: 79 }, "mid", -10),
-    air_light: nailNormal(1),
+    air_light: normal(1, { x: 12, y: -55, w: 52, h: 43 }),
     air_medium: nailNormal(2),
     air_heavy: normal(3, { x: 17, y: -44, w: 61, h: 48 }, "high", 4),
     throw: {
@@ -106,7 +116,7 @@ export const johnny: CharacterData = {
     },
   },
   specialMoves: johnnySpecialMoves,
-  superMoves:{[johnnySuperId]:johnnySuperMove},
+  superMoves: { [johnnySuperId]: johnnySuperMove },
   grabSequence: {
     startFromContact: true,
     duration: 34,
