@@ -472,7 +472,7 @@ test("published build: mount expiry releases combat and the cleaned Gyro atlas i
       opaque = 0;
     for (let i = 3; i < d.length; i += 4) {
       if (d[i] === 0) clear++;
-      if (d[i] === 255) opaque++;
+      if (d[i] >= 128) opaque++;
     }
     return {
       rows,

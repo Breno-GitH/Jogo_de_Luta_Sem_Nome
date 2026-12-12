@@ -363,7 +363,7 @@
       "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
       "sha256": "e3fa5316c642b1f07ab020f5b18d3665d9dfab5d2958da54f5ec31755b2fcb2e",
       "cels": 24,
-      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported. Background alpha cleanup through integrated image generation; verified empty pixels reach alpha 0 and bodies alpha 255.",
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported. Background alpha cleanup through integrated image generation; verified alpha-zero empty space and preserved solid artwork; runtime isolation discards low-alpha fringe.",
       "previousSha256": "635ad60747f3ab25e329a403a9d550deab0b9eb2db6bb4cb4150ef253201bfba"
     },
     {

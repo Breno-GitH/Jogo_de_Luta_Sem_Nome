@@ -1,0 +1,13 @@
+{
+  "phases": [
+    "absent",
+    "approach",
+    "mounting",
+    "mounted",
+    "panic"
+  ],
+  "health": 866,
+  "state": "idle",
+  "horse": "absent",
+  "frames": 260
+}
