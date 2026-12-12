@@ -87,7 +87,7 @@ test("Johnny movement reference: real menu, keyboard, crawl, retreat and short h
   await page.waitForTimeout(650);
   await page.keyboard.press("j");
   await expect(c).toHaveAttribute("data-animation", "stand_light");
-  await save(page, "nail-shot");
+  await save(page, "physical-hand");
   await page.waitForTimeout(650);
   await page.keyboard.down("s");
   await page.waitForTimeout(60);
@@ -144,7 +144,10 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
     for (const [name, image] of sprites) {
       if (!name.startsWith("johnny/")) continue;
       const celWidth =
-          name === "johnny/slow-dancer-v1.png"
+          name === "johnny/slow-dancer-v1.png" ||
+          /johnny\/(mounted-(motion|rider|strikes)|valkyrie-actions)-v5\.png/.test(
+            name,
+          )
             ? 384
             : /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3)\.png/.test(
                   name,
@@ -152,11 +155,15 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
               ? 512
               : 256,
         celHeight =
-          /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3)\.png/.test(
+          /johnny\/(mounted-(motion|rider|strikes)|valkyrie-actions)-v5\.png/.test(
             name,
           )
-            ? 384
-            : 256;
+            ? 320
+            : /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3)\.png/.test(
+                  name,
+                )
+              ? 384
+              : 256;
       const c = image.getContext("2d"),
         data = c.getImageData(0, 0, image.width, image.height).data;
       let red = 0,
@@ -186,6 +193,15 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
   writeFileSync(`${out}/atlas-audit.json`, JSON.stringify(audit, null, 2));
   expect(audit.map((s) => s.name).sort()).toEqual(
     [
+      "mounted-motion-v5",
+      "mounted-rider-v5",
+      "mounted-strikes-v5",
+      "johnny-physical-v5",
+      "tusk-physical-v5",
+      "gyro-cooperation-v5",
+      "valkyrie-actions-v5",
+      "entrance-v5",
+      "spin-fx-v5",
       "act4-super-v1",
       "act4-impact-v2",
       "act4-rush-a-v3",

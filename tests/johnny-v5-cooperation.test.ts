@@ -47,6 +47,38 @@ function setup(
   };
 }
 describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
+  it("expiry cancels an unfinished physical mount strike and cannot leave a phantom hitbox or spend nails", () => {
+    for (const id of [
+      "stand_medium",
+      "stand_heavy",
+      "crouch_heavy",
+      "johnnyGoldenTandem",
+    ]) {
+      const q = setup(true, 1, 100);
+      q.s.horse.remaining = 2;
+      q.a.attack(id);
+      q.ticks(160);
+      expect(q.b.health, id).toBe(1000);
+      expect(q.s.ammo.spent, id).toBe(0);
+      expect(q.a.attackShapes(), id).toEqual([]);
+      expect(q.a.state, id).toBe("idle");
+      expect(q.s.horse.phase, id).toBe("absent");
+    }
+  });
+  it("a confirmed heavy physically cancels into Nail Shot, but a whiff cannot skip recovery", () => {
+    for (const hit of [false, true]) {
+      const q = setup(false, 1, hit ? 65 : 500);
+      q.a.attack("stand_heavy");
+      for (let t = 0; t < 30 && !q.a.connected; t++) q.step();
+      expect(q.a.hitConfirmed).toBe(hit);
+      expect(q.a.attack("johnnyNailBullet")).toBe(hit);
+      if (hit) {
+        expect(q.s.ammo.spent).toBe(0);
+        q.ticks(30);
+        expect(q.s.ammo.spent).toBe(1);
+      }
+    }
+  });
   it.each([1, -1])(
     "zero-ammo ground and mounted physical strikes really damage at contact, side %s",
     (side) => {

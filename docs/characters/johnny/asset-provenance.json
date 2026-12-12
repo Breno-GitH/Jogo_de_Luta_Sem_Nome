@@ -38,7 +38,7 @@
     },
     {
       "url": "https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s",
-      "status": "Beatdown movement reference viewed in browser around 2:23–2:53; no downloads or extracted audio"
+      "status": "Beatdown movement reference viewed in browser around 2:23â€“2:53; no downloads or extracted audio"
     }
   ],
   "assets": [
@@ -238,7 +238,7 @@
       "thirdPartySpriteImport": false,
       "originGame": null,
       "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
-      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512Ã—384 cinematic cells."
     },
     {
       "path": "public/sprites/johnny/gyro-relay-v1.png",
@@ -247,7 +247,7 @@
       "thirdPartySpriteImport": false,
       "originGame": null,
       "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
-      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512Ã—384 cinematic cells."
     },
     {
       "path": "public/sprites/johnny/act4-super-v1.png",
@@ -256,7 +256,7 @@
       "thirdPartySpriteImport": false,
       "originGame": null,
       "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
-      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512×384 cinematic cells."
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512Ã—384 cinematic cells."
     },
     {
       "path": "public/sprites/johnny/act4-impact-v2.png",
@@ -361,9 +361,10 @@
       "thirdPartySpriteImport": false,
       "originGame": null,
       "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
-      "sha256": "635ad60747f3ab25e329a403a9d550deab0b9eb2db6bb4cb4150ef253201bfba",
+      "sha256": "e3fa5316c642b1f07ab020f5b18d3665d9dfab5d2958da54f5ec31755b2fcb2e",
       "cels": 24,
-      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported. Background alpha cleanup through integrated image generation; verified empty pixels reach alpha 0 and bodies alpha 255.",
+      "previousSha256": "635ad60747f3ab25e329a403a9d550deab0b9eb2db6bb4cb4150ef253201bfba"
     },
     {
       "path": "public/sprites/johnny/johnny-physical-v5.png",

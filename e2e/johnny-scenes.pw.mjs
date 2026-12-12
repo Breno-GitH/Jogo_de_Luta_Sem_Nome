@@ -32,7 +32,7 @@ test("Johnny 3.0 has no permanent partner or QTE, and the six mixups remain ordi
       ["launcher", "crouch_heavy"],
       ["predator", "crouch_medium"],
       ["horseback", "johnnyNailBarrage"],
-      ["spiral", "johnnyGoldenTandem"],
+      ["spiral", "johnnyCrossfire"],
     ]) {
       l.reset("dojo", "johnny", "samurai");
       l.pause();
@@ -98,9 +98,14 @@ test("Johnny 3.0 has no permanent partner or QTE, and the six mixups remain ordi
     let gyroCalls = 0;
     c.drawImage = function (...args) {
       if (
-        ["gyro-v2", "gyro-relay-v1", "gyro-tactics-v3", "valkyrie-v1"].some(
-          (n) => args[0] === sheets.get(`johnny/${n}.png`),
-        )
+        [
+          "gyro-v2",
+          "gyro-relay-v1",
+          "gyro-tactics-v3",
+          "valkyrie-v1",
+          "gyro-cooperation-v5",
+          "valkyrie-actions-v5",
+        ].some((n) => args[0] === sheets.get(`johnny/${n}.png`))
       )
         gyroCalls++;
       return original.apply(this, args);

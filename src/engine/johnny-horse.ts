@@ -4,6 +4,7 @@ import { hasMainFloor } from "./arena-layouts";
 import { mainFloorHeight } from "./arena-terrain";
 import { johnnySolid, safeJohnnyExit } from "./johnny-powers";
 import { emitJohnnyNail } from "./johnny-ammo";
+import { cancelJohnnyAssist } from "./johnny-assist";
 
 export type MountedAction =
   | "jab"
@@ -465,6 +466,16 @@ export function stepJohnnyHorse(f: Fighter, m: Match) {
       h.lastCombo = 0;
     }
     if (--h.remaining <= 0) {
+      // A departing horse cannot leave a rider's active hoof/charge hitbox behind.
+      if (
+        f.state === "attack" &&
+        !["johnnyTea", "johnnySlowDancer"].includes(f.moveId)
+      ) {
+        f.setState("throwRecover");
+        f.vx = 0;
+        f.buffer.clear();
+        if (s.assist.riding && !s.assist.launched) cancelJohnnyAssist(f);
+      }
       leaveJohnnyHorse(f, false);
       return;
     }

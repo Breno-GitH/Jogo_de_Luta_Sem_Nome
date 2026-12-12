@@ -40,7 +40,7 @@ function normal(rank: number, box: Rect, level = "mid", launch = 0): Move {
         ? ["medium", "heavy", "special"]
         : rank === 2
           ? ["heavy", "special"]
-          : [],
+          : ["special"],
     hitstop: rank + 3,
   };
 }

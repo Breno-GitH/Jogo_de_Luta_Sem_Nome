@@ -153,7 +153,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
             kind === "double"
             ? 400
             : kind === "whirl"
-              ? 205
+              ? 180
               : kind === "recoil"
                 ? 90
                 : 110,
@@ -168,14 +168,14 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
         transfer: "johnnyGoldenDrill",
         mark: "johnnyTrackingHole",
         double: "johnnyCrossfire",
-        whirl: "johnnyGoldenTandem",
+        whirl: "johnnyCrossfire",
         recoil: "",
         guard: "",
         uppercut: "johnnyWormhole",
       }[kind];
       const family = ["ricochet", "transfer"].includes(kind)
         ? 0
-        : ["mark", "double", "uppercut"].includes(kind)
+        : ["mark", "double", "uppercut", "whirl"].includes(kind)
           ? 1
           : 2;
       const button = ["ricochet", "uppercut"].includes(kind)
