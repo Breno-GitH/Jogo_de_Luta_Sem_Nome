@@ -1,3 +1,4 @@
+import {requestJohnnyAssist} from "../src/engine/johnny-assist";
 import { describe, expect, it } from "vitest";
 import { Match } from "../src/engine/combat";
 import { johnny } from "../src/engine/johnny";
@@ -118,6 +119,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     (side) => {
       const { a, p, step } = setup(side);
       a.attack("johnnyNailBarrage");
+      expect(requestJohnnyAssist(a,"ambush")).toBe(true);
       let fired = false;
       for (let t = 0; t < 100; t++) {
         step();
@@ -138,6 +140,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     const { a, p, step, m } = setup();
     const all: typeof m.hits = [];
     a.attack("johnnyNailBarrage");
+      expect(requestJohnnyAssist(a,"ambush")).toBe(true);
     for (let t = 0; t < 180; t++) {
       step();
       all.push(...m.hits);
@@ -154,6 +157,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
   it("cancels a reserved windup safely when Johnny is interrupted", () => {
     const { a, p, step } = setup();
     a.attack("johnnyNailBarrage");
+      expect(requestJohnnyAssist(a,"ambush")).toBe(true);
     for (let t = 0; t < 8; t++) step();
     expect(p.balls.some((b) => b.phase === "windup")).toBe(true);
     a.setState("hitstun");

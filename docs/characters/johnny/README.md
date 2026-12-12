@@ -1,36 +1,45 @@
-# Johnny Joestar 2.0 — zoner / mix-up
+# Johnny Joestar 3.0 — zoner, mix-up e recursos
 
-Implementação na branch `codex/johnny-gyro-dupla-v1`, PR #25. Johnny conserva o rastejamento, o impulso curto sem superpulo, nove normais, nove especiais, dez unhas, ACT1–3, Slow Dancer e os sprites aprovados. Gyro agora é uma assistência temporária, comandada pelas ações de Johnny.
+Branch `codex/johnny-gyro-dupla-v1`, [PR #25](https://github.com/Breno-GitH/Jogo_de_Luta_Sem_Nome/pull/25). Johnny conserva o rastejamento, impulso curto sem superpulo, nove normais, nove especiais, dez unhas, ACT1–3, Slow Dancer e fuga ao segundo golpe do combo. Gyro é uma assistência temporária comandada pelo jogador. Johnny não possui QTE.
 
-## Gyro contextual
+## Nove especiais e chamadas manuais
 
-No neutro, somente Johnny é renderizado. Gyro percorre entrada, ação, recuperação e saída pela borda. Uma assistência por vez, com cooldown; duas Steel Balls físicas precisam sair e retornar. Gyro não possui IA ofensiva nem uma segunda barra de vida. Interromper Johnny cancela a preparação da assistência; bolas já lançadas continuam suas trajetórias legítimas. Após KO/captura/transição, o motor limpa as ações com segurança.
+| Comando | Função | Variação / assistência |
+|---|---|---|
+| ↓→J | Nail Shots: uma unha | Cima / neutro / baixo durante a preparação escolhem a trajetória fixa |
+| ↓→K | Nail Barrage: três unhas, disparos separados | Só o terceiro muda de ângulo. K novamente na preparação chama Golden Ricochet: uma bola altera **uma unha existente**, preservando sua identidade. Shift nas janelas após cada disparo permite cancelar, sem devolver munição |
+| ↓→L | Golden Rectangle Nail: duas unhas | J na preparação chama Spin Transfer: cima = ângulo; baixo = menor empurrão para confirmação; trás = atravessa uma interação de projétil elegível; neutro = pressão de guarda. Só uma propriedade |
+| ↓←J | Wormhole Nails | Reusa uma unha recente que errou, uma única vez; sem fonte, gasta uma unha nova como semente. Portal anuncia a saída por 14 ticks. K na preparação chama Wormhole Mark: bola física marca um piso válido |
+| ↓←K | Wormhole Uppercut de ACT3 | Solte a direção para o ataque próximo. Segure trás / frente no começo para Travel recuado / ofensivo curto. K após Uppercut acertado chama Launcher; precisa de contato físico e confirmação normal |
+| ↓←L | Spatial Crossfire: duas unhas | Cima = saída alta descendente; trás = cruzamento limitado. K na preparação chama uma bola; L novamente chama Double Steel Balls, se ambas estiverem disponíveis |
+| ↓↓J | Tea Time | Uma unha por gole completo, até quatro; cancelável com recuperação. Ingestão completa cura até 4%, teto de 12% por round e recarga de cura independente |
+| ↓↓K | Slow Dancer | Montaria temporária; repetir desmonta. Preserva tiros montados, Horseback Crossfire e fuga ao segundo golpe confirmado |
+| ↓↓L | Whirling Steel Ball / Golden Spin Tandem | 35 de Spin, nenhuma unha. Zona física fixa, curta, até dois contatos. J durante a ação permite Twisting Spin Punch se Gyro estiver suficientemente perto; custo adicional 6 |
 
-- Nail Barrage (`↓→K`): **Golden Ricochet**, três unhas e uma esfera por outro ângulo, se Gyro estiver disponível e em média distância.
-- Spatial Crossfire (`↓←L`): **Wormhole Ambush**, saída de ACT3 com antecipação e direção física própria; Gyro cobre a frente, sem hits garantidos.
-- `S+L`: **Steel Ball Launcher**, cobertura ascendente para interceptar saltos. Sem gasto de unhas. O contato abre um follow-up manual, sujeito ao hitstun normal.
-- `S+K`: **Ground Predator**, unha baixa e esfera mais alta em tempos separados, permitindo mudar a defesa.
-- Barrage montado: **Horseback Crossfire**, Johnny em Slow Dancer e Gyro em Valkyrie, no campo normal de combate.
-- `↓↓L`: **Golden Spiral**, duas unhas e 35 de Spin; preparação de uma assistência de média distância e confirmação para cancelar em Tusk, pagando a munição do novo golpe.
+As chamadas manuais de Gyro custam 8 de Spin e respeitam a disponibilidade dele e das duas bolas. Uma só assistência por vez; entrada física curta de 155 px, aproximadamente nove ticks, ação, recuperação e saída. Interromper Johnny cancela preparações; bolas já legitimamente lançadas conservam sua trajetória. Bolas retornando não causam dano.
 
-Backdash próximo do adversário pode chamar cobertura por oito de Spin se Gyro estiver disponível. Essa ação não quebra hitstun. Um contato confirmado abre apenas uma janela curta de cancelamento por combo; não captura o alvo. Paredes, defesa, esquiva, trajetórias, recuperação, scaling e limites globais continuam ativos.
+Backdash próximo chama cobertura física de recuo. K durante sua entrada escolhe **Golden Guard**, que intercepta um único projétil pequeno elegível na janela ativa. Não concede armadura passiva, não bloqueia Super ou feixe e não rompe combos confirmados contra Johnny.
 
-**Todos os QTEs de Johnny foram removidos.** Não há aceite J+K, prompts, notas de timing ou rotas cinematográficas de combo. As mecânicas de Yuta e Rika permanecem próprias daquele personagem.
+**S + Shift** executa Nail Glide: custo 6 de Spin, recarga de 100 ticks, startup e recuperação vulneráveis, sem atravessar o rival, sólidos ou falhas do piso. Teclado e controle USB usam as mesmas ações; não se adicionou uma tecla exclusiva.
 
-## Chá: recarga manual
+## Combate e limites
 
-`↓↓J` prepara o chá por 18 ticks. Cada intervalo completo de 14 ticks recupera uma unha, até quatro: ticks 32, 46, 60 e 74. Movimento ou ataque cancela a postura com 12 ticks de recuperação vulnerável. Um intervalo interrompido não concede sua unha. Johnny pode carregar uma ou duas e sair, sem esperar as quatro.
+As seis ideias cooperativas anteriores continuam no combate comum: Ricochet, Ambush, Launcher, Ground Predator, Horseback Crossfire e Golden Spiral. As novas chamadas diferenciam trajetória, região, defesa, posição e oportunidade de confirmação. O oponente mantém defesa e movimentação; nenhum desses golpes captura o alvo para uma cena ou garante dano sem colisão.
 
-A ingestão completa no tick 80 cura até 4% de vida, respeita o teto de 12% por round e inicia cooldown de cura de 18 segundos. Esse cooldown não bloqueia a recarga de munição. Segurar W no início de um disparo escolhe uma diagonal ascendente; no ar, S escolhe uma descendente. A direção fica fixa após o lançamento, sem perseguir o alvo. Isso permite confirmar uma Steel Ball ascendente em unha diagonal com hitstun normal. Sem regeneração passiva, munição acima de dez ou cura durante hitstun. A HUD mostra as dez unidades e o progresso do próximo intervalo.
+O chá mantém preparação de 18 ticks, unha nos ticks 32/46/60/74 e ingestão no tick 80. Movimento ou ataque encerra a postura com 12 ticks vulneráveis. A cura tem recarga de 18 s. Não há regeneração passiva de unhas, cura ao trocar estado ou munição gratuita por portais.
 
-## Super R — Infinite Rotation: Tusk ACT4
+Estado das unhas, bolas, marcas, ângulos, Glide, cooldowns, assistências e Super integra a simulação e os snapshots. Renderização não aplica dano. O motor global conserva scaling e orçamento de combo; uma oportunidade manual de cancelamento por combo.
 
-100 de Spin e uma unha. Abertura física curta, bloqueável e interrompível. Só o contato válido inicia a captura da Super. Gyro entra e orienta a preparação, Slow Dancer transfere o Golden Spin, ACT4 surge, executa direita/esquerda/uppercut/finalização e a Rotação Infinita encerra com liberação segura.
+## Super R — Arigato Gyro: Infinite Rotation
 
-O teste próximo terminou em **245 frames desde R**, com oito impactos únicos e 335 de dano neutro, sujeito a scaling na entrada. A coreografia tem 188 ticks, hitstop limitado e encerramento curto. Não há QTE. A montaria anterior é preservada; não se criam cavalos, Johnnys ou Gyros duplicados.
+100 de Spin e uma unha. Abertura bloqueável de alcance curto; somente contato válido captura. A coreografia de 342 ticks apresenta Golden Spin com Gyro e Slow Dancer, Infinite Nail, revelação de ACT4, uppercut, primeira rajada ORA, três golpes pesados distintos, perseguição com segunda rajada mais rápida, breve agradecimento e golpe final de Rotação Infinita. O alvo cai, é liberado e os controles retornam. Não há QTE.
 
-ACT4 foi medido pelo sprite renderizado: **183 pixels contra 130 de Samurai em pé**, razão **1,408**. A comparação usa o mesmo enquadramento, sem tomar Johnny rastejando como referência. O atlas existente foi preservado e ganhou 12 cels originais de uppercut e finalização, com margem reparada antes da integração. Prompts da geração integrada: `rework-v2-prompts.json`; procedência: `asset-provenance.json`.
+25 ações visuais utilizam 20 famílias ofensivas de corpo inteiro. Dez eventos de dano únicos somam 335 no neutro, sujeitos ao scaling da entrada; muitos socos visuais não multiplicam o dano. A sequência inteira, incluindo abertura, hitstop e encerramento, ocupa aproximadamente 6,7 s a 60 Hz nos testes próximos.
 
-## Evidências e validação
+ACT4 usa a mesma redução de escala em todas as poses e lados. A medição da pose em pé no navegador remove o zoom de câmera: alvo de **140,4 px contra 130 px de Samurai**. Braços erguidos alteram naturalmente a altura total da silhueta; não se redimensionam membros isolados. Não se compara o Stand à altura de Johnny rastejando.
 
-`evidence/rework-v2/` contém os seis mix-ups em combate real, a recarga parcial, medidas de escala, contagem de cavalos e gravações de gameplay/Super. Os testes antigos que esperavam QTE foram substituídos por testes de controle livre, contatos físicos, defesa, recursos, cancelamentos, snapshots, LAN e cleanup. `validation.md` conserva o histórico e registra o rework atual. A main não foi integrada automaticamente.
+## Arte, evidências e validação
+
+Sete novas sheets originais: quatro bibliotecas ACT4 (96 cels), ACT3 Uppercut (18), Johnny direcionais/chá/Glide (24) e Gyro tático (24). Corpos completos, pivôs registrados, alpha e margens auditados na versão carregada. Prompts: [rework-v3-prompts.json](rework-v3-prompts.json); procedência: [asset-provenance.json](asset-provenance.json); pesquisa: [reference-matrix.md](reference-matrix.md).
+
+As gravações reais, comparações de escala e resultados ficam em `evidence/rework-v3/`. Os testes de navegador podem regenerá-los usando `MSFD_JOHNNY_EVIDENCE_DIR`, `MSFD_JOHNNY_SCENE_EVIDENCE_DIR` e `MSFD_JOHNNY_TACTICS_EVIDENCE_DIR`. Consulte [validation-v3.md](validation-v3.md) para resultados e limites. A branch não é integrada automaticamente à main.

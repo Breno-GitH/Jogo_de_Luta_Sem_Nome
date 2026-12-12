@@ -11,14 +11,44 @@ const layouts: Record<
     height?: number;
   }
 > = {
-  "johnny/act4-rush-a-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
-  "johnny/act4-rush-b-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
-  "johnny/act4-pursuit-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
-  "johnny/act4-heavy-v3.png":{rows:4,reference:0,target:185,width:512,height:384},
-  "johnny/act3-uppercut-v3.png":{rows:3,reference:0,target:112},
-  "johnny/johnny-techniques-v3.png":{rows:4,reference:0,target:74},
-  "johnny/gyro-tactics-v3.png":{rows:4,reference:0,target:135},
-  "johnny/act4-impact-v2.png":{rows:2,reference:0,target:185,width:512,height:384},
+  "johnny/act4-rush-a-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act4-rush-b-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act4-pursuit-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act4-heavy-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act3-uppercut-v3.png": { rows: 3, reference: 0, target: 112 },
+  "johnny/johnny-techniques-v3.png": { rows: 4, reference: 0, target: 74 },
+  "johnny/gyro-tactics-v3.png": { rows: 4, reference: 0, target: 135 },
+  "johnny/act4-impact-v2.png": {
+    rows: 2,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
   "johnny/johnny-relay-v1.png": { rows: 4, reference: 0, target: 74 },
   "johnny/gyro-relay-v1.png": { rows: 4, reference: 0, target: 135 },
   "johnny/act4-super-v1.png": {
@@ -42,7 +72,7 @@ const layouts: Record<
   "johnny/tusk-act1-v2.png": { rows: 3, reference: 265, target: 55 },
   "johnny/tusk-act2-v2.png": { rows: 3, reference: 272, target: 76 },
   "johnny/tusk-act3-v2.png": { rows: 3, reference: 275, target: 112 },
-  "johnny/tusk-act4-v2.png": { rows: 4, reference: 240, target: 190 },
+  "johnny/tusk-act4-v2.png": { rows: 4, reference: 240, target: 140 },
   "johnny/slow-dancer-v1.png": {
     rows: 4,
     reference: 0,

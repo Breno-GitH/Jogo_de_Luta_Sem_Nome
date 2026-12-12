@@ -50,10 +50,11 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     expect(johnnyScene(s.m)).toBeFalsy();
   });
   it.each([1, -1])(
-    "enters physically from an edge and exits after a single called action, facing %s",
+    "enters with the short physical 155px approach and exits after a single called action, facing %s",
     (side) => {
       const s = setup(side);
       s.a.attack("johnnyNailBarrage");
+      expect(requestJohnnyAssist(s.a,"ambush")).toBe(true);
       const g = s.a.johnny!.gyro;
       let last = g.x,
         maxStep = 0;
@@ -84,7 +85,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     expect(s.a.johnny!.assist.phase).toBe("absent");
     expect(s.a.johnny!.nails).toBe(7);
   });
-  it("backdash calls a blockable retreat ball but never breaks a confirmed hitstun", () => {
+  it("backdash calls a blockable short Spin punch but never breaks a confirmed hitstun", () => {
     const s = setup();
     s.step({ direction: -1, pressed: ["dash"] });
     expect(s.a.johnny!.assist.kind).toBe("retreat");
@@ -98,6 +99,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
   it("interrupts an unlaunched assistance without deleting legitimate projectiles already released", () => {
     const s = setup();
     s.a.attack("johnnyNailBarrage");
+      expect(requestJohnnyAssist(s.a,"ambush")).toBe(true);
     s.ticks(5);
     s.a.setState("hitstun");
     s.a.stun = 40;
@@ -108,6 +110,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     expect(s.b.health).toBe(1000);
     const q = setup(1, 350);
     q.a.attack("johnnyNailBarrage");
+    expect(requestJohnnyAssist(q.a,"ambush")).toBe(true);
     for (let t = 0; t < 100 && !q.a.johnny!.assist.launched; t++) q.step();
     const ball = q.a.johnny!.powers.balls.find((x) => x.phase === "flight");
     expect(ball).toBeTruthy();
@@ -119,6 +122,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
   it("two balls must physically return and cooldown prevents overlapping assists", () => {
     const s = setup();
     s.a.attack("johnnyNailBarrage");
+      expect(requestJohnnyAssist(s.a,"ambush")).toBe(true);
     expect(requestJohnnyAssist(s.a, "launcher")).toBe(false);
     let flight = false,
       returning = false;
@@ -224,10 +228,11 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     (side) => {
       const s = setup(side, 190);
       s.a.attack("johnnyCrossfire");
+      s.ticks(8,{direction:-side as 1|-1});
       const portal = s.a.johnny!.powers.crossfire!;
       expect(portal.direction).toBe(-side);
       const hp = s.b.health;
-      s.ticks(24);
+      s.ticks(16);
       let blocked = 0;
       for (let t = 0; t < 17; t++) {
         s.step({}, { direction: -side as 1 | -1 });
@@ -240,7 +245,8 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
   it("wrong-side guard can be hit by the visibly telegraphed crossfire", () => {
     const s = setup(1, 190);
     s.a.attack("johnnyCrossfire");
-    s.ticks(24);
+    s.ticks(8,{direction:-1});
+    s.ticks(16);
     s.ticks(17, {}, { direction: 1 });
     expect(s.b.health).toBeLessThan(1000);
   });
@@ -347,15 +353,15 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       const s = setup(side, 110);
       s.step({ pressed: ["ultimate"] });
       let began = false;
-      for (let t = 0; t < 270; t++) {
+      for (let t = 0; t < 440; t++) {
         s.step();
         if (johnnyScene(s.m)) began = true;
         if (s.a.johnny!.lastSuper) break;
       }
       expect(began).toBe(true);
       expect(s.a.johnny!.lastSuper?.damage).toBe(335);
-      expect(s.a.johnny!.lastSuper?.hits).toBe(8);
-      expect(s.a.johnny!.lastSuper!.clock).toBeLessThan(225);
+      expect(s.a.johnny!.lastSuper?.hits).toBe(10);
+      expect(s.a.johnny!.lastSuper!.clock).toBeLessThan(400);
       expect(s.b.state).not.toBe("grabbed");
     },
   );
@@ -378,7 +384,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       const scene = johnnyScene(s.m)!;
       expect(scene).toBeTruthy();
       if (reason === "ko") s.a.health = 0;
-      if (reason === "timeout") scene.clock = 400;
+      if (reason === "timeout") scene.clock = 500;
       if (reason === "round") s.m.phase = "roundEnd";
       s.step();
       cleanupJohnnyScene(s.m, scene);
@@ -390,7 +396,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     const s = setup(1, 110);
     s.step({ pressed: ["ultimate"] });
     let copy = restore(snapshot(s.m));
-    for (let t = 0; t < 270; t++) {
+    for (let t = 0; t < 440; t++) {
       const i = neutral();
       s.m.step([i, i]);
       copy.step([i, i]);
@@ -398,7 +404,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       if (t === 100) copy = restore(snapshot(copy));
       if (s.a.johnny!.lastSuper) break;
     }
-    expect(copy.fighters[0].johnny!.lastSuper?.hits).toBe(8);
+    expect(copy.fighters[0].johnny!.lastSuper?.hits).toBe(10);
   });
   it("old relay captures are safely released when loading an older local snapshot", () => {
     const s = setup(),

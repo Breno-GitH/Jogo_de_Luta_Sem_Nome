@@ -27,7 +27,7 @@ const status = document.querySelector<HTMLElement>("#status")!;
 arenaSelect.innerHTML = arenas.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
 fighterSelect.innerHTML = Object.values(characters).map(c => `<option value="${c.id}">${c.name}</option>`).join("");
 let match: Match, running = false, held = new Set<string>(), pressed: Button[] = [];
-const buttons: Record<string, Button> = { w: "jump", j: "light", k: "medium", l: "heavy", r: "ultimate" };
+const buttons: Record<string, Button> = { w: "jump", j: "light", k: "medium", l: "heavy", r: "ultimate", shift: "dash", u: "throw", t: "taunt" };
 function reset(id: ArenaId = arenaSelect.value as ArenaId, fighter: CharacterId = fighterSelect.value as CharacterId, opponent: CharacterId = "goku") {
   match = new Match(characters[fighter], { training: true, arenaId: id, arenaMode: "interativo" }, characters[opponent]);
   match.phase = "fight"; match.message = "";

@@ -1,5 +1,6 @@
 import {unionBeats as astaBeats,unionContacts} from "../engine/asta-super-acts";
 import { entranceStagger } from "../engine/entrances";
+import {johnnyScene} from '../engine/johnny-scenes';
 import type { Match, HitEvent } from "../engine/combat";
 import type { CentipedeCue } from "../engine/kaneki-centipede";
 import { kingWill, xebecPressure } from "../engine/xebec-specials";
@@ -523,7 +524,7 @@ export class Sound {
     const beats = pandemoniumBeats;
     const kingSilence = !match.cinematicActive && match.fighters.some(f => f.moveId === kingWill && f.state === "attack" && f.stateFrame < 56);
     const unionTick = match.astaUnion?.tick ?? -1;
-    this.setMusicDucked(unionTick >= astaBeats.liebe && unionTick < astaBeats.slayer || unionTick >= astaBeats.charge && unionTick < astaBeats.impact || kingSilence || ticks >= 0 && (ticks >= beats.uppercut && ticks < beats.cut || ticks >= beats.flight && ticks < beats.quake || ticks >= beats.rush && ticks < beats.rupture));
+    this.setMusicDucked(johnnyScene(match)?.phase==='thanks' || unionTick >= astaBeats.liebe && unionTick < astaBeats.slayer || unionTick >= astaBeats.charge && unionTick < astaBeats.impact || kingSilence || ticks >= 0 && (ticks >= beats.uppercut && ticks < beats.cut || ticks >= beats.flight && ticks < beats.quake || ticks >= beats.rush && ticks < beats.rupture));
     if (ticks >= 0 && ticks > this.rocksTick) {
       const cues: [number, Cue][] = [...pandemoniumPrelude.map(({ tick, angle }): [number, Cue] =>
         [tick, angle === "rising" ? "rocksLift" : "rocksCut"]), [beats.lift, "rocksGather"], [beats.cut, "rocksSlash"],

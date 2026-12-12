@@ -9,12 +9,26 @@ import {
   johnnySuperId,
   johnnySuperDuration,
   johnnySuperBeats,
-  type SpinBeat,act4ActionAt,johnnySuperActions,johnnySuperHitBudget,johnnySuperAirBudget,
+  type SpinBeat,
+  act4ActionAt,
+  johnnySuperActions,
+  johnnySuperHitBudget,
+  johnnySuperAirBudget,
 } from "./johnny-scene-data";
 export interface JohnnyScene {
   owner: number;
   victim: number;
-  phase: "spin" | "nail" | "reveal" | "upper" | "ora" | "heavy" | "ora2" | "thanks" | "rotation" | "release";
+  phase:
+    | "spin"
+    | "nail"
+    | "reveal"
+    | "upper"
+    | "ora"
+    | "heavy"
+    | "ora2"
+    | "thanks"
+    | "rotation"
+    | "release";
   age: number;
   clock: number;
   hold: number;
@@ -123,6 +137,11 @@ export function beginJohnnyScene(
     reason: "",
   };
   s.shots = [];
+  s.tactics.echoes = [];
+  s.tactics.upper = null;
+  s.tactics.glide.active = false;
+  s.tactics.mark = null;
+  s.tactics.transfer = null;
   s.powers.holes = [];
   s.powers.portal = null;
   s.powers.crossfire = null;
@@ -170,7 +189,9 @@ export function cleanupJohnnyScene(
     else {
       f.setState("hitstun");
       f.stun = 20;
-      f.knockedDown=true;f.vx=s.facing*4;f.vy=0;
+      f.knockedDown = true;
+      f.vx = s.facing * 4;
+      f.vy = 0;
     }
   }
   for (const ball of a.johnny.powers.balls)
@@ -234,20 +255,71 @@ export function stepJohnnyScene(
     if (s.age >= 12) cleanupJohnnyScene(m, s, s.reason);
     return;
   }
-  const t=s.age;
-  s.phase=t<34?'spin':t<58?'nail':t<76?'reveal':t<94?'upper':t<158?'ora':t<218?'heavy':t<290?'ora2':t<308?'thanks':'rotation';
-  const u=Math.min(1,t/20),target=[s.anchor-110*s.facing,s.floor,s.anchor+105*s.facing,s.floor,s.anchor-175*s.facing,s.floor];
-  if(t<58){
-    const p=s.from.map((v,i)=>v+(target[i]-v)*u);
-    a.x=p[0]+Math.max(0,t-30)*.9*s.facing;a.y=p[1];b.x=p[2];b.y=p[3];g.x=p[4];g.y=p[5];
-  }else{
-    a.x=s.anchor-88*s.facing;a.y=s.floor;
-    const travel=t>=198&&t<218?Math.min(1,(t-208)/10):t>=218?1:0;
-    b.x=s.anchor+(105+Math.max(0,travel)*120)*s.facing;
-    b.y=s.floor-(t<76?0:t<94?Math.sin((t-76)/18*Math.PI/2)*85:t<198?70+Math.sin(t*.12)*8:t<218?70+Math.max(0,(t-208))*5:90+Math.sin(t*.19)*8);
-    if(t>=328){const fall=Math.min(1,(t-328)/14);b.x=s.anchor+(225+70*fall)*s.facing;b.y=s.floor-90*(1-fall*fall);}
-    if(t<90){g.x=s.anchor-(175+Math.max(0,t-70)*8)*s.facing;g.y=s.floor;}
-    else if(t>=290){g.x=a.x-(155-110*Math.min(1,(t-290)/12))*s.facing;g.y=s.floor;}
+  const t = s.age;
+  s.phase =
+    t < 34
+      ? "spin"
+      : t < 58
+        ? "nail"
+        : t < 76
+          ? "reveal"
+          : t < 94
+            ? "upper"
+            : t < 158
+              ? "ora"
+              : t < 218
+                ? "heavy"
+                : t < 290
+                  ? "ora2"
+                  : t < 308
+                    ? "thanks"
+                    : "rotation";
+  const u = Math.min(1, t / 20),
+    target = [
+      s.anchor - 110 * s.facing,
+      s.floor,
+      s.anchor + 105 * s.facing,
+      s.floor,
+      s.anchor - 175 * s.facing,
+      s.floor,
+    ];
+  if (t < 58) {
+    const p = s.from.map((v, i) => v + (target[i] - v) * u);
+    a.x = p[0] + Math.max(0, t - 30) * 0.9 * s.facing;
+    a.y = p[1];
+    b.x = p[2];
+    b.y = p[3];
+    g.x = p[4];
+    g.y = p[5];
+  } else {
+    a.x = s.anchor - 88 * s.facing;
+    a.y = s.floor;
+    const travel =
+      t >= 198 && t < 218 ? Math.min(1, (t - 208) / 10) : t >= 218 ? 1 : 0;
+    b.x = s.anchor + (105 + Math.max(0, travel) * 120) * s.facing;
+    b.y =
+      s.floor -
+      (t < 76
+        ? 0
+        : t < 94
+          ? Math.sin((((t - 76) / 18) * Math.PI) / 2) * 85
+          : t < 198
+            ? 70 + Math.sin(t * 0.12) * 8
+            : t < 218
+              ? 70 + Math.max(0, t - 208) * 5
+              : 90 + Math.sin(t * 0.19) * 8);
+    if (t >= 328) {
+      const fall = Math.min(1, (t - 328) / 14);
+      b.x = s.anchor + (225 + 70 * fall) * s.facing;
+      b.y = s.floor - 90 * (1 - fall * fall);
+    }
+    if (t < 90) {
+      g.x = s.anchor - (175 + Math.max(0, t - 70) * 8) * s.facing;
+      g.y = s.floor;
+    } else if (t >= 290) {
+      g.x = a.x - (155 - 110 * Math.min(1, (t - 290) / 12)) * s.facing;
+      g.y = s.floor;
+    }
   }
   a.facing = s.facing;
   b.facing = -s.facing;
@@ -260,10 +332,20 @@ export function stepJohnnyScene(
   const beat = johnnyApprovedBeat(s);
   if (beat) {
     impact(s, beat, beat.at === 320);
-    s.hold = beat.hold??0;
+    s.hold = beat.hold ?? 0;
   }
-  const visual=act4ActionAt(t);
-  if(visual?.contact===t)m.effect("hit",b.x,b.y-visual.height,visual.weight>1?9:4);
+  const visual = act4ActionAt(t);
+  if (visual?.contact === t) {
+    const life = visual.weight > 1 ? 9 : 4;
+    m.events.push({
+      kind: "hit",
+      x: b.x,
+      y: b.y - visual.height,
+      life,
+      total: life,
+      blocked: false,
+    });
+  }
   if (t >= johnnySuperDuration) {
     s.phase = "release";
     s.reason = "finished";
@@ -275,11 +357,40 @@ export function johnnyScenePose(f: Fighter) {
   if (!s) return;
   if (f.id !== s.owner)
     return {
-      clip: s.age<76?"idle":s.age>=340?"defeat":f.data.reactionClips?.damageAir ?? "hitAir",
+      clip:
+        s.age < 76
+          ? "idle"
+          : s.age >= 340
+            ? "defeat"
+            : (f.data.reactionClips?.damageAir ?? "hitAir"),
       tick: s.age % 12,
     };
   if (s.phase === "release")
     return { clip: s.mounted ? "horseStop" : "idle", tick: s.age };
-  const t=s.age;
-  return {clip:s.mounted?(t<58?'horseDash':'horseDrill'):t<12?'johnnyRelayCharge':t<34?'horseMount':t<52?'horseDash':t<70?'horseLeave':t>=290&&t<308?'johnnyArigato':'johnnyRelayCharge',tick:t>=12&&t<34?t-12:t>=52&&t<70?t-52:t>=290&&t<308?t-290:t};
+  const t = s.age;
+  return {
+    clip: s.mounted
+      ? t < 58
+        ? "horseDash"
+        : "horseDrill"
+      : t < 12
+        ? "johnnyRelayCharge"
+        : t < 34
+          ? "horseMount"
+          : t < 52
+            ? "horseDash"
+            : t < 70
+              ? "horseLeave"
+              : t >= 290 && t < 308
+                ? "johnnyArigato"
+                : "johnnyRelayCharge",
+    tick:
+      t >= 12 && t < 34
+        ? t - 12
+        : t >= 52 && t < 70
+          ? t - 52
+          : t >= 290 && t < 308
+            ? t - 290
+            : t,
+  };
 }

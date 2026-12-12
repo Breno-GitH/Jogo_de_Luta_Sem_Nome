@@ -180,8 +180,9 @@ export function beginJohnnyPower(f: Fighter, id: string) {
   else if (id === "crouch_medium") kind = "predator";
   if (kind) requestJohnnyAssist(f, kind);
   if (id === "johnnyTea") return;
+  if (id === "johnnyWormhole") p.wormholeCooldown=110;
   const act = isJohnnySpecial(id) ? johnnyTechniques[id].act : 1;
-  p.tusk = { act, mode: "appear", tick: 0, life: 65 };
+  p.tusk = id==="johnnyWormhole"?null:{ act, mode: "appear", tick: 0, life: 65 };
   if (id === "johnnyCrossfire") {
     const target = f.opponent!,
       gap = (target.x - f.x) * f.facing;
@@ -238,7 +239,7 @@ function firePowerNail(f: Fighter, id: string, index: number) {
   const speed = kind === "drill" ? 15 : 13;
   const property=kind==="drill"?s.tactics.transfer?.property:undefined;
   if(property)s.tactics.transfer=null;
-  const aim=id==="johnnyNailBarrage"&&index<2?0:property==="angle"?-1:s.aim;
+  const aim=id==="johnnyNailBarrage"&&index<2?0:kind==="drill"?(property==="angle"?-1:0):s.aim;
   s.shots.push({
     property,low:aim>0,
     id: s.cast * 10 + index,
@@ -446,7 +447,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       ball.phase = "return";
       ball.age = 0;
     }
-    if (ball.phase !== "flight" || ball.hit || ["ricochet","mark","guard"].includes(ball.style??"")) continue;
+    if (ball.phase !== "flight" || ball.hit || ["ricochet","mark","guard","spiral"].includes(ball.style??"")) continue;
     const move: Move = {
       startup: 0,
       active: 1,
@@ -542,6 +543,8 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       kind: move.super ? move.kind : "johnnyNail",
       level:p.low?"low":move.level,
       push:p.property==="confirm"?3:move.push,
+      launch:p.property==="confirm"?0:move.launch,
+      knockdown:p.property==="confirm"?false:move.knockdown,
       blockstun:move.blockstun+(p.property==="guard"?4:0),
       box: volume,
       cancels: [],

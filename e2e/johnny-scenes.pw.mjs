@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 const out =
   process.env.MSFD_JOHNNY_SCENE_EVIDENCE_DIR ??
-  "docs/characters/johnny/evidence/rework-v2";
+  "docs/characters/johnny/evidence/rework-v3";
 mkdirSync(out, { recursive: true });
 const open = async (page) => {
   await page.goto("./art/arenas.html", { waitUntil: "domcontentloaded" });
@@ -12,7 +12,7 @@ const open = async (page) => {
     { timeout: 120000 },
   );
 };
-test("Johnny 2.0 has no permanent partner or QTE, and the six mixups remain ordinary playable combat", async ({
+test("Johnny 3.0 has no permanent partner or QTE, and the six mixups remain ordinary playable combat", async ({
   page,
 }) => {
   test.setTimeout(180000);
@@ -56,7 +56,15 @@ test("Johnny 2.0 has no permanent partner or QTE, and the six mixups remain ordi
           m.step([n(), t === 30 ? { ...n(), pressed: ["jump"] } : n()]);
           l.renderer.tick(m);
           l.renderer.draw(m);
-        } else l.advance(1, t > 90 ? { ...n(), direction: -1 } : n());
+        } else
+          l.advance(
+            1,
+            t === 5 && ["ricochet", "ambush"].includes(route)
+              ? { ...n(), pressed: ["medium"] }
+              : t > 90
+                ? { ...n(), direction: -1 }
+                : n(),
+          );
         phases.add(a.johnny.assist.phase);
         hits.push(...m.hits);
         if (m.cinematicActive)
@@ -90,7 +98,7 @@ test("Johnny 2.0 has no permanent partner or QTE, and the six mixups remain ordi
     let gyroCalls = 0;
     c.drawImage = function (...args) {
       if (
-        ["gyro-v2", "gyro-relay-v1", "valkyrie-v1"].some(
+        ["gyro-v2", "gyro-relay-v1", "gyro-tactics-v3", "valkyrie-v1"].some(
           (n) => args[0] === sheets.get(`johnny/${n}.png`),
         )
       )
@@ -151,7 +159,7 @@ test("Johnny 2.0 has no permanent partner or QTE, and the six mixups remain ordi
     return { rows, images, gyroCalls, phase: a.johnny.assist.phase, video };
   });
   writeFileSync(
-    `${out}/zoner-gameplay-v2.webm`,
+    `${out}/zoner-gameplay-v3.webm`,
     Buffer.from(r.video.split(",")[1], "base64"),
   );
   delete r.video;
@@ -225,177 +233,251 @@ test("manual tea reload grants one unit per complete sip, can stop partially and
   expect(r.full.nails).toBe(5);
   expect(r.full.hp).toBe(739);
 });
-test("compact ACT4 Super has human-relative scale, eight unique impacts, no extra horse and real video", async ({
+test("ACT4 3.0 beatdown has original full-body poses, correct rendered scale, both facings and uninterrupted video", async ({
   page,
 }) => {
-  test.setTimeout(180000);
+  test.setTimeout(240000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await open(page);
   const r = await page.evaluate(async () => {
     const l = window.arenaLab,
-      canvas = document.querySelector("canvas"),
+      c = document.querySelector("canvas"),
+      ctx = c.getContext("2d"),
       n = () => ({ direction: 0, down: false, pressed: [] }),
-      images = [],
-      scenarios = [];
-    const bbox = (image, x, y, w, h) => {
-      const c = document.createElement("canvas");
-      c.width = w;
-      c.height = h;
-      const q = c.getContext("2d");
-      q.drawImage(image, x, y, w, h, 0, 0, w, h);
+      pictures = [],
+      scenarios = [],
+      videos = [];
+    const height = (image, sx, sy, w, h) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const q = canvas.getContext("2d");
+      q.drawImage(image, sx, sy, w, h, 0, 0, w, h);
       const p = q.getImageData(0, 0, w, h).data;
       let lo = h,
-        hi = 0;
-      for (let yy = 0; yy < h; yy++)
-        for (let xx = 0; xx < w; xx++)
-          if (p[(yy * w + xx) * 4 + 3] >= 128) {
-            lo = Math.min(lo, yy);
-            hi = Math.max(hi, yy);
+        hi = -1;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++)
+          if (p[(y * w + x) * 4 + 3] >= 128) {
+            lo = Math.min(lo, y);
+            hi = Math.max(hi, y);
           }
-      return hi - lo + 1;
+      return Math.max(0, hi - lo + 1);
     };
-    l.reset("dojo", "johnny", "samurai");
-    l.pause();
-    const sheets = l.renderer.yutaSheets,
-      actHeight = bbox(sheets.get("johnny/act4-super-v1.png"), 0, 0, 512, 384),
-      sprite = l.renderer.presentations[1].animator.sprite(),
-      human =
-        bbox(
-          l.renderer.sprites.get(sprite.sheet),
-          sprite.x,
-          sprite.y,
-          sprite.width,
-          sprite.height,
-        ) * sprite.scale;
-    for (const mounted of [false, true]) {
+    const setup = (side, mounted = false) => {
       l.reset("dojo", "johnny", "samurai");
       l.pause();
       const m = l.match,
         [a, b] = m.fighters;
       m.arena.mode = "classico";
-      a.x = 400;
-      b.x = 540;
+      m.rules.arenaMode = "classico";
+      a.x = side === 1 ? 400 : 880;
+      b.x = a.x + 140 * side;
+      a.facing = side;
+      b.facing = -side;
       a.meter = 100;
       if (mounted) {
         a.johnny.horse.phase = "mounted";
         a.johnny.horse.remaining = 200;
       }
-      l.advance(1, { ...n(), pressed: ["ultimate"] });
+      return { m, a, b };
+    };
+    for (const [side, mounted] of [
+      [1, false],
+      [-1, false],
+      [1, true],
+    ]) {
+      const { m, a, b } = setup(side, mounted),
+        sheets = l.renderer.yutaSheets,
+        actImages = new Map(
+          [...sheets]
+            .filter(([name]) => name.startsWith("johnny/act4-"))
+            .map(([name, img]) => [img, name]),
+        ),
+        cells = new Set(),
+        phases = new Set(),
+        hits = [],
+        horses = [];
+      const original = ctx.drawImage;
+      let measure = {},
+        horseCounts = { empty: 0, ridden: 0 };
+      ctx.drawImage = function (...args) {
+        const scene = a.johnny.cinema;
+        if (scene) {
+          const matrix = ctx.getTransform(),
+            name = actImages.get(args[0]);
+          if (name) {
+            cells.add(`${name}:${args[1]}:${args[2]}`);
+            if (scene.age === 72)
+              measure.act = {
+                sourceHeight: height(
+                  args[0],
+                  args[1],
+                  args[2],
+                  args[3],
+                  args[4],
+                ),
+                scale: (Math.abs(matrix.d) * args[8]) / args[4],
+              };
+          }
+          const sprite = l.renderer.presentations[1].animator.sprite(),
+            base = l.renderer.sprites.get(sprite.player2Sheet ?? sprite.sheet),
+            variant = l.renderer.variants?.get(
+              `${l.renderer.opponentPalette}:${sprite.sheet}`,
+            );
+          if (
+            scene.age === 72 &&
+            [base, variant].includes(args[0]) &&
+            args[3] === sprite.width &&
+            args[4] === sprite.height
+          )
+            measure.human = {
+              sourceHeight: height(args[0], args[1], args[2], args[3], args[4]),
+              scale: (Math.abs(matrix.d) * args[8]) / args[4],
+              spriteScale: sprite.scale,
+            };
+          if (args[0] === sheets.get("johnny/slow-dancer-v1.png"))
+            horseCounts.empty++;
+          if (args[0] === sheets.get("johnny/mounted-v1.png"))
+            horseCounts.ridden++;
+        }
+        return original.apply(this, args);
+      };
       let began = false,
         frames = 0;
-      const hits = [],
-        horseCounts = [];
-      for (let t = 0; t < 270; t++) {
-        l.advance();
-        frames++;
-        const s = a.johnny.cinema;
-        if (s) began = true;
-        hits.push(...m.hits);
-        if (s && [30, 52, 90, 116, 174].includes(s.age) && !s.hold && !mounted)
-          images.push({ name: `super-${s.age}`, data: canvas.toDataURL() });
-        if (s && [20, 40, 75, 110].includes(s.age) && !s.hold) {
-          const c = canvas.getContext("2d"),
-            original = c.drawImage;
-          let empty = 0,
-            ridden = 0;
-          c.drawImage = function (...args) {
-            if (args[0] === sheets.get("johnny/slow-dancer-v1.png")) empty++;
-            if (args[0] === sheets.get("johnny/mounted-v1.png")) ridden++;
-            return original.apply(this, args);
-          };
-          try {
-            l.renderer.draw(m);
-          } finally {
-            c.drawImage = original;
+      try {
+        l.advance(1, { ...n(), pressed: ["ultimate"] });
+        for (; frames < 440; frames++) {
+          horseCounts = { empty: 0, ridden: 0 };
+          l.advance();
+          const s = a.johnny.cinema;
+          if (s) {
+            began = true;
+            phases.add(s.phase);
+            if ([20, 40, 65, 110, 245].includes(s.age) && !s.hold)
+              horses.push({ ...horseCounts });
+            if (
+              [72, 88, 114, 168, 188, 208, 245, 298, 320, 338].includes(
+                s.age,
+              ) &&
+              !s.hold &&
+              !mounted
+            )
+              pictures.push({
+                name: `act4-${side === 1 ? "right" : "left"}-${s.age}`,
+                png: c.toDataURL(),
+              });
           }
-          horseCounts.push({ empty, ridden });
+          hits.push(
+            ...m.hits
+              .filter((h) => h.move.startsWith("johnnySuper:"))
+              .map((h) => h.move),
+          );
+          if (began && !s) break;
         }
-        if (began && !s) break;
+      } finally {
+        ctx.drawImage = original;
       }
+      const camera = measure.human
+        ? measure.human.scale / measure.human.spriteScale
+        : 0;
       scenarios.push({
+        side,
         mounted,
         frames,
         began,
         last: a.johnny.lastSuper,
-        hits: hits
-          .filter((x) => x.move.startsWith("johnnySuper:"))
-          .map((x) => x.move),
-        states: m.fighters.map((x) => x.state),
-        horseCounts,
+        uniqueCells: cells.size,
+        phases: [...phases],
+        hits,
+        states: m.fighters.map((f) => f.state),
+        horses,
+        measure: {
+          ...measure,
+          actWorldHeight:
+            (measure.act?.sourceHeight * measure.act?.scale) / camera,
+          humanWorldHeight:
+            measure.human?.sourceHeight * measure.human?.spriteScale,
+          ratio:
+            (measure.act?.sourceHeight * measure.act?.scale) /
+            (measure.human?.sourceHeight * measure.human?.scale),
+        },
       });
     }
-    l.reset("dojo", "johnny", "samurai");
-    l.pause();
-    const m = l.match,
-      [a, b] = m.fighters;
-    m.arena.mode = "classico";
-    a.x = 400;
-    b.x = 540;
-    a.meter = 100;
-    const chunks = [],
-      stream = canvas.captureStream(60),
-      rec = new MediaRecorder(stream, { mimeType: "video/webm" });
-    rec.ondataavailable = (e) => chunks.push(e.data);
-    rec.start();
-    l.advance(1, { ...n(), pressed: ["ultimate"] });
-    let began = false;
-    const costs = [];
-    for (let t = 0; t < 270; t++) {
-      await new Promise(requestAnimationFrame);
-      const start = performance.now();
-      l.advance();
-      costs.push(performance.now() - start);
-      if (a.johnny.cinema) began = true;
-      if (began && !a.johnny.cinema) break;
-    }
-    await new Promise((resolve) => {
-      rec.onstop = resolve;
-      rec.stop();
-    });
-    stream.getTracks().forEach((t) => t.stop());
-    const blob = new Blob(chunks, { type: "video/webm" }),
-      video = await new Promise((resolve) => {
-        const f = new FileReader();
-        f.onload = () => resolve(f.result);
-        f.readAsDataURL(blob);
+    for (const side of [1, -1]) {
+      const { a } = setup(side),
+        chunks = [],
+        stream = c.captureStream(60),
+        rec = new MediaRecorder(stream, { mimeType: "video/webm" }),
+        costs = [];
+      rec.ondataavailable = (e) => chunks.push(e.data);
+      rec.start();
+      l.advance(1, { ...n(), pressed: ["ultimate"] });
+      let began = false,
+        returned = 0;
+      for (let t = 0; t < 480; t++) {
+        await new Promise(requestAnimationFrame);
+        const start = performance.now();
+        l.advance();
+        costs.push(performance.now() - start);
+        if (a.johnny.cinema) began = true;
+        if (began && !a.johnny.cinema && ++returned >= 30) break;
+      }
+      await new Promise((resolve) => {
+        rec.onstop = resolve;
+        rec.stop();
       });
-    costs.sort((a, b) => a - b);
-    return {
-      actHeight,
-      human,
-      ratio: actHeight / human,
-      scenarios,
-      images,
-      video,
-      performance: {
+      stream.getTracks().forEach((t) => t.stop());
+      const data = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(new Blob(chunks, { type: "video/webm" }));
+      });
+      costs.sort((a, b) => a - b);
+      videos.push({
+        name: `act4-beatdown-${side === 1 ? "right" : "left"}-v3`,
+        data,
         p95: costs[Math.floor(costs.length * 0.95)],
-        max: costs.at(-1),
-      },
-    };
+        frames: costs.length,
+      });
+    }
+    return { scenarios, pictures, videos };
   });
-  for (const x of r.images)
+  for (const p of r.pictures)
     writeFileSync(
-      `${out}/${x.name}.png`,
-      Buffer.from(x.data.split(",")[1], "base64"),
+      `${out}/${p.name}.png`,
+      Buffer.from(p.png.split(",")[1], "base64"),
     );
-  delete r.images;
+  delete r.pictures;
+  for (const v of r.videos) {
+    writeFileSync(
+      `${out}/${v.name}.webm`,
+      Buffer.from(v.data.split(",")[1], "base64"),
+    );
+    delete v.data;
+  }
   writeFileSync(
-    `${out}/infinite-rotation-v2.webm`,
-    Buffer.from(r.video.split(",")[1], "base64"),
+    `${out}/super-v3.json`,
+    JSON.stringify({ ...r, errors }, null, 2),
   );
-  delete r.video;
-  writeFileSync(`${out}/super.json`, JSON.stringify(r, null, 2));
-  expect(r.ratio).toBeGreaterThanOrEqual(1.25);
-  expect(r.ratio).toBeLessThanOrEqual(1.55);
   for (const s of r.scenarios) {
-    expect(s.frames).toBeLessThanOrEqual(260);
     expect(s.began).toBe(true);
-    expect(s.last.hits).toBe(8);
+    expect(s.last.reason).toBe("finished");
+    expect(s.frames).toBeGreaterThanOrEqual(300);
+    expect(s.frames).toBeLessThanOrEqual(420);
     expect(s.last.damage).toBe(335);
-    expect(new Set(s.hits).size).toBe(8);
+    expect(s.last.hits).toBe(10);
+    expect(new Set(s.hits).size).toBe(10);
+    expect(s.uniqueCells).toBeGreaterThanOrEqual(90);
+    expect(s.phases).toContain("thanks");
+    expect(s.phases).toContain("ora2");
+    expect(s.measure.actWorldHeight).toBeGreaterThanOrEqual(135);
+    expect(s.measure.actWorldHeight).toBeLessThanOrEqual(145);
+    expect(s.measure.ratio).toBeGreaterThan(1);
+    expect(s.measure.ratio).toBeLessThanOrEqual(1.15);
+    expect(s.horses.every((x) => x.empty + x.ridden <= 1)).toBe(true);
     expect(s.states).not.toContain("grabbed");
-    expect(s.horseCounts.every((x) => x.empty + x.ridden <= 1)).toBe(true);
   }
   expect(errors).toEqual([]);
 });

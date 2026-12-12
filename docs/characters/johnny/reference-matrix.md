@@ -39,3 +39,20 @@ Chá que recupera vida, quantidades de munição, cooldowns, impulso aéreo curt
 - [Notas oficiais de MK11 — WB Games](https://mortalkombatgamessupport.wbgames.com/hc/en-us/articles/360033654594--Official-MK11-PS4-XB1-Patch-Notes-8-7-19): tratamento da orientação dos disparos de Locked and Loaded. A defesa de Johnny foi verificada pela direção física do projétil, incluindo a saída oposta de ACT3.
 
 A recarga de até quatro unhas por uso, intervalos de 14 ticks, cancelamento com recuperação, cura de 4%, assistências temporárias, custos e coreografia compacta são escolhas de gameplay do M.S.F.D. Não são descritas como regras literais do mangá nem como reprodução exata do kit de Erron Black.
+
+## Rework 3.0 — YBA, estudo e adaptação original
+
+Estudo concluído em dezembro de 2026, sem importar arte, áudio ou código de outros jogos.
+
+| Referência consultada | Ideia observada | Adaptação no M.S.F.D. |
+|---|---|---|
+| [Tusk ACT4 — wiki de YBA](https://your-bizarre-adventure.fandom.com/wiki/Tusk_(Act_4)) | Nail Shots, Golden Rectangle Nail, Wormhole Nails, Uppercut, Glide, Tea Time e Arigato Gyro | Nove comandos 2D, unhas finitas, ângulos escolhidos pelo jogador, portal anunciado e saída próxima, sem tracking ilimitado |
+| [Spin — wiki de YBA](https://your-bizarre-adventure.fandom.com/wiki/Spin) | Steel Ball, Double Steel Balls, Whirling Steel Ball, Twisting Spin Punch e Golden Skin | Duas bolas físicas; lançamentos separados; órbita curta com até dois contatos; soco de recuo punível; Golden Guard manual intercepta somente um projétil elegível |
+| [Combos and Tips](https://your-bizarre-adventure.fandom.com/wiki/Tusk_(Act_4)/Combos_and_Tips) | Possibilidades de combinação | Inspiração secundária, sem adotar tabelas como regra; a própria página sinaliza limitações de confiabilidade |
+| [Beatdown fornecido pelo usuário, em 2:23](https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s) | Barragem, mudança de plano, escalada de impactos e pausa breve de reconhecimento | Coreografia original de 342 ticks: uppercut, primeira rajada, três golpes pesados, perseguição mais rápida, agradecimento e Rotação Infinita |
+
+O vídeo foi observado no navegador em trechos entre 2:23 e 2:53. A página Spin restringiu acesso direto; seu texto indexado foi consultado. Não se afirma ter assistido a todos os vídeos de todas as habilidades.
+
+Golden Ricochet, Wormhole Mark, Spin Transfer, Golden Guard, a escolha das propriedades da unha, o reaproveitamento de identidade de um projétil, os custos, janelas e a coordenação com Gyro são **regras originais do M.S.F.D. inspiradas nesses estudos**. Golden Guard não é uma reprodução literal da armadura Golden Skin. O chá combina a referência de YBA com a decisão de recarga parcial já existente no projeto.
+
+As sete novas sheets foram produzidas com geração integrada de imagens a partir dos modelos originais aprovados. Os 96 novos cels ofensivos de ACT4 contêm 16 famílias de corpo inteiro; quatro famílias anteriores completam a biblioteca utilizada de 20 ataques. Efeitos de Spin permanecem separados dos corpos. Os prompts e a procedência estão em `rework-v3-prompts.json` e `asset-provenance.json`.

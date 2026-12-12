@@ -75,6 +75,12 @@ test("Johnny movement reference: real menu, keyboard, crawl, retreat and short h
   await save(page, "low-dash");
   await page.keyboard.up("d");
   await page.waitForTimeout(300);
+  await page.keyboard.down("s");
+  await page.keyboard.press("Shift");
+  await expect(c).toHaveAttribute("data-animation", "johnnyNailGlide");
+  await save(page, "nail-glide-keyboard");
+  await page.keyboard.up("s");
+  await page.waitForTimeout(650);
   await page.keyboard.press("w");
   await expect(c).toHaveAttribute("data-animation", /jump(Rise|Apex|Fall)/);
   await save(page, "short-hop");
@@ -137,7 +143,20 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
       rows = [];
     for (const [name, image] of sprites) {
       if (!name.startsWith("johnny/")) continue;
-      const celWidth=name==='johnny/slow-dancer-v1.png'?384:/johnny\/act4-(super-v1|impact-v2)\.png/.test(name)?512:256,celHeight=/johnny\/act4-(super-v1|impact-v2)\.png/.test(name)?384:256;
+      const celWidth =
+          name === "johnny/slow-dancer-v1.png"
+            ? 384
+            : /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3)\.png/.test(
+                  name,
+                )
+              ? 512
+              : 256,
+        celHeight =
+          /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3)\.png/.test(
+            name,
+          )
+            ? 384
+            : 256;
       const c = image.getContext("2d"),
         data = c.getImageData(0, 0, image.width, image.height).data;
       let red = 0,
@@ -152,7 +171,12 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
           // ACT3 has canonical red shoulder stars. Detect the pure-red matte,
           // rather than rejecting the actual red paint in those opaque details.
           if (data[k] > 240 && data[k + 1] < 30 && data[k + 2] < 45) red++;
-          if (x % celWidth < 2 || x % celWidth > celWidth-3 || y % celHeight < 2 || y % celHeight > celHeight-3)
+          if (
+            x % celWidth < 2 ||
+            x % celWidth > celWidth - 3 ||
+            y % celHeight < 2 ||
+            y % celHeight > celHeight - 3
+          )
             margin++;
         }
       rows.push({ name, red, margin, body });
@@ -164,6 +188,13 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
     [
       "act4-super-v1",
       "act4-impact-v2",
+      "act4-rush-a-v3",
+      "act4-rush-b-v3",
+      "act4-pursuit-v3",
+      "act4-heavy-v3",
+      "act3-uppercut-v3",
+      "johnny-techniques-v3",
+      "gyro-tactics-v3",
       "gyro-relay-v1",
       "johnny-relay-v1",
       "air-v1",
@@ -204,4 +235,58 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
     l.advance(12, { direction: -1, down: false, pressed: [] });
   });
   await save(page, "mirrored-crawl");
+  const gallery = await page.evaluate(() => {
+    const sheets = window.arenaLab.renderer.yutaSheets,
+      names = [
+        "act4-rush-a-v3",
+        "act4-rush-b-v3",
+        "act4-pursuit-v3",
+        "act4-heavy-v3",
+        "act3-uppercut-v3",
+        "johnny-techniques-v3",
+        "gyro-tactics-v3",
+      ];
+    const entries = names.flatMap((name) =>
+      Array.from({ length: name.startsWith("act3") ? 3 : 4 }, (_, row) => ({
+        name,
+        row,
+      })),
+    );
+    const c = document.createElement("canvas");
+    c.width = 1100;
+    c.height = Math.ceil(entries.length / 5) * 190;
+    const q = c.getContext("2d");
+    q.imageSmoothingEnabled = false;
+    q.fillStyle = "#202c3b";
+    q.fillRect(0, 0, c.width, c.height);
+    entries.forEach(({ name, row }, i) => {
+      const img = sheets.get(`johnny/${name}.png`),
+        w = img.width / 6,
+        h = img.height / (name.startsWith("act3") ? 3 : 4),
+        x = (i % 5) * 220,
+        y = Math.floor(i / 5) * 190;
+      q.strokeStyle = "#526077";
+      q.strokeRect(x + 1, y + 1, 218, 188);
+      q.fillStyle = "#e4d6b8";
+      q.font = "10px monospace";
+      q.fillText(`${name} / ${row + 1}`, x + 7, y + 16);
+      const scale = name.startsWith("act4") ? 0.72 : 1;
+      q.drawImage(
+        img,
+        2 * w,
+        row * h,
+        w,
+        h,
+        x + 110 - (w * scale) / 2,
+        y + 174 - (h - 32) * scale,
+        w * scale,
+        h * scale,
+      );
+    });
+    return c.toDataURL();
+  });
+  writeFileSync(
+    `${out}/new-sprites-v3.png`,
+    Buffer.from(gallery.split(",")[1], "base64"),
+  );
 });

@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 3,
   "created": "2026-12-05",
-  "status": "original project artwork; stages 1–4 integrated and validated in the engine",
+  "status": "Original project artwork; Johnny 3.0 libraries integrated in the engine; validation recorded separately",
   "references": [
     {
       "url": "https://www.youtube.com/watch?v=XOdC5G4B-fc",
@@ -23,6 +23,22 @@
     {
       "status": "Official Gyro/Valkyrie mounted anatomy study only; no extracted game sprites",
       "url": "https://jojoasbr.bn-ent.net/character/character.php?chara=a2sbpxq8"
+    },
+    {
+      "url": "https://your-bizarre-adventure.fandom.com/wiki/Tusk_(Act_4)",
+      "status": "Secondary YBA mechanics reference; no imported sprites, code or audio"
+    },
+    {
+      "url": "https://your-bizarre-adventure.fandom.com/wiki/Spin",
+      "status": "Secondary YBA Spin reference; indexed text consulted, direct page access restricted"
+    },
+    {
+      "url": "https://your-bizarre-adventure.fandom.com/wiki/Tusk_(Act_4)/Combos_and_Tips",
+      "status": "Secondary combo ideas only; wiki itself flags reliability limitations"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s",
+      "status": "Beatdown movement reference viewed in browser around 2:23–2:53; no downloads or extracted audio"
     }
   ],
   "assets": [
@@ -249,6 +265,84 @@
       "promptFile": "docs/characters/johnny/rework-v2-prompts.json",
       "thirdPartySpriteImport": false,
       "changes": "Twelve new complete-body uppercut/heavy-finisher cels based on the previously approved original model. Gutters repaired before integration. 185px canonical registration; no colossal scaling."
+    },
+    {
+      "path": "public/sprites/johnny/act4-rush-a-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "9549cb34974fbf2323a0df9d2ee20b15e68cf8ebbcfeb54dc9165a6be4cdca2b",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act4-rush-b-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "a58c0d38c28cebb0eb9981bffb5105b14ee3c9335e4142cfcb9a4f9c95d22ab7",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act4-pursuit-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "bc27ab31b8b449992f937472796d569a1acbe8e11befef39156036adf64a568e",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act4-heavy-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "1fc4e02d3600e81483d75cbfa02553c15b657057a9494210f9392bb11a057e66",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act3-uppercut-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "01d3eb1dca291aef4d27fecaa30cb7f8801de7ffb7380ace385f792e6f2843b2",
+      "cels": 18,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/johnny-techniques-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "6e44dbbe15ddd887054ab282ed5f8cd4fb5defb349f18f7fbc7d3a4caf379cc4",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-tactics-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "92232d2df85d88d5ec75f10bb2cf02c1d6ed05038cf12a383532e45d9e8ead3a",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
     }
-  ]
+  ],
+  "updated": "2026-12-12"
 }

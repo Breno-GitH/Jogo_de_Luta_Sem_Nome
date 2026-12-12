@@ -1,5 +1,11 @@
 import type { JohnnyScene } from "./johnny-scenes";
-import {newJohnnyTactics,beginJohnnyTactics,stepJohnnyTactics,redirectableNail,type JohnnyTactics} from './johnny-tactics';
+import {
+  newJohnnyTactics,
+  beginJohnnyTactics,
+  stepJohnnyTactics,
+  redirectableNail,
+  type JohnnyTactics,
+} from "./johnny-tactics";
 import {
   newJohnnyAssist,
   stepJohnnyAssist,
@@ -52,7 +58,7 @@ import {
 export interface JohnnyShot {
   redirected?: boolean;
   low?: boolean;
-  property?: import('./johnny-tactics').SpinProperty;
+  property?: import("./johnny-tactics").SpinProperty;
   propertySpent?: boolean;
   variant?: "mounted";
   cast?: number;
@@ -137,7 +143,14 @@ export function newJohnny(x: number, facing: number): JohnnyTeam {
 export function canStartJohnny(f: Fighter, id: string) {
   const s = f.johnny;
   if (!f.data.specialMoves?.[id]) return false;
-  if (!s || s.nails < (id==='johnnyTrackingHole'&&redirectableNail(f)?0:(johnnyNailCosts[id] ?? 0))) return false;
+  if (
+    !s ||
+    s.nails <
+      (id === "johnnyTrackingHole" && redirectableNail(f)
+        ? 0
+        : (johnnyNailCosts[id] ?? 0))
+  )
+    return false;
   if (isJohnnySpecial(id) && !johnnyTechniques[id].air && f.airborne)
     return false;
   if (
@@ -200,11 +213,17 @@ export function beginJohnny(f: Fighter, id: string) {
   s.nails -=
     id === johnnySuperId
       ? 1
-      : id==='johnnyTrackingHole'&&redirectableNail(f)?0:(johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0);
-  s.aim = f.input.up ? -1 : f.input.down && (isJohnnySpecial(id)||f.airborne) ? 1 : 0;
+      : id === "johnnyTrackingHole" && redirectableNail(f)
+        ? 0
+        : (johnnyHorseNailCost(f, id) ?? johnnyNailCosts[id] ?? 0);
+  s.aim = f.input.up
+    ? -1
+    : f.input.down && (isJohnnySpecial(id) || f.airborne)
+      ? 1
+      : 0;
   s.cast++;
   s.released = false;
-  beginJohnnyTactics(f,id);
+  beginJohnnyTactics(f, id);
   beginJohnnyHorse(f, id);
   beginJohnnyPower(f, id);
   if (id === "johnnyTea") beginJohnnyReload(f);
@@ -240,14 +259,21 @@ export function auditJohnnyTeam(match: Match) {
         cancelJohnnyAssist(f);
         f.johnny.reload.phase = "off";
         f.johnny.prelude = null;
+        f.johnny.tactics.upper = null;
+        f.johnny.tactics.echoes = [];
+        f.johnny.tactics.glide.active = false;
+        f.johnny.tactics.mark = null;
+        f.johnny.tactics.transfer = null;
+        f.johnny.tactics.recent = [];
         const p = f.johnny.powers;
         f.johnny.shots = [];
         p.holes = [];
         p.portal = null;
         p.crossfire = null;
         p.tusk = null;
+        p.tandem.remaining = 0;
         for (const ball of p.balls)
-          if (ball.phase === "flight" || ball.phase === "windup") {
+          if (["flight", "windup", "orbit", "ricochet"].includes(ball.phase)) {
             ball.phase = "return";
             ball.age = 0;
           }
@@ -260,6 +286,11 @@ export function auditJohnnyTeam(match: Match) {
       f.johnny.assist.phase = "absent";
       f.johnny.reload.phase = "off";
       f.johnny.prelude = null;
+      f.johnny.tactics.upper = null;
+      f.johnny.tactics.echoes = [];
+      f.johnny.tactics.glide.active = false;
+      f.johnny.tactics.mark = null;
+      f.johnny.tactics.transfer = null;
       const p = f.johnny.powers;
       p.holes = [];
       p.portal = null;
@@ -284,7 +315,7 @@ export function stepJohnny(f: Fighter, match: Match) {
   s.impacts = s.impacts.filter((x) => --x.life > 0);
   stepJohnnyCombo(f);
   stepJohnnyAssist(f, match);
-  stepJohnnyTactics(f,match);
+  stepJohnnyTactics(f, match);
   if (s.prelude) {
     const p = s.prelude;
     p.tick++;

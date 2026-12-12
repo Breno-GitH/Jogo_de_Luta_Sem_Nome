@@ -137,11 +137,19 @@ export function drawJohnnyPartner(
           : a.phase === "exit"
             ? "backward"
             : a.phase === "action"
-              ? ["retreat","recoil"].includes(a.kind)?"recoil":["transfer","guard","coach"].includes(a.kind)?"transfer":a.kind==="mark"?"mark":a.kind==="ricochet"?"ricochet":a.kind === "launcher"
-                ? "gyroRelayUpper"
-                : ["predator", "ricochet", "retreat"].includes(a.kind)
-                  ? "gyroRelayLow"
-                  : "gyroRelayCharge"
+              ? ["retreat", "recoil"].includes(a.kind)
+                ? "recoil"
+                : ["transfer", "guard", "coach"].includes(a.kind)
+                  ? "transfer"
+                  : a.kind === "mark"
+                    ? "mark"
+                    : a.kind === "ricochet" || a.coordinated
+                      ? "ricochet"
+                      : a.kind === "launcher"
+                        ? "gyroRelayUpper"
+                        : ["predator", "ricochet", "retreat"].includes(a.kind)
+                          ? "gyroRelayLow"
+                          : "gyroRelayCharge"
               : "cover";
     const animator = a.riding ? valkyrieAnim : gyroAnim;
     animator.update(
@@ -153,18 +161,50 @@ export function drawJohnnyPartner(
   for (const ball of p.balls) {
     if (!visible && ball.phase === "available") continue;
     const at = ball.phase === "available" ? ballHome(f, ball.slot) : ball;
-    spinBall(c, at.x, at.y, g.tick + ball.age, ["flight","orbit","ricochet"].includes(ball.phase));
-    if(ball.phase==="orbit")drawGoldenSpiral(c,ball.zoneX,ball.zoneY,ball.zoneAge,24);
+    spinBall(
+      c,
+      at.x,
+      at.y,
+      g.tick + ball.age,
+      ["flight", "orbit", "ricochet"].includes(ball.phase),
+    );
+    if (ball.phase === "orbit")
+      drawGoldenSpiral(c, ball.zoneX, ball.zoneY, ball.zoneAge, 24);
   }
-  const upper=s.tactics.upper;
-  if(upper){
-    const anim=tuskAnim[2],age=upper.age;
-    anim.update(age<10?'upperAppear':age<17?'upperStrike':'upperReturn');anim.seekTick(age<10?age:age<17?age-10:age-17);
-    drawSpinHole(c,upper.x,upper.y-17,age,true);
-    c.save();c.beginPath();c.rect(upper.x-110,upper.y-190,220,190);c.clip();
-    body(c,sheets,anim,upper.x,upper.y+Math.max(0,10-age)*7,upper.facing);c.restore();
+  const upper = s.tactics.upper;
+  if (upper) {
+    const anim = tuskAnim[2],
+      age = upper.age;
+    anim.update(
+      age < 10 ? "upperAppear" : age < 17 ? "upperStrike" : "upperReturn",
+    );
+    anim.seekTick(age < 10 ? age : age < 17 ? age - 10 : age - 17);
+    drawSpinHole(c, upper.x, upper.y - 17, age, true);
+    c.save();
+    c.beginPath();
+    c.rect(upper.x - 110, upper.y - 190, 220, 190);
+    c.clip();
+    body(
+      c,
+      sheets,
+      anim,
+      upper.x,
+      upper.y + Math.max(0, 10 - age) * 7,
+      upper.facing,
+    );
+    c.restore();
   }
-  if(s.tactics.glide.active){const age=s.tactics.glide.age;for(let i=0;i<3;i++)drawGoldenSpiral(c,f.x-(i*14)*s.tactics.glide.direction,f.y-8,age+i*6,5+i);}
+  if (s.tactics.glide.active) {
+    const age = s.tactics.glide.age;
+    for (let i = 0; i < 3; i++)
+      drawGoldenSpiral(
+        c,
+        f.x - i * 14 * s.tactics.glide.direction,
+        f.y - 8,
+        age + i * 6,
+        5 + i,
+      );
+  }
   if (p.tusk && !upper) {
     const t = p.tusk,
       a = tuskAnim[t.act - 1];
@@ -206,10 +246,14 @@ export function drawJohnnyPortals(
 ) {
   const p = f.johnny?.powers;
   if (!p) return;
-  const tactics=f.johnny!.tactics;
-  if(!front){
-    for(const echo of tactics.echoes)drawSpinHole(c,echo.x,echo.y,echo.age);
-    if(tactics.mark){const q=tactics.mark;drawGoldenSpiral(c,q.x,q.y,f.match?.combatFrame??0,13);}
+  const tactics = f.johnny!.tactics;
+  if (!front) {
+    for (const echo of tactics.echoes)
+      drawSpinHole(c, echo.x, echo.y, echo.age);
+    if (tactics.mark) {
+      const q = tactics.mark;
+      drawGoldenSpiral(c, q.x, q.y, f.match?.combatFrame ?? 0, 13);
+    }
   }
   if (p.portal) {
     const q = p.portal,
@@ -382,13 +426,25 @@ export function drawJohnnyHud(
 ) {
   const s = f.johnny;
   if (!s) return;
+  const tactic = s.tactics;
+  const detail = tactic.transfer
+    ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO" }[tactic.transfer.property]}`
+    : tactic.mark
+      ? "WORMHOLE MARK · POSIÇÃO PREPARADA"
+      : tactic.echoes.length
+        ? "WORMHOLE · SAÍDA PREPARADA"
+        : tactic.glide.active
+          ? "NAIL GLIDE"
+          : tactic.glide.cooldown
+            ? `NAIL GLIDE · ${Math.ceil(tactic.glide.cooldown / 60)}s`
+            : "";
   c.save();
   c.fillStyle = "#14202de6";
   c.fillRect(
     x,
     646,
     320,
-    s.reload.phase !== "off" ? 64 : s.horse.cooldown ? 52 : 36,
+    s.reload.phase !== "off" ? 64 : s.horse.cooldown || detail ? 52 : 36,
   );
   c.font = "10px monospace";
   c.fillStyle = "#e5d8f6";
@@ -415,7 +471,7 @@ export function drawJohnnyHud(
     s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
   c.fillText(
     s.assist.phase !== "absent"
-      ? `GYRO ${{ enter: "ENTRANDO", action: "ARREMESSO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
+      ? `GYRO ${s.assist.phase === "action" ? { ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
       : s.assist.cooldown
         ? `GYRO ${Math.ceil(s.assist.cooldown / 60)}s`
         : "GYRO PRONTO",
@@ -440,6 +496,9 @@ export function drawJohnnyHud(
       x + 5,
       691,
     );
+  } else if (detail && s.reload.phase === "off") {
+    c.fillStyle = "#ddcba4";
+    c.fillText(detail, x + 5, 691);
   }
   c.restore();
 }

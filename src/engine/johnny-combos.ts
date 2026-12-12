@@ -61,8 +61,19 @@ export function confirmJohnnyRoute(
     (x) => move === `johnnySteelBall:${x.slot}:${x.cast}`,
   );
   const route =
+    (s.shots.some(
+      (n) =>
+        n.property === "confirm" &&
+        (move === n.move || move === `johnnyNail:${n.id}`),
+    )
+      ? "spiral"
+      : null) ??
     ball?.style ??
-    (move.startsWith("johnnyUppercut:")?"launcher":move.startsWith("johnnyWhirl:")?"spiral":null) ??
+    (move.startsWith("johnnyUppercut:")
+      ? "launcher"
+      : move.startsWith("johnnyWhirl:")
+        ? "spiral"
+        : null) ??
     (move === "johnnyCrossfire"
       ? "ambush"
       : move === "johnnyTrackingHole"
