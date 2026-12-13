@@ -1,0 +1,224 @@
+[
+  {
+    "name": "johnny/movement-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 79285
+  },
+  {
+    "name": "johnny/mounted-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 474811
+  },
+  {
+    "name": "johnny/mounted-motion-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 395383
+  },
+  {
+    "name": "johnny/mounted-rider-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 395457
+  },
+  {
+    "name": "johnny/mounted-strikes-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 429661
+  },
+  {
+    "name": "johnny/mounted-reactions-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 280169
+  },
+  {
+    "name": "johnny/mount-transitions-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 47633
+  },
+  {
+    "name": "johnny/johnny-techniques-v3.png",
+    "red": 0,
+    "margin": 0,
+    "body": 73130
+  },
+  {
+    "name": "johnny/johnny-relay-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 68232
+  },
+  {
+    "name": "johnny/reactions-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 83419
+  },
+  {
+    "name": "johnny/johnny-physical-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 60319
+  },
+  {
+    "name": "johnny/combat-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 76536
+  },
+  {
+    "name": "johnny/air-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 82485
+  },
+  {
+    "name": "johnny/specials-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 78828
+  },
+  {
+    "name": "johnny/portals-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 23189
+  },
+  {
+    "name": "johnny/crossfire-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 16859
+  },
+  {
+    "name": "johnny/tea-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 50893
+  },
+  {
+    "name": "johnny/gyro-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 199028
+  },
+  {
+    "name": "johnny/gyro-relay-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 132320
+  },
+  {
+    "name": "johnny/gyro-tactics-v3.png",
+    "red": 0,
+    "margin": 0,
+    "body": 169739
+  },
+  {
+    "name": "johnny/gyro-cooperation-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 166408
+  },
+  {
+    "name": "johnny/tusk-act1-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 18236
+  },
+  {
+    "name": "johnny/tusk-physical-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 63248
+  },
+  {
+    "name": "johnny/tusk-act2-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 44674
+  },
+  {
+    "name": "johnny/tusk-act3-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 72063
+  },
+  {
+    "name": "johnny/tusk-act4-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 188017
+  },
+  {
+    "name": "johnny/act4-super-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 523290
+  },
+  {
+    "name": "johnny/act4-rush-a-v3.png",
+    "red": 0,
+    "margin": 0,
+    "body": 386547
+  },
+  {
+    "name": "johnny/act4-rush-b-v3.png",
+    "red": 0,
+    "margin": 0,
+    "body": 337560
+  },
+  {
+    "name": "johnny/act4-pursuit-v3.png",
+    "red": 0,
+    "margin": 0,
+    "body": 392893
+  },
+  {
+    "name": "johnny/act4-heavy-v3.png",
+    "red": 0,
+    "margin": 0,
+    "body": 379182
+  },
+  {
+    "name": "johnny/act4-impact-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 265588
+  },
+  {
+    "name": "johnny/slow-dancer-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 255790
+  },
+  {
+    "name": "johnny/valkyrie-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 219610
+  },
+  {
+    "name": "johnny/valkyrie-actions-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 506920
+  },
+  {
+    "name": "johnny/entrance-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 62472
+  },
+  {
+    "name": "johnny/spin-fx-v5.png",
+    "red": 0,
+    "margin": 0,
+    "body": 21377
+  }
+]

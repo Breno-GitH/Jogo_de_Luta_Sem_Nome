@@ -1,0 +1,77 @@
+[
+  {
+    "report": "johnny-v6-full-unit",
+    "total": 2320,
+    "passed": 2314,
+    "failed": 6,
+    "success": false,
+    "failures": [
+      {
+        "file": "johnny-field.test.ts",
+        "name": "Johnny 6.0 — deterministic Spin Field and real ranged contact Super block cannot capture the opponent",
+        "message": [
+          "AssertionError: expected { cast: 1, mounted: false, …(2) } to be null\n    at C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/tests/johnny-field.test.ts:301:32\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2886:64\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10)\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10)"
+        ]
+      },
+      {
+        "file": "johnny-field.test.ts",
+        "name": "Johnny 6.0 — deterministic Spin Field and real ranged contact Super miss cannot capture the opponent",
+        "message": [
+          "AssertionError: expected { cast: 1, mounted: false, …(2) } to be null\n    at C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/tests/johnny-field.test.ts:301:32\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2886:64\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10)\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10)"
+        ]
+      },
+      {
+        "file": "johnny-powers.test.ts",
+        "name": "Johnny ACT1–3: physical special attacks creates Tracking Hole only on a valid floor, limits two, telegraphs then expires",
+        "message": [
+          "AssertionError: expected [ Array(2) ] to have a length of +0 but got 2\n    at Proxy.<anonymous> (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/index.aTZaPVhf.js:2163:20)\n    at Proxy.<anonymous> (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/index.aTZaPVhf.js:1958:14)\n    at Proxy.methodWrapper (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/chai/index.js:1737:25)\n    at C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/tests/johnny-powers.test.ts:181:21\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10)\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20"
+        ]
+      },
+      {
+        "file": "johnny-scenes.test.ts",
+        "name": "Johnny 2.0: manual zoner resources, physical assists, no relay captures portal shot can be blocked from its true incoming side 1",
+        "message": [
+          "TypeError: Cannot read properties of null (reading 'direction')\n    at C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/tests/johnny-scenes.test.ts:234:21\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2886:64\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10)\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10)"
+        ]
+      },
+      {
+        "file": "johnny-scenes.test.ts",
+        "name": "Johnny 2.0: manual zoner resources, physical assists, no relay captures portal shot can be blocked from its true incoming side -1",
+        "message": [
+          "TypeError: Cannot read properties of null (reading 'direction')\n    at C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/tests/johnny-scenes.test.ts:234:21\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2886:64\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10)\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10)"
+        ]
+      },
+      {
+        "file": "johnny-scenes.test.ts",
+        "name": "Johnny 2.0: manual zoner resources, physical assists, no relay captures no Super capture when blocked=false or outside range",
+        "message": [
+          "AssertionError: expected { owner: +0, victim: 1, …(14) } to be falsy\n    at C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/tests/johnny-scenes.test.ts:375:32\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2886:64\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1632:35\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:26\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3333:10)\n    at file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3276:10)"
+        ]
+      }
+    ]
+  },
+  {
+    "report": "johnny-v6-regressions-final",
+    "total": 183,
+    "passed": 183,
+    "failed": 0,
+    "success": true,
+    "failures": []
+  },
+  {
+    "report": "johnny-v6-full-final",
+    "total": 2320,
+    "passed": 2320,
+    "failed": 0,
+    "success": true,
+    "failures": []
+  },
+  {
+    "report": "johnny-v6-return-final",
+    "total": 49,
+    "passed": 49,
+    "failed": 0,
+    "success": true,
+    "failures": []
+  }
+]

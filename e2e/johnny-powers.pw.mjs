@@ -86,9 +86,21 @@ test("approved Tusk models execute the real special attacks, portals and two phy
     a.meter = 100;
     const started = a.attack("johnnyGoldenTandem");
     l.advance(25);
-    return { started, nails: a.johnny.nails, meter: a.meter, assist: a.johnny.assist.phase };
+    return {
+      started,
+      nails: a.johnny.nails,
+      meter: a.meter,
+      assist: a.johnny.assist.phase,
+      targetHealth: b.health,
+    };
   });
-  expect(distantTandem).toEqual({ started: false, nails: 10, meter: 100, assist: "absent" });
+  expect(distantTandem).toEqual({
+    started: true,
+    nails: 10,
+    meter: 65,
+    assist: "action",
+    targetHealth: 1000,
+  });
   const timing = await page.evaluate(() => {
     const l = window.arenaLab;
     l.reset("dojo", "johnny", "samurai");

@@ -5,7 +5,7 @@ const out =
   "docs/characters/johnny/evidence/rework-v3";
 mkdirSync(out, { recursive: true });
 
-test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensible mobility on both sides", async ({
+test("Johnny spatial regression: nine commands, strategic Gyro calls and defensible mobility on both sides", async ({
   page,
 }) => {
   test.setTimeout(300000);
@@ -95,12 +95,12 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
       [0, "light", "johnnyNailBullet", "1 / NAIL SHOTS"],
       [0, "medium", "johnnyNailBarrage", "2 / NAIL BARRAGE"],
       [0, "heavy", "johnnyGoldenDrill", "3 / GOLDEN RECTANGLE"],
-      [1, "light", "johnnyTrackingHole", "4 / WORMHOLE NAILS"],
-      [1, "medium", "johnnyWormhole", "5 / WORMHOLE UPPERCUT"],
+      [1, "light", "johnnyTrackingHole", "4 / MOVING WORMHOLE"],
+      [1, "medium", "johnnyWormhole", "5 / SPATIAL MANIPULATION"],
       [1, "heavy", "johnnyCrossfire", "6 / SPATIAL CROSSFIRE"],
       [2, "light", "johnnyTea", "7 / TEA TIME"],
       [2, "medium", "johnnySlowDancer", "8 / SLOW DANCER"],
-      [2, "heavy", "johnnyGoldenTandem", "9 / WHIRLING STEEL BALL"],
+      [2, "heavy", "johnnyGoldenTandem", "9 / GYRO GOLDEN TERRITORY"],
     ]) {
       const { m, a, b } = setup(
         1,
@@ -162,7 +162,8 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
         hits = [],
         properties = new Set();
       let seen = false,
-        ball = false;
+        ball = false,
+        remoteFired = false;
       const id = {
         ricochet: "johnnyNailBarrage",
         transfer: "johnnyGoldenDrill",
@@ -183,8 +184,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
         : kind === "mark"
           ? "light"
           : "heavy";
-      let called = false,
-        knife = false;
+      let knife = false;
       for (let t = 0; t < 145; t++) {
         await new Promise(requestAnimationFrame);
         let input = motion(family, button, 1, t);
@@ -210,14 +210,6 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
             ],
             down: kind === "transfer",
           };
-        else if (
-          kind === "remote" &&
-          !called &&
-          a.johnny.field.remote?.fired
-        ) {
-          input = { ...n(), pressed: ["medium"] };
-          called = true;
-        }
         if (
           kind === "guard" &&
           !knife &&
@@ -249,6 +241,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
         const s = a.johnny;
         phases.add(s.assist.phase);
         seen ||= s.assist.phase === "action";
+        remoteFired ||= !!s.field.remote?.fired;
         ball ||= s.powers.balls.some((b) =>
           ["orbit", "ricochet", "flight"].includes(b.phase),
         );
@@ -261,6 +254,8 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
       rows.push({
         kind,
         seen,
+        remoteFired,
+        nails: a.johnny.nails,
         ball,
         phases: [...phases],
         properties: [...properties],
@@ -292,7 +287,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
               : kind === "wormhole"
                 ? 600
                 : kind === "recovery"
-                  ? 90
+                  ? 80
                   : 170,
         );
         let began = false,
@@ -329,13 +324,18 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
             if (t >= 65 && t <= 67) input = motion(1, "light", side, t - 65);
           }
           if (kind === "block") input = motion(0, "heavy", side, t);
-          if (kind === "recovery") input = t===5?{...n(),pressed:["medium"]}:motion(2, "heavy", side, t);
+          if (kind === "recovery")
+            input =
+              t === 5
+                ? { ...n(), pressed: ["medium"] }
+                : motion(2, "heavy", side, t);
           if (kind === "block") rival = { ...n(), direction: side, down: true };
           if (kind === "recovery")
             rival = {
               ...n(),
               down: true,
-              pressed: t === 40 ? ["medium"] : [],
+              direction: t < 52 ? side : 0,
+              pressed: t === 56 ? ["medium"] : [],
             };
           m.step([input, rival]);
           l.renderer.tick(m);
@@ -389,7 +389,11 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
     true,
   );
   for (const row of r.rows.filter((x) => x.seen !== undefined)) {
-    expect(row.seen).toBe(true);
+    if (row.kind === "remote") {
+      expect(row.seen).toBe(false);
+      expect(row.remoteFired).toBe(true);
+      expect(row.nails).toBe(9);
+    } else expect(row.seen).toBe(true);
     expect(row.assist).toBe("absent");
     expect(row.cinematic).toBe(false);
   }
@@ -406,7 +410,8 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
       expect(row.echo).toBe(true);
       expect(row.nails).toBe(9);
     }
-    if (row.kind === "recovery") expect(row.attackerHp).toBeLessThan(980);
+    if (row.kind === "recovery")
+      expect(row.attackerHp, `recovery side ${row.side}`).toBeLessThan(980);
     if (row.kind === "block") {
       expect(row.blocked).toBe(true);
       expect(row.hp).toBe(1000);

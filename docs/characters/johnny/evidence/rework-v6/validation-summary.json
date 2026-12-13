@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-13",
+  "branch": "codex/johnny-gyro-dupla-v1",
+  "pullRequest": 25,
+  "sourceCommit": "96cc3f927769fc9632c054ec7d494fdf87f61199",
+  "engine": "7cd50a4b49e6c8ca17c73283",
+  "visual": {
+    "unchangedApprovedPngs": 41,
+    "newSpritePngs": 0,
+    "art": "approved pre-6.0 only",
+    "act4WorldHeightPx": 140.4,
+    "samuraiWorldHeightPx": 130
+  },
+  "typecheck": {
+    "passed": true
+  },
+  "productionBuild": {
+    "passed": true,
+    "warning": "Vite chunks above 500 kB"
+  },
+  "vitest": {
+    "total": 2320,
+    "passed": 2320,
+    "failed": 0,
+    "workers": 2,
+    "testTimeoutMs": 20000,
+    "hookTimeoutMs": 20000,
+    "report": "full-unit-final.json"
+  },
+  "browser": {
+    "origin": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+    "passed": 6,
+    "failed": 0,
+    "durationMinutes": 6.7,
+    "cases": [
+      "real-menu-keyboard",
+      "alpha-pivots-mirror",
+      "spin-field-and-ranged-super",
+      "performance",
+      "ground-and-mounted-nine-specials",
+      "mounted-expiry-cleanup"
+    ],
+    "notes": "Eight distinct browser cases passed in two final Apache batches (6 + 2). Initial failures and corrected expectations are recorded.",
+    "additionalRegressions": {
+      "passed": 2,
+      "failed": 0,
+      "durationMinutes": 2.4,
+      "cases": [
+        "approved-Tusk-portals-two-balls",
+        "spatial-nine-commands-Gyro-defense-both-sides"
+      ],
+      "initialFailures": [
+        "Legacy fixture expected distant Territory to be refused. Updated to assert action, cost, no automatic target damage.",
+        "Legacy fixture expected automatic Gyro after ACT3 uppercut; remote now asserts emitted nail with no automatic assistant. Recovery fixture now blocks coverage then attacks during recovery on both sides."
+      ],
+      "reports": [
+        "spatial-browser.json",
+        "powers-browser.json"
+      ]
+    }
+  },
+  "publishedLan": {
+    "url": "http://127.0.0.1:3001",
+    "version": "7cd50a4b49e6c8ca17c73283",
+    "counts": [
+      877,
+      877
+    ],
+    "fightFrames": [
+      620,
+      620
+    ],
+    "matchingStepHashes": 877,
+    "commands": [
+      "johnnyNailBullet",
+      "johnnyTea",
+      "johnnyTrackingHole",
+      "johnnyWormhole",
+      "johnnyCrossfire"
+    ],
+    "assisted": true,
+    "maxSpent": 4,
+    "fieldSeen": true,
+    "remoteSeen": true,
+    "holdSeen": true,
+    "divergences": 0
+  },
+  "performance": {
+    "frames": 180,
+    "elapsedMs": 2999.3000000044703,
+    "averageFps": 60.01400326733962,
+    "frameIntervalsMs": {
+      "median": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "max": 300
+    },
+    "simulationAndDrawMs": {
+      "median": 3.1999999955296516,
+      "p95": 4.700000002980232,
+      "max": 6.399999998509884
+    },
+    "heapMiB": 55.11129379272461,
+    "horsePhase": "mounted",
+    "remaining": 90,
+    "notes": "Local headless Chrome, production preview. Includes actual requestAnimationFrame intervals; not a guarantee for other hardware or network latency."
+  },
+  "publication": {
+    "urls": [
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+      "http://localhost/2025/M.S.F.D/"
+    ],
+    "verifiedFilesPerUrl": 295,
+    "spritesVerifiedPerUrl": 41,
+    "backendAndSocketIO": true
+  },
+  "limitations": [
+    "Gamepad mapping tested with simulated standardized USB inputs; no physical controller session.",
+    "LAN used two independent clients on one machine, not two physical computers.",
+    "Lab videos are real deterministic gameplay with controlled pause/stepping; no audio.",
+    "No new anatomical poses or sprite sheets are claimed.",
+    "Full npm test Python-art chain was not rerun."
+  ],
+  "videoInspection": {
+    "framesOnly": true,
+    "audio": false,
+    "reviewed": [
+      "full-super-false.webm 0–7.6 s, including return to regular camera",
+      "field-and-hand.webm 1.9–2.9 s",
+      "coverage-and-tea.webm 0/1/2 s",
+      "ball-bank-and-precision.webm 0/1/2 s",
+      "ground-nine-specials-regression.webm 0–18 s at sparse intervals",
+      "mounted-nine-specials-regression.webm 0–16 s at sparse intervals"
+    ],
+    "screenshots": [
+      "remote-hand.png",
+      "rupture-false.png"
+    ],
+    "notes": "Sparse frame inspection, not a claim to have watched or heard every instant of every recording."
+  }
+}
