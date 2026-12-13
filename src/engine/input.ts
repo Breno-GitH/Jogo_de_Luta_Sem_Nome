@@ -11,7 +11,7 @@ export class KeyboardInput {
   private actionContext?: { direction: -1 | 0 | 1; down: boolean };
   private pad = new GamepadInput();
   activeChainKeys?: readonly string[];
-  constructor(private options: { dashOnDirection?: boolean; bindings?: Bindings; active?: () => boolean; gamepad?: boolean; omnitrix?: () => boolean; introduction?:()=>boolean } = {}) {
+  constructor(private options: { dashOnDirection?: boolean; bindings?: Bindings; active?: () => boolean; gamepad?: boolean; omnitrix?: () => boolean; johnny?:()=>boolean; introduction?:()=>boolean } = {}) {
     window.addEventListener("keydown", e => {
       if (this.options.active && !this.options.active()) return;
       if (e.target instanceof HTMLElement && e.target.closest('input,select,textarea,[contenteditable="true"]')) return;
@@ -50,13 +50,14 @@ export class KeyboardInput {
     i.direction = this.direction(); i.down = this.held.has(this.bindings.down);
     if(this.held.has(this.bindings.jump))i.up=true;
     i.pressed = this.queued.splice(0);
+    if(this.options.johnny?.())i.nailHeld=this.held.has(this.bindings.light);
     if (i.pressed.length && this.actionContext) { i.direction = this.actionContext.direction; i.down = this.actionContext.down; }
     this.actionContext = undefined;
     const omnitrix = Boolean(this.options.omnitrix?.());
-    const pad = this.options.gamepad ? this.pad.sample(false, omnitrix,!!this.options.introduction?.()) : undefined;
-    const keyboardActive = Boolean(i.skipIntro || i.direction || i.down || i.up || i.pressed.length ||
+    const pad = this.options.gamepad ? this.pad.sample(false, omnitrix,!!this.options.introduction?.(),!!this.options.johnny?.()) : undefined;
+    const keyboardActive = Boolean(i.skipIntro || i.direction || i.down || i.up || i.pressed.length || i.nailHeld ||
       (omnitrix && (this.held.has(this.bindings.heavy) || this.held.has(this.bindings.jump))));
-    const padActive = Boolean(pad && (pad.skipIntro || pad.direction || pad.down || pad.up || pad.pressed.length || pad.omnitrix?.held));
+    const padActive = Boolean(pad && (pad.skipIntro || pad.direction || pad.down || pad.up || pad.pressed.length || pad.nailHeld || pad.omnitrix?.held));
     if (keyboardActive) this.activeChainKeys = undefined;
     else if (padActive) this.activeChainKeys = this.pad.keys;
     const frame = !keyboardActive && padActive ? pad! : i;

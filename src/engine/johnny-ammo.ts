@@ -3,7 +3,8 @@ import type { JohnnyShot } from "./johnny-team";
 
 /** Entry checks one usable nail, not a reservation for every possible follow-up. */
 export function johnnyEntryNails(f: Fighter, id: string, reuse = false) {
-  if (id === "johnnyTrackingHole" && reuse) return 0;
+  if (id === "johnnyTrackingHole" && (reuse || f.johnny?.powers.holes.length)) return 0;
+  if(id === "johnnyCrossfire")return 0;
   if (
     [
       "johnnyNailBullet",

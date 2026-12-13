@@ -40,7 +40,7 @@ function controller() {
   a.meter = 100;
   const step = (keys: number[] = []) => {
     held = keys;
-    const input = pad.sample();
+    const input = pad.sample(false, false, false, true);
     m.step([input, neutral()]);
     return input;
   };
@@ -81,6 +81,21 @@ describe("Johnny with the real standard USB gamepad mapper", () => {
       q.step([direction, button as number]);
     }
     expect(q.a.moveId).toBe(id);
+  });
+  it("holding the configured light button delays one precision shot, and release launches it", () => {
+    const q = controller();
+    q.step([13]);
+    q.step([13, 15]);
+    q.step([15, 0]);
+    for (let t = 0; t < 14; t++) {
+      const i = q.step([0]);
+      expect(i.pressed).not.toContain("light");
+      expect(i.nailHeld).toBe(true);
+    }
+    expect(q.a.johnny!.ammo.spent).toBe(0);
+    for (let t = 0; t < 3; t++) q.step();
+    expect(q.a.johnny!.ammo.spent).toBe(1);
+    expect(q.disconnect().nailHeld).not.toBe(true);
   });
   it("down + dash executes grounded Glide and holding the button never repeats it", () => {
     const q = controller(),

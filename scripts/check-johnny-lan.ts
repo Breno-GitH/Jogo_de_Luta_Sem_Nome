@@ -14,6 +14,9 @@ const clients: Socket[] = [],
   fight = [0, 0],
   hashes: [Map<number, string>, Map<number, string>] = [new Map(), new Map()],
   seen = new Set<string>();
+let fieldSeen = false,
+  remoteSeen = false,
+  holdSeen = false;
 let assisted = false,
   maxSpent = 0,
   resolveDone!: () => void,
@@ -68,6 +71,9 @@ try {
             a = m.fighters[0],
             side = a.facing as 1 | -1;
           if (a.moveId) seen.add(a.moveId);
+          fieldSeen ||= a.johnny.powers.holes.length > 0;
+          remoteSeen ||= !!a.johnny.field.remote;
+          holdSeen ||= a.johnny.field.plan?.delay > 0;
           assisted ||= a.johnny.assist.phase === "action";
           maxSpent = Math.max(maxSpent, a.johnny.ammo.spent);
           if (i === 0) {
@@ -80,12 +86,22 @@ try {
               input.down = true;
               if (t === 93) input.pressed = ["light"];
             }
-            if (t >= 200 && t < 250) input.direction = side;
-            if (t === 310 || t === 311 || t === 312) {
-              input.down = t < 312;
-              input.direction = t > 310 ? (-side as 1 | -1) : 0;
-              if (t === 312) input.pressed = ["heavy"];
+            if (t >= 12 && t <= 28) input.nailHeld = true;
+            for (const start of [220, 300, 390, 500]) {
+              if (t >= start && t <= start + 2) {
+                input.down = t < start + 2;
+                input.direction = t > start ? (-side as 1 | -1) : 0;
+                if (t === start + 2)
+                  input.pressed = [
+                    start === 390
+                      ? "medium"
+                      : start === 500
+                        ? "heavy"
+                        : "light",
+                  ];
+              }
             }
+            if (t >= 304 && t <= 313) input.up = true;
           }
         }
         s.emit("match:input", {
@@ -93,7 +109,7 @@ try {
           tick: p.tick + INPUT_DELAY,
           input,
         });
-        if (fight.every((n) => n >= 430)) resolveDone();
+        if (fight.every((n) => n >= 620)) resolveDone();
       } catch (e) {
         rejectDone(e);
       }
@@ -128,9 +144,16 @@ try {
   const common = [...hashes[0]].filter(([tick]) => hashes[1].has(tick));
   if (!common.every(([tick, h]) => hashes[1].get(tick) === h))
     throw Error("Client hashes differ");
-  for (const id of ["johnnyNailBullet", "johnnyTea", "johnnyCrossfire"])
+  for (const id of [
+    "johnnyNailBullet",
+    "johnnyTea",
+    "johnnyCrossfire",
+    "johnnyTrackingHole",
+    "johnnyWormhole",
+  ])
     if (!seen.has(id)) throw Error(`Missing live command ${id}`);
-  if (!assisted || maxSpent < 3) throw Error("Live Gyro/ammo not exercised");
+  if (!assisted || !fieldSeen || !remoteSeen || !holdSeen || maxSpent < 3)
+    throw Error("Live Gyro/ammo not exercised");
   const result = {
     url: "http://127.0.0.1:3001",
     version: ENGINE_VERSION,
@@ -140,10 +163,14 @@ try {
     commands: [...seen],
     assisted,
     maxSpent,
+    fieldSeen,
+    remoteSeen,
+    holdSeen,
     divergences: 0,
   };
   writeFileSync(
-    "docs/characters/johnny/evidence/rework-v5/published-lan.json",
+    process.argv[2] ??
+      "docs/characters/johnny/evidence/rework-v6/published-lan.json",
     JSON.stringify(result, null, 2),
   );
   console.log(JSON.stringify(result));

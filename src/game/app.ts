@@ -68,6 +68,7 @@ export class GameApp {
   private keyboardOptions = {
     dashOnDirection: true,
     gamepad: true,
+    johnny: () => (this.online?.match?.fighters[this.online.seat]?.data.id ?? this.session?.characterId) === "johnny",
     introduction: () => (this.online?.match ?? this.session?.match)?.phase === "intro",
     omnitrix: () => (this.online?.match?.fighters[this.online.seat]?.data.id ?? this.session?.characterId) === "ben",
     bindings: this.preferences.bindings,

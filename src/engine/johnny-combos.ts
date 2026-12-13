@@ -69,11 +69,7 @@ export function confirmJohnnyRoute(
       ? "spiral"
       : null) ??
     ball?.style ??
-    (move.startsWith("johnnyUppercut:")
-      ? "launcher"
-      : move.startsWith("johnnyWhirl:")
-        ? "spiral"
-        : null) ??
+    (move.startsWith("johnnyWhirl:") ? "spiral" : null) ??
     (move === "johnnyCrossfire"
       ? "ambush"
       : move === "johnnyTrackingHole"

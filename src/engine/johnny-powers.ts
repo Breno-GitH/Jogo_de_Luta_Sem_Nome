@@ -1,3 +1,5 @@
+import { absorbJohnnyProjectile } from "./johnny-tactics";
+import { fieldSpecials, residualJohnnySpin } from "./johnny-field";
 import {
   rememberJohnnyMiss,
   queueWormholeNail,
@@ -25,6 +27,11 @@ import {
 } from "./johnny-horse";
 
 export interface SteelBall {
+  returnArmed?: boolean;
+  returnAge?: number;
+  returnHit?: boolean;
+  turnAt?: number;
+  banked?: boolean;
   zoneAge: number;
   zoneX: number;
   zoneY: number;
@@ -56,6 +63,11 @@ export interface SteelBall {
   crossfire: boolean;
 }
 export interface TrackingHole {
+  mode?: "advance" | "retreat" | "park";
+  armed?: boolean;
+  ready?: boolean;
+  turns?: number;
+  contacts?: number[];
   nail?: JohnnyShot;
   released?: boolean;
   id: number;
@@ -200,15 +212,36 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     return;
   }
   let kind: AssistKind | SupportKind | undefined;
-  if (id === "johnnyInfiniteRotation") kind = "coach";
-  else if (id === "johnnyNailBarrage" && johnnyMounted(f)) kind = "horseback";
+  if (id === "johnnyInfiniteRotation") {
+    for (const b of p.balls)
+      if (b.phase === "windup") {
+        b.phase = "return";
+        b.age = 0;
+      }
+    Object.assign(s.assist, {
+      phase: "action",
+      kind: "coach",
+      tick: 0,
+      age: 0,
+      cast: ++s.assist.sequence,
+      slots: [],
+      releases: [],
+      launched: false,
+      riding: false,
+      facing: f.facing,
+      target: s.gyro.x,
+    });
+    s.gyro.facing = f.facing;
+    p.tusk = null;
+    return;
+  } else if (id === "johnnyNailBarrage" && johnnyMounted(f)) kind = "horseback";
   else if (id === "johnnyCrossfire")
     kind = johnnyMounted(f) ? "horseback" : "spiral";
   else if (id === "johnnyTea") kind = "tea";
   else if (id === "johnnySlowDancer" && !f.johnny!.horse.castMounted)
     kind = "mount";
   else if (id === "johnnyGoldenTandem")
-    kind = johnnyMounted(f) ? "cavalry" : "launcher";
+    kind = johnnyMounted(f) ? "cavalry" : "ground";
   else if (id === "crouch_heavy") kind = "launcher";
   else if (id === "crouch_medium") kind = "predator";
   if (kind) requestJohnnyAssist(f, kind);
@@ -225,29 +258,24 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     id === "johnnyWormhole" || (johnnyMounted(f) && id !== "johnnyTrackingHole")
       ? null
       : { act, mode: "appear", tick: 0, life: 65 };
-  if (id === "johnnyCrossfire" && !johnnyMounted(f)) {
-    const target = f.opponent!,
-      gap = (target.x - f.x) * f.facing;
-    let x = f.x + Math.min(160, Math.max(70, gap / 2)) * f.facing;
-    x = clamp(x);
-    if (johnnySolid(f.match!, { x: x - 16, y: f.y - 75, w: 32, h: 60 }))
-      x = safeJohnnyExit(f, f.x + 150 * f.facing);
-    p.crossfire = {
-      entryX: f.x + 30 * f.facing,
-      x,
-      y: f.y - 49,
-      direction: x > target.x ? -1 : 1,
-      life: 76,
-    };
-  }
 }
-export function spawnTrackingHole(f: Fighter, x: number, nail?: JohnnyShot) {
+export function spawnTrackingHole(
+  f: Fighter,
+  x: number,
+  nail?: JohnnyShot,
+  residual = false,
+) {
   const p = f.johnny!.powers,
     m = f.match!;
   if (p.holes.length >= 2 || !hasMainFloor(m.arena, x) || x < 40 || x > 1240)
     return;
   p.holes.push({
-    id: f.johnny!.cast,
+    id: ++f.johnny!.field.serial,
+    mode: residual ? "park" : "advance",
+    armed: !residual,
+    ready: residual,
+    turns: 0,
+    contacts: [],
     nail: nail ? { ...nail, redirected: true } : undefined,
     released: false,
     x,
@@ -255,7 +283,7 @@ export function spawnTrackingHole(f: Fighter, x: number, nail?: JohnnyShot) {
     origin: x,
     age: 0,
     direction: f.facing,
-    life: 125,
+    life: 200,
   });
 }
 function firePowerNail(f: Fighter, id: string, index: number) {
@@ -322,7 +350,8 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
   if (active && isJohnnySpecial(f.moveId)) {
     const t = johnnyTechniques[f.moveId];
     if (
-      f.moveId !== "johnnyNailBullet" &&
+      (!fieldSpecials.has(f.moveId) ||
+        (f.moveId === "johnnyCrossfire" && johnnyMounted(f))) &&
       !(f.moveId === "johnnyTrackingHole" && s.tactics.reuse)
     )
       for (let i = 0; i < t.releases.length; i++) {
@@ -338,7 +367,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
     ) {
       p.cast.released.push(99);
       p.tandem = { remaining: 180, bonusLeft: 0 };
-      p.tandemCooldown = 720;
+      p.tandemCooldown = johnnyMounted(f) ? 720 : 210;
     }
   }
   if (
@@ -370,12 +399,6 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
     } else {
       f.vx = 0;
       if (f.stateFrame >= 12 && f.stateFrame < 24) f.vy = 0;
-      if (f.stateFrame < 11 && s.tactics.variant !== "neutral") {
-        q.direction = f.input.direction || f.facing;
-        q.up = !!f.input.up;
-        q.toX = safeJohnnyExit(f, q.fromX + q.direction * 180);
-        q.toY = mainFloorHeight(match.arena, q.toX);
-      }
       if (f.stateFrame >= 22 && !q.committed) {
         q.committed = true;
         f.x = safeJohnnyExit(f, q.toX);
@@ -432,6 +455,8 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
     ball.previousY = ball.y;
     ball.age++;
     if (ball.phase === "return") {
+      ball.returnAge = (ball.returnAge ?? 0) + 1;
+      if (ball.returnArmed && ball.returnAge <= 18) continue;
       const distance = Math.hypot(hand.x - ball.x, hand.y - ball.y);
       if (distance <= 15) {
         ball.phase = "recovery";
@@ -440,8 +465,49 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         ball.y = hand.y;
         continue;
       }
-      ball.x = round(ball.x + ((hand.x - ball.x) / distance) * 14);
-      ball.y = round(ball.y + ((hand.y - ball.y) / distance) * 14);
+      const nextX = round(ball.x + ((hand.x - ball.x) / distance) * 14),
+        nextY = round(ball.y + ((hand.y - ball.y) / distance) * 14);
+      const volume = {
+        x: Math.min(ball.x, nextX) - 8,
+        y: Math.min(ball.y, nextY) - 8,
+        w: Math.abs(nextX - ball.x) + 16,
+        h: Math.abs(nextY - ball.y) + 16,
+      };
+      if (johnnySolid(match, volume)) {
+        ball.returnArmed = false;
+        ball.y = round(ball.y - 10);
+        continue;
+      }
+      ball.x = nextX;
+      ball.y = nextY;
+      if (ball.returnArmed && !ball.returnHit) {
+        const move: Move = {
+          startup: 0,
+          active: 1,
+          recovery: 0,
+          damage: 12,
+          stun: 12,
+          blockstun: 9,
+          push: 5,
+          launch: 0,
+          rank: 2,
+          level: "mid",
+          box: volume,
+          cancels: [],
+          hitstop: 3,
+          kind: "johnnyNail",
+        };
+        if (
+          match.applyCompanionContact(
+            f,
+            move,
+            `johnnySteelBall:return:${ball.slot}:${ball.cast}`,
+            volume,
+            Math.sign(nextX - ball.previousX) || -f.facing,
+          )
+        )
+          ball.returnHit = true;
+      }
       continue;
     }
     if (ball.phase === "orbit" || ball.phase === "ricochet") {
@@ -458,8 +524,10 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
           (n) =>
             !n.redirected &&
             n.cast === (ball.sourceCast ?? ball.cast) &&
-            Math.abs(n.x - ball.x) < 22 &&
-            Math.abs(n.y - ball.y) < 22,
+            Math.min(n.previousX, n.x) - 12 <= ball.x + 10 &&
+            Math.max(n.previousX, n.x) + 12 >= ball.x - 10 &&
+            Math.min(n.previousY ?? n.y, n.y) - 12 <= ball.y + 10 &&
+            Math.max(n.previousY ?? n.y, n.y) + 12 >= ball.y - 10,
         );
         if (nail) {
           nail.redirected = true;
@@ -487,6 +555,8 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         ball.age = 0;
         continue;
       }
+      if (!ball.covered && absorbJohnnyProjectile(match, f, volume))
+        ball.covered = true;
       if (
         pulse < 2 &&
         !ball.pulses.includes(pulse) &&
@@ -515,9 +585,24 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         ball.pulses.push(pulse);
       continue;
     }
+    if (
+      ball.returnArmed &&
+      ball.hit &&
+      ball.turnAt !== undefined &&
+      ball.age >= ball.turnAt
+    ) {
+      ball.phase = "return";
+      ball.age = 0;
+      ball.returnAge = 0;
+      continue;
+    }
     ball.x = round(ball.x + ball.vx);
     ball.y = round(ball.y + ball.vy);
-    ball.vy += 0.12;
+    if (
+      ball.style !== "ground" &&
+      !(ball.style === "double" && s.field.ballBank)
+    )
+      ball.vy += 0.12;
     const portal = p.crossfire;
     if (
       ball.crossfire &&
@@ -619,32 +704,47 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
           direction: Math.sign(ball.vx) || f.facing,
         };
       ball.hit = true;
-      ball.phase = "return";
-      ball.age = 0;
+      if (ball.returnArmed) ball.turnAt = ball.age + 10;
+      else {
+        ball.phase = "return";
+        ball.age = 0;
+      }
     }
   }
-  p.holes = p.holes.filter((h) => {
-    h.age++;
-    h.life--;
-    if (h.life <= 0 || !hasMainFloor(match.arena, h.x)) return false;
-    const old = h.x,
-      dx = f.opponent!.x - h.x;
-    if (h.age > 12 && Math.abs(dx) > 5 && Math.abs(h.x - h.origin) < 245)
-      h.x = round(clamp(h.x + Math.sign(dx) * 3.2));
-    h.y = mainFloorHeight(match.arena, h.x);
-    const volume = {
-      x: Math.min(old, h.x) - 15,
-      y: h.y - 22,
-      w: Math.abs(h.x - old) + 30,
-      h: 25,
-    };
-    if (johnnySolid(match, volume)) return false;
-    if (h.age >= 18 && !h.released && h.nail) {
-      h.released = true;
-      queueWormholeNail(f, h.nail, h.x, h.y - 23);
+
+  const [ba, bb] = p.balls;
+  if (
+    s.field.ballBank &&
+    ba.phase === "flight" &&
+    bb.phase === "flight" &&
+    !ba.banked &&
+    !bb.banked &&
+    ba.style === "double" &&
+    bb.style === "double"
+  ) {
+    const rx = ba.previousX - bb.previousX,
+      ry = ba.previousY - bb.previousY;
+    const dx = ba.x - ba.previousX - (bb.x - bb.previousX),
+      dy = ba.y - ba.previousY - (bb.y - bb.previousY);
+    const t = Math.max(
+      0,
+      Math.min(1, -(rx * dx + ry * dy) / (dx * dx + dy * dy || 1)),
+    );
+    if ((rx + t * dx) ** 2 + (ry + t * dy) ** 2 <= 16 ** 2) {
+      ba.banked = bb.banked = true;
+      ba.vx = 12 * s.assist.facing;
+      ba.vy = -5;
+      bb.vx = 10 * s.assist.facing;
+      bb.vy = 3;
+      s.field.banks++;
+      s.impacts.push({
+        x: (ba.x + bb.x) / 2,
+        y: (ba.y + bb.y) / 2,
+        life: 14,
+        kind: "ricochet",
+      });
     }
-    return h.age < 38;
-  });
+  }
 }
 export function stepJohnnyNails(f: Fighter, match: Match) {
   const s = f.johnny!;
@@ -660,6 +760,8 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       f.data.specialMoves?.[p.move] ??
       f.data.superMoves?.[p.move];
     if (!move || p.life <= 0 || p.x < 0 || p.x > 1280) {
+      if (p.kind === "drill" && p.life <= 0 && p.x > 45 && p.x < 1235)
+        residualJohnnySpin(f, p.x, p.y);
       rememberJohnnyMiss(f, p);
       return false;
     }
@@ -684,10 +786,18 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
         h: Math.abs(p.y - p.previousY) + radius * 2,
       };
     if (johnnySolid(match, volume)) {
+      if (p.kind === "drill")
+        residualJohnnySpin(
+          f,
+          p.previousX,
+          mainFloorHeight(match.arena, p.previousX),
+        );
       rememberJohnnyMiss(f, p);
       return false;
     }
     if (p.y >= mainFloorHeight(match.arena, p.x) && p.vy > 0) {
+      if (p.kind === "drill")
+        residualJohnnySpin(f, p.x, mainFloorHeight(match.arena, p.x));
       rememberJohnnyMiss(f, p);
       return false;
     }
@@ -710,6 +820,9 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       volume,
       p.direction,
     );
+    if (hit && p.kind === "drill") residualJohnnySpin(f, p.x, p.y);
+    if (!hit && p.kind === "drill" && p.life === 1)
+      residualJohnnySpin(f, p.x, p.y);
     if (hit && p.kind === "holeSeed") {
       p.pierced = true;
       return true;

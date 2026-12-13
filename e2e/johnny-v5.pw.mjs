@@ -237,7 +237,7 @@ test("Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and f
           input = { ...n(), down: true, pressed: ["light"] };
         if (t === 5 && kind === "double") input.pressed = ["heavy"];
         if (t === 5 && kind === "muscle")
-          input = { ...n(), down: true, pressed: ["medium"] };
+          input = { ...n(), down: true, pressed: ["light"] };
         if (t === 0 && ["recoil", "guard"].includes(kind))
           input = { ...n(), direction: -1, pressed: ["dash"] };
         if (t === 1 && kind === "guard")

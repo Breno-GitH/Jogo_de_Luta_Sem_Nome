@@ -49,7 +49,7 @@ export const johnnyMountedClips: Record<string, AnimationClip> = {
   horseBarrage: clip(
     "mounted",
     [18, 19, 20, 21, 20, 21, 20, 22, 23],
-    [9,8,2,5,2,8,2,10,18],
+    [9, 8, 2, 5, 2, 8, 2, 10, 18],
   ),
   horseDrill: mounted(2, [14, 13, 1, 12, 12, 12]),
   horseTandem: v5("mounted-strikes", 3, [11, 11, 10, 11, 11, 12]),
@@ -138,12 +138,14 @@ export function johnnyMountedPose(
 }
 export function johnnyBodyYOffset(f: Fighter) {
   const scene = f.match && johnnyScene(f.match);
-  if (scene) {
-    if (scene.owner !== f.id || scene.mounted || scene.phase === "release")
-      return 0;
-    if (scene.age >= 12 && scene.age < 34) return (-70 * (scene.age - 12)) / 22;
-    if (scene.age >= 52 && scene.age < 70) return (-70 * (70 - scene.age)) / 18;
-    return 0;
+  if (scene) return 0;
+  if (
+    f.state === "attack" &&
+    f.moveId === "johnnyInfiniteRotation" &&
+    !f.johnny?.field.lesson?.mounted
+  ) {
+    const t = f.stateFrame;
+    return t >= 24 && t < 44 ? -Math.sin(((t - 24) / 20) * Math.PI) * 42 : 0;
   }
   const h = f.johnny?.horse;
   return !h

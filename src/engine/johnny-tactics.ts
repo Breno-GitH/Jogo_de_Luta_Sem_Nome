@@ -1,3 +1,4 @@
+import { inputJohnnyField } from "./johnny-field";
 import type { Fighter, Match } from "./combat";
 import type { InputFrame, Rect } from "./types";
 import { overlaps } from "./types";
@@ -26,14 +27,6 @@ export interface JohnnyTactics {
     direction: number;
   }[];
   mark: { x: number; y: number; life: number } | null;
-  upper: {
-    x: number;
-    y: number;
-    facing: number;
-    age: number;
-    cast: number;
-    hit: boolean;
-  } | null;
   transfer: { property: SpinProperty; life: number } | null;
   muscle: { victim: number; remaining: number; direction: number } | null;
   glide: { age: number; direction: number; cooldown: number; active: boolean };
@@ -49,7 +42,6 @@ export const newJohnnyTactics = (): JohnnyTactics => ({
   recent: [],
   echoes: [],
   mark: null,
-  upper: null,
   transfer: null,
   muscle: null,
   glide: { age: 0, direction: 1, cooldown: 0, active: false },
@@ -107,7 +99,7 @@ export function validJohnnyPortal(f: Fighter, x: number, y: number) {
   if (
     x < 45 ||
     x > 1235 ||
-    Math.abs(x - f.x) > 340 ||
+    Math.abs(x - f.x) > 520 ||
     !hasMainFloor(m.arena, x)
   )
     return false;
@@ -170,21 +162,12 @@ export function beginJohnnyTactics(f: Fighter, id: string) {
   t.direction = 0;
   t.reuse = false;
   t.variant = f.input.up ? "up" : f.input.down ? "down" : "neutral";
-  if (id === "johnnyTrackingHole") {
-    const source = redirectableNail(f);
-    if (source && queueWormholeNail(f, source)) {
-      t.reuse = true;
-      s.shots = s.shots.filter((x) => x !== source);
-      t.recent = t.recent.filter(
-        (x) => x.nail !== source && x.nail.id !== source.id,
-      );
-    }
-  }
 }
 /** Contextual manual calls use the existing combat buttons; no prompt, capture or second player. */
 export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     t = s.tactics;
+  if (inputJohnnyField(f, input)) return true;
   if (johnnyInterrupted(f) || f.match?.capture || f.match?.cinematicActive)
     return false;
   if (
@@ -277,7 +260,6 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
       else call("medium", "ambush");
     }
   }
-  if (t.upper?.hit && pressed("medium")) call("medium", "launcher");
   if (
     f.state === "attack" &&
     /^(stand|crouch)_/.test(f.moveId) &&
@@ -286,47 +268,6 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
     pressed("medium")
   )
     call("medium", "launcher");
-  if (
-    s.assist.phase !== "absent" &&
-    s.assist.phase !== "exit" &&
-    s.assist.age < 145 &&
-    s.assist.context === "tandem"
-  ) {
-    if (input.pressed.includes("light")) {
-      t.variant = input.up
-        ? "up"
-        : input.down
-          ? "down"
-          : input.direction === -f.facing
-            ? "back"
-            : "neutral";
-      call(
-        "light",
-        Math.abs(s.gyro.x - f.opponent!.x) < 130 ? "recoil" : "transfer",
-      );
-    } else if (input.pressed.includes("medium"))
-      call(
-        "medium",
-        input.down
-          ? "muscle"
-          : s.powers.balls.filter(
-                (b) => b.phase === "available" || b.phase === "windup",
-              ).length === 2
-            ? "double"
-            : "launcher",
-      );
-    else if (
-      input.pressed.includes("heavy") &&
-      f.hitConfirmed &&
-      canJohnnyFollow(f, "heavy")
-    )
-      f.attack("stand_heavy");
-  } else if (
-    s.assist.phase === "recover" &&
-    input.down &&
-    input.pressed.includes("light")
-  )
-    call("light", "mark");
   if (
     t.glide.active &&
     t.glide.age >= 8 &&
@@ -385,7 +326,6 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
       t.glide.active = false;
   }
   if (johnnyInterrupted(f)) {
-    t.upper = null;
     t.glide.active = false;
     // Already launched nails remain physical; unfinished portals do not produce a free shot.
     t.echoes = [];
@@ -409,68 +349,20 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
   ) {
     if (t.variant === "back" || t.variant === "forward") {
       const direction = t.variant === "back" ? -f.facing : f.facing;
-      s.powers.wormholeCooldown = 110;
       s.powers.portal = {
         cast: s.cast,
         fromX: f.x,
         fromY: f.y,
         toX: safeJohnnyExit(
           f,
-          f.x + direction * (t.variant === "back" ? 150 : 100),
+          f.x + direction * (t.variant === "back" ? 175 : 140),
         ),
         toY: f.y,
         direction,
         up: false,
         committed: false,
       };
-    } else {
-      const x =
-        f.x +
-        f.facing *
-          Math.min(100, Math.max(45, Math.abs(f.opponent!.x - f.x) - 30));
-      if (validJohnnyPortal(f, x, f.y - 55))
-        t.upper = {
-          x,
-          y: mainFloorHeight(m.arena, x),
-          facing: f.facing,
-          age: 0,
-          cast: s.cast,
-          hit: false,
-        };
     }
-  }
-  if (t.upper) {
-    const u = t.upper;
-    u.age++;
-    if (u.age >= 10 && u.age <= 16 && !u.hit) {
-      const volume = { x: u.x - 32, y: u.y - 135, w: 64, h: 125 };
-      if (
-        !johnnySolid(m, volume) &&
-        m.applyCompanionContact(
-          f,
-          {
-            startup: 0,
-            active: 1,
-            recovery: 0,
-            damage: 48,
-            stun: 28,
-            blockstun: 15,
-            push: 4,
-            launch: -8,
-            rank: 3,
-            level: "mid",
-            box: volume,
-            cancels: [],
-            hitstop: 6,
-          },
-          `johnnyUppercut:${u.cast}`,
-          volume,
-          u.facing,
-        )
-      )
-        u.hit = true;
-    }
-    if (u.age > 32) t.upper = null;
   }
   t.echoes = t.echoes.filter((e) => {
     e.age++;

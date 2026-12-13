@@ -160,13 +160,15 @@ export class Bot {
         if(self.moveId==='johnnyTrackingHole')return {...neutral(),pressed:['medium']};
         if(self.moveId==='johnnyCrossfire')return {...neutral(),pressed:[s.powers.balls.every(b=>b.phase==='available'||b.phase==='windup'&&s.assist.slots.includes(b.slot))?'heavy':'medium']};
       }
-      if(s.tactics.upper?.hit&&ready)return {...neutral(),pressed:['medium']};
+
+      if(self.state==='attack'&&self.moveId==='johnnyGoldenTandem'&&age===5)return {...neutral(),pressed:[self.opponent!.x-self.x<180?'medium':'light']};
+      if(self.state==='attack'&&self.moveId==='johnnyNailBullet'&&age<=12)return {...neutral(),up:!!self.opponent?.airborne,nailHeld:this.difficulty==='hard'&&age<9};
       if(s.tactics.glide.active)return neutral();
       if(['idle','walk','crouch'].includes(self.state)&&!self.airborne&&!t.glide.cooldown&&self.meter>=6&&s.nails<3&&Math.abs(self.x-self.opponent!.x)<130)return {...neutral(),direction:-self.facing as 1|-1,down:true,pressed:['dash']};
     }
 
     if(self.johnny?.reload.phase!=='off'&&self.johnny?.reload){return self.johnny.reload.loaded>=2?{...neutral(),direction:-self.facing as 1|-1}:neutral();}
-    if(self.johnny&&self.canStartSuper()&&Math.abs(self.x-self.opponent!.x)<200)return {...neutral(),pressed:['ultimate']};
+    if(self.johnny&&self.canStartSuper()&&Math.abs(self.x-self.opponent!.x)<1000)return {...neutral(),pressed:['ultimate']};
 
     if (
       match.phase !== "fight" ||

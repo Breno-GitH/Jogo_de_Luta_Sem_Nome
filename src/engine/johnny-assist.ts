@@ -5,6 +5,7 @@ import { johnnySolid } from "./johnny-powers";
 import { johnnyInterrupted } from "./johnny-tactics";
 import { hasMainFloor } from "./arena-layouts";
 export type AssistKind =
+  | "ground"
   | "ricochet"
   | "ambush"
   | "launcher"
@@ -92,17 +93,9 @@ export function requestJohnnyAssist(
     johnnyStageMoving(m)
   )
     return false;
-  if (
-    !["coach", "tea", "mount"].includes(kind) &&
-    Math.abs(f.x - f.opponent!.x) > 440
-  )
-    return false;
   const available = s.powers.balls.filter((b) => b.phase === "available");
   if (kind === "double" && available.length !== 2) return false;
-  const coordinated =
-    kind === "launcher" &&
-    !!s.tactics.upper?.hit &&
-    f.opponent?.state === "hitstun";
+  const coordinated = false;
   const facing = f.facing,
     target = Math.max(
       70,
@@ -165,6 +158,10 @@ export function requestJohnnyAssist(
       crossfire: false,
       covered: false,
       pulses: [],
+      returnArmed: false,
+      returnAge: 0,
+      returnHit: false,
+      banked: false,
       zoneAge: 0,
       zoneX: 0,
       zoneY: 0,
@@ -251,6 +248,10 @@ export function continueJohnnyAssist(
       crossfire: false,
       covered: false,
       pulses: [],
+      returnArmed: false,
+      returnAge: 0,
+      returnHit: false,
+      banked: false,
       zoneAge: 0,
       zoneX: 0,
       zoneY: 0,
@@ -311,7 +312,18 @@ function release(f: Fighter, slot: number, index: number) {
                 ? -0.8
                 : -1.4,
   });
-  b.zoneX = Math.max(50, Math.min(1230, f.x + 180 * a.facing));
+  b.zoneX = Math.max(50, Math.min(1230, f.x + s.field.coverage * a.facing));
+  if (a.kind === "ground") {
+    b.y = f.groundY - 22;
+    b.previousY = b.y;
+    b.vy = 0;
+  }
+  if (a.kind === "double" && s.field.ballBank) {
+    b.vx = (index ? 22 : 6) * a.facing;
+    b.vy = 0;
+    b.y = f.groundY - 65;
+    b.previousY = b.y;
+  }
   b.zoneY = f.groundY - (a.kind === "ricochet" ? 51 : 65);
 }
 /** Every request originates from a Johnny action, never from partner AI. */

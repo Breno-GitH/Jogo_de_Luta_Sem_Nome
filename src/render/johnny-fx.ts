@@ -111,7 +111,7 @@ export function drawJohnnyPartner(
   const p = s.powers;
   if (s.prelude && !s.cinema) {
     const q = s.prelude;
-    horseAnim.update("gallop");
+    horseAnim.update(q.tick >= 18 && q.tick < 33 ? "rear" : "gallop");
     horseAnim.seekTick(q.tick);
     body(
       c,
@@ -181,32 +181,18 @@ export function drawJohnnyPartner(
       g.tick + ball.age,
       ["flight", "orbit", "ricochet"].includes(ball.phase),
     );
+    if (ball.returnArmed && !ball.returnHit) {
+      c.save();
+      c.strokeStyle = "#e5b752";
+      c.setLineDash([3, 4]);
+      c.strokeRect(ball.x - 14, ball.y - 14, 28, 28);
+      c.restore();
+    }
     if (ball.phase === "orbit")
       drawGoldenSpiral(c, ball.zoneX, ball.zoneY, ball.zoneAge, 24);
   }
-  const upper = s.tactics.upper;
-  if (upper) {
-    const anim = tuskAnim[2],
-      age = upper.age;
-    anim.update(
-      age < 10 ? "upperAppear" : age < 17 ? "upperStrike" : "upperReturn",
-    );
-    anim.seekTick(age < 10 ? age : age < 17 ? age - 10 : age - 17);
-    portal(c, sheets, upper.x, upper.y - 17, age, true);
-    c.save();
-    c.beginPath();
-    c.rect(upper.x - 110, upper.y - 190, 220, 190);
-    c.clip();
-    body(
-      c,
-      sheets,
-      anim,
-      upper.x,
-      upper.y + Math.max(0, 10 - age) * 7,
-      upper.facing,
-    );
-    c.restore();
-  }
+  const remote = s.field.remote;
+  if (remote) drawRemoteHand(c, sheets, remote);
   if (s.tactics.glide.active) {
     const age = s.tactics.glide.age;
     for (let i = 0; i < 3; i++)
@@ -218,7 +204,7 @@ export function drawJohnnyPartner(
         5 + i,
       );
   }
-  if (p.tusk && !upper) {
+  if (p.tusk) {
     const t = p.tusk,
       a = tuskAnim[t.act - 1];
     const physical =
@@ -354,10 +340,22 @@ export function drawJohnnyPortals(
     c.restore();
   }
   if (front) return;
+  for (const e of f.johnny!.field.exits) {
+    c.save();
+    c.globalAlpha = Math.min(1, e.age / 8, e.life / 12);
+    portal(c, sheets, e.x, e.y, e.age, false);
+    c.restore();
+  }
+
   for (const h of p.holes) {
     c.save();
-    c.globalAlpha = h.age < 12 ? 0.5 + h.age / 24 : Math.min(1, h.life / 15);
+    c.globalAlpha = h.age < 12 ? 0.5 + h.age / 24 : Math.min(1, h.life / 18);
     portal(c, sheets, h.x, h.y - 1, h.age, true);
+    if (h.ready) {
+      c.strokeStyle = "#d1e5ee";
+      c.lineWidth = 1;
+      c.strokeRect(Math.round(h.x - 13), Math.round(h.y - 9), 26, 8);
+    }
     c.restore();
   }
   if (
@@ -401,6 +399,15 @@ export function drawJohnnyShots(
     c.restore();
   }
   for (const nail of f.johnny.shots) {
+    if (nail.kind === "infinite")
+      for (let i = 1; i <= 3; i++)
+        drawGoldenSpiral(
+          c,
+          nail.x - nail.direction * i * 19,
+          nail.y - nail.vy * i,
+          f.match!.combatFrame + i * 7,
+          18 - i * 3,
+        );
     pixelSpin(
       c,
       sheets,
@@ -408,7 +415,7 @@ export function drawJohnnyShots(
       Math.floor((f.match?.combatFrame ?? 0) / 2),
       nail.x,
       nail.y,
-      nail.kind === "drill" ? 1 : 0.65,
+      nail.kind === "infinite" ? 1.15 : nail.kind === "drill" ? 1 : 0.65,
       1,
       Math.atan2(nail.vy, nail.vx),
     );
@@ -426,15 +433,17 @@ export function drawJohnnyHud(
   const tactic = s.tactics;
   const detail = tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO" }[tactic.transfer.property]}`
-    : tactic.mark
-      ? "WORMHOLE MARK · POSIÇÃO PREPARADA"
-      : tactic.echoes.length
-        ? "WORMHOLE · SAÍDA PREPARADA"
-        : tactic.glide.active
-          ? "NAIL GLIDE"
-          : tactic.glide.cooldown
-            ? `NAIL GLIDE · ${Math.ceil(tactic.glide.cooldown / 60)}s`
-            : "";
+    : s.field.exits.length || s.powers.holes.length
+      ? `SPIN FIELD · ${s.powers.holes.length}/2 BURACOS · ${s.field.exits.length}/2 SAÍDAS`
+      : tactic.mark
+        ? "WORMHOLE MARK · POSIÇÃO PREPARADA"
+        : tactic.echoes.length
+          ? "WORMHOLE · SAÍDA PREPARADA"
+          : tactic.glide.active
+            ? "NAIL GLIDE"
+            : tactic.glide.cooldown
+              ? `NAIL GLIDE · ${Math.ceil(tactic.glide.cooldown / 60)}s`
+              : "";
   c.save();
   c.fillStyle = "#14202de6";
   c.fillRect(
@@ -468,7 +477,7 @@ export function drawJohnnyHud(
     s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
   c.fillText(
     s.assist.phase !== "absent"
-      ? `GYRO ${s.assist.phase === "action" ? { ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO", tea: "CHÁ", mount: "MONTARIA", muscle: "CONTROLE", cavalry: "CAVALARIA" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
+      ? `GYRO ${s.assist.phase === "action" ? { ground: "SOLO", ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO", tea: "CHÁ", mount: "MONTARIA", muscle: "CONTROLE", cavalry: "CAVALARIA" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
       : s.assist.cooldown
         ? `GYRO ${Math.ceil(s.assist.cooldown / 60)}s`
         : "GYRO PRONTO",
@@ -497,5 +506,23 @@ export function drawJohnnyHud(
     c.fillStyle = "#ddcba4";
     c.fillText(detail, x + 5, 691);
   }
+  c.restore();
+}
+
+/** Reuse Johnny's existing detached-arm preparation. No new anatomy or generated sheet. */
+function drawRemoteHand(
+  c: CanvasRenderingContext2D,
+  sheets: Sheets,
+  r: NonNullable<Fighter["johnny"]>["field"]["remote"],
+) {
+  if (!r) return;
+  const image = sheets.get("johnny/crossfire-v2.png");
+  if (!image || r.age < 6) return;
+  c.save();
+  c.translate(Math.round(r.x), Math.round(r.y));
+  c.scale(r.direction, 1);
+  // The source is the arm of the already registered full-body cel; the portal covers its shoulder seam.
+  const column = r.fired ? 4 : 0;
+  c.drawImage(image, column * 256 + 137, 157, 58, 35, 0, -18, 58, 35);
   c.restore();
 }

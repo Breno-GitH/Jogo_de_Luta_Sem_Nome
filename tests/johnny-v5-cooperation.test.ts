@@ -189,7 +189,7 @@ describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
       let seen = false;
       for (let t = 0; t < 100; t++) {
         q.step(
-          t === 5 ? { down: true, pressed: ["medium"] } : {},
+          t === 5 ? { down: true, pressed: ["light"] } : {},
           blocked ? { direction: 1 } : {},
         );
         seen ||= !!q.s.tactics.muscle;

@@ -96,6 +96,7 @@ export function validInput(value: unknown): value is InputFrame {
   const extended = "omnitrix" in value;
   const flying = "up" in value;
   const skipping = "skipIntro" in value;
+  if("nailHeld" in value){if(typeof value.nailHeld!=="boolean")return false;keys.push("nailHeld");}
   if(skipping) keys.push("skipIntro");
   if (extended) keys.push("omnitrix");
   if (flying) keys.push("up");

@@ -4,9 +4,9 @@ export const johnnySuperMove: Move = {
   kind: johnnySuperId,
   super: true,
   cost: 100,
-  startup: 28,
+  startup: 48,
   active: 1,
-  recovery: 38,
+  recovery: 66,
   damage: 0,
   stun: 18,
   blockstun: 18,
@@ -26,7 +26,7 @@ export interface SpinBeat {
   hold?: number;
 }
 export const johnnySuperBeats: SpinBeat[] = [
-  { at: 60, damage: 35, visual: "nail", hold: 2 },
+  { at: 1, damage: 35, visual: "rupture", hold: 8 },
   { at: 88, damage: 30, air: true, visual: "upper", hold: 3 },
   { at: 114, damage: 18, air: true, visual: "rush", hold: 0 },
   { at: 146, damage: 22, air: true, visual: "rush", hold: 0 },

@@ -48,7 +48,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
           q.a.state === "attack" &&
           q.a.moveId === "johnnyGoldenTandem" &&
           q.a.stateFrame > 32;
-        q.step({}, { down: true, pressed: t === 40 ? ["medium"] : [] });
+        q.step(t===5?{pressed:["medium"]}:{}, { down: true, pressed: t === 40 ? ["medium"] : [] });
         if (q.a.health < 980 && recovering) punished = true;
       }
       expect(punished).toBe(true);
@@ -76,7 +76,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     },
   );
   it.each([-1, 0, 1])(
-    "Barrage variation %s changes only the third actual nail",
+    "Barrage direction %s selects the documented spatial pattern",
     (aim) => {
       const q = setup(1, 650),
         shots = new Map<number, number>();
@@ -88,8 +88,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       }
       const values = [...shots.values()];
       expect(values).toHaveLength(3);
-      expect(values.slice(0, 2)).toEqual([0, 0]);
-      expect(Math.sign(values[2])).toBe(aim);
+      expect(values.map(v=>Math.sign(v))).toEqual(aim<0?[-1,0,1]:[aim,aim,aim]);
       expect(q.s.nails).toBe(7);
       expect(q.s.assist.phase).toBe("absent");
     },
@@ -115,7 +114,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       }
       expect(ids.size).toBe(3);
       expect(redirected.size).toBe(1);
-      expect(q.s.tactics.redirects).toBe(1);
+      expect(q.s.ammo.spent).toBe(3);
       expect(hits.some((h) => h.startsWith("johnnySteelBall:"))).toBe(false);
       expect(q.p.balls).toHaveLength(2);
       expect(q.s.nails).toBe(7);
@@ -196,18 +195,12 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(q.s.tactics.recent.length).toBeGreaterThan(0);
     q.s.nails = 0;
     expect(q.a.attack("johnnyTrackingHole")).toBe(true);
-    expect(q.s.tactics.echoes[0].nail.id).toBe(id);
-    expect(q.s.shots).toHaveLength(0);
-    q.ticks(12);
-    expect(q.s.shots).toHaveLength(0);
-    q.ticks(2);
-    expect(q.s.shots).toHaveLength(1);
-    expect(q.s.shots[0].id).toBe(id);
-    expect(q.s.shots[0].redirected).toBe(true);
-    q.ticks(75);
-    expect(q.s.nails).toBe(0);
-    expect(q.s.tactics.redirects).toBe(1);
-    expect(q.a.attack("johnnyTrackingHole")).toBe(false);
+    expect(q.s.ammo.spent).toBe(1);
+    q.ticks(21);expect(q.s.shots).toHaveLength(0);q.step();
+    expect(q.s.shots[0].id).toBe(id);expect(q.s.shots[0].redirected).toBe(true);
+    q.ticks(75);expect(q.s.nails).toBe(0);expect(q.s.ammo.spent).toBe(1);
+    expect(q.p.holes).toHaveLength(1);expect(q.a.attack('johnnyTrackingHole')).toBe(true);
+    q.ticks(35,{down:true});expect(q.s.ammo.spent).toBe(1);
   });
   it("no original nail means no free Wormhole projectile at zero ammunition", () => {
     const q = setup();
@@ -218,7 +211,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(q.s.tactics.echoes).toHaveLength(0);
     expect(q.b.health).toBe(1000);
   });
-  it("a fresh ACT2 seed is consumed once and its telegraphed hole ejects one real nail", () => {
+  it("a fresh ACT2 seed is consumed once and becomes a persistent telegraphed ground threat", () => {
     const q = setup(1, 600),
       ids = new Set<number>();
     q.a.attack("johnnyTrackingHole");
@@ -227,13 +220,13 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     for (let t = 0; t < 90; t++) {
       q.step();
       hole ||= q.p.holes.length > 0;
-      echo ||= q.s.tactics.echoes.length > 0;
+      echo ||= q.p.holes.some(h=>h.age>=24&&h.armed);
       for (const n of q.s.shots) ids.add(n.id);
     }
     expect(hole && echo).toBe(true);
     expect(ids.size).toBe(1);
     expect(q.s.nails).toBe(9);
-    expect(q.s.tactics.redirects).toBe(1);
+    expect(q.s.ammo.spent).toBe(1);
   });
   it("a solid obstacle denies a redirected exit and never grants a zero-cost fallback nail", () => {
     const q = setup(1, 650);
@@ -270,7 +263,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(q.s.tactics.mark).toBeNull();
   });
   it.each([1, -1])(
-    "neutral ACT3 uppercut confirms locally, while a distant opponent is safe, side %s",
+    "ACT3 remote hand is announced without a physical uppercut, side %s",
     (side) => {
       for (const gap of [110, 500]) {
         const q = setup(side, gap);
@@ -284,31 +277,15 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
           expect(q.m.cinematicActive).toBe(false);
           expect(q.b.state).not.toBe("grabbed");
         }
-        expect(hits).toBe(gap === 110 ? 1 : 0);
+        expect(hits).toBe(0);
         expect(q.p.portal).toBeNull();
       }
     },
   );
-  it("uppercut can manually call a faster launcher, without an automatic follow-up", () => {
-    const q = setup(1, 110);
-    q.a.attack("johnnyWormhole");
-    for (let t = 0; t < 40 && !q.s.tactics.upper?.hit; t++) q.step();
-    expect(q.s.tactics.upper?.hit).toBe(true);
-    expect(q.s.assist.phase).toBe("absent");
-    q.step({ pressed: ["medium"] });
-    while (q.m.hitstop > 0) q.step();
-    q.step();
-    expect(q.s.assist.kind).toBe("launcher");
-    expect(q.s.assist.coordinated).toBe(true);
-    let ballHit = false;
-    for (let t = 0; t < 55; t++) {
-      q.step();
-      if (q.m.hits.some((h) => h.move.startsWith("johnnySteelBall:"))) {
-        ballHit = true;
-        expect(q.b.combo).toBeGreaterThanOrEqual(2);
-      }
-    }
-    expect(ballHit).toBe(true);
+  it("remote ACT3 with zero ammunition never invents an uppercut or automatic Gyro hit",()=>{
+    const q=setup(1,110);q.s.nails=0;expect(q.a.attack('johnnyWormhole')).toBe(true);
+    let hand=false;for(let t=0;t<70;t++){q.step();hand ||= !!q.s.field.remote;expect(q.b.state).not.toBe('grabbed');}
+    expect(hand).toBe(true);expect(q.b.health).toBe(q.b.data.health);expect(q.s.ammo.spent).toBe(0);expect(q.s.assist.phase).toBe('absent');
   });
   it.each([1, -1])(
     "Nail Glide moves a short distance, keeps the low body and cannot cross the opponent, side %s",
@@ -374,7 +351,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(new Set(contacts).size).toBe(contacts.length);
     expect(q.p.balls.every((b) => b.phase === "available")).toBe(true);
     expect(q.s.assist.phase).toBe("absent");
-    expect(q.s.nails).toBe(8);
+    expect(q.s.nails).toBe(9);
   });
   it("a distant victim never takes damage from a whirling zone", () => {
     const q = setup(1, 400);
@@ -496,7 +473,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       expect(q.s.tactics.mark).toBeNull();
       expect(q.s.tactics.transfer).toBeNull();
       expect(q.s.tactics.echoes).toHaveLength(0);
-      expect(q.s.tactics.upper).toBeNull();
+      expect(q.s.field.remote).toBeNull();
       expect(q.s.tactics.glide.active).toBe(false);
       expect(q.b.state).not.toBe("grabbed");
     },
@@ -533,8 +510,7 @@ describe("Johnny 3.0: authored beatdown and deterministic simulation", () => {
         if (q.s.lastSuper) break;
       }
       for (const p of [
-        "spin",
-        "nail",
+        "rupture",
         "reveal",
         "upper",
         "ora",
@@ -546,7 +522,7 @@ describe("Johnny 3.0: authored beatdown and deterministic simulation", () => {
       ])
         expect(phases.has(p)).toBe(true);
       expect(frames).toBeGreaterThanOrEqual(300);
-      expect(frames).toBeLessThanOrEqual(420);
+      expect(frames).toBeLessThanOrEqual(450);
       expect(q.s.lastSuper?.damage).toBe(335);
       expect(impacts).toHaveLength(10);
       expect(new Set(impacts).size).toBe(10);

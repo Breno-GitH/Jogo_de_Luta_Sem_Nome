@@ -19,6 +19,7 @@ export interface JohnnyScene {
   owner: number;
   victim: number;
   phase:
+    | "rupture"
     | "spin"
     | "nail"
     | "reveal"
@@ -81,7 +82,6 @@ export function canJohnnySuper(a: Fighter) {
     b &&
     a.meter >= 100 &&
     s.nails >= 1 &&
-    assistReady(a, true) &&
     ["absent", "mounted"].includes(s.horse.phase) &&
     !a.airborne &&
     !s.horse.fall &&
@@ -121,7 +121,7 @@ export function beginJohnnyScene(
   s.cinema = {
     owner: a.id,
     victim: b.id,
-    phase: "spin",
+    phase: "rupture",
     age: 0,
     clock: 0,
     hold: 0,
@@ -133,12 +133,14 @@ export function beginJohnnyScene(
     impacts: [],
     damage: 0,
     initialCombo: b.combo,
-    mounted: johnnyMounted(a),
+    mounted: s.field.lesson?.mounted ?? johnnyMounted(a),
     reason: "",
   };
   s.shots = [];
   s.tactics.echoes = [];
-  s.tactics.upper = null;
+  s.field.remote = null;
+  s.field.exits = [];
+  s.field.plan = null;
   s.tactics.glide.active = false;
   s.tactics.mark = null;
   s.tactics.transfer = null;
@@ -176,6 +178,7 @@ export function cleanupJohnnyScene(
   a.johnny.assist.phase = "exit";
   a.johnny.assist.tick = 0;
   a.johnny.prelude = null;
+  a.johnny.field.lesson = null;
   for (const f of [a, b]) {
     f.buffer.clear();
     f.input = neutral();
@@ -258,9 +261,9 @@ export function stepJohnnyScene(
   const t = s.age;
   s.phase =
     t < 34
-      ? "spin"
+      ? "rupture"
       : t < 58
-        ? "nail"
+        ? "rupture"
         : t < 76
           ? "reveal"
           : t < 94
@@ -359,7 +362,7 @@ export function johnnyScenePose(f: Fighter) {
     return {
       clip:
         s.age < 76
-          ? "idle"
+          ? (f.data.reactionClips?.damageHeavy ?? "hitHeavy")
           : s.age >= 340
             ? "defeat"
             : (f.data.reactionClips?.damageAir ?? "hitAir"),
@@ -369,28 +372,12 @@ export function johnnyScenePose(f: Fighter) {
     return { clip: s.mounted ? "horseStop" : "idle", tick: s.age };
   const t = s.age;
   return {
-    clip: s.mounted
-      ? t < 58
-        ? "horseDash"
-        : "horseDrill"
-      : t < 12
-        ? "johnnyRelayCharge"
-        : t < 34
-          ? "horseMount"
-          : t < 52
-            ? "horseDash"
-            : t < 70
-              ? "horseLeave"
-              : t >= 290 && t < 308
-                ? "johnnyArigato"
-                : "johnnyRelayCharge",
-    tick:
-      t >= 12 && t < 34
-        ? t - 12
-        : t >= 52 && t < 70
-          ? t - 52
-          : t >= 290 && t < 308
-            ? t - 290
-            : t,
+    clip:
+      t >= 290 && t < 308
+        ? "johnnyArigato"
+        : s.mounted
+          ? "horseIdle"
+          : "johnnyRelayCharge",
+    tick: t >= 290 ? t - 290 : t,
   };
 }

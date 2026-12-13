@@ -155,12 +155,13 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
     const id = q.s.tactics.recent[0].nail.id;
     q.s.nails = 0;
     expect(q.a.attack("johnnyTrackingHole")).toBe(true);
-    q.ticks(14);
+    q.ticks(22);
     expect(q.s.shots[0].id).toBe(id);
     expect(q.s.nails).toBe(0);
     expect(q.s.ammo.spent).toBe(1);
     q.ticks(80);
-    expect(q.a.attack("johnnyTrackingHole")).toBe(false);
+    expect(q.a.attack("johnnyTrackingHole")).toBe(true);
+    for(let t=0;t<35;t++)q.step({down:true});expect(q.s.ammo.spent).toBe(1);
   });
   it.each(["classico", "interativo"] as const)(
     "snapshot restore includes emitted ammo and mounted states in %s",

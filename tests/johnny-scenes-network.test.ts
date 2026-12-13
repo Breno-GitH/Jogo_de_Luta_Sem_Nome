@@ -15,7 +15,7 @@ describe("Johnny through two actual LAN clients", () => {
     "assist",
     "super",
     "wormhole",
-    "uppercut",
+    "spatial",
     "glide",
     "whirl",
   ] as const)(
@@ -130,7 +130,7 @@ describe("Johnny through two actual LAN clients", () => {
             if (tick === 2){frame.down=true;frame.direction=-1;}
             if (tick === 3){frame.direction=-1;frame.pressed=['heavy'];}
           }
-          if (mode === "uppercut" || mode === "wormhole") {
+          if (mode === "spatial" || mode === "wormhole") {
             const start = mode === "wormhole" ? 65 : 1,
               local = tick - start;
             if (mode === "wormhole" && tick <= 3) {
@@ -146,16 +146,16 @@ describe("Johnny through two actual LAN clients", () => {
             }
             if (local === 2) {
               frame.direction = -1;
-              frame.pressed = [mode === "uppercut" ? "medium" : "light"];
+              frame.pressed = [mode === "spatial" ? "medium" : "light"];
             }
           }
           tactical ||=
             mode === "glide"
               ? a.johnny!.tactics.glide.active
               : mode === "wormhole"
-                ? a.johnny!.tactics.echoes.length > 0
-                : mode === "uppercut"
-                  ? !!a.johnny!.tactics.upper?.hit
+                ? a.johnny!.powers.holes.length > 0
+                : mode === "spatial"
+                  ? !!a.johnny!.field.remote
                   : mode === "whirl"
                     ? a.johnny!.powers.balls.some((b) => b.phase === "orbit")
                     : false;

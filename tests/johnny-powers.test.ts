@@ -178,6 +178,8 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     for (let t = 0; t < 10; t++) step();
     expect(p.holes[0].x).toBe(start);
     for (let t = 0; t < 130; t++) step();
+    expect(p.holes).toHaveLength(2);
+    for(let t=0;t<70;t++)step();
     expect(p.holes).toHaveLength(0);
   });
   it("requires the ACT2 seed to touch the floor before opening a hole", () => {

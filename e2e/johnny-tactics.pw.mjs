@@ -143,7 +143,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
       "whirl",
       "recoil",
       "guard",
-      "uppercut",
+      "remote",
     ]) {
       const { m, a, b } = setup(
           1,
@@ -171,14 +171,14 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
         whirl: "johnnyCrossfire",
         recoil: "",
         guard: "",
-        uppercut: "johnnyWormhole",
+        remote: "johnnyWormhole",
       }[kind];
       const family = ["ricochet", "transfer"].includes(kind)
         ? 0
-        : ["mark", "double", "uppercut", "whirl"].includes(kind)
+        : ["mark", "double", "remote", "whirl"].includes(kind)
           ? 1
           : 2;
-      const button = ["ricochet", "uppercut"].includes(kind)
+      const button = ["ricochet", "remote"].includes(kind)
         ? "medium"
         : kind === "mark"
           ? "light"
@@ -211,9 +211,9 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
             down: kind === "transfer",
           };
         else if (
-          kind === "uppercut" &&
+          kind === "remote" &&
           !called &&
-          a.johnny.tactics.upper?.hit
+          a.johnny.field.remote?.fired
         ) {
           input = { ...n(), pressed: ["medium"] };
           called = true;
@@ -277,7 +277,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
     for (const side of [1, -1])
       for (const kind of [
         "glide",
-        "uppercut",
+        "remote",
         "wormhole",
         "block",
         "collision",
@@ -287,7 +287,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
           side,
           kind === "glide" || kind === "collision"
             ? 100
-            : kind === "uppercut"
+            : kind === "remote"
               ? 110
               : kind === "wormhole"
                 ? 600
@@ -322,14 +322,14 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
                     pressed: ["dash"],
                   }
                 : n();
-          if (kind === "uppercut") input = motion(1, "medium", side, t);
+          if (kind === "remote") input = motion(1, "medium", side, t);
           if (kind === "wormhole") {
             if (t < 3) input = motion(0, "light", side, t);
             else if (t <= 10) input = { ...n(), up: true };
             if (t >= 65 && t <= 67) input = motion(1, "light", side, t - 65);
           }
           if (kind === "block") input = motion(0, "heavy", side, t);
-          if (kind === "recovery") input = motion(2, "heavy", side, t);
+          if (kind === "recovery") input = t===5?{...n(),pressed:["medium"]}:motion(2, "heavy", side, t);
           if (kind === "block") rival = { ...n(), direction: side, down: true };
           if (kind === "recovery")
             rival = {
@@ -341,7 +341,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
           l.renderer.tick(m);
           l.renderer.draw(m);
           began ||= a.state === "attack";
-          echo ||= a.johnny.tactics.echoes.length > 0;
+          echo ||= a.johnny.powers.holes.length > 0;
           blocked ||= m.hits.some((h) => h.blocked);
           damages += m.hits.filter((h) => !h.blocked).length;
           if ((b.x - a.x) * side < 60) throw Error("Glide crossed the rival");
@@ -364,7 +364,7 @@ test("Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensib
           states: m.fighters.map((f) => f.state),
         });
       }
-    await stop(recording, "glide-uppercut-wormhole-defense-v3");
+    await stop(recording, "glide-remote-wormhole-defense-v3");
     return { rows, pictures, videos };
   });
   for (const p of r.pictures)

@@ -104,31 +104,29 @@ export function drawJohnnySceneCompanions(
       g.y,
       s.facing,
     );
-  if (!s.mounted && s.phase !== "release") {
-    if (t < 34)
-      draw(
-        c,
-        sheets,
-        horse,
-        "gallop",
-        t,
-        a.johnny!.prelude?.x ?? a.x,
-        s.floor,
-        s.facing,
-      );
-    else if (t >= 52 && t < 82)
-      draw(
-        c,
-        sheets,
-        horse,
-        "gallop",
-        t,
-        a.x - (t - 52) * 22 * s.facing,
-        s.floor,
-        -s.facing,
-      );
+  if (s.phase === "release" || t >= 340) return;
+  if (t < 58) {
+    const u = Math.min(1, t / 48),
+      x = b.x - 78 * s.facing;
+    c.save();
+    c.beginPath();
+    c.rect(x - 130 * u, s.floor - 190, 260 * u, 195);
+    c.clip();
+    draw(
+      c,
+      sheets,
+      act4,
+      "reveal",
+      Math.floor((t * 48) / 58),
+      x,
+      s.floor,
+      s.facing,
+      Math.min(1, t / 6),
+      ACT4_SCENE_SCALE,
+    );
+    c.restore();
+    return;
   }
-  if (s.phase === "release" || t < 58 || t >= 340) return;
   const action = act4ActionAt(t);
   let clip = "idle",
     tick = (t - 58) % 48,
@@ -191,44 +189,27 @@ export function drawJohnnySceneEffects(
     g = a.johnny!.gyro,
     t = s.age,
     action = act4ActionAt(t);
-  if (t < 60) {
-    const flow = Math.min(1, Math.max(0, (t - 12) / 30));
-    drawGoldenSpiral(c, g.x + 28 * s.facing, g.y - 90, t, 18);
-    drawGoldenSpiral(
-      c,
-      g.x + (a.x - g.x) * flow,
-      g.y - 90 + (a.y - 55 - g.y + 90) * flow,
-      t,
-      14 + flow * 13,
-    );
-    c.save();
-    c.strokeStyle = "#eacb77aa";
-    c.lineWidth = 1.5;
-    c.translate(a.x + 30 * s.facing, a.y - 70);
-    for (let i = 0; i < 4; i++) {
-      const r = 12 + i * 10;
-      c.beginPath();
-      c.moveTo(-r, -r * 0.62);
-      c.lineTo(r, -r * 0.62);
-      c.lineTo(r, r * 0.62);
-      c.stroke();
+  if (t < 58) {
+    const atlas = _sheets.get("johnny/spin-fx-v5.png");
+    if (atlas) {
+      c.save();
+      c.translate(b.x - 78 * s.facing, s.floor - 75);
+      c.scale(0.45 + Math.min(1, t / 45) * 0.6, 1.7);
+      c.drawImage(
+        atlas,
+        Math.min(5, Math.floor(t / 10)) * 256,
+        256,
+        256,
+        256,
+        -128,
+        -128,
+        256,
+        256,
+      );
+      c.restore();
     }
-    c.restore();
   }
-  if (t >= 46 && t <= 63) {
-    const u = Math.min(1, (t - 46) / 14),
-      x = a.x + (b.x - a.x) * u,
-      y = a.y - 50 + (b.y - 70 - a.y + 50) * u;
-    drawGoldenSpiral(c, x, y, t, 12);
-    c.save();
-    c.strokeStyle = "#fff1bd";
-    c.lineWidth = 3;
-    c.beginPath();
-    c.moveTo(x - 28 * s.facing, y + 2);
-    c.lineTo(x, y);
-    c.stroke();
-    c.restore();
-  }
+
   if (
     action &&
     t >= action.contact &&

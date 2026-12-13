@@ -3,7 +3,7 @@ import type { CommandBuffer } from "./input";
 
 export const johnnyTechniques = {
   johnnyNailBullet: {
-    name: "Nail Bullet",
+    name: "Nail Precision",
     family: 0,
     button: "light",
     nails: 1,
@@ -16,7 +16,7 @@ export const johnnyTechniques = {
     air: true,
   },
   johnnyNailBarrage: {
-    name: "Nail Barrage",
+    name: "Rotating Nail Barrage",
     family: 0,
     button: "medium",
     nails: 1,
@@ -42,7 +42,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyTrackingHole: {
-    name: "Wormhole Nails",
+    name: "Moving Wormhole",
     family: 1,
     button: "light",
     nails: 1,
@@ -55,7 +55,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyWormhole: {
-    name: "Wormhole Uppercut / Travel",
+    name: "Spatial Manipulation",
     family: 1,
     button: "medium",
     nails: 0,
@@ -68,13 +68,13 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyCrossfire: {
-    name: "Spatial Crossfire",
+    name: "Wormhole Crossfire",
     family: 1,
     button: "heavy",
     nails: 1,
     act: 3,
     startup: 25,
-    active: 8,
+    active: 26,
     recovery: 36,
     damage: 31,
     releases: [25, 31],
@@ -107,7 +107,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyGoldenTandem: {
-    name: "Golden Spin Tandem",
+    name: "Gyro's Golden Territory",
     family: 2,
     button: "heavy",
     nails: 0,

@@ -1,3 +1,4 @@
+import { johnnyBarrageTimes } from "../engine/johnny-field";
 import { johnnyScenePose } from "../engine/johnny-scenes";
 import type { AnimationData, AnimationClip } from "./animator";
 import type { Fighter } from "../engine/combat";
@@ -74,13 +75,6 @@ export const johnnyAnimations: AnimationData = {
       false,
       3,
     ),
-    johnnyUppercut: cel(
-      "johnny-techniques",
-      seq(0),
-      [4, 4, 5, 4, 12, 20],
-      false,
-      3,
-    ),
     johnnyArigato: cel("johnny-techniques", [0, 1, 5], [6, 6, 6], false, 3),
     teaPrepare: cel("johnny-techniques", [12, 13], [9, 9], false, 3),
     teaSip: cel("johnny-techniques", [14, 15], [7, 7], true, 3),
@@ -147,7 +141,13 @@ export const johnnyAnimations: AnimationData = {
     victory: movement(0),
     entrance: movement(1),
     johnnyNailBullet: attack("combat", 0, 12, 1, 24),
-    johnnyNailBarrage:cel('specials',[0,1,2,3,2,3,2,4,5],[9,8,2,5,2,8,2,10,18],false,2),
+    johnnyNailBarrage: cel(
+      "specials",
+      [0, 1, 2, 3, 2, 3, 2, 4, 5],
+      [9, 8, 2, 5, 2, 8, 2, 10, 18],
+      false,
+      2,
+    ),
     johnnyGoldenDrill: cel(
       "specials",
       seq(6),
@@ -249,31 +249,6 @@ export const tuskAnimations: AnimationData[] = [1, 2, 3, 4].map((act) => ({
       false,
       2,
     ),
-    ...(act === 3
-      ? {
-          upperAppear: cel(
-            "act3-uppercut",
-            seq(0),
-            [2, 2, 2, 2, 2, 2],
-            false,
-            3,
-          ),
-          upperStrike: cel(
-            "act3-uppercut",
-            seq(6),
-            [1, 1, 1, 1, 1, 2],
-            false,
-            3,
-          ),
-          upperReturn: cel(
-            "act3-uppercut",
-            seq(12),
-            [2, 2, 3, 3, 3, 3],
-            false,
-            3,
-          ),
-        }
-      : {}),
     ...(act === 4
       ? { ora: cel("tusk-act4", seq(18), [2, 2, 2, 2, 2, 2], true, 2) }
       : {}),
@@ -309,6 +284,56 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     );
     return;
   }
+  if (f.state === "attack" && f.moveId === "johnnyInfiniteRotation") {
+    a.update(
+      f.johnny?.field.lesson?.mounted
+        ? "horseDrill"
+        : f.stateFrame < 24
+          ? "johnnyRelayCharge"
+          : f.stateFrame < 43
+            ? "johnnyRelayAir"
+            : "johnnyRelayShot",
+    );
+    const t = f.stateFrame;
+    a.seekTick(
+      f.johnny?.field.lesson?.mounted
+        ? t < 48
+          ? (t * 27) / 48
+          : 27 + t - 48
+        : t < 24
+          ? t
+          : t < 43
+            ? t - 24
+            : t - 39,
+    );
+    return;
+  }
+  if (f.state === "attack" && f.moveId === "johnnyNailBarrage") {
+    const mode = f.johnny!.field.plan?.mode ?? "focus",
+      times = johnnyBarrageTimes(mode),
+      t = f.stateFrame;
+    const leg = t >= times[2] ? 2 : t >= times[1] ? 1 : t >= times[0] ? 0 : -1,
+      refs = [17, 24, 34];
+    const tick =
+      leg < 0
+        ? t
+        : leg < 2
+          ? refs[leg] +
+            ((t - times[leg]) * (refs[leg + 1] - refs[leg])) /
+              (times[leg + 1] - times[leg])
+          : 34 + ((t - times[2]) * 32) / Math.max(1, 64 - times[2]);
+    if (f.johnny!.horse.castMounted) {
+      a.update("horseBarrage");
+      a.seekTick(tick);
+      return;
+    }
+    const aim = mode === "spread" && leg >= 0 ? leg - 1 : f.johnny!.aim;
+    a.update(
+      aim < 0 ? "johnnyAimUp" : aim > 0 ? "johnnyAimDown" : "johnnyNailBarrage",
+    );
+    a.seekTick(aim && leg >= 0 ? 12 + Math.min(20, t - times[leg]) : tick);
+    return;
+  }
   const horse = johnnyMountedPose(f);
   if (horse) {
     a.update(horse.clip);
@@ -319,8 +344,9 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     tick = f.stateFrame;
   if (f.state === "attack") {
     clip = f.moveId;
-    if (f.moveId === "johnnyWormhole" && !f.johnny?.powers.portal)
-      clip = "johnnyUppercut";
+    if (f.moveId === "johnnyWormhole" && !f.johnny?.horse.castMounted) {
+      clip = f.johnny?.powers.portal ? "johnnyWormhole" : "johnnyCrossfire";
+    }
     if (f.moveId === "johnnyNailBullet" && f.johnny?.aim)
       clip = f.johnny.aim < 0 ? "johnnyAimUp" : "johnnyAimDown";
     if (

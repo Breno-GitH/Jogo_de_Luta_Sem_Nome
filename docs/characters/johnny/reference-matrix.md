@@ -81,3 +81,20 @@ Algumas páginas JoJoWiki recusaram acesso direto; os conteúdos indexados foram
 - [Beatdown ACT4 fornecido pelo usuário](https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s): o estudo de 2:23–2:53 realizado no rework 3.0 permanece a referência da Super preservada.
 
 Golden Ricochet, limite de três ações por visita, seleção manual em Tandem, consumo por emissão, duração da montaria, coices, recuperação e presupostos de dano são adaptações originais do M.S.F.D. Os vídeos não justificam hits inevitáveis, recarga automática ou imunidade permanente. As nove novas sheets somam 204 cels de corpo/efeito, com prompts e hashes no registro de procedência.
+
+
+## Rework 6.0 — Spin Field e Lesson Five
+
+Estudo retomado em 12–13/12/2026. A [página oficial de capítulos da VIZ](https://www.viz.com/shonenjump/chapters/jojos-bizarre-adventure-part-7) foi aberta, mas informa restrições regionais/de assinatura. Não houve leitura integral do capítulo 86 por essa página. O conteúdo indexado de [Tusk](https://jojowiki.com/Tusk) foi utilizado como fonte secundária para a relação ACT2/buracos móveis e ACT3/partes do corpo através das saídas. Não tratar o índice como acesso integral ao mangá.
+
+O [beatdown de Jioufen](https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s) foi observado novamente em 2:23, 2:25, 2:45 e 2:47: início da pressão, sucessão de impactos, deslocamento/impacto no solo e pausa de agradecimento. Sem análise de áudio nesta revisão. Mantêm-se os trechos de ACT1–3 e Spin já observados e registrados no estudo 5.0. A [wiki de Spin em YBA](https://your-bizarre-adventure.fandom.com/wiki/Spin) forneceu a distinção entre bolas, retorno, Whirling, soco e defesa; seus números não foram transplantados para o M.S.F.D.
+
+| Origem estudada | Adaptação concreta |
+|---|---|
+| ACT1: unhas giratórias | Três ângulos físicos, atraso limitado do disparo por retenção e munição por emissão |
+| ACT2: buracos móveis | Dois elementos de superfície com deslocamento, reativação, colisão, duração e um contato por identidade |
+| ACT3: partes do corpo/saídas | Mão remota anunciada e reposicionamento limitado; removido o uppercut do especial comum |
+| Spin/Steel Balls e YBA | Ordens territoriais, ricochete físico, proteção manual e retorno ofensivo opcional com aviso próprio |
+| Slow Dancer/Golden Spin, capítulo 86 como referência narrativa secundária | Preparação vulnerável de Lesson Five; unha de longo alcance confirma a Super; nenhuma Steel Ball ou pata inicia a captura |
+
+Spin Field, limites, cadências, saídas, janelas, custos e a ruptura de entrada de ACT4 são adaptações originais. A arte nova gerada foi rejeitada pelo usuário e excluída: as 41 PNGs aprovadas permanecem idênticas à versão 5.0, conforme [prova de constância visual](evidence/rework-v6/visual-consistency.json). A apresentação utiliza os quadros existentes, preservando anatomia, paleta e escala; não reivindica novas poses desenhadas de mãos abrindo a ruptura.
