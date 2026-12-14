@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-14",
+  "branch": "codex/johnny-gyro-dupla-v1",
+  "pullRequest": 25,
+  "sourceCommit": "42efd3ea1ac5336a23b297d9e20898338debd0b3",
+  "engine": "483c58eaa55aeeee6c6cf590",
+  "visual": {
+    "unchangedApprovedPngs": 41,
+    "newSeparateSheets": 2,
+    "newBasePoses": 12,
+    "loadedInActualEngine": true,
+    "models": "Approved project Johnny and ACT4, original palettes and anatomy preserved",
+    "act4WorldHeightRange": [
+      140,
+      144
+    ],
+    "samuraiWorldHeight": 130
+  },
+  "typecheck": {
+    "passed": true
+  },
+  "productionBuild": {
+    "passed": true,
+    "warning": "Existing Vite chunks above 500 kB"
+  },
+  "vitest": {
+    "total": 2350,
+    "passed": 2350,
+    "failed": 0,
+    "suites": 233,
+    "workers": 2,
+    "testTimeoutMs": 20000,
+    "hookTimeoutMs": 20000,
+    "report": "full-unit-final.json"
+  },
+  "browser": {
+    "origin": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+    "distinctCasesPassed": 13,
+    "firstRound": {
+      "startTime": "2026-12-14T17:24:43.806Z",
+      "duration": 580388.775,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "finalRound": {
+      "startTime": "2026-12-14T17:37:10.438Z",
+      "duration": 205583.251,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "notes": "First round 12/13: old atlas whitelist omitted the two additional sheets and cell dimensions needed updating. Final seven affected/visual cases all passed, including that audit. Other six first-round cases unchanged by final presentation polish. Reports overlap and must not be summed as unique cases.",
+    "reports": [
+      "browser-first.json",
+      "browser-final.json"
+    ]
+  },
+  "publishedLan": {
+    "url": "http://127.0.0.1:3001",
+    "version": "483c58eaa55aeeee6c6cf590",
+    "counts": [
+      877,
+      877
+    ],
+    "fightFrames": [
+      620,
+      620
+    ],
+    "matchingStepHashes": 877,
+    "commands": [
+      "johnnyNailBullet",
+      "johnnyTea",
+      "johnnyTrackingHole",
+      "johnnyWormhole",
+      "johnnyCrossfire"
+    ],
+    "assisted": true,
+    "maxSpent": 5,
+    "fieldSeen": true,
+    "remoteSeen": true,
+    "holdSeen": true,
+    "mazeSeen": true,
+    "maxTransports": 2,
+    "divergences": 0
+  },
+  "performance": {
+    "frames": 180,
+    "elapsedMs": 2968.5,
+    "averageFps": 60.6366851945427,
+    "frameIntervalsMs": {
+      "median": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "max": 216.70000000000073
+    },
+    "simulationAndDrawMs": {
+      "median": 1.7999999970197678,
+      "p95": 2.4000000059604645,
+      "max": 4.299999997019768
+    },
+    "heapMiB": 54.85379409790039,
+    "horsePhase": "mounted",
+    "remaining": 90,
+    "notes": "Local headless Chrome, production preview. Includes actual requestAnimationFrame intervals; not a guarantee for other hardware or network latency."
+  },
+  "publication": {
+    "aliases": [
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+      "http://localhost/2025/M.S.F.D/"
+    ],
+    "verifiedFilesPerAlias": 296,
+    "verifiedSpritePngsPerAlias": 43
+  },
+  "limitations": [
+    "Standard USB gamepad mapper exercised with simulated input, not physical hardware.",
+    "LAN uses two independent clients on one machine, not two physical computers.",
+    "Three complete moving BOT matches use six simulation steps per rendered frame, labeled in video; no forced winner.",
+    "Videos are actual gameplay with no audio; reviewed samples, not every frame.",
+    "Python art test chain from npm test was not executed; full engine regression cited is Vitest."
+  ]
+}

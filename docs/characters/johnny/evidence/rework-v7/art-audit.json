@@ -1,0 +1,93 @@
+{
+  "audit": [
+    {
+      "name": "crossfire-v2",
+      "heights": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+      ],
+      "scale": 1
+    },
+    {
+      "name": "self-shot-v7",
+      "heights": [
+        74,
+        73,
+        74,
+        74,
+        73,
+        74
+      ],
+      "scale": 1
+    },
+    {
+      "name": "act4-super-v1",
+      "heights": [
+        183,
+        195,
+        198,
+        202,
+        206,
+        210
+      ],
+      "scale": 0.72
+    },
+    {
+      "name": "act4-rupture-v7",
+      "heights": [
+        195,
+        195,
+        195,
+        200,
+        199,
+        199
+      ],
+      "scale": 0.72
+    }
+  ],
+  "loaded": [
+    "johnny/movement-v1.png",
+    "johnny/mounted-v1.png",
+    "johnny/mounted-motion-v5.png",
+    "johnny/mounted-rider-v5.png",
+    "johnny/mounted-strikes-v5.png",
+    "johnny/mounted-reactions-v1.png",
+    "johnny/mount-transitions-v2.png",
+    "johnny/self-shot-v7.png",
+    "johnny/johnny-techniques-v3.png",
+    "johnny/johnny-relay-v1.png",
+    "johnny/reactions-v1.png",
+    "johnny/johnny-physical-v5.png",
+    "johnny/combat-v1.png",
+    "johnny/air-v1.png",
+    "johnny/specials-v2.png",
+    "johnny/portals-v2.png",
+    "johnny/crossfire-v2.png",
+    "johnny/tea-v2.png",
+    "johnny/gyro-v2.png",
+    "johnny/gyro-relay-v1.png",
+    "johnny/gyro-tactics-v3.png",
+    "johnny/gyro-cooperation-v5.png",
+    "johnny/tusk-act1-v2.png",
+    "johnny/tusk-physical-v5.png",
+    "johnny/tusk-act2-v2.png",
+    "johnny/tusk-act3-v2.png",
+    "johnny/tusk-act4-v2.png",
+    "johnny/act4-super-v1.png",
+    "johnny/act4-rupture-v7.png",
+    "johnny/act4-rush-a-v3.png",
+    "johnny/act4-rush-b-v3.png",
+    "johnny/act4-pursuit-v3.png",
+    "johnny/act4-heavy-v3.png",
+    "johnny/act4-impact-v2.png",
+    "johnny/slow-dancer-v1.png",
+    "johnny/valkyrie-v1.png",
+    "johnny/valkyrie-actions-v5.png",
+    "johnny/entrance-v5.png",
+    "johnny/spin-fx-v5.png"
+  ]
+}

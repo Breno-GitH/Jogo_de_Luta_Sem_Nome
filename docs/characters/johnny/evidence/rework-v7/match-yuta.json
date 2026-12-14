@@ -1,0 +1,54 @@
+{
+  "opponent": "yuta",
+  "phase": "finished",
+  "frames": 4279,
+  "round": 2,
+  "wins": [
+    0,
+    2
+  ],
+  "moves": [
+    [
+      "johnnyNailBarrage",
+      "johnnyTrackingHole",
+      "johnnyCrossfire",
+      "stand_light",
+      "stand_medium",
+      "stand_heavy",
+      "throw",
+      "crouch_medium",
+      "crouch_light",
+      "crouch_heavy",
+      "johnnyGoldenTandem",
+      "air_heavy",
+      "air_light",
+      "air_medium",
+      "johnnyInfiniteRotation"
+    ],
+    [
+      "yutaRikaPunch",
+      "stand_medium",
+      "stand_heavy",
+      "crouch_heavy",
+      "crouch_light",
+      "yutaCursedRush",
+      "air_heavy",
+      "throw",
+      "yutaDomain",
+      "air_light",
+      "stand_light",
+      "crouch_medium"
+    ]
+  ],
+  "positions": [
+    70,
+    85
+  ],
+  "captures": 0,
+  "lowest": 0,
+  "states": [
+    "defeat",
+    "victory"
+  ],
+  "errors": []
+}
