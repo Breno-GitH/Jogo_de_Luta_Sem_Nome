@@ -7,6 +7,7 @@ import { neutral } from "../src/engine/types";
 import { residualJohnnySpin } from "../src/engine/johnny-field";
 import { johnnyNetworkHurtboxes } from "../src/engine/johnny-network";
 import { spawnTrackingHole } from "../src/engine/johnny-powers";
+import { act4ActionAt } from "../src/engine/johnny-scene-data";
 function setup(side = 1) {
   const m = new Match(
     characters.johnny,
@@ -105,6 +106,8 @@ describe("7.0 preservation and presentation/contact invariants", () => {
     q.step();
     expect(q.b.health).toBeLessThan(hp);
     while (q.s.cinema!.age < 281) q.step();
+    expect(act4ActionAt(281)?.clip).toBe("slam");
+    expect(act4ActionAt(281)?.height).toBe(18);
     expect(q.b.y).toBe(q.s.cinema!.floor);
     q.ticks(16);
     expect(q.b.y).toBe(q.s.cinema!.floor);

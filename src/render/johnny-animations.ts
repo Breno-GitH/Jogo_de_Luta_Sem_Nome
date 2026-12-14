@@ -415,6 +415,8 @@ export const act4SuperAnimations: AnimationData = {
       ),
     ),
     idle: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8], true),
+    // Existing overhead-to-floor cels, with contact on the descending fist.
+    slam: cel("act4-heavy", [0, 1, 2, 4, 4, 5], [1, 1, 1, 1, 1, 1], false, 3),
     reveal: cel("act4-super", seq(0), [8, 8, 8, 8, 8, 8]),
     right: cel("act4-super", seq(6), [3, 3, 3, 3, 3, 3], true),
     left: cel("act4-super", seq(12), [3, 3, 3, 3, 3, 3], true),

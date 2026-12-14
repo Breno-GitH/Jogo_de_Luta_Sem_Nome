@@ -14,10 +14,13 @@ const clients: Socket[] = [],
   fight = [0, 0],
   hashes: [Map<number, string>, Map<number, string>] = [new Map(), new Map()],
   seen = new Set<string>();
+const networkTrace: object[] = [];
+let secondMazeOrdered = false;
 let fieldSeen = false,
   remoteSeen = false,
   holdSeen = false;
-let mazeSeen=false, maxTransports=0;
+let mazeSeen = false,
+  maxTransports = 0;
 let assisted = false,
   maxSpent = 0,
   resolveDone!: () => void,
@@ -76,9 +79,25 @@ try {
           remoteSeen ||= !!a.johnny.field.remote;
           holdSeen ||= a.johnny.field.plan?.delay > 0;
           mazeSeen ||= !!a.johnny.field.network.maze?.stored;
-          maxTransports=Math.max(maxTransports,a.johnny.field.network.transports);
+          maxTransports = Math.max(
+            maxTransports,
+            a.johnny.field.network.transports,
+          );
           assisted ||= a.johnny.assist.phase === "action";
           maxSpent = Math.max(maxSpent, a.johnny.ammo.spent);
+          if (i === 0 && t >= 480 && t % 10 === 0)
+            networkTrace.push({
+              t,
+              state: a.state,
+              move: a.moveId,
+              stateFrame: a.stateFrame,
+              meter: a.meter,
+              nails: a.johnny.nails,
+              maze: a.johnny.field.network.maze
+                ? { ...a.johnny.field.network.maze }
+                : null,
+              transports: a.johnny.field.network.transports,
+            });
           if (i === 0) {
             if (t === 10 || t === 11 || t === 12) {
               input.down = t < 12;
@@ -106,7 +125,16 @@ try {
             }
             if (t >= 304 && t <= 313) input.up = true;
             if (t === 516) input.pressed = ["heavy"];
-            if (t === 560) input.pressed = ["medium"];
+            const maze = a.johnny.field.network.maze;
+            if (
+              t >= 540 &&
+              maze?.releaseCount === 1 &&
+              maze.age - maze.lastRelease >= 24 &&
+              !secondMazeOrdered
+            ) {
+              input.pressed = ["medium"];
+              secondMazeOrdered = true;
+            }
           }
         }
         s.emit("match:input", {
@@ -157,8 +185,28 @@ try {
     "johnnyWormhole",
   ])
     if (!seen.has(id)) throw Error(`Missing live command ${id}`);
-  if (!assisted || !fieldSeen || !remoteSeen || !holdSeen || !mazeSeen || maxTransports < 2 || maxSpent < 3)
-    throw Error("Live Gyro/ammo not exercised");
+  if (
+    !assisted ||
+    !fieldSeen ||
+    !remoteSeen ||
+    !holdSeen ||
+    !mazeSeen ||
+    maxTransports < 2 ||
+    maxSpent < 3
+  )
+    throw Error(
+      "Live Gyro/ammo not exercised: " +
+        JSON.stringify({
+          assisted,
+          fieldSeen,
+          remoteSeen,
+          holdSeen,
+          mazeSeen,
+          maxTransports,
+          maxSpent,
+          networkTrace,
+        }),
+    );
   const result = {
     url: "http://127.0.0.1:3001",
     version: ENGINE_VERSION,

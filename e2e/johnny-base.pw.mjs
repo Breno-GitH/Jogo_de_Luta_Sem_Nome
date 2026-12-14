@@ -149,7 +149,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
             name,
           )
             ? 384
-            : /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3)\.png/.test(
+            : /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3|rupture-v7)\.png/.test(
                   name,
                 )
               ? 512
@@ -159,7 +159,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
             name,
           )
             ? 320
-            : /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3)\.png/.test(
+            : /johnny\/act4-(super-v1|impact-v2|rush-a-v3|rush-b-v3|pursuit-v3|heavy-v3|rupture-v7)\.png/.test(
                   name,
                 )
               ? 384
@@ -203,6 +203,8 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
       "entrance-v5",
       "spin-fx-v5",
       "act4-super-v1",
+      "act4-rupture-v7",
+      "self-shot-v7",
       "act4-impact-v2",
       "act4-rush-a-v3",
       "act4-rush-b-v3",
