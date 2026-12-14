@@ -26,7 +26,7 @@ export interface SpinBeat {
   hold?: number;
 }
 export const johnnySuperBeats: SpinBeat[] = [
-  { at: 1, damage: 35, visual: "rupture", hold: 8 },
+  { at: 58, damage: 35, visual: "rupture", hold: 8 },
   { at: 88, damage: 30, air: true, visual: "upper", hold: 3 },
   { at: 114, damage: 18, air: true, visual: "rush", hold: 0 },
   { at: 146, damage: 22, air: true, visual: "rush", hold: 0 },
@@ -34,7 +34,7 @@ export const johnnySuperBeats: SpinBeat[] = [
   { at: 188, damage: 25, visual: "heavy1", hold: 3 },
   { at: 208, damage: 30, air: true, visual: "heavy2", hold: 3 },
   { at: 245, damage: 20, air: true, visual: "pursuit", hold: 0 },
-  { at: 281, damage: 25, air: true, visual: "pursuit", hold: 0 },
+  { at: 281, damage: 25, visual: "slam", hold: 5 },
   { at: 320, damage: 105, visual: "rotation", hold: 6 },
 ];
 export const johnnySuperDuration = 342;
@@ -49,6 +49,7 @@ export interface Act4Action {
   weight: number;
 }
 export const johnnySuperActions: Act4Action[] = [
+  { start: 48, end: 76, contact: 58, clip: "rupture", height: 75, weight: 3 },
   { start: 76, end: 94, contact: 88, clip: "upper", height: 95, weight: 2 },
   ...[
     "rushA0",
@@ -87,14 +88,14 @@ export const johnnySuperActions: Act4Action[] = [
     "right",
     "left",
     "upper",
-    "finish",
+    "heavy2",
   ].map((clip, i) => ({
     start: 218 + i * 6,
     end: 224 + i * 6,
     contact: 221 + i * 6,
     clip,
     height: 60 + (i % 3) * 18,
-    weight: 1,
+    weight: i === 10 ? 3 : 1,
   })),
   { start: 308, end: 330, contact: 320, clip: "heavy3", height: 88, weight: 4 },
 ];

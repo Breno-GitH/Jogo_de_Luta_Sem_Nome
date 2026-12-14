@@ -147,7 +147,7 @@ test("Johnny 6.0 uses approved art for spatial field, territorial choices and th
         dirs = [];
       let spent = 0;
       for (let t = 0; t < 100; t++) {
-        await tick(q, t < 10 ? { direction: -side } : {});
+        await tick(q, t === 14 ? {pressed:["heavy"]} : t === 70 ? {pressed:["medium"]} : {});
         if (q.s.ammo.spent !== spent) {
           spent = q.s.ammo.spent;
           fired.push(q.m.combatFrame);

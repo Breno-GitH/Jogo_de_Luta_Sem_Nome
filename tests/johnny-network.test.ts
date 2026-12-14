@@ -82,7 +82,7 @@ describe("Johnny through two actual LAN clients", () => {
       let firstHorseHit = false,
         secondHorseHit = false;
       let lowest = 580;
-      for (let tick = 1; tick <= 900; tick++) {
+      for (let tick = 1; tick <= 1100; tick++) {
         // Exercise the real server's input rate limit at a normal client cadence.
         if (tick % 10 === 0)
           await new Promise((resolve) => setTimeout(resolve, 100));
@@ -102,10 +102,11 @@ describe("Johnny through two actual LAN clients", () => {
           frame.direction = tick === 213 ? 1 : -1;
           frame.pressed = [tick === 353 ? "heavy" : "medium"];
         }
-        if (tick === 451 || tick === 454) frame.down = true;
-        if (tick === 454) frame.pressed = ["medium"];
-        if (tick === 545) frame.pressed = ["light"];
-        if (tick >= 560 && tick < 790 && a.johnny!.horse.phase === "mounted") {
+        // Infinite Maze now lasts 109 frames: mount only after its real recovery.
+        if (tick === 491 || tick === 494) frame.down = true;
+        if (tick === 494) frame.pressed = ["medium"];
+        if (tick === 635) frame.pressed = ["light"];
+        if (tick >= 650 && tick < 1000 && a.johnny!.horse.phase === "mounted") {
           const enemy = m.fighters[1];
           if (Math.abs(enemy.x - a.x) > 110) opponentFrame.direction = -1;
           else if (!firstHorseHit && ["idle", "walk"].includes(enemy.state)) {
@@ -168,8 +169,8 @@ describe("Johnny through two actual LAN clients", () => {
       expect(seen.has("johnnySlowDancer")).toBe(true);
       expect(horsePhases.has("mounted")).toBe(true);
       expect(horsePhases.has("panic")).toBe(true);
-      expect(a.johnny!.nails).toBe(3);
-      expect(a.johnny!.ammo.spent).toBe(5);
+      expect(a.johnny!.nails).toBe(2);
+      expect(a.johnny!.ammo.spent).toBe(6);
       expect(a.health).toBeLessThan(739);
       expect(a.health).toBeGreaterThan(0);
       expect(580 - lowest).toBeGreaterThan(20);

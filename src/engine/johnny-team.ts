@@ -65,6 +65,7 @@ import {
 } from "./johnny-powers";
 
 export interface JohnnyShot {
+  networkPasses?: number;
   charged?: boolean;
   redirected?: boolean;
   low?: boolean;
@@ -72,7 +73,14 @@ export interface JohnnyShot {
   propertySpent?: boolean;
   variant?: "mounted";
   cast?: number;
-  kind?: "nail" | "drill" | "holeSeed" | "crossfire" | "wormhole" | "infinite";
+  kind?:
+    | "nail"
+    | "drill"
+    | "holeSeed"
+    | "crossfire"
+    | "wormhole"
+    | "infinite"
+    | "self";
   pierced?: boolean;
   id: number;
   move: string;

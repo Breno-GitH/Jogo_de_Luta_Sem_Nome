@@ -223,8 +223,8 @@ test("Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and f
         ricochet: "johnnyNailBarrage",
         transfer: "johnnyGoldenDrill",
         mark: "johnnyTrackingHole",
-        double: "johnnyCrossfire",
-        whirl: "johnnyCrossfire",
+        double: "johnnyGoldenTandem",
+        whirl: "johnnyGoldenTandem",
         muscle: "johnnyGoldenTandem",
         multi: "johnnyGoldenTandem",
       }[kind];
@@ -236,6 +236,7 @@ test("Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and f
         if (t === 5 && kind === "transfer")
           input = { ...n(), down: true, pressed: ["light"] };
         if (t === 5 && kind === "double") input.pressed = ["heavy"];
+        if (t === 5 && kind === "whirl") input.pressed = ["medium"];
         if (t === 5 && kind === "muscle")
           input = { ...n(), down: true, pressed: ["light"] };
         if (t === 0 && ["recoil", "guard"].includes(kind))
@@ -245,9 +246,9 @@ test("Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and f
         if (
           kind === "multi" &&
           s.assist.phase === "recover" &&
-          s.assist.actions < 3
+          s.assist.actions < 2
         )
-          input.pressed = s.assist.actions === 1 ? ["light"] : ["medium"];
+          input = {...n(),down:true,pressed:["light"]};
         if (t === 0 && kind === "glide")
           input = { ...n(), down: true, direction: -1, pressed: ["dash"] };
         if (t === 10 && kind === "glide") input.pressed = ["light"];
@@ -396,7 +397,7 @@ test("Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and f
       expect(row.hits, row.id).toBeGreaterThan(0);
       expect(row.spent).toBe(0);
     }
-    if (row.kind === "multi") expect(row.actions).toBe(3);
+    if (row.kind === "multi") expect(row.actions).toBe(2);
     if (row.kind === "guard") expect(row.guards).toBe(1);
     if (row.kind === "muscle") expect(row.muscle).toBe(true);
     if (row.kind === "panic") {

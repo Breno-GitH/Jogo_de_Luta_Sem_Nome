@@ -90,7 +90,8 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       expect(values).toHaveLength(3);
       expect(values.map(v=>Math.sign(v))).toEqual(aim<0?[-1,0,1]:[aim,aim,aim]);
       expect(q.s.nails).toBe(7);
-      expect(q.s.assist.phase).toBe("absent");
+      expect(q.s.assist.actions).toBe(1);
+      expect(q.s.powers.balls.some(b => b.style === "ground")).toBe(true);
     },
   );
   it.each([1, -1])(
@@ -133,7 +134,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(q.s.nails).toBe(9);
     expect(q.a.state).not.toBe("attack");
   });
-  it.each(["guard", "angle", "pierce", "confirm"] as const)(
+  it.each(["stabilize", "angle", "pierce", "confirm"] as const)(
     "Spin Transfer supplies only the selected %s property to the next precision nail",
     (property) => {
       const q = setup(1, 400);
@@ -283,7 +284,9 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     },
   );
   it("remote ACT3 with zero ammunition never invents an uppercut or automatic Gyro hit",()=>{
-    const q=setup(1,110);q.s.nails=0;expect(q.a.attack('johnnyWormhole')).toBe(true);
+    const q=setup(1,110);q.s.nails=0;expect(q.a.attack('johnnyWormhole')).toBe(false);
+    q.p.holes.push({x:q.a.x+180,y:580,life:200,age:20,armed:false,ready:true,direction:1,mode:"park",hits:[],cast:0} as never);
+    expect(q.a.attack('johnnyWormhole')).toBe(true);
     let hand=false;for(let t=0;t<70;t++){q.step();hand ||= !!q.s.field.remote;expect(q.b.state).not.toBe('grabbed');}
     expect(hand).toBe(true);expect(q.b.health).toBe(q.b.data.health);expect(q.s.ammo.spent).toBe(0);expect(q.s.assist.phase).toBe('absent');
   });
@@ -328,10 +331,10 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     const q = setup(1, 180),
       contacts: string[] = [],
       centers = new Set<number>();
-    q.a.attack("johnnyCrossfire");
+    q.a.attack("johnnyGoldenTandem");
     let orbit = false;
     for (let t = 0; t < 220; t++) {
-      q.step(t > 85 ? { direction: -1 } : {});
+      q.step(t === 5 ? {pressed:["medium"]} : t > 85 ? { direction: -1 } : {});
       for (const ball of q.p.balls)
         if (ball.phase === "orbit") {
           orbit = true;
@@ -351,7 +354,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(new Set(contacts).size).toBe(contacts.length);
     expect(q.p.balls.every((b) => b.phase === "available")).toBe(true);
     expect(q.s.assist.phase).toBe("absent");
-    expect(q.s.nails).toBe(9);
+    expect(q.s.nails).toBe(10);
   });
   it("a distant victim never takes damage from a whirling zone", () => {
     const q = setup(1, 400);

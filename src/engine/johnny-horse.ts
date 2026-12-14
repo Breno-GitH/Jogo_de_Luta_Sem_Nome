@@ -1,3 +1,4 @@
+import { johnnyAimVector } from "./johnny-combos";
 import type { Fighter, Match } from "./combat";
 import type { CharacterData, Move, Rect } from "./types";
 import { hasMainFloor } from "./arena-layouts";
@@ -382,6 +383,7 @@ export function mountedNailVector(
   y: number,
   speed = 14,
 ) {
+  if(f.johnny?.aim) return johnnyAimVector(f.facing,speed,f.johnny.aim);
   const box = f.opponent!.hurtbox(),
     dx = Math.max(60, (box.x + box.w / 2 - x) * f.facing),
     dy = box.y + box.h / 2 - y,

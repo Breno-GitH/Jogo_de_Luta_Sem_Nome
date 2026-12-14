@@ -1,3 +1,11 @@
+import {
+  newJohnnyNetwork,
+  beginJohnnyNetwork,
+  clearJohnnyNetwork,
+  inputJohnnyNetwork,
+  stepJohnnyNetwork,
+  type JohnnyNetwork,
+} from "./johnny-network";
 import type { Fighter, Match } from "./combat";
 import type { InputFrame, Move } from "./types";
 import { emitJohnnyNail } from "./johnny-ammo";
@@ -22,8 +30,12 @@ export interface SpatialExit {
   age: number;
   life: number;
   source: "hand" | "crossfire" | "hole" | "mark";
+  role?: "front" | "sky" | "reverse";
+  signal?: "idle" | "feint" | "warning" | "firing";
+  signalTick?: number;
 }
 export interface JohnnyField {
+  network: JohnnyNetwork;
   serial: number;
   plan: null | {
     cast: number;
@@ -43,6 +55,7 @@ export interface JohnnyField {
     aim: number;
     age: number;
     fired: boolean;
+    part?: "hand" | "torso";
   };
   residual: null | { x: number; y: number; life: number };
   coverage: number;
@@ -56,6 +69,7 @@ export interface JohnnyField {
   };
 }
 export const newJohnnyField = (): JohnnyField => ({
+  network: newJohnnyNetwork(),
   serial: 0,
   plan: null,
   exits: [],
@@ -93,6 +107,7 @@ export function beginJohnnyField(f: Fighter, move: string) {
     fired: [],
   };
   q.remote = null;
+  beginJohnnyNetwork(f, move);
   if (move === "johnnyGoldenTandem") {
     q.coverage = 200;
     q.ballBank = false;
@@ -107,6 +122,7 @@ export function beginJohnnyField(f: Fighter, move: string) {
 }
 export function clearJohnnyField(f: Fighter) {
   const q = f.johnny!.field;
+  clearJohnnyNetwork(f);
   q.plan = null;
   q.remote = null;
   q.exits = [];
@@ -132,11 +148,11 @@ export function addSpatialExit(
     life: 100,
     source,
   };
-  if (q.exits.length >= 2) q.exits.shift();
+  if (q.exits.length >= 3) q.exits.shift();
   q.exits.push(e);
   return e;
 }
-function preparedPoint(f: Fighter, high = false) {
+export function preparedPoint(f: Fighter, high = false) {
   const s = f.johnny!,
     q = s.field;
   const mark = s.tactics.mark;
@@ -195,6 +211,7 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
     a = s.assist;
   if (johnnyInterrupted(f) || f.match?.cinematicActive || f.match?.capture)
     return false;
+  if (inputJohnnyNetwork(f, input)) return true;
   if (
     f.state === "attack" &&
     [
@@ -228,6 +245,10 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
     if (b) {
       b.returnArmed = true;
       b.returnAge = 0;
+      b.returnVia = {
+        x: Math.max(50, Math.min(1230, b.x + f.facing * 95)),
+        y: f.groundY - (input.up ? 170 : input.down ? 25 : 75),
+      };
       f.meter -= 8;
       f.buffer.consume("light");
       return true;
@@ -249,7 +270,13 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
     const button = input.pressed.find((b) =>
       ["light", "medium", "heavy"].includes(b),
     );
-    if (button && f.stateFrame >= 3) {
+    if (
+      button &&
+      f.state === "attack" &&
+      f.moveId === "johnnyGoldenTandem" &&
+      f.stateFrame >= 3 &&
+      f.stateFrame <= 16
+    ) {
       q.coverage =
         input.direction === -f.facing
           ? 110
@@ -269,7 +296,7 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
                 ? "recoil"
                 : input.down
                   ? "muscle"
-                  : "ground";
+                  : "spinRicochet";
       q.ballBank = kind === "double" && !!input.up;
       const selecting =
         !a.launched &&
@@ -295,16 +322,23 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
   }
   if (q.residual && --q.residual.life <= 0) q.residual = null;
   if (johnnyInterrupted(f)) {
+    clearJohnnyNetwork(f);
     q.plan = null;
     q.remote = null;
     q.lesson = null;
     return;
   }
+  stepJohnnyNetwork(f);
   if (!p || f.state !== "attack" || p.cast !== s.cast || p.move !== f.moveId) {
     q.remote = null;
     return;
   }
   p.age++;
+  if (
+    p.move === "johnnyCrossfire" ||
+    (p.move === "johnnyWormhole" && !johnnyMounted(f))
+  )
+    return;
   const mounted = johnnyMounted(f),
     tick = f.stateFrame,
     variant = s.tactics.variant;
@@ -339,49 +373,9 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
       h.armed = !h.ready && variant !== "down";
       h.direction = variant === "back" ? -f.facing : f.facing;
       h.turns = 0;
+      h.speed = variant === "forward" ? 3.4 : 2.4;
       h.age = Math.max(h.age, 12);
       p.mode = "reactivate";
-    }
-    if (p.move === "johnnyWormhole" && !mounted) {
-      if (variant === "back" || variant === "forward") p.mode = "travel";
-      else {
-        p.mode = "remote";
-        const point = preparedPoint(f, variant === "up");
-        const e = addSpatialExit(f, point.x, point.y, point.source);
-        if (e)
-          q.remote = {
-            exit: e.id,
-            x: e.x,
-            y: e.y,
-            direction: e.direction,
-            aim: variant === "up" ? 1 : variant === "down" ? -1 : 0,
-            age: 0,
-            fired: false,
-          };
-      }
-    }
-    if (p.move === "johnnyCrossfire" && !mounted) {
-      p.mode =
-        variant === "up"
-          ? "delayed"
-          : variant === "forward"
-            ? "direct"
-            : variant === "back"
-              ? "opposed"
-              : "portal";
-      const point = preparedPoint(f, variant === "up");
-      addSpatialExit(f, point.x, point.y, "crossfire");
-      if (p.mode === "opposed") {
-        const behind = (point.x - f.opponent!.x) * f.facing > 0;
-        const x = Math.max(
-          55,
-          Math.min(
-            1225,
-            behind ? f.x + 110 * f.facing : point.x + 140 * f.facing,
-          ),
-        );
-        addSpatialExit(f, x, mainFloorHeight(m.arena, x) - 55, "crossfire");
-      }
     }
   }
   const released = (index: number, at: number, cb: () => void) => {
@@ -413,6 +407,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     const times = johnnyBarrageTimes(p.mode);
     times.forEach((at, i) =>
       released(i, at, () => {
+        if (i >= (q.network.crossing?.count ?? 3)) return;
         if (mounted)
           emitJohnnyNail(f, {
             move: p.move,
@@ -495,52 +490,8 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
         s.tactics.redirects++;
       } else fire(f, p.move, origin.x, origin.y, f.facing, 1, 11, "holeSeed");
     });
-  if (q.remote) {
-    const r = q.remote;
-    r.age++;
-    if (tick < 24) r.aim = f.input.up ? 1 : f.input.down ? -1 : r.aim;
-    released(0, 28, () => {
-      r.fired = fire(
-        f,
-        p.move,
-        r.x + 26 * r.direction,
-        r.y,
-        r.direction,
-        r.aim,
-        13,
-        "wormhole",
-      );
-    });
-  }
-  if (p.move === "johnnyCrossfire" && !mounted) {
-    const exits = q.exits.filter((e) => e.source === "crossfire"),
-      e = exits[0];
-    const remote = (i: number) => {
-      const out = exits[i] ?? e;
-      if (out)
-        fire(
-          f,
-          p.move,
-          out.x,
-          out.y,
-          out.direction,
-          out.y < f.y - 100 ? 1 : 0,
-          13,
-          "crossfire",
-        );
-    };
-    if (p.mode === "direct") {
-      released(0, 25, () =>
-        fire(f, p.move, origin.x, origin.y, f.facing, 0, 13),
-      );
-      released(1, 45, () => remote(0));
-    } else if (p.mode === "delayed") released(0, 43, () => remote(0));
-    else {
-      released(0, 25, () => remote(0));
-      if (p.mode === "opposed") released(1, 47, () => remote(1));
-    }
-  }
 }
+
 /** Holes are physical, finite surface hazards. Residual Golden Rectangle holes must be armed manually. */
 export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
   const s = f.johnny!,
@@ -574,7 +525,7 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
         h.direction = Math.sign(f.opponent!.x - h.x) || h.direction;
         h.turns++;
       }
-      const next = h.x + h.direction * 2.4;
+      const next = h.x + h.direction * (h.speed ?? 2.4);
       const floor = mainFloorHeight(m.arena, next);
       if (
         next < 45 ||
@@ -638,7 +589,15 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
     return !johnnySolid(m, { x: h.x - 10, y: h.y - 18, w: 20, h: 20 });
   });
 }
-export function residualJohnnySpin(f: Fighter, x: number, y: number) {
+export function residualJohnnySpin(
+  f: Fighter,
+  x: number,
+  y: number,
+  property?: string,
+) {
   f.johnny!.field.residual = { x, y, life: 100 };
+  const before = f.johnny!.powers.holes.length;
   spawnTrackingHole(f, x, undefined, true);
+  if (property === "stabilize" && f.johnny!.powers.holes.length > before)
+    f.johnny!.powers.holes.at(-1)!.life = 240;
 }

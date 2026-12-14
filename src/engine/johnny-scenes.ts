@@ -5,6 +5,7 @@ import { hasMainFloor } from "./arena-layouts";
 import { johnnySolid } from "./johnny-powers";
 import { johnnyMounted, johnnyStageMoving } from "./johnny-horse";
 import { assistReady } from "./johnny-assist";
+import { clearJohnnyNetwork } from "./johnny-network";
 import {
   johnnySuperId,
   johnnySuperDuration,
@@ -141,6 +142,7 @@ export function beginJohnnyScene(
   s.field.remote = null;
   s.field.exits = [];
   s.field.plan = null;
+  clearJohnnyNetwork(a);
   s.tactics.glide.active = false;
   s.tactics.mark = null;
   s.tactics.transfer = null;
@@ -179,6 +181,7 @@ export function cleanupJohnnyScene(
   a.johnny.assist.tick = 0;
   a.johnny.prelude = null;
   a.johnny.field.lesson = null;
+  clearJohnnyNetwork(a);
   for (const f of [a, b]) {
     f.buffer.clear();
     f.input = neutral();
@@ -310,7 +313,13 @@ export function stepJohnnyScene(
             ? 70 + Math.sin(t * 0.12) * 8
             : t < 218
               ? 70 + Math.max(0, t - 208) * 5
-              : 90 + Math.sin(t * 0.19) * 8);
+              : t < 268
+                ? 90 + Math.sin(t * 0.19) * 8
+                : t < 281
+                  ? 90 * (1 - ((t - 268) / 13) ** 2)
+                  : t < 308
+                    ? 0
+                    : 90 * Math.min(1, (t - 308) / 20));
     if (t >= 328) {
       const fall = Math.min(1, (t - 328) / 14);
       b.x = s.anchor + (225 + 70 * fall) * s.facing;
@@ -363,7 +372,7 @@ export function johnnyScenePose(f: Fighter) {
       clip:
         s.age < 76
           ? (f.data.reactionClips?.damageHeavy ?? "hitHeavy")
-          : s.age >= 340
+          : s.age >= 340 || s.age >= 281 && s.age < 308
             ? "defeat"
             : (f.data.reactionClips?.damageAir ?? "hitAir"),
       tick: s.age % 12,

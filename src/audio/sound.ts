@@ -13,6 +13,7 @@ import { eniesShotCount, eniesShotDelay, isEniesBombardment } from "../engine/en
 import { eventTiming } from "../engine/arena-events";
 import { assistBeat, assistSpecs } from "../engine/arena-assists";
 export type Cue =
+  | "infiniteNail"
   | "yutaRing" | "yutaSeal" | "yutaSky" | "yutaSpeech" | "yutaRelay" | "yutaLadder" | "yutaRelease"
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
   | "arenaWarning" | "arenaImpact" | "arenaDescent"
@@ -93,6 +94,7 @@ export class Sound {
   private lastCentipedeFrame = -1;
   private onlineRound?: string;
   private moves = ["", ""];
+  private johnnyNailCasts = ["", ""];
   private message = "";
   private musicGain?: GainNode;
   private musicTimer?: ReturnType<typeof setInterval>;
@@ -246,7 +248,11 @@ export class Sound {
         envelope.disconnect();
       };
     };
-    if (cue === "arenaHorn") {
+    if (cue === "infiniteNail") {
+      tone(1900, 110, .22, "sawtooth", .15);
+      tone(730, 1460, .13, "triangle", .2);
+      tone(180, 65, .26, "sine", .35, .04);
+    } else if (cue === "arenaHorn") {
       tone(147, 164, .32, "triangle", .12); tone(220, 196, .35, "sine", .07, .08);
     } else if (cue === "arenaCannon") {
       tone(137, 28, .32, "sawtooth", .25); tone(382, 94, .09, "square", .09);
@@ -463,6 +469,15 @@ export class Sound {
     } else if (cue === "menu") tone(660, 880, 0.06, "sine", 0.15);
   }
   tick(match: Match, onlineRound?: string) {
+    if (this.owner !== match) this.johnnyNailCasts = ["", ""];
+    match.fighters.forEach((f, seat) => {
+      const lesson = f.johnny?.field.lesson;
+      if (!lesson?.launched) return;
+      const key = `${match.round}:${lesson.cast}`;
+      if (this.johnnyNailCasts[seat] === key) return;
+      this.johnnyNailCasts[seat] = key;
+      this.play("infiniteNail");
+    });
     const activeAssist=match.arena.assists?.active;
     if(activeAssist&&!activeAssist.decorative&&!match.temporal.active){const phase=assistBeat(activeAssist).phase,key=`${match.round}:${activeAssist.serial}:${phase}`;if(key!==this.assistCue){this.assistCue=key;if(phase==="prepare")this.play("arenaWarning");else if(phase==="attack"){const cue=assistSpecs[activeAssist.id].cue;this.play(cue==="electric"?"feedbackSpark":cue==="ice"?"arenaGlass":cue==="void"?"introPresence":cue==="emerald"?"arenaMana":cue==="wind"?"chainWhoosh":"arenaImpact");}}}
     const tournament=match.arena.budokai?.sequence;

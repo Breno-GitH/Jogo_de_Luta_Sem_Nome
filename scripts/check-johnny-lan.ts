@@ -17,6 +17,7 @@ const clients: Socket[] = [],
 let fieldSeen = false,
   remoteSeen = false,
   holdSeen = false;
+let mazeSeen=false, maxTransports=0;
 let assisted = false,
   maxSpent = 0,
   resolveDone!: () => void,
@@ -74,6 +75,8 @@ try {
           fieldSeen ||= a.johnny.powers.holes.length > 0;
           remoteSeen ||= !!a.johnny.field.remote;
           holdSeen ||= a.johnny.field.plan?.delay > 0;
+          mazeSeen ||= !!a.johnny.field.network.maze?.stored;
+          maxTransports=Math.max(maxTransports,a.johnny.field.network.transports);
           assisted ||= a.johnny.assist.phase === "action";
           maxSpent = Math.max(maxSpent, a.johnny.ammo.spent);
           if (i === 0) {
@@ -102,6 +105,8 @@ try {
               }
             }
             if (t >= 304 && t <= 313) input.up = true;
+            if (t === 516) input.pressed = ["heavy"];
+            if (t === 560) input.pressed = ["medium"];
           }
         }
         s.emit("match:input", {
@@ -152,7 +157,7 @@ try {
     "johnnyWormhole",
   ])
     if (!seen.has(id)) throw Error(`Missing live command ${id}`);
-  if (!assisted || !fieldSeen || !remoteSeen || !holdSeen || maxSpent < 3)
+  if (!assisted || !fieldSeen || !remoteSeen || !holdSeen || !mazeSeen || maxTransports < 2 || maxSpent < 3)
     throw Error("Live Gyro/ammo not exercised");
   const result = {
     url: "http://127.0.0.1:3001",
@@ -166,11 +171,13 @@ try {
     fieldSeen,
     remoteSeen,
     holdSeen,
+    mazeSeen,
+    maxTransports,
     divergences: 0,
   };
   writeFileSync(
     process.argv[2] ??
-      "docs/characters/johnny/evidence/rework-v6/published-lan.json",
+      "docs/characters/johnny/evidence/rework-v7/published-lan.json",
     JSON.stringify(result, null, 2),
   );
   console.log(JSON.stringify(result));

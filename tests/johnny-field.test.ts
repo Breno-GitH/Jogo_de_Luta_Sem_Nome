@@ -147,17 +147,17 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     const q = setup();
     spawnTrackingHole(q.a, 520, undefined, true);
     q.a.attack("johnnyWormhole");
-    q.ticks(12);
+    q.ticks(20);
     expect(q.s.field.remote?.x).toBe(520);
     expect(q.s.field.exits[0].source).toBe("hole");
     expect(q.s.ammo.spent).toBe(0);
-    q.ticks(16);
+    q.ticks(15);
     expect(q.s.ammo.spent).toBe(1);
     expect(q.s.shots[0].x).toBeGreaterThan(520);
     expect(q.a.x).toBe(220);
   });
   it.each([1, -1])(
-    "ACT3 escape and advance do not attack or spend nails, side %s",
+    "cold ACT3 escape and advance pay only the self-shot, with no outgoing attack, side %s",
     (side) => {
       for (const d of [-1, 1]) {
         const q = setup(side),
@@ -165,32 +165,32 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
         q.a.attack("johnnyWormhole");
         q.ticks(35, { direction: (d * side) as -1 | 1 });
         expect((q.a.x - x) * d * side).toBeGreaterThan(70);
-        expect(q.s.ammo.spent).toBe(0);
+        expect(q.s.ammo.spent).toBe(1);
         expect(q.b.health).toBe(q.b.data.health);
         expect(q.s.field.remote).toBeNull();
         expect(q.m.cinematicActive).toBe(false);
       }
     },
   );
-  it("Crossfire announces at most two exits and separates opposite shots by 22 ticks", () => {
+  it("Infinite Maze announces three exits and emits no second nail without a manual order", () => {
     const q = setup(),
       at: number[] = [];
     q.a.attack("johnnyCrossfire");
     let spent = 0;
     for (let t = 0; t < 70; t++) {
       q.step(t < 10 ? { direction: -1 } : {});
-      expect(q.s.field.exits.length).toBeLessThanOrEqual(2);
+      expect(q.s.field.exits.length).toBeLessThanOrEqual(3);
       if (q.s.ammo.spent !== spent) {
         at.push(t + 1);
         spent = q.s.ammo.spent;
       }
     }
-    expect(at).toEqual([25, 47]);
-    expect(q.s.ammo.spent).toBe(2);
+    expect(at).toEqual([20]);
+    expect(q.s.ammo.spent).toBe(1);
     expect(q.m.cinematicActive).toBe(false);
   });
   it.each([
-    ["light", "ground"],
+    ["light", "spinRicochet"],
     ["medium", "spiral"],
     ["heavy", "double"],
   ] as const)(

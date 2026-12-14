@@ -5,6 +5,7 @@ import { johnnySolid } from "./johnny-powers";
 import { johnnyInterrupted } from "./johnny-tactics";
 import { hasMainFloor } from "./arena-layouts";
 export type AssistKind =
+  | "spinRicochet"
   | "ground"
   | "ricochet"
   | "ambush"
@@ -96,20 +97,33 @@ export function requestJohnnyAssist(
   const available = s.powers.balls.filter((b) => b.phase === "available");
   if (kind === "double" && available.length !== 2) return false;
   const coordinated = false;
-  const facing = f.facing,
-    target = Math.max(
+  const facing = f.facing;
+  let target = Math.max(
+    70,
+    Math.min(
+      1210,
+      f.x +
+        facing *
+          (["retreat", "recoil", "guard"].includes(kind)
+            ? 20
+            : coordinated
+              ? -20
+              : -65),
+    ),
+  );
+  if (["ground", "spinRicochet", "spiral", "double"].includes(kind)) {
+    const gap = Math.abs(f.opponent!.x - f.x),
+      range = s.field.coverage <= 110 ? 20 : s.field.coverage >= 300 ? 140 : 75;
+    const candidate = Math.max(
       70,
-      Math.min(
-        1210,
-        f.x +
-          facing *
-            (["retreat", "recoil", "guard"].includes(kind)
-              ? 20
-              : coordinated
-                ? -20
-                : -65),
-      ),
+      Math.min(1210, f.x + facing * Math.max(0, Math.min(range, gap - 95))),
     );
+    if (
+      hasMainFloor(m.arena, candidate) &&
+      !johnnySolid(m, { x: candidate - 25, y: f.groundY - 130, w: 50, h: 125 })
+    )
+      target = candidate;
+  }
   if (johnnySolid(m, { x: target - 25, y: f.groundY - 130, w: 50, h: 125 }))
     return false;
   const selected = needsBall(kind)
@@ -120,7 +134,7 @@ export function requestJohnnyAssist(
     kind,
     tick: 0,
     age: 0,
-    cooldown: ["guard", "retreat", "recoil"].includes(kind) ? 210 : 170,
+    cooldown: ["guard", "retreat", "recoil"].includes(kind) ? 170 : 110,
     cast: ++a.sequence,
     actions: 1,
     context: f.moveId === "johnnyGoldenTandem" ? "tandem" : "other",
@@ -161,6 +175,8 @@ export function requestJohnnyAssist(
       returnArmed: false,
       returnAge: 0,
       returnHit: false,
+      returnVia: undefined,
+      nailRedirected: false,
       banked: false,
       zoneAge: 0,
       zoneX: 0,
@@ -194,7 +210,7 @@ export function continueJohnnyAssist(
     !selecting &&
     (!["action", "recover"].includes(a.phase) ||
       (a.phase === "action" && a.tick < 20) ||
-      a.actions >= 3)
+      a.actions >= 2)
   )
     return false;
   if (needsBall(kind)) {
@@ -230,7 +246,7 @@ export function continueJohnnyAssist(
     a.phase = "action";
     a.tick = 0;
   }
-  a.cooldown = Math.max(a.cooldown, 120);
+  a.cooldown = Math.max(a.cooldown, 100);
   for (const b of balls)
     Object.assign(b, {
       phase: "windup",
@@ -251,6 +267,8 @@ export function continueJohnnyAssist(
       returnArmed: false,
       returnAge: 0,
       returnHit: false,
+      returnVia: undefined,
+      nailRedirected: false,
       banked: false,
       zoneAge: 0,
       zoneX: 0,
@@ -351,7 +369,19 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
     const dx = a.target - g.x;
     g.mode = "forward";
     g.tick = a.tick;
-    g.x += Math.sign(dx) * Math.min(Math.abs(dx), a.riding ? 23 : 19);
+    const next =
+      g.x + Math.sign(dx) * Math.min(Math.abs(dx), a.riding ? 23 : 19);
+    if (
+      next >= 45 &&
+      next <= 1235 &&
+      (!hasMainFloor(m.arena, next) ||
+        johnnySolid(m, { x: next - 23, y: g.y - 120, w: 46, h: 115 }))
+    ) {
+      cancelJohnnyAssist(f);
+      return;
+    }
+    g.x = next;
+    if (next >= 45 && next <= 1235) g.y = mainFloorHeight(m.arena, next);
     if (Math.abs(g.x - a.target) < 1) {
       g.x = a.target;
       a.phase = "action";
@@ -391,7 +421,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
               ? "pierce"
               : v === "down"
                 ? "confirm"
-                : "guard",
+                : "stabilize",
         life: 90,
       };
       a.launched = true;
@@ -519,7 +549,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
     g.tick = a.tick;
     if (
       a.tick >=
-      (a.context === "tandem" && a.actions < 3 && a.age < 145 ? 18 : 7)
+      (a.context === "tandem" && a.actions < 2 && a.age < 145 ? 24 : 7)
     ) {
       for (const ball of s.powers.balls)
         if (ball.phase === "windup") {

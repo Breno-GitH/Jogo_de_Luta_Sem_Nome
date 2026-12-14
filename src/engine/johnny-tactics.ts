@@ -10,7 +10,7 @@ import { hasMainFloor } from "./arena-layouts";
 import { canJohnnyFollow } from "./johnny-combos";
 import { johnnyMounted } from "./johnny-horse";
 
-export type SpinProperty = "angle" | "guard" | "pierce" | "confirm";
+export type SpinProperty = "angle" | "guard" | "pierce" | "confirm" | "stabilize";
 export interface JohnnyTactics {
   cast: number;
   hold: number;
@@ -339,30 +339,6 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
     if (t.hold >= 4) t.variant = d === -f.facing ? "back" : "forward";
     if (f.moveId === "johnnyNailBullet" || f.moveId === "johnnyNailBarrage")
       s.aim = t.variant === "up" ? -1 : t.variant === "down" ? 1 : 0;
-  }
-  if (
-    f.state === "attack" &&
-    f.moveId === "johnnyWormhole" &&
-    !johnnyMounted(f) &&
-    f.stateFrame === 8 &&
-    !s.powers.portal
-  ) {
-    if (t.variant === "back" || t.variant === "forward") {
-      const direction = t.variant === "back" ? -f.facing : f.facing;
-      s.powers.portal = {
-        cast: s.cast,
-        fromX: f.x,
-        fromY: f.y,
-        toX: safeJohnnyExit(
-          f,
-          f.x + direction * (t.variant === "back" ? 175 : 140),
-        ),
-        toY: f.y,
-        direction,
-        up: false,
-        committed: false,
-      };
-    }
   }
   t.echoes = t.echoes.filter((e) => {
     e.age++;

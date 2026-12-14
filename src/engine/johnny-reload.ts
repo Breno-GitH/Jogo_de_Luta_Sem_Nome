@@ -1,3 +1,4 @@
+import { inputJohnnyTeaSupport } from "./johnny-network";
 import type { Fighter } from "./combat";
 import type { InputFrame } from "./types";
 export const reloadTiming = {
@@ -41,6 +42,8 @@ export function inputJohnnyReload(f: Fighter, input: InputFrame) {
     return false;
   }
   if (s.horse.fall > 0 && r.phase === "prepare") return true;
+  if (inputJohnnyTeaSupport(f, input))
+    input = { ...input, direction: 0, pressed: [] };
   f.vx = 0;
   r.tick++;
   const recover = () => {

@@ -5,6 +5,7 @@ const layouts: Record<
   string,
   {
     rows: number;
+    columns?: number;
     reference: number;
     target: number;
     width?: number;
@@ -12,6 +13,8 @@ const layouts: Record<
     rowTargets?: number[];
   }
 > = {
+  "johnny/act4-rupture-v7.png": { rows: 2, columns: 3, reference: 0, target: 195, width: 512, height: 384 },
+  "johnny/self-shot-v7.png": { rows: 2, columns: 3, reference: 0, target: 74 },
   "johnny/entrance-v5.png": { rows: 2, reference: 0, target: 74 },
   "johnny/mounted-strikes-v5.png": {
     rows: 4,
@@ -135,12 +138,17 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
   const found = cache.get(image);
   if (found) return found;
   // The prepared atlas is the cache; do not also retain all temporary full-resolution cels.
-  const rows = registerArenaSheet(image, 6, layout.rows, false),
+  const rows = registerArenaSheet(
+      image,
+      layout.columns ?? 6,
+      layout.rows,
+      false,
+    ),
     atlas = document.createElement("canvas");
   const width = layout.width ?? 256,
     height = layout.height ?? 256,
     pivotY = height - 32;
-  atlas.width = 6 * width;
+  atlas.width = (layout.columns ?? 6) * width;
   atlas.height = height * layout.rows;
   const c = atlas.getContext("2d")!;
   c.imageSmoothingEnabled = false;

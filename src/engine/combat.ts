@@ -1,3 +1,4 @@
+import {johnnyNetworkHurtboxes} from "./johnny-network";
 import {inputJohnnyReload} from './johnny-reload';
 import {inputJohnnyTactics,driveJohnnyGlide,interceptJohnnyProjectiles,redirectableNail} from './johnny-tactics';
 import {canJohnnyFollow,confirmJohnnyRoute} from './johnny-combos';
@@ -460,6 +461,7 @@ export class Fighter {
         }
       }
     }
+    if(this.johnny) world.push(...johnnyNetworkHurtboxes(this));
     return world;
   }
   get invulnerability() {

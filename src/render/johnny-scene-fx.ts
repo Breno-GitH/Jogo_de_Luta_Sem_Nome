@@ -116,8 +116,8 @@ export function drawJohnnySceneCompanions(
       c,
       sheets,
       act4,
-      "reveal",
-      Math.floor((t * 48) / 58),
+      "rupture",
+      t,
       x,
       s.floor,
       s.facing,
@@ -133,8 +133,8 @@ export function drawJohnnySceneCompanions(
     x = b.x - 78 * s.facing,
     y = t >= 94 ? Math.min(s.floor, b.y + 25) : s.floor;
   if (t < 76) {
-    clip = "reveal";
-    tick = t - 58;
+    clip = "rupture";
+    tick = 57;
   } else if (action) {
     clip = action.clip;
     const before = t <= action.contact;
@@ -194,7 +194,14 @@ export function drawJohnnySceneEffects(
     if (atlas) {
       c.save();
       c.translate(b.x - 78 * s.facing, s.floor - 75);
-      c.scale(0.45 + Math.min(1, t / 45) * 0.6, 1.7);
+      // Two rims separate where the hands pull; the approved ACT3 texture
+      // remains visible at the edges without painting across ACT4's face.
+      const opening = Math.min(1, Math.max(0, (t - 12) / 34));
+      c.beginPath();
+      c.rect(-105, -125, 105 - opening * 70, 250);
+      c.rect(opening * 70, -125, 105 - opening * 70, 250);
+      c.clip();
+      c.scale(0.45 + Math.min(1, t / 45) * 0.6, 1.0);
       c.drawImage(
         atlas,
         Math.min(5, Math.floor(t / 10)) * 256,

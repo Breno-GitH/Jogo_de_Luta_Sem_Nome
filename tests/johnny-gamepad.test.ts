@@ -111,8 +111,8 @@ describe("Johnny with the real standard USB gamepad mapper", () => {
     const q = controller();
     q.step([13]);
     q.step([13, 15]);
-    q.step([15, 2]);
-    for (let t = 0; t < 5; t++) q.step([2]);
+    q.step([15, 0]);
+    for (let t = 0; t < 5; t++) q.step([0]);
     expect(q.a.johnny!.assist.phase).toBe("absent");
     q.step();
     q.step([2]);

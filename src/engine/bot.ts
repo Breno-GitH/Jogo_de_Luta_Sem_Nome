@@ -161,14 +161,21 @@ export class Bot {
         if(self.moveId==='johnnyCrossfire')return {...neutral(),pressed:[s.powers.balls.every(b=>b.phase==='available'||b.phase==='windup'&&s.assist.slots.includes(b.slot))?'heavy':'medium']};
       }
 
-      if(self.state==='attack'&&self.moveId==='johnnyGoldenTandem'&&age===5)return {...neutral(),pressed:[self.opponent!.x-self.x<180?'medium':'light']};
+      if(self.state==='attack'&&self.moveId==='johnnyGoldenTandem'&&age===5)return {...neutral(),pressed:[Math.abs(self.opponent!.x-self.x)<180?'medium':'light']};
       if(self.state==='attack'&&self.moveId==='johnnyNailBullet'&&age<=12)return {...neutral(),up:!!self.opponent?.airborne,nailHeld:this.difficulty==='hard'&&age<9};
-      if(s.tactics.glide.active)return neutral();
+      const network=s.field.network,maze=network.maze;
+      if(self.state==='attack'&&self.moveId==='johnnyCrossfire'&&maze){
+        if(maze.age===14)return {...neutral(),pressed:[self.opponent?.airborne?'medium':(Math.floor(match.combatFrame/120)%2?'heavy':'light')]};
+        if(maze.releaseCount===1&&maze.age-maze.lastRelease===24&&s.nails>0&&self.meter>=8)return {...neutral(),pressed:['medium']};
+      }
+      if(self.state==='attack'&&self.moveId==='johnnyWormhole'&&network.self?.age===4&&Math.abs(self.opponent!.x-self.x)<180)return {...neutral(),direction:-self.facing as 1|-1};
+      if(self.state==='attack'&&self.moveId==='johnnyWormhole'&&network.self && network.self.age<8&&Math.abs(self.opponent!.x-self.x)<180)return {...neutral(),direction:-self.facing as 1|-1};
+      if(s.assist.context==='tandem'&&s.assist.phase==='recover'&&s.assist.actions<2&&s.assist.tick===3&&self.meter>=8)return {...neutral(),down:true,pressed:['medium']};
+      if(s.tactics.glide.active)return s.tactics.glide.age===11&&s.powers.holes.some(h=>h.ready)?{...neutral(),pressed:['medium']}:neutral();
       if(['idle','walk','crouch'].includes(self.state)&&!self.airborne&&!t.glide.cooldown&&self.meter>=6&&s.nails<3&&Math.abs(self.x-self.opponent!.x)<130)return {...neutral(),direction:-self.facing as 1|-1,down:true,pressed:['dash']};
     }
 
     if(self.johnny?.reload.phase!=='off'&&self.johnny?.reload){return self.johnny.reload.loaded>=2?{...neutral(),direction:-self.facing as 1|-1}:neutral();}
-    if(self.johnny&&self.canStartSuper()&&Math.abs(self.x-self.opponent!.x)<1000)return {...neutral(),pressed:['ultimate']};
 
     if (
       match.phase !== "fight" ||
@@ -182,9 +189,6 @@ export class Bot {
       return match.capture ? this.chainInput(match, self) : neutral();
     }
     if (match.hitstop > 0) return neutral();
-    if (self.johnny && self.johnny.nails <= 2 && self.canStartSpecial('johnnyTea') &&
-        Math.abs(self.x-self.opponent!.x)>220 && this.queue.length===0)
-      return this.command([2,5,2],'light',self);
     const qte=self.yuta?.relay.qte;
     if(qte&&!["finished","miss"].includes(qte.phase)){
       if(qte.phase==="prompt"&&qte.age>=Math.floor(currentQte(qte).duration/2)){
@@ -411,6 +415,45 @@ export class Bot {
       );
     }
     const remaining = enemy.remaining - (now - enemy.frame);
+    if (self.johnny) {
+      const team = self.johnny;
+      const prepared = team.powers.holes.some(h => h.ready) || !!team.tactics.mark;
+      // Plans use the same delayed public observation as the rest of the BOT.
+      // Resource checks concern its own team; no opponent input is inspected.
+      if (self.canStartSuper() && distance > 140 && distance < 900 &&
+          ((enemy.phase === "recovery" && remaining > 20) ||
+           prepared && ["hitstun", "blockstun"].includes(enemy.state)))
+        return this.choose({...neutral(), pressed:["ultimate"]}, "confirmar Infinite Rotation");
+      if (team.nails <= 2 && distance > 230 && self.canStartSpecial("johnnyTea")) {
+        this.lastDecision = "recarregar parcialmente atrás da rede";
+        return this.command([2,5,2], "light", self);
+      }
+      if (distance < 155 && prepared && self.canStartSpecial("johnnyWormhole")) {
+        this.lastDecision = "recuar pelo buraco preparado";
+        return this.command([2,4], "medium", self);
+      }
+      if (distance >= 180 && this.chance(this.profile.special * 1.8)) {
+        const choice = this.random();
+        let id = "johnnyNailBullet", pattern = [2,6], button: Button = "light";
+        if (team.nails && !team.powers.holes.length && choice < .25) {
+          id = "johnnyTrackingHole"; pattern = [2,4];
+        } else if (team.nails && prepared && choice < .45) {
+          id = "johnnyCrossfire"; pattern = [2,4]; button = "heavy";
+        } else if (team.nails && choice < .65) {
+          id = "johnnyNailBarrage"; button = "medium";
+        } else if (team.nails && choice < .8) {
+          id = "johnnyGoldenDrill"; button = "heavy";
+        } else if (!team.nails || choice > .92) {
+          id = "johnnyGoldenTandem"; pattern = [2,5,2]; button = "heavy";
+        }
+        if (self.canStartSpecial(id)) {
+          this.lastDecision = `Spin Network · ${id}`;
+          return this.command(pattern, button, self);
+        }
+      }
+      if (distance > 240)
+        return this.choose({direction:distance > 670 ? toward : 0, down:false, pressed:[]}, "manter distância de zoneamento");
+    }
     if (
       enemy.state === "attack" &&
       enemy.phase === "recovery" &&

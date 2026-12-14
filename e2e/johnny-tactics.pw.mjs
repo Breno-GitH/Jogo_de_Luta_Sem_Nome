@@ -168,15 +168,15 @@ test("Johnny spatial regression: nine commands, strategic Gyro calls and defensi
         ricochet: "johnnyNailBarrage",
         transfer: "johnnyGoldenDrill",
         mark: "johnnyTrackingHole",
-        double: "johnnyCrossfire",
-        whirl: "johnnyCrossfire",
+        double: "johnnyGoldenTandem",
+        whirl: "johnnyGoldenTandem",
         recoil: "",
         guard: "",
         remote: "johnnyWormhole",
       }[kind];
       const family = ["ricochet", "transfer"].includes(kind)
         ? 0
-        : ["mark", "double", "remote", "whirl"].includes(kind)
+        : ["mark", "remote"].includes(kind)
           ? 1
           : 2;
       const button = ["ricochet", "remote"].includes(kind)
@@ -197,7 +197,7 @@ test("Johnny spatial regression: nine commands, strategic Gyro calls and defensi
                 : n();
         else if (
           t === 8 &&
-          ["ricochet", "transfer", "mark", "double"].includes(kind)
+          ["ricochet", "transfer", "mark", "double", "whirl"].includes(kind)
         )
           input = {
             ...n(),
@@ -392,7 +392,7 @@ test("Johnny spatial regression: nine commands, strategic Gyro calls and defensi
     if (row.kind === "remote") {
       expect(row.seen).toBe(false);
       expect(row.remoteFired).toBe(true);
-      expect(row.nails).toBe(9);
+      expect(row.nails).toBe(8);
     } else expect(row.seen).toBe(true);
     expect(row.assist).toBe("absent");
     expect(row.cinematic).toBe(false);

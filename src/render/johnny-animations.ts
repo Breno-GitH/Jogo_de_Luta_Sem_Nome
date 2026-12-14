@@ -54,6 +54,10 @@ export const johnnyAnimations: AnimationData = {
   scale: 1,
   clips: {
     ...johnnyMountedClips,
+    johnnySelfShot: {
+      ...cel("self-shot", seq(0), [6, 6, 4, 6, 26, 14], false, 7),
+      columns: 3,
+    },
     johnnyNailGlide: cel(
       "johnny-techniques",
       seq(18),
@@ -284,6 +288,15 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     );
     return;
   }
+  if (
+    f.state === "attack" &&
+    f.moveId === "johnnyWormhole" &&
+    f.johnny?.field.network.self
+  ) {
+    a.update("johnnySelfShot");
+    a.seekTick(f.stateFrame);
+    return;
+  }
   if (f.state === "attack" && f.moveId === "johnnyInfiniteRotation") {
     a.update(
       f.johnny?.field.lesson?.mounted
@@ -388,6 +401,7 @@ export const act4SuperAnimations: AnimationData = {
   pivot: { x: 256, y: 352 },
   scale: 1,
   clips: {
+    rupture: { sheet: "johnny/act4-rupture-v7.png", columns: 3, frames: [0, 1, 2, 3, 4, 5], durations: [8, 8, 10, 10, 12, 10], ticks: 1, loop: false },
     ...Object.fromEntries(
       ["rush-a", "rush-b", "pursuit", "heavy"].flatMap((group) =>
         Array.from({ length: 4 }, (_, row) => [

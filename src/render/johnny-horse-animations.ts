@@ -147,6 +147,8 @@ export function johnnyBodyYOffset(f: Fighter) {
     const t = f.stateFrame;
     return t >= 24 && t < 44 ? -Math.sin(((t - 24) / 20) * Math.PI) * 42 : 0;
   }
+  const spatial=f.johnny?.field.network?.self;
+  if(spatial?.mode === "transfer" && f.state === "attack" && spatial.age >= 16 && spatial.age < 40) return spatial.age<28?(spatial.age-16)*6:(40-spatial.age)*6;
   const h = f.johnny?.horse;
   return !h
     ? 0

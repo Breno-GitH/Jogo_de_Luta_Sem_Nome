@@ -99,7 +99,7 @@ import { yutaAnimations } from "./yuta-animations";
 import { johnnyAnimations, gyroAnimations, tuskAnimations,act4SuperAnimations } from './johnny-animations';
 import { prepareJohnnySheet } from './johnny-art';
 import {slowDancerAnimations,valkyrieAnimations,johnnyBodyYOffset} from './johnny-horse-animations';
-import { drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals } from './johnny-fx';
+import { clipJohnnySpatialBody, drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals } from './johnny-fx';
 import { prepareYutaSheet } from "./yuta-art";
 import { drawYutaTechniques, yutaTechniqueCamera } from "./yuta-copy-fx";
 import { rikaV5Sheets, rikaV5Grid } from "./rika-v5-art";
@@ -870,6 +870,7 @@ export class Renderer {
       for (const pose of kagunes)
         if (pose.layer === "behind" || kakujaActor) drawKagune(c, pose, f.facing as 1 | -1);
       c.save();
+      if(f.johnny) clipJohnnySpatialBody(c,f);
       c.translate(this.presentations[i].renderRootX(f), Math.round(f.y + johnnyBodyYOffset(f)));
       const sprite = this.presentations[i].animator.sprite();
       c.scale(f.facing * sprite.scale, sprite.scale);

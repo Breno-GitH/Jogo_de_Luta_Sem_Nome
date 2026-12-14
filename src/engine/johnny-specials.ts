@@ -3,7 +3,7 @@ import type { CommandBuffer } from "./input";
 
 export const johnnyTechniques = {
   johnnyNailBullet: {
-    name: "Nail Precision",
+    name: "Nail Precision: Spin Shot",
     family: 0,
     button: "light",
     nails: 1,
@@ -16,7 +16,7 @@ export const johnnyTechniques = {
     air: true,
   },
   johnnyNailBarrage: {
-    name: "Rotating Nail Barrage",
+    name: "Gyro's Crossing Fire",
     family: 0,
     button: "medium",
     nails: 1,
@@ -29,7 +29,7 @@ export const johnnyTechniques = {
     air: true,
   },
   johnnyGoldenDrill: {
-    name: "Golden Rectangle Nail",
+    name: "Golden Rectangle: Afterspin",
     family: 0,
     button: "heavy",
     nails: 1,
@@ -42,7 +42,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyTrackingHole: {
-    name: "Moving Wormhole",
+    name: "ACT2: The Hunting Hole",
     family: 1,
     button: "light",
     nails: 1,
@@ -55,33 +55,33 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyWormhole: {
-    name: "Spatial Manipulation",
+    name: "ACT3: Self-Shot — Dimensional Body",
     family: 1,
     button: "medium",
     nails: 0,
     act: 3,
     startup: 12,
     active: 20,
-    recovery: 19,
+    recovery: 30,
     damage: 0,
     releases: [],
     air: false,
   },
   johnnyCrossfire: {
-    name: "Wormhole Crossfire",
+    name: "ACT3: Infinite Maze",
     family: 1,
     button: "heavy",
     nails: 1,
     act: 3,
     startup: 25,
-    active: 26,
+    active: 48,
     recovery: 36,
     damage: 31,
     releases: [25, 31],
     air: false,
   },
   johnnyTea: {
-    name: "Chá de ervas",
+    name: "Tea Time: Tactical Recovery",
     family: 2,
     button: "light",
     nails: 0,
@@ -94,7 +94,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnySlowDancer: {
-    name: "Slow Dancer",
+    name: "Slow Dancer: Steel Ball Run",
     family: 2,
     button: "medium",
     nails: 0,
@@ -107,7 +107,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyGoldenTandem: {
-    name: "Gyro's Golden Territory",
+    name: "Gyro Zeppeli: Master of Spin",
     family: 2,
     button: "heavy",
     nails: 0,

@@ -67,14 +67,14 @@ test("approved Tusk models execute the real special attacks, portals and two phy
     delete result.png;
     records.push(result);
     expect(result.started).toBe(true);
-    expect(result.clip).toBe(id === "johnnyWormhole" ? "johnnyCrossfire" : id);
+    expect(result.clip).toBe(id === "johnnyWormhole" ? "johnnySelfShot" : id);
     expect(result.balls).toHaveLength(2);
     if (result.act !== undefined) expect(result.act).toBeLessThan(4);
     if (id === "johnnyGoldenTandem") {
       expect(result.distance).toBeLessThanOrEqual(440);
       expect(result.assist).not.toBe("absent");
     }
-    if (id === "johnnyNailBarrage") expect(result.assist).toBe("absent");
+    if (id === "johnnyNailBarrage") expect(result.assist).toBe("action");
   }
   const distantTandem = await page.evaluate(() => {
     const l = window.arenaLab;
