@@ -15,6 +15,7 @@ import {
   type AssistKind,
 } from "./johnny-assist";
 import { johnnyAimVector } from "./johnny-combos";
+import { johnnyCommand } from "./johnny-specials";
 import type { SteelBall } from "./johnny-powers";
 
 type BodyMode = "finger" | "upper" | "transfer" | "feint";
@@ -38,6 +39,8 @@ export interface JohnnyNetwork {
     fired: boolean;
     transported: boolean;
     exit: number | null;
+    secondAt?: number;
+    secondFired?: boolean;
   };
   maze: null | {
     cast: number;
@@ -53,6 +56,8 @@ export interface JohnnyNetwork {
     lastRelease: number;
     releaseCount: number;
     mounted: boolean;
+    recursiveId?: number;
+    recursiveUsed?: boolean;
   };
   crossing: null | {
     cast: number;
@@ -89,7 +94,8 @@ export function beginJohnnyNetwork(f: Fighter, id: string) {
   const n = networkOf(f),
     s = f.johnny!;
   n.self = null;
-  n.maze = null;
+  // A launched network remains alive while Johnny recovers or starts another action.
+  if (!n.maze?.exits.length) n.maze = null;
   n.crossing = null;
   if (id === "johnnyWormhole" && !johnnyMounted(f))
     n.self = {
@@ -145,8 +151,23 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
   const button = input.pressed.find((b) =>
     ["light", "medium", "heavy"].includes(b),
   );
+  if (button && ["idle","walk","crouch","landing"].includes(f.state) &&
+      johnnyCommand(f.buffer,button)) return false;
   const self = n.self;
   if (self && f.moveId === "johnnyWormhole" && f.state === "attack") {
+    if (button && !input.down && self.fired && !self.secondAt && self.age >= 36 &&
+        self.age <= 48 && s.nails > 0 && f.meter >= 6 && self.mode !== "transfer") {
+      const old = s.field.exits.find(e => e.id === self.exit);
+      const x = (old?.x ?? f.x) + f.facing * (button === "heavy" ? 110 : -90);
+      const e = addSpatialExit(f, x, mainFloorHeight(f.match!.arena, x) - (button === "medium" ? 165 : 51), "hand");
+      if (e) {
+        e.signal = "warning"; e.signalTick = 0;
+        self.exit = e.id; self.secondAt = self.age + 8;
+        s.field.remote = null;
+        f.meter -= 6; f.stateFrame = 28;
+        consume(f, input); return true;
+      }
+    }
     if (
       input.pressed.includes("dash") &&
       self.age >= 10 &&
@@ -172,8 +193,8 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
   const maze = n.maze;
   if (
     maze &&
-    f.state === "attack" &&
-    f.moveId === "johnnyCrossfire" &&
+    ((f.state === "attack" && f.moveId === "johnnyCrossfire") ||
+      (["idle", "walk", "crouch"].includes(f.state) && input.up)) &&
     button &&
     maze.age >= 12
   ) {
@@ -187,7 +208,7 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
             : "ground",
         input,
       );
-    const pick = button === "light" ? 0 : button === "medium" ? 1 : 2;
+    const pick = button === "light" ? 0 : button === "medium" ? 1 : input.up ? 3 : 2;
     if (maze.releaseCount === 0 && maze.age <= 36) {
       const old = s.field.exits.find((e) => e.id === maze.exits[maze.selected]);
       if (old && maze.selected !== pick) {
@@ -204,7 +225,7 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
       maze.releaseCount === 1 &&
       maze.emitted === 1 &&
       maze.age - maze.lastRelease >= 20 &&
-      maze.age <= 78 &&
+      maze.age <= 120 &&
       s.nails > 0 &&
       f.meter >= 8
     ) {
@@ -213,6 +234,18 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
       maze.nextAt = maze.age + 4;
       consume(f, input);
       return true;
+    }
+  }
+  if (maze && maze.releaseCount === 1 && !maze.recursiveUsed && input.up &&
+      input.pressed.includes("dash") && f.meter >= 8) {
+    const nail = s.shots.find(p => p.cast === maze.cast && p.move === "johnnyCrossfire" &&
+      !p.pierced && (p.networkPasses ?? 0) === 1 && p.life > 18);
+    if (nail) {
+      maze.recursiveUsed = true; maze.recursiveId = nail.id;
+      maze.entryX = nail.x + nail.vx * 3; maze.entryY = nail.y + nail.vy * 3;
+      maze.selected = (maze.selected + 1) % maze.exits.length;
+      maze.warningAt = maze.age; f.meter -= 8;
+      consume(f, input); return true;
     }
   }
   if (
@@ -247,7 +280,7 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
     return orderJohnnyNetwork(
       f,
       button === "light"
-        ? "spinRicochet"
+        ? "recoil"
         : button === "medium"
           ? "spiral"
           : "double",
@@ -283,6 +316,8 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
     a.cooldown = Math.max(a.cooldown, 110);
     n.feints++;
     n.feintLife = 22;
+    if (f.state === "attack" && f.moveId === "johnnyNailBarrage" && f.stateFrame >= 13)
+      f.setState("throwRecover");
     consume(f, input);
     return true;
   }
@@ -361,6 +396,11 @@ function createMazeExits(f: Fighter) {
           : f.x + f.facing * 450,
       y: floor(f.x + f.facing * 450) - 55,
       role: "reverse" as const,
+    },
+    {
+      x: f.x + f.facing * 340,
+      y: floor(f.x + f.facing * 340) - 24,
+      role: "low" as const,
     },
   ];
   for (const point of choices) {
@@ -487,7 +527,9 @@ export function stepJohnnyNetwork(f: Fighter) {
           if (f.input.up) q.remote.aim = 1;
           else if (f.input.down) q.remote.aim = -1;
         }
-        if (t >= 34 && !self.fired) {
+        if ((t >= 34 && !self.fired) ||
+            (self.secondAt && self.age >= self.secondAt && !self.secondFired)) {
+          if (self.fired) self.secondFired = true;
           self.fired = true;
           const r = q.remote,
             v = johnnyAimVector(r.direction, 13, r.aim);
@@ -538,7 +580,7 @@ export function stepJohnnyNetwork(f: Fighter) {
   }
   const maze = n.maze;
   if (maze) {
-    if (!live(f, maze.cast, "johnnyCrossfire")) {
+    if (johnnyInterrupted(f) || maze.age > 145 || !maze.exits.length && !live(f, maze.cast, "johnnyCrossfire")) {
       n.maze = null;
     } else {
       maze.age++;
@@ -565,8 +607,8 @@ export function stepJohnnyNetwork(f: Fighter) {
           y = f.y - (maze.mounted ? 145 : 51);
         if (
           emitJohnnyNail(f, {
-            move: f.moveId,
-            cast: s.cast,
+            move: "johnnyCrossfire",
+            cast: maze.cast,
             kind: "crossfire",
             x,
             y,
@@ -595,7 +637,7 @@ export function stepJohnnyNetwork(f: Fighter) {
         if (validJohnnyPortal(f, exit.x, exit.y)) {
           const v = johnnyAimVector(
             exit.direction,
-            13,
+            17,
             exit.role === "sky" ? 1 : 0,
           );
           s.shots.push({
@@ -608,6 +650,7 @@ export function stepJohnnyNetwork(f: Fighter) {
             ...v,
             direction: exit.direction,
             redirected: true,
+            low: exit.role === "low",
             networkPasses: (p.networkPasses ?? 0) + 1,
           });
           n.transports++;
@@ -632,7 +675,7 @@ export function transportJohnnyNail(f: Fighter, p: JohnnyShot, volume: Rect) {
     p.kind === "infinite" ||
     p.kind === "self" ||
     p.pierced ||
-    (p.networkPasses ?? 0) >= 1 ||
+    (p.networkPasses ?? 0) >= (maze.recursiveId === p.id ? 2 : 1) ||
     p.cast !== maze.cast ||
     p.move !== "johnnyCrossfire"
   )
@@ -648,6 +691,31 @@ export function transportJohnnyNail(f: Fighter, p: JohnnyShot, volume: Rect) {
     return false;
   maze.stored = { ...p };
   return true;
+}
+/** The exact same mask is used by the renderer and physical body subtraction. */
+export function johnnyOccludedBody(f: Fighter): Rect | undefined {
+  const self = f.johnny?.field.network?.self;
+  if (!self || f.state !== "attack" || f.stateFrame < 16 || f.stateFrame >= 48 ||
+      self.mode === "feint" || self.mode === "transfer") return;
+  return self.mode === "upper"
+    ? {x:f.x-(f.facing>0?22:48), y:f.y-77, w:70, h:43}
+    : {x:f.x+(f.facing>0?30:-90), y:f.y-65, w:60, h:30};
+}
+/** Keep exposed fragments vulnerable; remove only the flesh actually occluded by ACT3. */
+export function johnnySpatialBodyHurtboxes(f: Fighter, boxes: Rect[]): Rect[] {
+  const cut = johnnyOccludedBody(f);
+  if (!cut) return boxes;
+  return boxes.flatMap(b => {
+    const left=Math.max(b.x,cut.x), right=Math.min(b.x+b.w,cut.x+cut.w);
+    const top=Math.max(b.y,cut.y), bottom=Math.min(b.y+b.h,cut.y+cut.h);
+    if (right<=left || bottom<=top) return [b];
+    return [
+      {x:b.x,y:b.y,w:b.w,h:top-b.y},
+      {x:b.x,y:bottom,w:b.w,h:b.y+b.h-bottom},
+      {x:b.x,y:top,w:left-b.x,h:bottom-top},
+      {x:right,y:top,w:b.x+b.w-right,h:bottom-top},
+    ].filter(r=>r.w>0&&r.h>0);
+  });
 }
 /** Remote flesh remains punishable. The normal body is never made invulnerable. */
 export function johnnyNetworkHurtboxes(f: Fighter): Rect[] {

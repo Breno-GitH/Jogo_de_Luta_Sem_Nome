@@ -23,6 +23,7 @@ export type AssistKind =
   | SupportKind;
 export type SupportKind = "tea" | "mount" | "muscle" | "cavalry";
 export interface JohnnyAssist {
+  delay?: number;
   phase: "absent" | "enter" | "action" | "recover" | "exit";
   kind: AssistKind | SupportKind;
   actions: number;
@@ -134,7 +135,7 @@ export function requestJohnnyAssist(
     kind,
     tick: 0,
     age: 0,
-    cooldown: ["guard", "retreat", "recoil"].includes(kind) ? 170 : 110,
+    cooldown: ["guard", "retreat"].includes(kind) ? 100 : 74,
     cast: ++a.sequence,
     actions: 1,
     context: f.moveId === "johnnyGoldenTandem" ? "tandem" : "other",
@@ -144,12 +145,13 @@ export function requestJohnnyAssist(
     launched: false,
     riding: kind === "horseback" || kind === "cavalry",
     coordinated,
+    delay: 0,
     slots: selected.map((b) => b.slot),
     releases: [],
   });
   // Preserve the user's short 155px physical approach rather than traversing the arena.
   Object.assign(s.gyro, {
-    x: target - facing * 155,
+    x: target - facing * (["recoil","transfer"].includes(kind) ? 54 : 155),
     y: mainFloorHeight(m.arena, target),
     facing,
     mode: "forward",
@@ -200,7 +202,7 @@ export function continueJohnnyAssist(
     johnnyStageMoving(m) ||
     a.phase === "absent" ||
     a.phase === "exit" ||
-    a.age > 145 ||
+    a.age > 180 ||
     Math.abs(s.gyro.x - f.x) > 260
   )
     return false;
@@ -246,7 +248,7 @@ export function continueJohnnyAssist(
     a.phase = "action";
     a.tick = 0;
   }
-  a.cooldown = Math.max(a.cooldown, 100);
+  a.cooldown = Math.max(a.cooldown, 55);
   for (const b of balls)
     Object.assign(b, {
       phase: "windup",
@@ -411,7 +413,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
       ? "cover"
       : "throw";
     g.tick = a.tick;
-    if (a.kind === "transfer" && a.tick === 10) {
+    if (a.kind === "transfer" && a.tick === 8) {
       const v = s.tactics.variant;
       s.tactics.transfer = {
         property:
@@ -473,8 +475,8 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
       }
     } else if (
       ["retreat", "recoil"].includes(a.kind) &&
-      a.tick >= 12 &&
-      a.tick <= 16 &&
+      a.tick >= (a.kind === "recoil" ? 5 : 10) &&
+      a.tick <= (a.kind === "recoil" ? 9 : 15) &&
       !a.launched
     ) {
       const volume = {
@@ -491,10 +493,10 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
             startup: 0,
             active: 1,
             recovery: 0,
-            damage: 18,
-            stun: 13,
+            damage: 28,
+            stun: 18,
             blockstun: 10,
-            push: 13,
+            push: 16,
             launch: -2,
             rank: 2,
             level: "mid",
@@ -533,14 +535,14 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
                 : a.kind === "spiral"
                   ? 15
                   : 18;
-        if (a.tick >= at && !a.releases.includes(i)) {
+        if (a.tick >= at + (a.delay ?? 0) && !a.releases.includes(i)) {
           a.releases.push(i);
           release(f, a.slots[i], i);
           a.launched = true;
         }
       }
     }
-    if (a.tick > (a.kind === "double" ? 38 : a.kind === "guard" ? 28 : 30)) {
+    if (a.tick > (a.kind === "double" ? 46 : a.kind === "spiral" ? 64 : a.kind === "guard" ? 28 : 38)) {
       a.phase = "recover";
       a.tick = 0;
     }
@@ -549,7 +551,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
     g.tick = a.tick;
     if (
       a.tick >=
-      (a.context === "tandem" && a.actions < 2 && a.age < 145 ? 24 : 7)
+      (a.context === "tandem" && a.actions < 2 && a.age < 180 ? 36 : 7)
     ) {
       for (const ball of s.powers.balls)
         if (ball.phase === "windup") {

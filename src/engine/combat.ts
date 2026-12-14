@@ -1,6 +1,6 @@
-import {johnnyNetworkHurtboxes} from "./johnny-network";
+import {johnnyNetworkHurtboxes,johnnySpatialBodyHurtboxes} from "./johnny-network";
 import {inputJohnnyReload} from './johnny-reload';
-import {inputJohnnyTactics,driveJohnnyGlide,interceptJohnnyProjectiles,redirectableNail} from './johnny-tactics';
+import {inputJohnnyTactics,driveJohnnyGlide,interceptJohnnyProjectiles,redirectableNail,johnnyGoldenSkin} from './johnny-tactics';
 import {canJohnnyFollow,confirmJohnnyRoute} from './johnny-combos';
 import {johnnySuperId} from './johnny-scene-data';
 import {canJohnnySuper,johnnyScene,auditJohnnyScenes,stepJohnnyScene,beginJohnnyScene,johnnyApprovedBeat,type JohnnyScene} from './johnny-scenes';
@@ -461,7 +461,7 @@ export class Fighter {
         }
       }
     }
-    if(this.johnny) world.push(...johnnyNetworkHurtboxes(this));
+    if(this.johnny) return [...johnnySpatialBodyHurtboxes(this,world),...johnnyNetworkHurtboxes(this)];
     return world;
   }
   get invulnerability() {
@@ -2058,6 +2058,7 @@ export class Match {
               1 - target.combo * combatPace.combo.damageStep,
             ),
         );
+    if (!blocked && damage > 0) damage = Math.round(damage * johnnyGoldenSkin(target,m));
     if (frozen && !blocked && !m.super) {
       damage = this.temporal.budget(damage);
       if (!damage) return;

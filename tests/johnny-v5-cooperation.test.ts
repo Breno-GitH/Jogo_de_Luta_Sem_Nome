@@ -157,6 +157,7 @@ describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
   it("a visit performs only two explicitly requested actions without replacing launched balls", () => {
     const q = setup(false, 1, 300);
     q.a.attack("johnnyGoldenTandem");
+    q.ticks(4);q.step({pressed:["medium"]});
     q.ticks(35);
     const launched = q.s.powers.balls.find(
         (b) => b.phase !== "available" && b.phase !== "windup",

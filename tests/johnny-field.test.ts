@@ -99,10 +99,10 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
       expect(q.s.field.plan!.mode).toBe(mode);
       expect(emissions.map((x) => x.at)).toEqual(
         mode === "stagger"
-          ? [17, 32, 50]
+          ? [13, 25, 37]
           : mode === "spread"
-            ? [17, 26, 35]
-            : [17, 24, 34],
+            ? [13, 23, 33]
+            : [13, 21, 29],
       );
       if (mode === "spread")
         expect(emissions.map((x) => Math.sign(x.vy))).toEqual([-1, 0, 1]);
@@ -172,14 +172,14 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
       }
     },
   );
-  it("Infinite Maze announces three exits and emits no second nail without a manual order", () => {
+  it("Dimensional Nightmare announces four exits and emits no second nail without a manual order", () => {
     const q = setup(),
       at: number[] = [];
     q.a.attack("johnnyCrossfire");
     let spent = 0;
     for (let t = 0; t < 70; t++) {
       q.step(t < 10 ? { direction: -1 } : {});
-      expect(q.s.field.exits.length).toBeLessThanOrEqual(3);
+      expect(q.s.field.exits.length).toBeLessThanOrEqual(4);
       if (q.s.ammo.spent !== spent) {
         at.push(t + 1);
         spent = q.s.ammo.spent;
@@ -190,7 +190,7 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     expect(q.m.cinematicActive).toBe(false);
   });
   it.each([
-    ["light", "spinRicochet"],
+    ["light", "recoil"],
     ["medium", "spiral"],
     ["heavy", "double"],
   ] as const)(
@@ -202,7 +202,8 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
       q.step({ pressed: [button] });
       expect(q.s.assist.kind).toBe(kind);
       q.ticks(65);
-      expect(q.s.powers.balls.some((b) => b.style === kind)).toBe(true);
+      if(kind !== "recoil") expect(q.s.powers.balls.some((b) => b.style === kind)).toBe(true);
+      else expect(q.s.powers.balls.every(b=>b.phase==="available")).toBe(true);
       expect(q.s.ammo.spent).toBe(0);
       expect(q.s.powers.balls.some((b) => b.style === "launcher")).toBe(false);
     },
@@ -304,6 +305,7 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
   it("Super accepts a legal active Gyro visit without replenishing launched balls", () => {
     const q = setup();
     q.a.attack("johnnyGoldenTandem");
+    q.ticks(4);q.step({pressed:["medium"]});
     q.ticks(75);
     q.a.meter = 100;
     const balls = q.s.powers.balls.map((b) => b.phase);
@@ -351,9 +353,12 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     "return attacks require a fresh manual order and can be blocked, guard=%s",
     (blocked) => {
       const q = setup();
-      q.b.x = q.a.x + 340;
-      q.a.attack("johnnyGoldenTandem");
-      q.ticks(40);
+      // A legitimate returning ball is a fixture; the test concerns its manual arming,
+      // visible delay, physical return trajectory and defensive contact, not the opener.
+      q.b.x = q.a.x + 280;
+      Object.assign(q.s.assist,{phase:"recover",kind:"double",context:"tandem",tick:4,age:60,target:q.a.x,facing:1});
+      Object.assign(q.s.gyro,{x:q.a.x,y:q.a.y,facing:1});
+      Object.assign(q.s.powers.balls[0],{phase:"return",age:12,x:q.a.x+340,y:q.a.y-165,cast:1,style:"double"});
       q.step({ direction: -1, pressed: ["light"] });
       expect(q.s.powers.balls.some((b) => b.returnArmed)).toBe(true);
       const hits = [];

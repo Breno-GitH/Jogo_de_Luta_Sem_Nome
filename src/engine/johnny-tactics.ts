@@ -1,6 +1,7 @@
 import { inputJohnnyField } from "./johnny-field";
 import type { Fighter, Match } from "./combat";
 import type { InputFrame, Rect } from "./types";
+import type { Move } from "./types";
 import { overlaps } from "./types";
 import type { JohnnyShot } from "./johnny-team";
 import { requestJohnnyAssist, continueJohnnyAssist } from "./johnny-assist";
@@ -289,7 +290,7 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   if (
     f.moveId === "johnnyNailBarrage" &&
     f.state === "attack" &&
-    [22, 29, 39].some((n) => Math.abs(n - f.stateFrame) <= 1) &&
+    [17, 25, 33].some((n) => Math.abs(n - f.stateFrame) <= 1) &&
     input.pressed.includes("dash")
   ) {
     f.buffer.clear();
@@ -382,11 +383,11 @@ export function driveJohnnyGlide(f: Fighter) {
   f.vy = 0;
 }
 /** Explicit allow-list. No beams, supers, grabs or giant waves can be cancelled by Golden Guard. */
-export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect) {
+export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect, power = 40) {
   const knife = m.projectiles.find(
     (p) =>
       p.owner !== f.id &&
-      p.damage <= 40 &&
+      p.damage <= power &&
       !m.fighters[p.owner].data.superMoves?.[p.move]?.super &&
       overlaps(volume, {
         x: Math.min(p.x, p.x + p.vx) - 14,
@@ -422,7 +423,7 @@ export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect) {
     if (enemy === f || !enemy.johnny) continue;
     const nail = enemy.johnny.shots.find(
       (p) =>
-        eligible(p) &&
+        eligible(p) && p.kind !== "infinite" &&
         overlaps(volume, {
           x: Math.min(p.x, p.x + p.vx) - 5,
           y: p.y - 5,
@@ -440,11 +441,12 @@ export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect) {
 export function interceptJohnnyProjectiles(m: Match) {
   for (const f of m.fighters) {
     const s = f.johnny;
-    if (!s || johnnyInterrupted(f)) continue;
+    if (!s) continue;
     const a = s.assist,
       g = s.gyro;
     if (
       a.kind === "guard" &&
+      !johnnyInterrupted(f) &&
       a.phase === "action" &&
       a.tick >= 8 &&
       a.tick <= 25 &&
@@ -469,15 +471,26 @@ export function interceptJohnnyProjectiles(m: Match) {
         ball.covered = true;
     for (const nail of s.shots)
       if (
-        nail.property === "pierce" &&
-        !nail.propertySpent &&
+        (nail.kind === "drill" || nail.kind === "infinite" || nail.property === "pierce") &&
+        (nail.clashes ?? 0) < (nail.kind === "infinite" ? 4 : nail.property === "pierce" ? 2 : 1) &&
         absorbJohnnyProjectile(m, f, {
           x: nail.x - 12,
           y: nail.y - 12,
           w: 24,
           h: 24,
-        })
+        }, nail.kind === "infinite" ? 90 : nail.kind === "drill" ? 60 : 40)
       )
-        nail.propertySpent = true;
+        { nail.clashes = (nail.clashes ?? 0) + 1; nail.propertySpent = true;
+          s.impacts.push({x:nail.x,y:nail.y,kind:"ricochet",life:10}); }
   }
+}
+/** Manual Golden Skin reduces one eligible hit; it never escapes a confirmed combo or removes stun. */
+export function johnnyGoldenSkin(f: Fighter, move: Move) {
+  const s=f.johnny,a=s?.assist;
+  if (!s || !a || a.kind!=="guard" || a.phase!=="action" || a.tick<8 || a.tick>25 ||
+      a.launched || f.combo || johnnyInterrupted(f) || move.super || move.kind==="grab" ||
+      move.level==="throw" || move.beam || move.damage>90) return 1;
+  a.launched=true; s.tactics.guards++;
+  s.impacts.push({x:f.x,y:f.y-45,kind:"guard",life:14});
+  return .4;
 }

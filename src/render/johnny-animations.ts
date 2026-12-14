@@ -80,9 +80,9 @@ export const johnnyAnimations: AnimationData = {
       3,
     ),
     johnnyArigato: cel("johnny-techniques", [0, 1, 5], [6, 6, 6], false, 3),
-    teaPrepare: cel("johnny-techniques", [12, 13], [9, 9], false, 3),
-    teaSip: cel("johnny-techniques", [14, 15], [7, 7], true, 3),
-    teaRecover: cel("johnny-techniques", [16, 17], [6, 6], false, 3),
+    teaPrepare: cel("johnny-techniques", [12, 13], [6, 6], false, 3),
+    teaSip: cel("johnny-techniques", [14, 15], [6, 5], true, 3),
+    teaRecover: cel("johnny-techniques", [16, 17], [5, 5], false, 3),
     johnnyRelayShot: cel("johnny-relay", seq(0), [4, 5, 4, 4, 5, 6]),
     johnnyRelayLow: cel("johnny-relay", seq(6), [4, 4, 4, 4, 6, 6]),
     johnnyRelayAir: cel("johnny-relay", seq(12), [4, 4, 4, 5, 6, 7]),
@@ -144,7 +144,7 @@ export const johnnyAnimations: AnimationData = {
     taunt: movement(0, [7, 7, 7, 7, 7, 7], false),
     victory: movement(0),
     entrance: movement(1),
-    johnnyNailBullet: attack("combat", 0, 12, 1, 24),
+    johnnyNailBullet: attack("combat", 0, 9, 1, 16),
     johnnyNailBarrage: cel(
       "specials",
       [0, 1, 2, 3, 2, 3, 2, 4, 5],
@@ -155,14 +155,14 @@ export const johnnyAnimations: AnimationData = {
     johnnyGoldenDrill: cel(
       "specials",
       seq(6),
-      [14, 13, 1, 12, 12, 12],
+      [11, 10, 1, 8, 8, 9],
       false,
       2,
     ),
     johnnyTrackingHole: cel(
       "specials",
       seq(12),
-      [11, 11, 1, 10, 10, 10],
+      [8, 8, 1, 6, 6, 7],
       false,
       2,
     ),
@@ -173,11 +173,11 @@ export const johnnyAnimations: AnimationData = {
       false,
       2,
     ),
-    johnnyCrossfire: cel("crossfire", seq(0), [12, 13, 4, 4, 18, 18], false, 2),
+    johnnyCrossfire: cel("crossfire", seq(0), [12, 13, 4, 12, 8, 8], false, 2),
     johnnyGoldenTandem: cel(
       "specials",
       seq(18),
-      [12, 11, 5, 4, 16, 19],
+      [3, 3, 1, 3, 4, 4],
       false,
       2,
     ),
@@ -283,7 +283,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
       r.phase === "prepare"
         ? r.tick
         : r.phase === "recover"
-          ? 12 - r.recovery
+          ? 10 - r.recovery
           : r.progress,
     );
     return;
@@ -334,7 +334,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
           ? refs[leg] +
             ((t - times[leg]) * (refs[leg + 1] - refs[leg])) /
               (times[leg + 1] - times[leg])
-          : 34 + ((t - times[2]) * 32) / Math.max(1, 64 - times[2]);
+          : 34 + ((t - times[2]) * 32) / Math.max(1, 40 - times[2]);
     if (f.johnny!.horse.castMounted) {
       a.update("horseBarrage");
       a.seekTick(tick);
@@ -361,7 +361,8 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
       clip = f.johnny?.powers.portal ? "johnnyWormhole" : "johnnyCrossfire";
     }
     if (f.moveId === "johnnyNailBullet" && f.johnny?.aim)
-      clip = f.johnny.aim < 0 ? "johnnyAimUp" : "johnnyAimDown";
+      { clip = f.johnny.aim < 0 ? "johnnyAimUp" : "johnnyAimDown";
+        tick = f.stateFrame < 9 ? f.stateFrame * 12 / 9 : 12 + f.stateFrame - 9; }
     if (
       f.moveId === "johnnyNailBarrage" &&
       f.johnny?.aim &&

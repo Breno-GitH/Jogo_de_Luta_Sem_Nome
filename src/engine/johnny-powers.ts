@@ -249,7 +249,7 @@ export function beginJohnnyPower(f: Fighter, id: string) {
   else if (id === "johnnySlowDancer" && !f.johnny!.horse.castMounted)
     kind = "mount";
   else if (id === "johnnyGoldenTandem")
-    kind = johnnyMounted(f) ? "cavalry" : "spinRicochet";
+    kind = johnnyMounted(f) ? "cavalry" : "recoil";
   else if (id === "crouch_heavy") kind = "launcher";
   else if (id === "crouch_medium") kind = "predator";
   if (kind && requestJohnnyAssist(f, kind) && id === "johnnyNailBarrage") {
@@ -258,7 +258,7 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     f.meter -= 8;
   }
   if (id === "johnnyTea") return;
-  if (id === "johnnyWormhole") p.wormholeCooldown = 110;
+  if (id === "johnnyWormhole") p.wormholeCooldown = 78;
   const act = isJohnnySpecial(id)
     ? johnnyTechniques[id].act
     : id.endsWith("heavy")
@@ -279,7 +279,7 @@ export function spawnTrackingHole(
 ) {
   const p = f.johnny!.powers,
     m = f.match!;
-  if (p.holes.length >= 2 || !hasMainFloor(m.arena, x) || x < 40 || x > 1240)
+  if (p.holes.length >= 3 || !hasMainFloor(m.arena, x) || x < 40 || x > 1240)
     return;
   p.holes.push({
     id: ++f.johnny!.field.serial,
@@ -295,7 +295,7 @@ export function spawnTrackingHole(
     origin: x,
     age: 0,
     direction: f.facing,
-    life: 200,
+    life: 300,
   });
 }
 function firePowerNail(f: Fighter, id: string, index: number) {
@@ -377,8 +377,8 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       !p.cast.released.includes(99)
     ) {
       p.cast.released.push(99);
-      p.tandem = { remaining: 180, bonusLeft: 0 };
-      p.tandemCooldown = johnnyMounted(f) ? 720 : 150;
+      p.tandem = { remaining: 0, bonusLeft: 0 };
+      p.tandemCooldown = johnnyMounted(f) ? 240 : 30;
     }
   }
   if (
@@ -573,7 +573,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         w: Math.abs(ball.x - ball.previousX) + 16,
         h: Math.abs(ball.y - ball.previousY) + 16,
       };
-      if (ball.zoneAge > 50 || johnnySolid(match, volume)) {
+      if (ball.zoneAge > 90 || johnnySolid(match, volume)) {
         ball.phase = "return";
         ball.age = 0;
         continue;

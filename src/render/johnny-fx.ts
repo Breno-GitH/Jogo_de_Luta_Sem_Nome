@@ -3,6 +3,7 @@ import type { Fighter } from "../engine/combat";
 import { Animator } from "./animator";
 import { gyroAnimations, tuskAnimations } from "./johnny-animations";
 import { ballHome } from "../engine/johnny-powers";
+import { johnnyOccludedBody } from "../engine/johnny-network";
 import {
   slowDancerAnimations,
   valkyrieAnimations,
@@ -384,7 +385,7 @@ export function drawJohnnyPortals(
       c.textAlign = "center";
       c.fillStyle = e.signal === "warning" ? "#fff1bd" : "#c5b4df";
       c.fillText(
-        e.role === "front" ? "I" : e.role === "sky" ? "II" : "III",
+        e.role === "front" ? "I" : e.role === "sky" ? "II" : e.role === "reverse" ? "III" : "IV",
         e.x,
         e.y - 38,
       );
@@ -479,7 +480,7 @@ export function drawJohnnyHud(
   const detail = tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
-      ? `SPIN NETWORK · ${s.powers.holes.length}/2 BURACOS · ${s.field.exits.length}/3 SAÍDAS`
+      ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`
       : tactic.mark
         ? "WORMHOLE MARK · POSIÇÃO PREPARADA"
         : tactic.echoes.length
@@ -554,26 +555,13 @@ export function drawJohnnyHud(
   c.restore();
 }
 
-/** Spatial masking hides only the transported anatomy; the simulation retains its real hurtboxes. */
+/** The shared mask removes exactly the same anatomy from visual and physical contact. */
 export function clipJohnnySpatialBody(c: CanvasRenderingContext2D, f: Fighter) {
-  const self = f.johnny?.field.network?.self;
-  if (
-    !self ||
-    f.state !== "attack" ||
-    self.age < 16 ||
-    self.age >= 48 ||
-    self.mode === "feint"
-  )
-    return;
+  const mask = johnnyOccludedBody(f);
+  if (!mask) return;
   c.beginPath();
-  if (self.mode === "transfer") {
-    c.rect(f.x - 160, f.y - 180, 320, 181);
-    c.clip();
-    return;
-  }
   c.rect(f.x - 160, f.y - 180, 320, 200);
-  if (self.mode === "upper") c.rect(f.x - (f.facing > 0 ? 22 : 48), f.y - 77, 70, 43);
-  else c.rect(f.x + (f.facing > 0 ? 30 : -90), f.y - 65, 60, 30);
+  c.rect(mask.x,mask.y,mask.w,mask.h);
   c.clip("evenodd");
 }
 

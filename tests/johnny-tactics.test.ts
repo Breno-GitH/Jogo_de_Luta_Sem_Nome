@@ -47,8 +47,8 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
         const recovering =
           q.a.state === "attack" &&
           q.a.moveId === "johnnyGoldenTandem" &&
-          q.a.stateFrame > 32;
-        q.step(t===5?{pressed:["medium"]}:{}, { down: true, pressed: t === 40 ? ["medium"] : [] });
+          q.a.stateFrame > 6;
+        q.step(t===5?{pressed:["medium"]}:{}, { down: true, pressed: t === 1 ? ["medium"] : [] });
         if (q.a.health < 980 && recovering) punished = true;
       }
       expect(punished).toBe(true);
@@ -127,7 +127,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       seen = new Set<number>();
     q.a.attack("johnnyNailBarrage");
     for (let t = 0; t < 60; t++) {
-      q.step(t === 21 ? { pressed: ["dash"] } : {});
+      q.step(t === 16 ? { pressed: ["dash"] } : {});
       for (const n of q.s.shots) seen.add(n.id);
     }
     expect(seen.size).toBe(1);
@@ -197,7 +197,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     q.s.nails = 0;
     expect(q.a.attack("johnnyTrackingHole")).toBe(true);
     expect(q.s.ammo.spent).toBe(1);
-    q.ticks(21);expect(q.s.shots).toHaveLength(0);q.step();
+    q.ticks(15);expect(q.s.shots).toHaveLength(0);q.step();
     expect(q.s.shots[0].id).toBe(id);expect(q.s.shots[0].redirected).toBe(true);
     q.ticks(75);expect(q.s.nails).toBe(0);expect(q.s.ammo.spent).toBe(1);
     expect(q.p.holes).toHaveLength(1);expect(q.a.attack('johnnyTrackingHole')).toBe(true);
@@ -378,7 +378,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       }
       expect(contact).toBe(true);
       expect(q.b.x).toBeGreaterThan(start);
-      expect(q.b.health).toBe(blocked ? 1000 : 982);
+      expect(q.b.health).toBe(blocked ? 1000 : 972);
       expect(q.s.nails).toBe(10);
     },
   );

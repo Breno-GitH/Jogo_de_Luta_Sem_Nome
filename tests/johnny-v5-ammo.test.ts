@@ -78,14 +78,14 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
   it("a voluntary Barrage cancel after the first shot spends exactly one", () => {
     const q = setup();
     q.a.attack("johnnyNailBarrage");
-    for (let t = 0; t < 60; t++) q.step(t === 21 ? { pressed: ["dash"] } : {});
+    for (let t = 0; t < 60; t++) q.step(t === 16 ? { pressed: ["dash"] } : {});
     expect(q.s.nails).toBe(9);
     expect(q.s.ammo.spent).toBe(1);
   });
   it("Golden Rectangle costs one nail at the release frame", () => {
     const q = setup();
     q.a.attack("johnnyGoldenDrill");
-    q.ticks(26);
+    q.ticks(20);
     expect(q.s.nails).toBe(10);
     q.step();
     expect(q.s.nails).toBe(9);

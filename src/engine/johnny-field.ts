@@ -30,7 +30,7 @@ export interface SpatialExit {
   age: number;
   life: number;
   source: "hand" | "crossfire" | "hole" | "mark";
-  role?: "front" | "sky" | "reverse";
+  role?: "front" | "sky" | "reverse" | "low";
   signal?: "idle" | "feint" | "warning" | "firing";
   signalTick?: number;
 }
@@ -45,6 +45,7 @@ export interface JohnnyField {
     selected: boolean;
     mode: string;
     fired: number[];
+    followAt?: number;
   };
   exits: SpatialExit[];
   remote: null | {
@@ -90,10 +91,10 @@ export const fieldSpecials = new Set([
 ]);
 export const johnnyBarrageTimes = (mode: string): readonly number[] =>
   mode === "stagger"
-    ? [17, 32, 50]
+    ? [13, 25, 37]
     : mode === "spread"
-      ? [17, 26, 35]
-      : [17, 24, 34];
+      ? [13, 23, 33]
+      : [13, 21, 29];
 export function beginJohnnyField(f: Fighter, move: string) {
   const s = f.johnny!,
     q = s.field;
@@ -145,10 +146,10 @@ export function addSpatialExit(
     y,
     direction: direction ?? (x > f.opponent!.x ? -1 : 1),
     age: 0,
-    life: 100,
+    life: 160,
     source,
   };
-  if (q.exits.length >= 3) q.exits.shift();
+  if (q.exits.length >= 4) q.exits.shift();
   q.exits.push(e);
   return e;
 }
@@ -209,9 +210,22 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     q = s.field,
     a = s.assist;
-  if (johnnyInterrupted(f) || f.match?.cinematicActive || f.match?.capture)
+  if (johnnyInterrupted(f)) {
+    clearJohnnyNetwork(f); q.remote=null; return false;
+  }
+  if (f.match?.cinematicActive || f.match?.capture)
     return false;
   if (inputJohnnyNetwork(f, input)) return true;
+  const plan = q.plan;
+  if (plan?.move === "johnnyNailBullet" && f.moveId === plan.move && f.state === "attack" &&
+      plan.fired.includes(0) && !plan.followAt && !plan.fired.includes(1) &&
+      f.stateFrame >= 14 && input.pressed.includes("light") && s.nails > 0) {
+    // One fresh press buys a second aimed shot; holding J never repeats it.
+    plan.followAt = f.stateFrame + 4;
+    s.aim = input.up ? -1 : input.down ? 1 : 0;
+    f.buffer.consume("light");
+    return true;
+  }
   if (
     f.state === "attack" &&
     [
@@ -296,7 +310,7 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
                 ? "recoil"
                 : input.down
                   ? "muscle"
-                  : "spinRicochet";
+                  : "recoil";
       q.ballBank = kind === "double" && !!input.up;
       const selecting =
         !a.launched &&
@@ -348,12 +362,12 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
   }
   if (
     p.move === "johnnyNailBullet" &&
-    tick === 11 &&
+    tick === 8 &&
     f.input.nailHeld &&
     p.delay < 12
   ) {
     p.delay++;
-    f.stateFrame = 10;
+    f.stateFrame = 7;
     return;
   }
   if (!p.selected && tick >= 8) {
@@ -361,8 +375,14 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     if (p.move === "johnnyNailBarrage")
       p.mode =
         variant === "up" ? "spread" : variant === "back" ? "stagger" : "focus";
-    if (p.move === "johnnyTrackingHole" && s.powers.holes.length) {
-      const h = s.powers.holes.at(-1)!;
+    if (p.move === "johnnyNailBarrage" && s.assist.phase !== "absent")
+      s.assist.delay = p.mode === "stagger" ? 14 : 0;
+    if (p.move === "johnnyTrackingHole" && s.powers.holes.length &&
+        !(f.input.nailHeld && s.nails > 0 && s.powers.holes.length < 3)) {
+      // Repeated commands advance through the prepared network, never renew its life/contacts.
+      const index = q.serial % s.powers.holes.length;
+      const h = s.powers.holes[index];
+      q.serial++;
       h.mode =
         variant === "down"
           ? "park"
@@ -373,7 +393,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
       h.armed = !h.ready && variant !== "down";
       h.direction = variant === "back" ? -f.facing : f.facing;
       h.turns = 0;
-      h.speed = variant === "forward" ? 3.4 : 2.4;
+      h.speed = variant === "forward" ? 4.8 : 3.1;
       h.age = Math.max(h.age, 12);
       p.mode = "reactivate";
     }
@@ -389,7 +409,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     y: f.y - (mounted ? 145 : 51),
   };
   if (p.move === "johnnyNailBullet")
-    released(0, 12, () => {
+    released(0, 9, () => {
       if (mounted)
         emitJohnnyNail(f, {
           move: p.move,
@@ -397,11 +417,17 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
           ...origin,
           previousX: origin.x,
           previousY: origin.y,
-          ...mountedNailVector(f, origin.x, origin.y, 13),
+          ...mountedNailVector(f, origin.x, origin.y, 17),
           direction: f.facing,
           life: 65,
         });
-      else fire(f, p.move, origin.x, origin.y, f.facing, s.aim, 13);
+      else fire(f, p.move, origin.x, origin.y, f.facing, s.aim, 17);
+    });
+  if (p.move === "johnnyNailBullet" && p.followAt)
+    released(1, p.followAt, () => {
+      fire(f, p.move, origin.x, origin.y, f.facing, s.aim, 17);
+      // The second release has its own visible recovery, never a free recovery cancel.
+      f.stateFrame = 10;
     });
   if (p.move === "johnnyNailBarrage") {
     const times = johnnyBarrageTimes(p.mode);
@@ -438,7 +464,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     );
   }
   if (p.move === "johnnyGoldenDrill")
-    released(0, 27, () => {
+    released(0, 21, () => {
       if (mounted)
         emitJohnnyNail(f, {
           move: p.move,
@@ -447,7 +473,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
           ...origin,
           previousX: origin.x,
           previousY: origin.y,
-          ...mountedNailVector(f, origin.x, origin.y, 18),
+          ...mountedNailVector(f, origin.x, origin.y, 22),
           direction: f.facing,
           life: 65,
         });
@@ -459,12 +485,12 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
           origin.y,
           f.facing,
           s.tactics.transfer?.property === "angle" ? -1 : 0,
-          18,
+          22,
           "drill",
         );
     });
   if (p.move === "johnnyTrackingHole" && p.mode !== "reactivate")
-    released(0, 22, () => {
+    released(0, 16, () => {
       const nail = redirectableNail(f);
       if (nail) {
         s.shots = s.shots.filter((n) => n.id !== nail.id);
@@ -530,7 +556,7 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
       if (
         next < 45 ||
         next > 1235 ||
-        Math.abs(next - h.origin) > 260 ||
+        Math.abs(next - h.origin) > 380 ||
         !hasMainFloor(m.arena, next) ||
         Math.abs(floor - h.y) > 14 ||
         johnnySolid(m, {
@@ -563,13 +589,13 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
         startup: 0,
         active: 1,
         recovery: 0,
-        damage: 20,
-        stun: 15,
+        damage: 27,
+        stun: 20,
         blockstun: 10,
         push: 5,
         launch: 0,
         rank: 2,
-        level: "mid",
+        level: "low",
         box,
         cancels: [],
         hitstop: 3,

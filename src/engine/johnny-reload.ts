@@ -2,10 +2,10 @@ import { inputJohnnyTeaSupport } from "./johnny-network";
 import type { Fighter } from "./combat";
 import type { InputFrame } from "./types";
 export const reloadTiming = {
-  prepare: 18,
-  interval: 14,
-  ingest: 80,
-  recover: 12,
+  prepare: 12,
+  interval: 11,
+  ingest: 66,
+  recover: 10,
   max: 4,
 };
 export interface JohnnyReload {

@@ -137,7 +137,7 @@ describe("Johnny base combat and deterministic resources", () => {
         step();
         hits.push(...m.hits.filter((h) => h.attacker === 0));
       }
-      expect(b.health).toBe(hp - 35);
+      expect(b.health).toBe(hp - 39);
       expect(hits).toHaveLength(1);
       expect(a.johnny!.shots).toHaveLength(0);
       expect(a.johnny!.nails).toBe(9);

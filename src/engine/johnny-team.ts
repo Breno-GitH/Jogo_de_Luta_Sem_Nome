@@ -65,6 +65,7 @@ import {
 } from "./johnny-powers";
 
 export interface JohnnyShot {
+  clashes?: number;
   networkPasses?: number;
   charged?: boolean;
   redirected?: boolean;
@@ -184,10 +185,9 @@ export function canStartJohnny(f: Fighter, id: string) {
 
   if (
     id === "johnnyGoldenTandem" &&
-    (!assistReady(f, johnnyMounted(f)) ||
+    (!assistReady(f, true) ||
       p.tandem.remaining > 0 ||
-      p.tandemCooldown > 0 ||
-      (!johnnyMounted(f) && !p.balls.some((b) => b.phase === "available")))
+      p.tandemCooldown > 0)
   )
     return false;
   if (id === "johnnySlowDancer" && !canJohnnyMount(f)) return false;

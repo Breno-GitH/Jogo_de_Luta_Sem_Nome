@@ -131,7 +131,7 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
       const q = setup();
       q.a.attack("johnnyCrossfire");
       q.ticks(14);
-      expect(q.s.field.exits).toHaveLength(3);
+      expect(q.s.field.exits).toHaveLength(4);
       q.step({ pressed: [button] });
       q.ticks(5);
       const id = q.s.shots[0]?.id;
@@ -166,10 +166,10 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
   it("a second route needs a fresh command, another nail, Spin and a defensible gap", () => {
     const q = setup();
     q.a.attack("johnnyCrossfire");
-    q.ticks(58);
+    q.ticks(70);
     expect(q.n.maze?.releaseCount).toBe(1);
     const first = q.n.maze!.lastRelease;
-    q.step({ pressed: ["medium"] });
+    q.step({ up:true, pressed: ["medium"] });
     q.ticks(24);
     expect(q.n.maze?.releaseCount).toBe(2);
     expect(q.n.maze!.lastRelease - first).toBeGreaterThanOrEqual(20);

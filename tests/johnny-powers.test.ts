@@ -165,7 +165,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     for (let t = 0; t < 100; t++) step();
     expect(p.balls.every((b) => b.phase === "available")).toBe(true);
   });
-  it("creates Tracking Hole only on a valid floor, limits two, telegraphs then expires", () => {
+  it("creates Tracking Hole only on a valid floor, limits three, telegraphs then expires", () => {
     const { a, p, step } = setup(1, 700);
     spawnTrackingHole(a, -20);
     expect(p.holes).toHaveLength(0);
@@ -173,13 +173,14 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     a.johnny!.cast++;
     spawnTrackingHole(a, 550);
     spawnTrackingHole(a, 600);
-    expect(p.holes).toHaveLength(2);
+    spawnTrackingHole(a, 650);
+    expect(p.holes).toHaveLength(3);
     const start = p.holes[0].x;
     for (let t = 0; t < 10; t++) step();
     expect(p.holes[0].x).toBe(start);
     for (let t = 0; t < 130; t++) step();
-    expect(p.holes).toHaveLength(2);
-    for(let t=0;t<70;t++)step();
+    expect(p.holes).toHaveLength(3);
+    for(let t=0;t<170;t++)step();
     expect(p.holes).toHaveLength(0);
   });
   it("requires the ACT2 seed to touch the floor before opening a hole", () => {
@@ -251,9 +252,10 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     const { a, p, step } = setup();
     a.meter = 100;
     a.attack("johnnyGoldenTandem");
-    expect(a.meter).toBe(65);
+    expect(a.meter).toBe(80);
     for (let t = 0; t < 55; t++) step();
-    expect(p.tandem.remaining).toBeGreaterThan(100);
+    expect(p.tandem.remaining).toBe(0);
+    expect(a.johnny!.assist.phase).not.toBe("absent");
     expect(p.tandem.bonusLeft).toBe(0);
     expect(a.canStartSpecial("johnnyGoldenTandem")).toBe(false);
     a.attack("stand_heavy");
