@@ -1,6 +1,7 @@
 {
   "sourceCommit": "42efd3ea1ac5336a23b297d9e20898338debd0b3",
   "engine": "483c58eaa55aeeee6c6cf590",
+  "hashBasis": "Committed Git blob bytes; text uses repository-normalized line endings, binaries are unchanged",
   "fileCount": 46,
   "files": [
     {
@@ -25,13 +26,13 @@
     },
     {
       "file": "additional-art-provenance.json",
-      "bytes": 1611,
-      "sha256": "02689c73f4ba263ef1c1cbcf60d0450e91792d05d69f57943a6b249166e9e2eb"
+      "bytes": 1580,
+      "sha256": "bb4bd8674599b8051b3c6e62b27ff61b46b1b3f9bbf72b5dd14f4ea75798c0c9"
     },
     {
       "file": "approved-art-baseline.json",
-      "bytes": 21572,
-      "sha256": "8eaf4a863660f860feb3b8073978e2286331a27d5e9a2ee04b244c78edbff97e"
+      "bytes": 20624,
+      "sha256": "761d700f2d4c461e19ce4dab6ecf6ee106674fa6f714969b131815aa827b9d35"
     },
     {
       "file": "art-audit.json",
@@ -55,8 +56,8 @@
     },
     {
       "file": "build.log",
-      "bytes": 6041,
-      "sha256": "1680e11b52e430e8411a863a681cc663d4a3c756e3a19f521bc9763c5474f707"
+      "bytes": 5977,
+      "sha256": "2faa5d992d05c2b8a8a8f158d695c06f9724eb8a6bad5f0a3e83bbf43d2079d8"
     },
     {
       "file": "complete-match-goku-6x.webm",
@@ -160,13 +161,13 @@
     },
     {
       "file": "publication-alias.log",
-      "bytes": 246,
-      "sha256": "ace53e4ece424eca8359d241652b94975e6c7541f0c2dda3d3cc27d407072cf7"
+      "bytes": 243,
+      "sha256": "72d6f1754eb1e7c87c19dbc1ee856a58f2ffac96c2d96b24245c1753049f2654"
     },
     {
       "file": "publication-primary.log",
-      "bytes": 260,
-      "sha256": "4708bb790203cedf7e23af4bc4715136bde9583810fdc96c2462168c200dfa06"
+      "bytes": 257,
+      "sha256": "7c8972e6a0904d7510434236c3e280c49a819c8d888e3045149277f07d83d1c1"
     },
     {
       "file": "published-lan.json",
@@ -220,18 +221,18 @@
     },
     {
       "file": "test-history.json",
-      "bytes": 10595,
-      "sha256": "dcf4e72256c43ee9df8bfd6386c67d72ad8ab9c3d75080e4f9709762f2ad8637"
+      "bytes": 10370,
+      "sha256": "84348154170e6a3594105ee28b96bbc47fac22149f2b0bc9684d610b0a58d7a0"
     },
     {
       "file": "validation-summary.json",
-      "bytes": 3740,
-      "sha256": "7166a508d6d4647f9619dd7505a2464c079c8c42f0c38d55be6f8a641e8e85c0"
+      "bytes": 3618,
+      "sha256": "434edb1b087d13fea5c5bd77bd66c098fab2daf99fc00955da72099f312a3790"
     },
     {
       "file": "visual-consistency.json",
-      "bytes": 7605,
-      "sha256": "e57fa9437cb576a1d3b0e45d805b0b1ba2301f937149a0f632e6942eaafef78e"
+      "bytes": 7395,
+      "sha256": "f4a2d51ffeb153a274371f7d1dc1a7f599152d4ac180dd792d78423d03c2f509"
     }
   ]
 }
