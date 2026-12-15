@@ -95,6 +95,7 @@ export class Sound {
   private onlineRound?: string;
   private moves = ["", ""];
   private johnnyNailCasts = ["", ""];
+  private johnnyLessonCue = "";
   private message = "";
   private musicGain?: GainNode;
   private musicTimer?: ReturnType<typeof setInterval>;
@@ -469,6 +470,17 @@ export class Sound {
     } else if (cue === "menu") tone(660, 880, 0.06, "sine", 0.15);
   }
   tick(match: Match, onlineRound?: string) {
+    const lessonScene=johnnyScene(match);
+    if(lessonScene){
+      const marker=[1,90,164,215,236,300,378,480,551,600,660,700,834,864,894,1005,1020,1110].filter(t=>t<=lessonScene.age).at(-1)??0;
+      const key=match.round+":"+lessonScene.owner+":"+marker;
+      if(key!==this.johnnyLessonCue){
+        this.johnnyLessonCue=key;
+        if(marker===236)this.play("nrgMetal");
+        else if([90,378,480,600,660].includes(marker))this.play(marker===480?"introCloth":"introPresence");
+        else if([164,215,551,700,834,864,894,1005,1110].includes(marker))this.play(marker===1110?"infiniteNail":"heavy");
+      }
+    }else this.johnnyLessonCue="";
     if (this.owner !== match) this.johnnyNailCasts = ["", ""];
     match.fighters.forEach((f, seat) => {
       const lesson = f.johnny?.field.lesson;
@@ -539,7 +551,7 @@ export class Sound {
     const beats = pandemoniumBeats;
     const kingSilence = !match.cinematicActive && match.fighters.some(f => f.moveId === kingWill && f.state === "attack" && f.stateFrame < 56);
     const unionTick = match.astaUnion?.tick ?? -1;
-    this.setMusicDucked(johnnyScene(match)?.phase==='thanks' || unionTick >= astaBeats.liebe && unionTick < astaBeats.slayer || unionTick >= astaBeats.charge && unionTick < astaBeats.impact || kingSilence || ticks >= 0 && (ticks >= beats.uppercut && ticks < beats.cut || ticks >= beats.flight && ticks < beats.quake || ticks >= beats.rush && ticks < beats.rupture));
+this.setMusicDucked(!!lessonScene && ['silence','fall','thanks','lesson'].includes(lessonScene.phase) || unionTick >= astaBeats.liebe && unionTick < astaBeats.slayer || unionTick >= astaBeats.charge && unionTick < astaBeats.impact || kingSilence || ticks >= 0 && (ticks >= beats.uppercut && ticks < beats.cut || ticks >= beats.flight && ticks < beats.quake || ticks >= beats.rush && ticks < beats.rupture));
     if (ticks >= 0 && ticks > this.rocksTick) {
       const cues: [number, Cue][] = [...pandemoniumPrelude.map(({ tick, angle }): [number, Cue] =>
         [tick, angle === "rising" ? "rocksLift" : "rocksCut"]), [beats.lift, "rocksGather"], [beats.cut, "rocksSlash"],

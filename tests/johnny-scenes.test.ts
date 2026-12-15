@@ -9,7 +9,7 @@ import {
   beginJohnnyScene,
   cleanupJohnnyScene,
 } from "../src/engine/johnny-scenes";
-import { johnnySuperId, johnnyMixups } from "../src/engine/johnny-scene-data";
+import { johnnySuperId, johnnyMixups, johnnySuperTotalDamage } from "../src/engine/johnny-scene-data";
 import { requestJohnnyAssist } from "../src/engine/johnny-assist";
 import { reloadTiming } from "../src/engine/johnny-reload";
 import { canJohnnyFollow } from "../src/engine/johnny-combos";
@@ -160,7 +160,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     s.a.johnny!.nails = 0;
     s.a.health = 700;
     s.a.attack("johnnyTea");
-    s.ticks(31);
+    s.ticks(reloadTiming.prepare+reloadTiming.interval-1);
     s.a.setState("hitstun");
     s.a.stun = 30;
     s.ticks(45);
@@ -216,7 +216,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       expect(s.a.attack(johnnyMixups[name].starter)).toBe(true);
       let hits = 0;
       for (let t = 0; t < 150; t++) {
-        s.step(t > 90 ? { direction: -1 } : {});
+        s.step(t === 4 && name === "spiral" ? {pressed:["medium"]} : t > 90 ? { direction: -1 } : {});
         hits += s.m.hits.length;
         expect(johnnyScene(s.m)).toBeFalsy();
         expect(s.b.state).not.toBe("grabbed");
@@ -348,6 +348,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
   it("confirmed assistance can open one normal cancel, without refreshing stun by a scene", () => {
     const s = setup(1, 200);
     s.a.attack("johnnyGoldenTandem");
+    s.ticks(4);s.step({pressed:["medium"]});
     let available = false;
     for (let t = 0; t < 130; t++) {
       s.step();
@@ -367,15 +368,15 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       const s = setup(side, 110);
       s.step({ pressed: ["ultimate"] });
       let began = false;
-      for (let t = 0; t < 440; t++) {
+      for (let t = 0; t < 1350; t++) {
         s.step();
         if (johnnyScene(s.m)) began = true;
         if (s.a.johnny!.lastSuper) break;
       }
       expect(began).toBe(true);
-      expect(s.a.johnny!.lastSuper?.damage).toBe(335);
+      expect(s.a.johnny!.lastSuper?.damage).toBe(johnnySuperTotalDamage);
       expect(s.a.johnny!.lastSuper?.hits).toBe(10);
-      expect(s.a.johnny!.lastSuper!.clock).toBeLessThan(400);
+      expect(s.a.johnny!.lastSuper!.clock).toBeLessThanOrEqual(1200);
       expect(s.b.state).not.toBe("grabbed");
     },
   );
@@ -404,7 +405,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       const scene = johnnyScene(s.m)!;
       expect(scene).toBeTruthy();
       if (reason === "ko") s.a.health = 0;
-      if (reason === "timeout") scene.clock = 500;
+      if (reason === "timeout") scene.clock = 1321;
       if (reason === "round") s.m.phase = "roundEnd";
       s.step();
       cleanupJohnnyScene(s.m, scene);
@@ -416,7 +417,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     const s = setup(1, 110);
     s.step({ pressed: ["ultimate"] });
     let copy = restore(snapshot(s.m));
-    for (let t = 0; t < 440; t++) {
+    for (let t = 0; t < 1350; t++) {
       const i = neutral();
       s.m.step([i, i]);
       copy.step([i, i]);

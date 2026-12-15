@@ -219,7 +219,7 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
   const plan = q.plan;
   if (plan?.move === "johnnyNailBullet" && f.moveId === plan.move && f.state === "attack" &&
       plan.fired.includes(0) && !plan.followAt && !plan.fired.includes(1) &&
-      f.stateFrame >= 14 && input.pressed.includes("light") && s.nails > 0) {
+      f.stateFrame >= 14 && f.stateFrame <= 21 && input.pressed.includes("light") && s.nails > 0) {
     // One fresh press buys a second aimed shot; holding J never repeats it.
     plan.followAt = f.stateFrame + 4;
     s.aim = input.up ? -1 : input.down ? 1 : 0;
@@ -231,7 +231,6 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
     [
       "johnnyNailBullet",
       "johnnyNailBarrage",
-      "johnnyGoldenDrill",
       "johnnyTrackingHole",
       "johnnyCrossfire",
     ].includes(f.moveId)
@@ -301,7 +300,9 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
         button === "heavy"
           ? "double"
           : button === "medium"
-            ? input.down
+            ? input.up
+              ? "launcher"
+              : input.down
               ? "guard"
               : "spiral"
             : input.up

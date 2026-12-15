@@ -103,7 +103,7 @@ describe("Johnny through two actual LAN clients", () => {
         const initialX = a.x;
         let tactical = false;
         const impacts = new Set<string>();
-        for (let tick = 1; tick <= 700; tick++) {
+        for (let tick = 1; tick <= (mode === "super" ? 1400 : 700); tick++) {
           if (tick % 10 === 0)
             await new Promise((resolve) => setTimeout(resolve, 100));
           const frame: InputFrame = neutral(),

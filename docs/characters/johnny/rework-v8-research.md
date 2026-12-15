@@ -30,6 +30,12 @@ As páginas abaixo foram consultadas por texto indexado/página pública. Não f
 
 Os estudos anteriores de Venom, JP, Testament, Happy Chaos, Axl, Rachel, Peacock, Erron Black, Quan Chi, Zato, Rosalina e jogos de equipes permanecem registrados em [rework-v7-research.md](rework-v7-research.md). Eles são referência complementar, não substituem a medição atual.
 
+## Correções visuais com as referências do usuário
+
+A referência enviada em 14/12 determina o Valentine de roupa rosa/magenta e D4C ciano/rosa. O primeiro D4C produzido foi descartado: a cruz no peito, a calcinha rosa e as placas de joelho inventavam uma armadura que não corresponde ao modelo. A substituição foi redesenhada com rosto estreito, projeções longas e achatadas, costuras rosadas ao longo dos membros e manchas escuras orgânicas no tronco. [D4C](https://jojowiki.com/D4C) e o [modelo de All-Star Battle R](https://jojowiki.com/File:ASBR_D4C_Model_1-2.png) complementam a identificação; nenhum sprite desses projetos foi importado. O registro de produção está em [rework-v8-d4c-prompts.json](rework-v8-d4c-prompts.json).
+
+As orelhas entram na altura total de 180 px de D4C; o corpo abaixo delas mantém proporção humana diante de Valentine. ACT4 conserva os próprios sprites aprovados em aproximadamente 140 px. Johnny mantém uma escala anatômica única nas seis poses de atuação: sentar ereto e inclinar-se mudam a altura da silhueta, sem redimensionar cada pose pelo seu retângulo. Os closes do rosto foram removidos do estado da Super e da apresentação; a terceira linha de estudos não é carregada no atlas usado pelo jogo.
+
 ## Regras de implementação
 
 - Manter os 43 PNGs aprovados bit a bit; registrar seus hashes na medição anterior. Novas poses ficam em arquivos separados.

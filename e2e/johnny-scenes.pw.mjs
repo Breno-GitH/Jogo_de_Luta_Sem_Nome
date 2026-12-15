@@ -200,7 +200,7 @@ test("manual tea reload grants one unit per complete sip, can stop partially and
     a.johnny.nails = 0;
     a.health = 700;
     a.attack("johnnyTea");
-    l.advance(31);
+    l.advance(22);
     const before = a.johnny.nails;
     l.advance();
     const one = a.johnny.nails,
@@ -314,7 +314,7 @@ test("ACT4 3.0 beatdown has original full-body poses, correct rendered scale, bo
             name = actImages.get(args[0]);
           if (name) {
             cells.add(`${name}:${args[1]}:${args[2]}`);
-            if (scene.age === 72)
+            if (scene.age === 700)
               measure.act = {
                 sourceHeight: height(
                   args[0],
@@ -332,7 +332,7 @@ test("ACT4 3.0 beatdown has original full-body poses, correct rendered scale, bo
               `${l.renderer.opponentPalette}:${sprite.sheet}`,
             );
           if (
-            scene.age === 72 &&
+            scene.age === 700 &&
             [base, variant].includes(args[0]) &&
             args[3] === sprite.width &&
             args[4] === sprite.height
@@ -353,17 +353,17 @@ test("ACT4 3.0 beatdown has original full-body poses, correct rendered scale, bo
         frames = 0;
       try {
         l.advance(1, { ...n(), pressed: ["ultimate"] });
-        for (; frames < 440; frames++) {
+        for (; frames < 1400; frames++) {
           horseCounts = { empty: 0, ridden: 0 };
           l.advance();
           const s = a.johnny.cinema;
           if (s) {
             began = true;
             phases.add(s.phase);
-            if ([20, 40, 65, 110, 245].includes(s.age) && !s.hold)
+            if ([40, 166, 278, 562, 865].includes(s.age) && !s.hold)
               horses.push({ ...horseCounts });
             if (
-              [72, 88, 114, 168, 188, 208, 245, 298, 320, 338].includes(
+              [632, 676, 700, 750, 834, 864, 894, 966, 1005, 1110].includes(
                 s.age,
               ) &&
               !s.hold &&
@@ -469,9 +469,9 @@ test("ACT4 3.0 beatdown has original full-body poses, correct rendered scale, bo
   for (const s of r.scenarios) {
     expect(s.began).toBe(true);
     expect(s.last.reason).toBe("finished");
-    expect(s.frames).toBeGreaterThanOrEqual(300);
-    expect(s.frames).toBeLessThanOrEqual(420);
-    expect(s.last.damage).toBe(335);
+    expect(s.frames).toBeGreaterThanOrEqual(1080);
+    expect(s.frames).toBeLessThanOrEqual(1400);
+    expect(s.last.damage).toBe(431);
     expect(s.last.hits).toBe(10);
     expect(new Set(s.hits).size).toBe(10);
     expect(s.uniqueCells).toBeGreaterThanOrEqual(90);

@@ -652,6 +652,7 @@ export function stepJohnnyNetwork(f: Fighter) {
             redirected: true,
             low: exit.role === "low",
             networkPasses: (p.networkPasses ?? 0) + 1,
+            spinInteractions: (p.spinInteractions ?? 0) + 1,
           });
           n.transports++;
           n.lastExit = exit.id;
@@ -675,6 +676,7 @@ export function transportJohnnyNail(f: Fighter, p: JohnnyShot, volume: Rect) {
     p.kind === "infinite" ||
     p.kind === "self" ||
     p.pierced ||
+    (p.spinInteractions ?? 0) >= 3 ||
     (p.networkPasses ?? 0) >= (maze.recursiveId === p.id ? 2 : 1) ||
     p.cast !== maze.cast ||
     p.move !== "johnnyCrossfire"
@@ -739,15 +741,16 @@ export function johnnyNetworkHurtboxes(f: Fighter): Rect[] {
 
 /** Manually requested moving Steel Balls can redirect one existing nail on real contact. */
 export function deflectJohnnyNetworkNail(f: Fighter, ball: SteelBall) {
+  const returning=ball.phase === "return" && ball.returnArmed && (ball.returnAge??0)>18;
   if (
-    ball.phase !== "flight" ||
-    ball.style !== "spinRicochet" ||
+    (!returning && ball.phase !== "flight") ||
+    (!returning && ball.style !== "spinRicochet") ||
     ball.nailRedirected
   )
     return;
   const s = f.johnny!;
   const nail = s.shots.find((p) => {
-    if (p.redirected || p.pierced || p.kind === "self" || p.kind === "infinite")
+    if ((p.deflections??0)>=2 || (p.spinInteractions??0)>=3 || p.pierced || p.kind === "self" || p.kind === "infinite" || returning && p.kind!=="drill")
       return false;
     const x = (p.previousX ?? p.x) - ball.previousX,
       y = (p.previousY ?? p.y) - ball.previousY;
@@ -761,8 +764,9 @@ export function deflectJohnnyNetworkNail(f: Fighter, ball: SteelBall) {
   });
   if (!nail) return;
   nail.redirected = true;
+  nail.deflections=(nail.deflections??0)+1;nail.spinInteractions=(nail.spinInteractions??0)+1;
   ball.nailRedirected = true;
-  nail.vx = (Math.sign(ball.vx) || f.facing) * 11.5;
+  nail.vx = (Math.sign(returning?ball.x-ball.previousX:ball.vx) || f.facing) * (nail.kind==="drill"?20:14);
   nail.vy = s.aim > 0 ? 5.5 : -6.2;
   nail.direction = Math.sign(nail.vx);
   ball.vx *= 0.8;

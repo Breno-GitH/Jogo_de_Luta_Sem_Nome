@@ -477,7 +477,8 @@ export function drawJohnnyHud(
   const s = f.johnny;
   if (!s) return;
   const tactic = s.tactics;
-  const detail = tactic.transfer
+  const execution=f.state==='attack'&&f.moveId==='johnnyNailBullet'&&f.stateFrame>=14&&f.stateFrame<=21&&s.field.plan?.fired.includes(0)&&!s.field.plan.followAt&&!s.field.plan.fired.includes(1)&&s.nails>0;
+  const detail = execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
       ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`

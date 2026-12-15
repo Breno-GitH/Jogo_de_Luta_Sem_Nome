@@ -76,8 +76,8 @@ window.addEventListener("keyup", e => held.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => { held.clear(); pressed = []; });
 const lab = {
   reset, advance, event, renderer,
-  beginBotMatch(opponent:CharacterId,seed=731,mode:"classico"|"interativo"="classico") {
-    running=false;match=new Match(characters.johnny,{arenaId:"dojo",arenaMode:mode},characters[opponent]);
+  beginBotMatch(opponent:CharacterId,seed=731,mode:"classico"|"interativo"="classico",seat:0|1=0) {
+    running=false;match=new Match(characters[seat===0?"johnny":opponent],{arenaId:"dojo",arenaMode:mode},characters[seat===0?opponent:"johnny"]);
     renderer.resetAnimations();render();return [new Bot("hard",seed,0),new Bot("hard",seed+1,1)] as const;
   },
   assist(id:AssistId){match.arena.hazard=undefined;match.hitstop=0;if(assistSpecs[id].actor==='urban'&&match.arena.cairo){const kind=id==='water-tower'?'tower':id==='street-lamp'?'lamp':'manhole',o=match.arena.cairo.objects.find(o=>o.area===match.arena.cairo!.area&&o.kind===kind);if(o){o.health=0;match.arena.cairo.pendingObject=o.id;}}const result=forceArenaAssist(match,id);render();return result;},

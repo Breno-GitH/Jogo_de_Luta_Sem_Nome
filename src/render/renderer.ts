@@ -1,4 +1,4 @@
-import {johnnySceneCamera,drawJohnnySceneCompanions,drawJohnnySceneEffects,drawJohnnySuperLabel} from './johnny-scene-fx';
+import {johnnySceneCamera,drawJohnnySceneCompanions,drawJohnnySceneEffects,drawJohnnySuperLabel,drawJohnnyLessonBackground} from './johnny-scene-fx';
 import {johnnyScene} from '../engine/johnny-scenes';
 import { entranceAnimationSets } from "./entrance-animations";
 import { entranceAge, introStage } from "../engine/entrances";
@@ -213,6 +213,7 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     sheets.add('johnny/spin-fx-v5.png');
+    for(const name of ['valentine-story','d4c-story','ball-breaker-story','final-lesson-acting','slow-dancer-lesson','final-lesson-landscape'])sheets.add('johnny/'+name+'-v8.png');
     for (const sheet of arenaEventSheets) sheets.add(sheet);
     for (const id of [...arenaIds, "budokai-world", "budokai-snake", "budokai-earth", "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "cairo-stardust-street", "cairo-stardust-mansion", "cairo-stardust-viaduct", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {
       const image = new Image();
@@ -768,6 +769,7 @@ export class Renderer {
     drawYutaSceneBackground(c,match,this.sprites);
     drawYutaSceneCompanion(c,match,this.sprites);
     drawYutaRelayCompanion(c,match,this.sprites);
+    drawJohnnyLessonBackground(c,match,this.sprites);
     drawJohnnySceneCompanions(c,match,this.yutaSheets);
     if (match.capture?.kind === "ultimate") {
       c.fillStyle = "#06091388";
@@ -850,6 +852,8 @@ export class Renderer {
         : [0, 1];
     order.forEach((i) => {
       const f = match.fighters[i];
+      const lesson=johnnyScene(match);
+      if(lesson && i===lesson.victim && lesson.story.memory && lesson.phase!=="release")return;
       if(entranceHidden(match,i))return;
       if (gokuInvisible(f)) return;
       if (fury && i === fury.attacker && furyStage?.attacker.hidden) return;
@@ -1059,7 +1063,6 @@ export class Renderer {
     drawYutaRelayEffects(c,match,this.sprites);
     drawYutaQte(c,match,this.relayControls);
     drawJohnnySceneEffects(c,match,this.yutaSheets);
-    drawJohnnySuperLabel(c,match);
     if (this.effects && !match.yutaScene) drawAssistEffects(c, match);
     if (reality && alienX && this.effects) drawAlienXForces(c, reality, alienX.tick);
     if (pandemonium && abyss && this.effects) {
@@ -1074,6 +1077,7 @@ export class Renderer {
     c.restore();
     if (jet && this.effects) drawJetScreen(c, jet);
     drawYutaSceneScreen(c,match);
+    drawJohnnySuperLabel(c,match);
     if (kirin && this.effects) drawKirinFlash(c, kirin);
     if (kanekiScene?.flash && this.effects) {
       c.fillStyle = `rgba(238,75,108,${kanekiScene.flash})`;

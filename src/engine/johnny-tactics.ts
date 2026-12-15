@@ -460,7 +460,7 @@ export function interceptJohnnyProjectiles(m: Match) {
     for (const ball of s.powers.balls)
       if (
         ball.phase === "orbit" &&
-        !ball.covered &&
+        (ball.projectilesStopped ?? 0) < 3 &&
         absorbJohnnyProjectile(m, f, {
           x: ball.x - 12,
           y: ball.y - 12,
@@ -468,7 +468,7 @@ export function interceptJohnnyProjectiles(m: Match) {
           h: 24,
         })
       )
-        ball.covered = true;
+        {ball.covered = true;ball.projectilesStopped=(ball.projectilesStopped??0)+1;}
     for (const nail of s.shots)
       if (
         (nail.kind === "drill" || nail.kind === "infinite" || nail.property === "pierce") &&

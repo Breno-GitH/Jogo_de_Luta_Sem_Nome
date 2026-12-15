@@ -6,7 +6,7 @@ import {characters} from "../src/engine/characters";
 import {neutral,type InputFrame,overlaps} from "../src/engine/types";
 import {snapshot,restore,hashState} from "../src/engine/state";
 import {spawnTrackingHole} from "../src/engine/johnny-powers";
-import {johnnyOccludedBody,johnnySpatialBodyHurtboxes} from "../src/engine/johnny-network";
+import {johnnyOccludedBody,johnnySpatialBodyHurtboxes,deflectJohnnyNetworkNail} from "../src/engine/johnny-network";
 import {requestJohnnyAssist} from "../src/engine/johnny-assist";
 import {interceptJohnnyProjectiles,johnnyGoldenSkin} from "../src/engine/johnny-tactics";
 import {emitJohnnyNail} from "../src/engine/johnny-ammo";
@@ -137,5 +137,42 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     const baseline=JSON.parse(readFileSync("docs/characters/johnny/evidence/rework-v8/before.json","utf8"));
     expect(baseline.approvedArt).toHaveLength(43);
     for(const item of baseline.approvedArt)expect(createHash("sha256").update(readFileSync(item.file)).digest("hex"),item.file).toBe(item.sha256);
+  });
+  it.each([1,-1])("two paid physical banks redirect the original live nails, side %s",side=>{
+    const q=setup(side);q.a.attack("johnnyNailBarrage");q.ticks(5);q.step({pressed:["medium"]});
+    expect(q.s.assist.slots).toHaveLength(2);q.ticks(23);
+    const twice=q.s.shots.find(p=>p.deflections===2);expect(twice?.id).toBe(1);expect(twice?.spinInteractions).toBe(2);q.ticks(77);
+    expect(q.s.tactics.redirects).toBe(2);expect(q.s.ammo.spent).toBe(3);
+    expect(q.s.powers.balls).toHaveLength(2);expect(q.s.shots).toHaveLength(0);
+  });
+  it.each([false,true])("Golden Return requires a manually armed returning ball (%s)",armed=>{
+    const q=setup();emitJohnnyNail(q.a,{move:"johnnyGoldenDrill",kind:"drill",x:450,y:500,previousX:430,previousY:500,vx:22,vy:0,direction:1,life:38});
+    const p=q.s.shots[0],id=p.id,life=p.life;
+    const ball=q.s.powers.balls[0];Object.assign(ball,{phase:"return",returnArmed:armed,returnAge:19,x:440,y:500,previousX:450,previousY:500,nailRedirected:false});
+    deflectJohnnyNetworkNail(q.a,ball);
+    expect(q.s.tactics.redirects).toBe(armed?1:0);expect(q.s.ammo.spent).toBe(1);expect(p.id).toBe(id);expect(p.life).toBe(life);
+    if(armed){expect(p.vx).toBe(-20);expect(p.deflections).toBe(1);deflectJohnnyNetworkNail(q.a,ball);expect(p.deflections).toBe(1);}
+  });
+  it.each([1,-1])("Golden Return is reachable through normal player orders, side %s",side=>{
+    const q=setup(side);q.a.x=side===1?300:980;q.b.x=q.a.x+side*800;
+    q.a.attack("johnnyGoldenTandem");
+    let redirected=false,originalId=0;
+    for(let t=0;t<140;t++){
+      const input:Partial<InputFrame>={};if(t===4)input.pressed=["heavy"];
+      if(t===38)expect(q.a.attack("johnnyGoldenDrill")).toBe(true);
+      if(t===50){input.direction=-side as -1|1;input.pressed=["light"];}
+      q.step(input);
+      if(q.s.shots.length&&!originalId)originalId=q.s.shots[0].id;
+      const p=q.s.shots.find(p=>p.redirected);if(p){redirected=true;expect(p.id).toBe(originalId);expect(p.vx*side).toBeLessThan(0);break;}
+    }
+    expect(redirected).toBe(true);expect(q.s.ammo.spent).toBe(1);
+  });
+  it("a spent nail or one with three previous Spin interactions cannot be redirected",()=>{
+    for(const spent of [false,true]){
+      const q=setup();emitJohnnyNail(q.a,{move:"johnnyGoldenDrill",kind:"drill",x:450,y:500,previousX:430,previousY:500,vx:22,vy:0,direction:1,life:38});
+      Object.assign(q.s.shots[0],{pierced:spent,spinInteractions:spent?0:3});
+      const b=q.s.powers.balls[0];Object.assign(b,{phase:"return",returnArmed:true,returnAge:19,x:440,y:500,previousX:450,previousY:500,nailRedirected:false});
+      deflectJohnnyNetworkNail(q.a,b);expect(q.s.tactics.redirects).toBe(0);
+    }
   });
 });

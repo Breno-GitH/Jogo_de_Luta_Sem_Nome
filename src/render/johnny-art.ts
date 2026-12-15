@@ -5,6 +5,7 @@ const layouts: Record<
   string,
   {
     rows: number;
+    usedRows?: number;
     columns?: number;
     reference: number;
     target: number;
@@ -13,6 +14,14 @@ const layouts: Record<
     rowTargets?: number[];
   }
 > = {
+  "johnny/valentine-story-v8.png": {rows:2,reference:0,target:135},
+  // Count the long head projections separately from human body height.
+  "johnny/d4c-story-v8.png": {rows:2,reference:0,target:180},
+  "johnny/ball-breaker-story-v8.png": {rows:2,reference:310,target:118},
+  // The seated acting pose is taller than the crawl. One shared anatomical scale
+  // keeps its head/torso aligned with movement-v1, rather than forcing equal heights.
+  "johnny/final-lesson-acting-v8.png": {rows:3,usedRows:2,reference:0,target:84,rowTargets:[84,135]},
+  "johnny/slow-dancer-lesson-v8.png": {rows:1,reference:0,target:152,width:384},
   "johnny/act4-rupture-v7.png": { rows: 2, columns: 3, reference: 0, target: 195, width: 512, height: 384 },
   "johnny/self-shot-v7.png": { rows: 2, columns: 3, reference: 0, target: 74 },
   "johnny/entrance-v5.png": { rows: 2, reference: 0, target: 74 },
@@ -149,11 +158,19 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
     height = layout.height ?? 256,
     pivotY = height - 32;
   atlas.width = (layout.columns ?? 6) * width;
-  atlas.height = height * layout.rows;
+  atlas.height = height * (layout.usedRows ?? layout.rows);
   const c = atlas.getContext("2d")!;
   c.imageSmoothingEnabled = false;
   rows.forEach((row, y) =>
     row.forEach((cel, x) => {
+      if(y >= (layout.usedRows ?? layout.rows)) return;
+      if(name.endsWith("-v8.png")){
+        // New source cels may contain invisible RGB matte residue. The registered,
+        // game-used atlas has hard alpha, with no translucent colored contour.
+        const gc=cel.image.getContext("2d")!,rgba=gc.getImageData(0,0,cel.width,cel.height);
+        for(let i=3;i<rgba.data.length;i+=4)rgba.data[i]=rgba.data[i]>=128?255:0;
+        gc.putImageData(rgba,0,0);
+      }
       const effect = name === "johnny/spin-fx-v5.png";
       const scale =
         name.includes("tea") && y === 1

@@ -66,6 +66,8 @@ import {
 
 export interface JohnnyShot {
   clashes?: number;
+  spinInteractions?: number;
+  deflections?: number;
   networkPasses?: number;
   charged?: boolean;
   redirected?: boolean;
@@ -96,7 +98,7 @@ export interface JohnnyShot {
 }
 export interface JohnnyTeam {
   field: JohnnyField;
-  ammo: { serial: number; spent: number };
+  ammo: { serial: number; spent: number; emergency?: number; emergencyCast?: number };
   tactics: JohnnyTactics;
   cinema: JohnnyScene | null;
   impacts: { x: number; y: number; life: number; kind: string }[];
@@ -105,6 +107,7 @@ export interface JohnnyTeam {
     damage: number;
     hits: number;
     clock: number;
+    acts?: string[];
   };
   assist: JohnnyAssist;
   reload: JohnnyReload;
@@ -354,7 +357,7 @@ export function stepJohnny(f: Fighter, match: Match) {
         previousX: x,
         previousY: y,
         ...(johnnyMounted(f)
-          ? { vx: 24 * f.facing, vy: 2 }
+          ? mountedNailVector(f, x, y, 24)
           : { vx: 24 * f.facing, vy: 0 }),
         life: 65,
         kind: "infinite",

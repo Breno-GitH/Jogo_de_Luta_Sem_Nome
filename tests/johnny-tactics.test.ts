@@ -327,7 +327,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(r.s.tactics.glide.active).toBe(false);
     expect(r.a.meter).toBe(100);
   });
-  it("Whirling Steel Ball occupies a bounded region, has at most two physical pulses and then returns", () => {
+  it("Whirling Steel Ball occupies a bounded region, has at most three spaced physical pulses and then returns", () => {
     const q = setup(1, 180),
       contacts: string[] = [],
       centers = new Set<number>();
@@ -350,7 +350,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(orbit).toBe(true);
     expect(centers.size).toBe(1);
     expect(contacts.length).toBeGreaterThan(0);
-    expect(contacts.length).toBeLessThanOrEqual(2);
+    expect(contacts.length).toBeLessThanOrEqual(3);
     expect(new Set(contacts).size).toBe(contacts.length);
     expect(q.p.balls.every((b) => b.phase === "available")).toBe(true);
     expect(q.s.assist.phase).toBe("absent");
@@ -489,7 +489,7 @@ describe("Johnny 3.0: authored beatdown and deterministic simulation", () => {
       new Set(johnnySuperActions.map((a) => a.clip)).size,
     ).toBeGreaterThanOrEqual(16);
     expect(johnnySuperActions.length).toBeGreaterThanOrEqual(24);
-    expect(johnnySuperBeats.reduce((n, b) => n + b.damage, 0)).toBe(335);
+    expect(johnnySuperBeats.reduce((n, b) => n + b.damage, 0)).toBe(431);
     expect(johnnySuperBeats).toHaveLength(10);
     expect(new Set(johnnySuperBeats.map((b) => b.at)).size).toBe(10);
   });
@@ -501,7 +501,7 @@ describe("Johnny 3.0: authored beatdown and deterministic simulation", () => {
         impacts: string[] = [];
       q.step({ pressed: ["ultimate"] });
       let frames = 0;
-      for (; frames < 440; frames++) {
+      for (; frames < 1350; frames++) {
         q.step();
         const s = johnnyScene(q.m);
         if (s) phases.add(s.phase);
@@ -524,9 +524,9 @@ describe("Johnny 3.0: authored beatdown and deterministic simulation", () => {
         "release",
       ])
         expect(phases.has(p)).toBe(true);
-      expect(frames).toBeGreaterThanOrEqual(300);
-      expect(frames).toBeLessThanOrEqual(450);
-      expect(q.s.lastSuper?.damage).toBe(335);
+      expect(frames).toBeGreaterThanOrEqual(1080);
+      expect(frames).toBeLessThanOrEqual(1350);
+      expect(q.s.lastSuper?.damage).toBe(431);
       expect(impacts).toHaveLength(10);
       expect(new Set(impacts).size).toBe(10);
       expect(q.b.combo).toBeLessThanOrEqual(11);
@@ -546,6 +546,6 @@ describe("Johnny 3.0: authored beatdown and deterministic simulation", () => {
       expect(hashState(snapshot(copy))).toBe(hashState(snapshot(q.m)));
       if (t === 35 || t === 80) copy = restore(snapshot(copy));
     }
-    expect(copy.fighters[0].johnny!.tactics.redirects).toBe(1);
+    expect(copy.fighters[0].johnny!.tactics.redirects).toBe(2);
   });
 });

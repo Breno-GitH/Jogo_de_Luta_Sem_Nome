@@ -268,9 +268,9 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
       expect(q.s.shots[0].kind).toBe("infinite");
       q.ticks(35);
       expect(q.s.cinema).not.toBeNull();
-      q.ticks(400);
+      q.ticks(1250);
       expect(q.s.lastSuper?.reason).toBe("finished");
-      expect(q.s.lastSuper?.damage).toBe(335);
+      expect(q.s.lastSuper?.damage).toBe(431);
       expect(q.s.lastSuper?.hits).toBe(10);
       expect(q.b.state).not.toBe("grabbed");
     },
@@ -312,7 +312,7 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     expect(balls.some((p) => p !== "available")).toBe(true);
     expect(q.a.attack("johnnyInfiniteRotation")).toBe(true);
     expect(q.s.powers.balls.map((b) => b.phase)).toEqual(balls);
-    expect(q.s.assist.kind).toBe("coach");
+    expect(q.s.assist.kind).toBe("spiral");
   });
   it.each(["classico", "interativo"] as const)(
     "field/choices/holds restore and replay identically in %s",

@@ -45,13 +45,13 @@ export const johnnyMountedClips: Record<string, AnimationClip> = {
   horseHeavy: v5("mounted-strikes", 3, [9, 9, 8, 9, 9, 10]),
   horseLowShot: v5("mounted-rider", 1, [5, 5, 1, 7, 7, 8]),
   horseEvasion: v5("mounted-rider", 2, [5, 5, 14, 8, 9, 9]),
-  horseBullet: mounted(2, [6, 6, 1, 8, 8, 8]),
+  horseBullet: mounted(2, [5, 4, 1, 5, 5, 6]),
   horseBarrage: clip(
     "mounted",
     [18, 19, 20, 21, 20, 21, 20, 22, 23],
     [9, 8, 2, 5, 2, 8, 2, 10, 18],
   ),
-  horseDrill: mounted(2, [14, 13, 1, 12, 12, 12]),
+  horseDrill: mounted(2, [11, 10, 1, 8, 8, 9]),
   horseTandem: v5("mounted-strikes", 3, [11, 11, 10, 11, 11, 12]),
   horseGuard: clip("mounted-reactions", row(0), [3, 3, 4, 5, 5, 6]),
   horseHit: clip("mounted-reactions", row(1), [4, 4, 4, 4, 4, 5]),
@@ -134,7 +134,8 @@ export function johnnyMountedPose(
           johnnyWormhole: "horseEvasion",
           johnnyCrossfire: "horseBarrage",
         }[f.moveId] ?? "horseIdle");
-  return { clip: id, tick: f.stateFrame };
+  const tick=f.moveId==='johnnyTrackingHole' ? f.stateFrame<16 ? f.stateFrame*9/16 : 9+f.stateFrame-16 : f.stateFrame;
+  return { clip: id, tick };
 }
 export function johnnyBodyYOffset(f: Fighter) {
   const scene = f.match && johnnyScene(f.match);

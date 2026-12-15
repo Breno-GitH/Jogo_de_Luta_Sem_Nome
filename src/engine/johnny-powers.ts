@@ -31,6 +31,7 @@ import {
 } from "./johnny-horse";
 
 export interface SteelBall {
+  projectilesStopped?: number;
   returnArmed?: boolean;
   returnAge?: number;
   returnHit?: boolean;
@@ -220,25 +221,8 @@ export function beginJohnnyPower(f: Fighter, id: string) {
   }
   let kind: AssistKind | SupportKind | undefined;
   if (id === "johnnyInfiniteRotation") {
-    for (const b of p.balls)
-      if (b.phase === "windup") {
-        b.phase = "return";
-        b.age = 0;
-      }
-    Object.assign(s.assist, {
-      phase: "action",
-      kind: "coach",
-      tick: 0,
-      age: 0,
-      cast: ++s.assist.sequence,
-      slots: [],
-      releases: [],
-      launched: false,
-      riding: false,
-      facing: f.facing,
-      target: s.gyro.x,
-    });
-    s.gyro.facing = f.facing;
+    // An unavailable Gyro never blocks the Super or refunds/rewinds a ball.
+    if (s.assist.phase === "absent") requestJohnnyAssist(f, "coach");
     p.tusk = null;
     return;
   } else if (id === "johnnyNailBarrage")
@@ -545,7 +529,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       if (ball.phase === "ricochet") {
         const nail = s.shots.find(
           (n) =>
-            !n.redirected &&
+            !n.pierced && (n.deflections ?? 0) < 2 && (n.spinInteractions ?? 0) < 3 &&
             n.cast === (ball.sourceCast ?? ball.cast) &&
             Math.min(n.previousX, n.x) - 12 <= ball.x + 10 &&
             Math.max(n.previousX, n.x) + 12 >= ball.x - 10 &&
@@ -554,8 +538,10 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         );
         if (nail) {
           nail.redirected = true;
-          nail.vy = s.tactics.variant === "down" ? 5 : -7;
-          nail.vx = 11.5 * nail.direction;
+          nail.deflections=(nail.deflections??0)+1;
+          nail.spinInteractions=(nail.spinInteractions??0)+1;
+          nail.vy = nail.deflections === 2 || s.tactics.variant === "down" ? 5 : -7;
+          nail.vx = (nail.kind === "drill" ? 20 : 14) * nail.direction;
           s.tactics.redirects++;
           s.impacts.push({ x: ball.x, y: ball.y, life: 14, kind: "ricochet" });
           ball.phase = "return";
@@ -566,7 +552,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         }
         continue;
       }
-      const pulse = Math.floor(ball.zoneAge / 20);
+      const pulse = Math.floor(ball.zoneAge / 30);
       const volume = {
         x: Math.min(ball.x, ball.previousX) - 8,
         y: Math.min(ball.y, ball.previousY) - 8,
@@ -578,10 +564,11 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         ball.age = 0;
         continue;
       }
-      if (!ball.covered && absorbJohnnyProjectile(match, f, volume))
-        ball.covered = true;
+      if ((ball.projectilesStopped ?? 0) < 3 && absorbJohnnyProjectile(match, f, volume)) {
+        ball.covered = true;ball.projectilesStopped=(ball.projectilesStopped??0)+1;
+      }
       if (
-        pulse < 2 &&
+        pulse < 3 &&
         !ball.pulses.includes(pulse) &&
         match.applyCompanionContact(
           f,
@@ -589,7 +576,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
             startup: 0,
             active: 1,
             recovery: 0,
-            damage: 19,
+            damage: 23,
             stun: 12,
             blockstun: 9,
             push: 4,

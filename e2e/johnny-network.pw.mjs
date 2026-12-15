@@ -281,13 +281,13 @@ test("7.0 all nine ground/mounted commands, physical maze, exposed body and comp
       let confirmed = false,
         shot = false;
       const seen = new Set();
-      for (let t = 0; t < 560; t++) {
+      for (let t = 0; t < 1400; t++) {
         await tick(q);
         shot ||= q.s.shots.some((p) => p.kind === "infinite");
         const s = q.s.cinema;
         if (s) {
           confirmed = true;
-          for (const at of [8, 26, 46, 58, 114, 188, 245, 281, 298, 320])
+          for (const at of [40, 166, 278, 350, 440, 562, 632, 676, 865, 1112])
             if (s.age === at && !seen.has(at)) {
               pic(`act4-${mounted}-${at}`);
               seen.add(at);
@@ -318,7 +318,7 @@ test("7.0 all nine ground/mounted commands, physical maze, exposed body and comp
     if (r.kind === "super") {
       expect(r.confirmed).toBe(true);
       expect(r.shot).toBe(true);
-      expect(r.last?.damage).toBe(335);
+      expect(r.last?.damage).toBe(431);
       expect(r.last?.hits).toBe(10);
       expect(r.states).not.toContain("grabbed");
     }

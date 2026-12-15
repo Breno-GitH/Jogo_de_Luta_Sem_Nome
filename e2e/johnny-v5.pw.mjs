@@ -324,7 +324,7 @@ test("Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and f
       const { m, a, s } = setup(false, side, 110);
       a.attack("johnnyInfiniteRotation");
       let began = false;
-      for (let t = 0; t < 460; t++) {
+      for (let t = 0; t < 1400; t++) {
         await tick(
           m,
           n(),

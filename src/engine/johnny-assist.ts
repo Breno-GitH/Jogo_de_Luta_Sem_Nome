@@ -128,7 +128,7 @@ export function requestJohnnyAssist(
   if (johnnySolid(m, { x: target - 25, y: f.groundY - 130, w: 50, h: 125 }))
     return false;
   const selected = needsBall(kind)
-    ? available.slice(0, kind === "double" ? 2 : 1)
+    ? available.slice(0, kind === "double" || kind === "ricochet" && f.moveId === "johnnyNailBarrage" ? 2 : 1)
     : [];
   Object.assign(a, {
     phase: "enter",
@@ -173,6 +173,7 @@ export function requestJohnnyAssist(
       crossed: false,
       crossfire: false,
       covered: false,
+      projectilesStopped: 0,
       pulses: [],
       returnArmed: false,
       returnAge: 0,
@@ -230,7 +231,7 @@ export function continueJohnnyAssist(
   const balls = needsBall(kind)
     ? s.powers.balls
         .filter((b) => b.phase === "available")
-        .slice(0, kind === "double" ? 2 : 1)
+        .slice(0, kind === "double" || kind === "ricochet" && f.moveId === "johnnyNailBarrage" ? 2 : 1)
     : [];
   a.kind = kind;
   a.cast = ++a.sequence;
@@ -265,6 +266,7 @@ export function continueJohnnyAssist(
       crossed: false,
       crossfire: false,
       covered: false,
+      projectilesStopped: 0,
       pulses: [],
       returnArmed: false,
       returnAge: 0,
@@ -316,10 +318,8 @@ function release(f: Fighter, slot: number, index: number) {
             : 11.5) * a.facing,
     vy: a.coordinated
       ? -0.8
-      : a.kind === "launcher"
-        ? a.context === "tandem"
-          ? -0.6
-          : -5.5
+        : a.kind === "launcher"
+        ? -5.5
         : a.kind === "ricochet"
           ? 1.8
           : a.kind === "mark"
@@ -345,6 +345,11 @@ function release(f: Fighter, slot: number, index: number) {
     b.previousY = b.y;
   }
   b.zoneY = f.groundY - (a.kind === "ricochet" ? 51 : 65);
+  if(a.kind === "ricochet"){
+    b.zoneX += index*50*a.facing;b.zoneY -= index*30;
+    const travel=Math.max(1,Math.abs((b.zoneX-b.x)/b.vx));
+    b.vy=(b.zoneY-b.y-.06*travel*(travel-1))/travel;
+  }
 }
 /** Every request originates from a Johnny action, never from partner AI. */
 export function stepJohnnyAssist(f: Fighter, m: Match) {
@@ -527,7 +532,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
           a.kind === "launcher" && a.coordinated
             ? 7
             : a.kind === "ricochet"
-              ? 8
+              ? 8+i*2
               : a.kind === "double"
                 ? i
                   ? 27
@@ -542,7 +547,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
         }
       }
     }
-    if (a.tick > (a.kind === "double" ? 46 : a.kind === "spiral" ? 64 : a.kind === "guard" ? 28 : 38)) {
+    if (a.tick > (a.kind === "double" ? 46 : a.kind === "spiral" ? 64 : a.kind === "guard" ? 28 : ["tea","mount","coach"].includes(a.kind) ? 22 : 38)) {
       a.phase = "recover";
       a.tick = 0;
     }

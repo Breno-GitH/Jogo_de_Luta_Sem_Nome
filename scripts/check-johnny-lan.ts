@@ -132,6 +132,7 @@ try {
               maze.age - maze.lastRelease >= 24 &&
               !secondMazeOrdered
             ) {
+              input.up = true;
               input.pressed = ["medium"];
               secondMazeOrdered = true;
             }

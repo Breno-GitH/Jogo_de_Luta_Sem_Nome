@@ -172,14 +172,14 @@ test("Johnny 6.0 uses approved art for spatial field, territorial choices and th
       let began = false,
         shot = false,
         firstAt = 0;
-      for (let t = 0; t < 520; t++) {
+      for (let t = 0; t < 1400; t++) {
         await tick(q);
         if (t === 26) pic("lesson-five-" + mounted);
         shot ||= q.s.shots.some((n) => n.kind === "infinite");
         if (q.s.cinema) {
           began = true;
           if (!firstAt) firstAt = t;
-          if (q.s.cinema.age === 25) pic("rupture-" + mounted);
+          if (q.s.cinema.age === 632) pic("rupture-" + mounted);
         }
         if (q.s.lastSuper) break;
       }
@@ -247,7 +247,7 @@ test("Johnny 6.0 uses approved art for spatial field, territorial choices and th
     if (r.kind === "super") {
       expect(r.began).toBe(true);
       expect(r.shot).toBe(true);
-      expect(r.last?.damage).toBe(335);
+      expect(r.last?.damage).toBe(431);
       expect(r.last?.hits).toBe(10);
       expect(r.spent).toBe(1);
       expect(r.states).not.toContain("grabbed");

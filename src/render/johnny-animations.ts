@@ -53,6 +53,7 @@ export const johnnyAnimations: AnimationData = {
   pivot: { x: 128, y: 224 },
   scale: 1,
   clips: {
+    ...Object.fromEntries(Array.from({length:6},(_,i)=>["lessonJohnny"+i,cel("final-lesson-acting",[i],[1],false,8)])),
     ...johnnyMountedClips,
     johnnySelfShot: {
       ...cel("self-shot", seq(0), [6, 6, 4, 6, 26, 14], false, 7),
@@ -311,8 +312,8 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     a.seekTick(
       f.johnny?.field.lesson?.mounted
         ? t < 48
-          ? (t * 27) / 48
-          : 27 + t - 48
+          ? (t * 21) / 48
+          : 21 + t - 48
         : t < 24
           ? t
           : t < 43

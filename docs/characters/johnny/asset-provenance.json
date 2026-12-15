@@ -1,7 +1,7 @@
 {
-  "version": 5,
+  "version": 8,
   "created": "2026-12-05",
-  "status": "Original project artwork; v5 physical/mounted/cooperation libraries integrated; validation logged separately",
+  "status": "Final Lesson narrative artwork integrated; validation recorded separately",
   "references": [
     {
       "url": "https://www.youtube.com/watch?v=XOdC5G4B-fc",
@@ -39,6 +39,11 @@
     {
       "url": "https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s",
       "status": "Beatdown movement reference viewed in browser around 2:23â€“2:53; no downloads or extracted audio"
+    },
+    {
+      "source": "User-provided manga reference codex-clipboard-bdb0b96a-4bb2-4281-a71f-0f6d91312afd.png",
+      "author": "Hirohiko Araki / manga character designs; specific coloring credit not established",
+      "status": "Visual reference only; not redistributed as sprites. Pink Valentine and cyan/pink D4C guide the new narrative artwork."
     }
   ],
   "assets": [
@@ -442,7 +447,74 @@
       "sha256": "7b6e7177961c1da4a772b362f593520ba0537d5987b7ac01d02b8069d1ce9191",
       "cels": 24,
       "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/valentine-story-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "02d21cb7c740bf5aa95576acc7daf76b29bd5dae6c34511f95371e786e54ebb0",
+      "gameUsedCels": 12,
+      "brief": "Pink/magenta manga costume, blond ringlets, coat and physical reaction poses.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/d4c-story-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "e062a3b150887833582b58ebdc47b1f09b8a4a28443d5f34c78c128bf0a7d583",
+      "gameUsedCels": 12,
+      "brief": "Full redraw: narrow face, broad fin-like head projections, pink stitches, organic dark torso pattern; removed cross emblem, pink briefs and robotic knee pads. Shared 180px full height includes the long projections; body height stays comparable to Valentine.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed.",
+      "promptFile": "docs/characters/johnny/rework-v8-d4c-prompts.json"
+    },
+    {
+      "path": "public/sprites/johnny/ball-breaker-story-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "d9bf07ea3c428c9921e68fc54b7b68f9f90cfd1be3f3265df25391aecb104dce",
+      "gameUsedCels": 12,
+      "brief": "Lean hunched silhouette, wide lateral head brim, pink spots and dark mesh.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/final-lesson-acting-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "145eedc4ece7ed8e5a9faf8167ebbe471c533a09703422763e52ed90715d205b",
+      "gameUsedCels": 12,
+      "brief": "Johnny: six seated emotional body poses. Gyro: six last-throw/fall poses. Third source row of face studies is excluded from the game-used atlas and never displayed.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/slow-dancer-lesson-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "773fa700f991b2c9677085a18ad68ea11ba6eb0add13346841ab69243df857fc",
+      "gameUsedCels": 6,
+      "brief": "Six full-body hindleg kick poses matching approved tan horse, dark mane and turquoise tack.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/final-lesson-landscape-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "fc2cd7f5529ed7d224dd1ed7e522fd39f2c77c44f8bca8ef02b0703bf45187e8",
+      "gameUsedCels": 1,
+      "brief": "Original riverside prairie memory background, separated from gameplay terrain.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-15"
 }

@@ -15,6 +15,7 @@ const files = [
   'src/engine/johnny-reload.ts',
   'src/engine/johnny-combos.ts',
   'src/engine/johnny-scene-data.ts',
+  'src/engine/johnny-final-lesson.ts',
   "src/engine/yuta.ts",
   "src/engine/yuta-normals.ts",
   "src/engine/yuta-rika.ts",

@@ -4,6 +4,7 @@ import type { JohnnyShot } from "./johnny-team";
 
 /** Entry checks one usable nail, not a reservation for every possible follow-up. */
 export function johnnyEntryNails(f: Fighter, id: string, reuse = false) {
+  if (id === "johnnyInfiniteRotation") return 0;
   if (id === "johnnyTrackingHole" && (reuse || f.johnny?.powers.holes.length))
     return 0;
   if (id === "johnnyCrossfire") return 0;
@@ -26,9 +27,14 @@ export function johnnyEntryNails(f: Fighter, id: string, reuse = false) {
 /** The ONLY debit point. Failed/interrupted preparations and redirected IDs never debit. */
 export function emitJohnnyNail(f: Fighter, shot: Omit<JohnnyShot, "id">) {
   const s = f.johnny;
-  if (!s || s.nails < 1) return false;
-  s.nails--;
-  s.ammo.spent++;
+  if (!s) return false;
+  if(s.nails<1){
+    // The meter-paid Fifth Lesson emits one exclusive emergency starter.
+    if(shot.kind!=="infinite"||shot.move!=="johnnyInfiniteRotation"||f.state!=="attack"||
+       f.moveId!==shot.move||shot.cast!==s.cast||s.field.lesson?.cast!==s.cast||
+       !s.field.lesson.launched||s.ammo.emergencyCast===s.cast)return false;
+    s.ammo.emergency=(s.ammo.emergency??0)+1;s.ammo.emergencyCast=s.cast;
+  }else{s.nails--;s.ammo.spent++;}
   s.shots.push({ ...shot, id: ++s.ammo.serial, charged: true });
   return true;
 }
