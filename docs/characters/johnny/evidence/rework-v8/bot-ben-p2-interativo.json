@@ -1,0 +1,15 @@
+{
+  "other": "ben",
+  "seat": 1,
+  "mode": "interativo",
+  "frames": 8612,
+  "phase": "finished",
+  "wins": [
+    1,
+    2
+  ],
+  "positions": [
+    130,
+    111
+  ]
+}

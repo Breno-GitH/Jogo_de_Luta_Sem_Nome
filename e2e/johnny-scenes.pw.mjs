@@ -305,6 +305,9 @@ test("ACT4 3.0 beatdown has original full-body poses, correct rendered scale, bo
         hits = [],
         horses = [];
       const original = ctx.drawImage;
+      const standingSprite=l.renderer.presentations[1].animator.sprite();
+      const standingImage=l.renderer.sprites.get(standingSprite.player2Sheet??standingSprite.sheet);
+      const standingWorldHeight=height(standingImage,standingSprite.x,standingSprite.y,standingSprite.width,standingSprite.height)*standingSprite.scale;
       let measure = {},
         horseCounts = { empty: 0, ridden: 0 };
       ctx.drawImage = function (...args) {
@@ -402,11 +405,10 @@ test("ACT4 3.0 beatdown has original full-body poses, correct rendered scale, bo
           ...measure,
           actWorldHeight:
             (measure.act?.sourceHeight * measure.act?.scale) / camera,
-          humanWorldHeight:
-            measure.human?.sourceHeight * measure.human?.spriteScale,
+          humanWorldHeight: standingWorldHeight,
           ratio:
             (measure.act?.sourceHeight * measure.act?.scale) /
-            (measure.human?.sourceHeight * measure.human?.scale),
+            (camera * standingWorldHeight),
         },
       });
     }

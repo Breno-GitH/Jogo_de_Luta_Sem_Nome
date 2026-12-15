@@ -1,0 +1,1192 @@
+{
+  "publishedCode": "569401b9732544e50d61d761024dcba35534de61",
+  "benchmarkCode": "2038f341c3f85117ab3240b849bd205b0c3d834c",
+  "engine": "71a6377182c18ca19b26c7c8",
+  "canonicalBytes": "Git index blobs after clean filters; text uses canonical LF, binary bytes are unchanged.",
+  "generalUnit": {
+    "passed": 2413,
+    "files": 108
+  },
+  "postArtUnit": 69,
+  "finalResources": 29,
+  "browserDistinctPassed": 12,
+  "groundAndMounted": 18,
+  "manualNetworkExamples": 17,
+  "additionalPriorityExample": true,
+  "fullSuperVideos": 3,
+  "fullBotVideos": 32,
+  "preservedOriginalPNGs": 43,
+  "publishedPNGs": 49,
+  "lanMatchingHashes": 877,
+  "lanDivergences": 0,
+  "performance": {
+    "samples": 278,
+    "median": 3.699999999254942,
+    "p95": 5.800000000745058,
+    "max": 11.100000001490116,
+    "unit": "ms for one simulation + animation + draw",
+    "fpsMeasured": false
+  },
+  "entries": [
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/after.json",
+      "bytes": 156981,
+      "sha256": "49db6e2a10bc408aa8edd2905e5c3461ffde727d1765922d58ecb3193cc395b6"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/all-registered-atlases.json",
+      "bytes": 4380,
+      "sha256": "98cf4b0f7f9ce9023bc84a152d4d3828928b3806a4ca674a7685ca6974b00c81"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/art-audit.json",
+      "bytes": 10574,
+      "sha256": "e39ee5125315bf7f92f982aa727e86dbeaa9098d3a305111d9ca1d9c07568be0"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/before.json",
+      "bytes": 142523,
+      "sha256": "af496aaca58e4a83e63e8407cc4b5fab96c25d61c5b5580e2f00306f56ecfe52"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/body-scale.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p1-classico.json",
+      "bytes": 165,
+      "sha256": "b9ee00d9c05f748c1d486366e046218befdb0ccce0f9612be69ab9f2fc65fece"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p1-classico.webm",
+      "bytes": 5398888,
+      "sha256": "e924675ea7930b51b5c8903e9da9a8ba598012195f9d0bcb919484a5a73230f5"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p1-interativo.json",
+      "bytes": 167,
+      "sha256": "ad52a1b8ed38652238a77c3b91f700345fca994b1227963d4987fba6c8a1675a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p1-interativo.webm",
+      "bytes": 4403730,
+      "sha256": "15ef4566bca4c46b462bd38dcbe7566dafa0939462ddb49361ee040af9edb030"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p2-classico.json",
+      "bytes": 166,
+      "sha256": "133c544f76e071fcfeec82374f9ba590f349598110bb56b9cad7d311b6f624c3"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p2-classico.webm",
+      "bytes": 3701801,
+      "sha256": "fb6f175d9673cee8d9cdcc907f99947698563ae60faeb80482420f98e38f0114"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p2-interativo.json",
+      "bytes": 168,
+      "sha256": "165b008f7cc66846a1ed479720f5d327540a848927ec7d103df870b87dbecb4f"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-asta-p2-interativo.webm",
+      "bytes": 5521830,
+      "sha256": "ac21784196a00201bccde4d942a774c71c1c9e4ec0d8a48bb990cec023959b29"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p1-classico.json",
+      "bytes": 163,
+      "sha256": "f251776574fce091827e2f703051d81c8859659c1002814a851e0259e5ab07bd"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p1-classico.webm",
+      "bytes": 2935164,
+      "sha256": "028111dbafcac09abb15ac57df1bb1221d375272b4141588c8e905408b306c7c"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p1-interativo.json",
+      "bytes": 165,
+      "sha256": "a32d81e298682e6b601d3900aa6161f83561ec11d30ee5745fe4ea2cafecdbec"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p1-interativo.webm",
+      "bytes": 1868934,
+      "sha256": "5f1885d86e2e214806deb3a4ca9297aa3578d9419242676a741191418c162ff9"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p2-classico.json",
+      "bytes": 163,
+      "sha256": "9d469e5cc1e390abd9ec63186a5c53c3eb844ecd8af2ee4b5098ddf6012da42a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p2-classico.webm",
+      "bytes": 3395153,
+      "sha256": "78c534bdcc40934a89684b65440a131891087427b26e9ae0d81aed77acceb8fe"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p2-interativo.json",
+      "bytes": 167,
+      "sha256": "995cfa9a2eef509d9c893fdc3b3d2929ba01bfe1d9d4261d11ea1baea7e962cf"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-ben-p2-interativo.webm",
+      "bytes": 3457633,
+      "sha256": "60f1a8605e7aad0c8c7ca70722a58860e7eb8c8fe3c4d2e2169b79efb13b2789"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p1-classico.json",
+      "bytes": 163,
+      "sha256": "bad98f91f0f857235b7839071ece36847fcd0a8193c45dbbcee563b53138d12f"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p1-classico.webm",
+      "bytes": 1583978,
+      "sha256": "ad7b0743a056b3916d359e25a9aa6be4ec2f0ca2c0cf1de2fefb73fd15a1fb20"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p1-interativo.json",
+      "bytes": 165,
+      "sha256": "3b28d3d1eeb7c77d5baced70b3b431c0fdee80f2bf6796459630f2e0c2c4a32d"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p1-interativo.webm",
+      "bytes": 1307131,
+      "sha256": "12b59c533efe73ac7f67522e3dca525c1be42c4c0f1cf07429ba3b50b6a3db7d"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p2-classico.json",
+      "bytes": 163,
+      "sha256": "fec3bb1ab6a25f2ca099c0008221a51bcde119fc71a3c7e5cd602b9be92efc24"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p2-classico.webm",
+      "bytes": 1823666,
+      "sha256": "9b7da4d4e2c9b6deeabdbad2f135edb5bada796d5bcc7ed7149e42c669cb99bb"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p2-interativo.json",
+      "bytes": 166,
+      "sha256": "dd5c6c9e95b2022c2472d4bcb1f8ba5472830258b988dd3b0335c409a528d7fe"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-dio-p2-interativo.webm",
+      "bytes": 1385431,
+      "sha256": "401f4bd7c6f8470885379836a54379e3db269f491d844570c1811c901de23a5a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p1-classico.json",
+      "bytes": 164,
+      "sha256": "34e784d19b6a0f76f42844ca2738b633e044939defdc2a43f62de152cfe4a588"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p1-classico.webm",
+      "bytes": 1336015,
+      "sha256": "9c183acdfe301e47e8daf7416f6d0f82a5685e74286bcc755fd6fc3dddf43858"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p1-interativo.json",
+      "bytes": 168,
+      "sha256": "5dc46ebbd1b6c09da99f3e96dbadb2be6c69ce489ce9c0d6123f710ecf0c5148"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p1-interativo.webm",
+      "bytes": 2218972,
+      "sha256": "30c2b48ced9285c6d77a6c1faa192fb0fbb562cb09ca9072364cfa8e3c11d6b7"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p2-classico.json",
+      "bytes": 164,
+      "sha256": "e7969da825349b9cba2234fc4b336dbb8d74b3800608cfcefdd81367fa4f30d8"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p2-classico.webm",
+      "bytes": 1761860,
+      "sha256": "88d31b46ff89365e893e19694867d4b34b01979dff74fe569f9e3ffb02d79003"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p2-interativo.json",
+      "bytes": 168,
+      "sha256": "c83ac4780bf016cc0be7c7bf563fc2e361d2e304a6d9988377db24f54490f94e"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-goku-p2-interativo.webm",
+      "bytes": 3677239,
+      "sha256": "a3036803970075038fb61bbc9d4cc531777bf1bfe3176fef971d405aaa251522"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p1-classico.json",
+      "bytes": 165,
+      "sha256": "8c50756f0c95d1144f53e2f228b3fbb8d60f37d0a2c4561329ae067c455643c0"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p1-classico.webm",
+      "bytes": 3835977,
+      "sha256": "fc656b3ca72ffd3e4dd42894415c9ad09a40f484fd6d2b1ed71a246c306fedd7"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p1-interativo.json",
+      "bytes": 168,
+      "sha256": "235db274b87689c2e0f4c5038d888330a32845ef87599f8497bef84f24901c19"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p1-interativo.webm",
+      "bytes": 3772649,
+      "sha256": "c1334413f5f44f3824de61520cb8460618d71b7cee68c68707c1dec8f5d48b2a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p2-classico.json",
+      "bytes": 165,
+      "sha256": "7312c003bc9ac488ae96059e78f18f065cca39728f8242413f2a79887fbf6e1a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p2-classico.webm",
+      "bytes": 2084417,
+      "sha256": "55697016586a4e45bb33533fcb163ca3880e643c4f4f356106602a2c690e97f6"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p2-interativo.json",
+      "bytes": 169,
+      "sha256": "212b6c7fe7a14fdd4921b5a7ddf146d5f38f754ade9c471384a8f76051e6f8ef"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-luffy-p2-interativo.webm",
+      "bytes": 2284400,
+      "sha256": "89926819959ed82f8fdf327be7fc2897ca33ff71341125ea274132b7288c0433"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-review-1-1s.png",
+      "bytes": 2681439,
+      "sha256": "fd7ffa75c26df1cb2d6373e11e4ff12114583dcd86e2f91930fff14a5379ee1e"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-review-1-2s.png",
+      "bytes": 2671936,
+      "sha256": "1659e1d48cf71c508af49e27c83f0828db56bab598fe5a44735bb13c9c83585a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-review-1-3s.png",
+      "bytes": 2634153,
+      "sha256": "2fa8ed0973f37f09b9eecf70200b4643e22faa5ab65c9705caeb86925899494b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-review-2-1s.png",
+      "bytes": 2643212,
+      "sha256": "b3f3bd74b15562b78c357e108ef3cd7169e3d0a3aeac3ce43fb2ab8cfe45d265"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-review-2-2s.png",
+      "bytes": 2695544,
+      "sha256": "1b25b52f87d4c0cea38c3e7a34735be0bd95df1e04320b24dfb8ea9760d7ccb1"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-review-2-3s.png",
+      "bytes": 2668706,
+      "sha256": "05a47a5eeb25f2b9614bd07280b056d565f8b00c5d0d2ab78d68990c2c15fa3d"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p1-classico.json",
+      "bytes": 166,
+      "sha256": "ca8e133b07c605cece5a93057fda60fc4a85b28a9a8854e088f43836537ca2ae"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p1-classico.webm",
+      "bytes": 2670237,
+      "sha256": "58a865b086bb1bb8ab212d430cae196c7747f94e2f522a4b43470f5a36ea5601"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p1-interativo.json",
+      "bytes": 168,
+      "sha256": "bffa8473dd60690dab8930672cf50432d98cf00017c8765901684a14cee98f45"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p1-interativo.webm",
+      "bytes": 1619264,
+      "sha256": "77956b2b6c581db239151e5511d9745241cfc17a9725c6986212c765016131a9"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p2-classico.json",
+      "bytes": 167,
+      "sha256": "a520109be6c1c8ff9998ee39ffa14542098a5884283ac492b635236aeadff741"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p2-classico.webm",
+      "bytes": 2089855,
+      "sha256": "54f5878b31777117c5a98d7366ccd29b65d6677d50f632c9c32de91b40f7e4c6"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p2-interativo.json",
+      "bytes": 169,
+      "sha256": "21fced46508b27301a34c13c8b7c5466ed3072b6ed2a68aed026b564abfc5915"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-sasuke-p2-interativo.webm",
+      "bytes": 1890872,
+      "sha256": "91e43da4fb9a2b832c8584086ececa27779595dd6a98048674d3f3d0bc6d1573"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p1-classico.json",
+      "bytes": 165,
+      "sha256": "03616135c41aeeb78aea68fe715be23f4aafca580ad6d88eadc2d66ccd5efa23"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p1-classico.webm",
+      "bytes": 2441842,
+      "sha256": "9b98f6d987a280cecf20d5447a5b3cab4ddacc18616c1b88a6ee203b1a46e058"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p1-interativo.json",
+      "bytes": 167,
+      "sha256": "1b76081691fff9072080e56f9c7a70b73d91201c9e8a76989e8f3f25802953ee"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p1-interativo.webm",
+      "bytes": 1710335,
+      "sha256": "35f911591744285c3709f0596d9517200c60ae8633906cdc60ca38f25fef5456"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p2-classico.json",
+      "bytes": 165,
+      "sha256": "9eb5e6e3782803bc99bd3b868f70ef04f3732f743321091c0d1162577353765b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p2-classico.webm",
+      "bytes": 1807263,
+      "sha256": "afb8f74b2fae6c38bd71acf8c704d80bc992718c4a2584eb000d94befc549ce9"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p2-interativo.json",
+      "bytes": 167,
+      "sha256": "878dcfe6b5b4b43b6f12be82521f27252ba682c013bd0d964b1414bf4b04c6de"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-xebec-p2-interativo.webm",
+      "bytes": 2255749,
+      "sha256": "8252e34e0f8104213e73f1a3c966cee5da4623bcf8cf460cb4ede1b414149b8a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p1-classico.json",
+      "bytes": 164,
+      "sha256": "15e60e3ad5266264c44c2c799e17ed65741a8d240f06cfbf3af4b7c6c05a1301"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p1-classico.webm",
+      "bytes": 2155316,
+      "sha256": "c1303395f61ab02e748fe2cc02e3841cb632e0572690c77ae6e327dd27adc1dc"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p1-interativo.json",
+      "bytes": 167,
+      "sha256": "5cdee5a716bebb975f618ae85d5b42f213da3b0ea8dae1f3baa5cfef9645b278"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p1-interativo.webm",
+      "bytes": 2245474,
+      "sha256": "e22e30b8a8a69a2a442925302895ddeee239010025d02e3d24e1d1b3a72f093a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p2-classico.json",
+      "bytes": 164,
+      "sha256": "6ded5de2ed645bb9fbafed8d4626a7314fb9178893097b6714ab7a3b2232e1bc"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p2-classico.webm",
+      "bytes": 2573586,
+      "sha256": "2766cffce26eed20c5487f713397e3dad5dbb8656d1fd1dc2238ee35c19d6a45"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p2-interativo.json",
+      "bytes": 168,
+      "sha256": "494648c66e7c420f512d93083e38e19676d50178ed7a5168ffdce4e1ef437995"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/bot-yuta-p2-interativo.webm",
+      "bytes": 4458338,
+      "sha256": "fa8c8ec3d572eaf30e5478b502b7bcaa75295797f88df0e24f7be2bf19b9c9fd"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/browser-final-results.txt",
+      "bytes": 1346,
+      "sha256": "acbd9dccadeb304bf6de3ab9eff2f50e4f38bb61021cdb1d7a486984557f8671"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/browser-regression-round.txt",
+      "bytes": 2704,
+      "sha256": "46f1254a6b8884124791c284a158c555ab53bcf8a47c619ae8caa3d2124b5b3f"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/combat-step.json",
+      "bytes": 146641,
+      "sha256": "c9a98be1d5a3f3329c4aca4c55d95c3529f6f0d5ba049ab61bb21cc2dd59fc4a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/comparison.json",
+      "bytes": 1230,
+      "sha256": "6828b66d8bf58189ab8cad90f7b8cb2978190309304cfb2668faa2cfdb7dd33f"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/eighteen-specials.json",
+      "bytes": 5944,
+      "sha256": "e212bbead27e8afdb4bcf8205ba2c5cdc8ba1497146e23aadce79306abe34145"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/full-super-asta.webm",
+      "bytes": 6927939,
+      "sha256": "0984ee91685ef0969871613c1c1ff8b8c5f0d425aaa76de1b07968ac8dab67a2"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/full-super-goku.webm",
+      "bytes": 6576639,
+      "sha256": "2ae65ba549f456d0ed0abf0f9cc4a93301b6c64ce892ceed906173ff2e74b94a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/full-super-yuta.webm",
+      "bytes": 6934534,
+      "sha256": "de85365000f5970c585cfd4bc094f9317ace251aec548a3668082ca38ccbabe8"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/full-unit-results.txt",
+      "bytes": 344109,
+      "sha256": "3ae7d5ad228784c1833367abd8c4d5582bdf69f83800a33a66294bf1a8214a8c"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/gallery.md",
+      "bytes": 4631,
+      "sha256": "033fde1a90ad836bc626e751d41c92001c7d6ddc5bcc2983a6c56a7aa5d78a23"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyCrossfire.png",
+      "bytes": 1927692,
+      "sha256": "56e097a7b675f04a6f35e6cfba6e833ab84639f222d890803db0e687eeaafc89"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyGoldenDrill.png",
+      "bytes": 1925187,
+      "sha256": "24235c3f6f7476c815c47faa3df448468c808743bc0bfc1de635eca68df9e2b9"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyGoldenTandem.png",
+      "bytes": 1931397,
+      "sha256": "7a45233fd923036ccd54fbbf6e7785344066ddd8804bcc31b129a33dacf0178b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyNailBarrage.png",
+      "bytes": 1932414,
+      "sha256": "a411d27240e8eea0ca187ef11fa3e281a4f74873ec74cb3c8d5a6875e4b34575"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyNailBullet.png",
+      "bytes": 1923754,
+      "sha256": "f95f508c17faeb12acedcbbad06c2c3eb2e4fe10a88129ed2442d4ea14d7daa0"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnySlowDancer.png",
+      "bytes": 1928686,
+      "sha256": "adcb6d0550ab0c1e8c2b81f5a4df43000b03af12696ffa932df45839a2f848fc"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyTea.png",
+      "bytes": 1918899,
+      "sha256": "38e8b3e6cc84425797c97819cb7f69483279500acf02afc592c9c565ee520130"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyTrackingHole.png",
+      "bytes": 1919281,
+      "sha256": "92f8aba34fd55f4dbb7e78de9eacdacc9a1bc71017c0890a2b7670c9746d70fc"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/ground-johnnyWormhole.png",
+      "bytes": 1916607,
+      "sha256": "44fd86c8a2892d7b70acedb91c2f77220fb98a7e1790a8c3e5e83366a6a650c2"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/johnny-body-scale-comparison.png",
+      "bytes": 188897,
+      "sha256": "8565e000feb73d1150edd3f401e8b6b8c2e67ef9f6e92415489d9166803d28d1"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyCrossfire.png",
+      "bytes": 1931761,
+      "sha256": "361b10227dce2c5846ad6bb73cf05881b2ee352869751907dc18e7c090c1f98c"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyGoldenDrill.png",
+      "bytes": 1923081,
+      "sha256": "8bfde803c8ff777ee207b8bb778ef9e1e200f6d221ce6205d3f3dacc610e85ee"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyGoldenTandem.png",
+      "bytes": 1941675,
+      "sha256": "8faaaa2920971574042a38a21dd75ea937948c00ce429eb183a660f6507cad63"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyNailBarrage.png",
+      "bytes": 1924814,
+      "sha256": "a6061353c3c2650ce0c152caf3cbabb75686e14066853592945ad8e1a7b385cd"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyNailBullet.png",
+      "bytes": 1923414,
+      "sha256": "c5f1e92ab14492a7da027c8608765ccc3d46e4e5c36531f53fa99cda201498aa"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnySlowDancer.png",
+      "bytes": 1928623,
+      "sha256": "b39cb75c40b099919c4d021812c2098a00b51bd9495d5d921a04e7cf5aa5a29d"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyTea.png",
+      "bytes": 1923875,
+      "sha256": "c32546f3b5aff17eec62f69903a1e3fa370f864eaf322ce66a0221a7c3cdc7f8"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyTrackingHole.png",
+      "bytes": 1927167,
+      "sha256": "4882dcef0b67e0fd43c00f19215053dcfd593de54a4ea9784ee04fe6158d0e19"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/mounted-johnnyWormhole.png",
+      "bytes": 1926659,
+      "sha256": "b1816ebfebc19f46687813a160f110cf679405b99d53fdaf054aa3da9d4f5bcc"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-air-aim.png",
+      "bytes": 1924877,
+      "sha256": "34ea2d7aa423807e46296cf7e06f06d0628fe15adc207001cefc63b8227415d8"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-crossfire-delay.png",
+      "bytes": 1932463,
+      "sha256": "d1fe4a03378868652c6e8e420f65fb461251ab1250b5e5cd303dd32c2c555217"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-crossfire-spread.png",
+      "bytes": 1933054,
+      "sha256": "eb9f038618f9a79973197041194861618ad0668c79e91be723ecedd870b8f720"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-examples.json",
+      "bytes": 6482,
+      "sha256": "937ecd409f8708a69eb61bb5fe0afabbc2cee629a0cf68f091688831c9c3203a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-four-exits.png",
+      "bytes": 1928692,
+      "sha256": "e444268ba41632b13d729b0e3ab0cfa0a3306a490b6d5fc1693aec7d07d84f07"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-golden-return.png",
+      "bytes": 1932618,
+      "sha256": "d89d9e02638cdb97865e113ec8cd3ba41481306399402785c68437798d9fe586"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-portal-feint.png",
+      "bytes": 1919016,
+      "sha256": "7af877a50b8f334b478100036b52740b620519a7d0b4cb32e7e4162e7eeb5560"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-recursive-shot.png",
+      "bytes": 1928260,
+      "sha256": "aa278eb77595a35cc650eb6bde712ca04b567f8cb8ab91a725faa74e9bc382d2"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-remote-finger.png",
+      "bytes": 1920020,
+      "sha256": "b105deeaec5342e07b5e439465a7331d84d13552281b386197092fb53bba9b32"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-repulse-rushdown.png",
+      "bytes": 1934695,
+      "sha256": "1ffecfac3777f623413b41c63be1ffc3e71e2d9880f49ddfb2590b4f11d85ba5"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-second-manifestation.png",
+      "bytes": 1920160,
+      "sha256": "e1f1b898ff874d7594a58b4a1fa2e518296a4e7d1ca0d734c3dbed030749945c"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-split-torso.png",
+      "bytes": 1917758,
+      "sha256": "c5e388e0023efd54d7a61f50d94637742cb5e0f65bf592b004a62b8aca08fd1b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-tea-under-cover.png",
+      "bytes": 1922368,
+      "sha256": "56c2666bea52c9d8ef6fcdbaf160be3b9aa458c7d457b98c2777a1f429c55b2b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-three-hunting-holes.png",
+      "bytes": 1919622,
+      "sha256": "42fd1fd5521baa69abe1b7d746b050bb8c19773982a2c6b5a7ab8a7e7aada2e0"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-two-ball-ricochet.png",
+      "bytes": 1933570,
+      "sha256": "f6909d90c6b170093ce49a5159ca4f7080b32ed239a1d039b07354d38c42181b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-two-horses.png",
+      "bytes": 1926564,
+      "sha256": "c2359d70a113901f6d8ca34a3a663033c81814afdd69f2e4b44361fea32e0505"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-whirling-fortress.png",
+      "bytes": 1932767,
+      "sha256": "4147f715706bb42d42b90ce0f1e9eb7094eecd0f6c6aed2c9dfa352f806cedab"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/network-zero-nails.png",
+      "bytes": 1930381,
+      "sha256": "753765d70c26c1ca868a0735e69b1e4b9b869a7e4a22f20b3d0b83e690e4f80f"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/nine-ground-nine-mounted-specials.webm",
+      "bytes": 12285338,
+      "sha256": "e6f1238705bf606e475725fbb63998351422e138d309e186791739cdde73d748"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/physical-projectile-priority.webm",
+      "bytes": 1477542,
+      "sha256": "42d80166fd3179a19078058cda49aa0ced6d025fd5da8fd165034f95e71454dc"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/post-art-unit-results.txt",
+      "bytes": 192,
+      "sha256": "02ddb1b4b0abf4e45d7726af67fd219cde7a558102c89a75c3807bd3b2bf9f9a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/priority-browser-results.txt",
+      "bytes": 530,
+      "sha256": "881ef8cd04c0ede1014eeb8bff0833978aeab4b1d8f464fa0d2b07641daeb038"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/projectile-priority-dio.png",
+      "bytes": 1918990,
+      "sha256": "adc2290055d0e52827393b17a438a92d48e7a700c3e50da9d5b86f2b08ad490f"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/projectile-priority-johnny.png",
+      "bytes": 1918864,
+      "sha256": "2948fb8b6f00d31e4f913ff88f51d514bf38c329aed642fc0c36cc5d39dffbd2"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/projectile-priority.json",
+      "bytes": 578,
+      "sha256": "8349b97d1f80d261b7a05899463a93611d9325b44e88664c603fe5a87cc07f72"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/published-lan.json",
+      "bytes": 477,
+      "sha256": "815284874e2385e4d96c1405951dcc83d271dfc50f2e591f43a74488cee43d78"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/registered-narrative-atlases.png",
+      "bytes": 318341,
+      "sha256": "52f4bd97429c50c965e764942d43eb31ce29277f0fb5c03c14bbf70b4c69db13"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/rendered-act4-scale.json",
+      "bytes": 6025,
+      "sha256": "addf6cdc532163c205e1f5379f9019e399ea5f98580ed051a97e5640b70abc62"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/resource-budget-results.txt",
+      "bytes": 193,
+      "sha256": "7b64ca28c3417af76d84ca943b75782b6e61c46f77307d463b023e971fb89527"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/seventeen-manual-network-examples.webm",
+      "bytes": 12817073,
+      "sha256": "7fb4fc61362c091aa2e5efef36bcc1eef649b38ac22c7820cc7aed98f07a2e6a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/standing-scale-final-results.txt",
+      "bytes": 537,
+      "sha256": "f23d67320b4d0e9350f0594f782cf9c4aae92a73528b5ce151783b9bc5ad91d4"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-asta-heavy.png",
+      "bytes": 2001444,
+      "sha256": "515e9ed5cea14ac4bffbef91f4ca5b2d7b20160e62c092b4a8171bc430a4c24a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-asta-reveal.png",
+      "bytes": 2019208,
+      "sha256": "14bed3399703fae870b2baa473068fafeea33ee14ab55fb473f1ac1b1108a9b8"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-asta-rotation.png",
+      "bytes": 2021242,
+      "sha256": "0d204c56596b529129873dd1d40845a8f3374a6ef5fcd130fc7fab3270bc7c8c"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-asta-thanks.png",
+      "bytes": 1972764,
+      "sha256": "2ba1dd668ca19f8e787db08ebc30d9642adfa6568c3e30265d42662e7b84c766"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-ballBreaker.png",
+      "bytes": 2066192,
+      "sha256": "373485097c93ace3888ad68d18f44c7376f374651782a7983717b49c6f4f706a"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-battle.png",
+      "bytes": 2065728,
+      "sha256": "7f69e16ed09c7987206656f8bac62c7dbe594202329d7878b1e3fd44ab2843ce"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-fall.png",
+      "bytes": 2064935,
+      "sha256": "93d20c1da0f75a2410496bef51c8bf28fa1bcfc401c7861c1c6de880a8ccdd17"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-heavy.png",
+      "bytes": 1994837,
+      "sha256": "c000090528dac8513df9e2a8c8d1add37c78940fd5bdffae813fd1203c77862b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-horse.png",
+      "bytes": 2062013,
+      "sha256": "1f45a6f890e3c3db87c4faf551d726dec4d2c61be10630245c17820f0efd385b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-lesson.png",
+      "bytes": 1830501,
+      "sha256": "65ee91e51f53a9ab20a815fccb4ba798cd693659af2df190b63765c74b389d80"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-reveal.png",
+      "bytes": 2010979,
+      "sha256": "0d561cca2448e384443b3dca726bb640cb3186637ba411ae206a5b8542ec6584"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-rotation.png",
+      "bytes": 2016665,
+      "sha256": "e64120667141038ed1705fcc222580d4abfe9c761ab4502a39b585d3b13c1a67"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-rupture.png",
+      "bytes": 2099352,
+      "sha256": "2e3ec9a6e201dfeff69c21fd9d1c8979902865118fffc8cfc9dc8e6d0405011d"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-silence.png",
+      "bytes": 1459935,
+      "sha256": "57c9195bbf09816dd08484c5c49d0e28ec6de97f0a3f785bb57aa6ec4564032e"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-goku-thanks.png",
+      "bytes": 1962766,
+      "sha256": "09c3b9edac5f373b41287d8e7970b0cde9576247a053231e710aebfcbb948e0e"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-yuta-heavy.png",
+      "bytes": 2026455,
+      "sha256": "37d0a3cfdbb4e135e231d44cc6bfcf90c5d6c554ad389d1907afb28115541747"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-yuta-reveal.png",
+      "bytes": 2030694,
+      "sha256": "c1a313d467f642f83f450d5d4a2724b89278e1ce309eada4d83f028bc2c6c70b"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-yuta-rotation.png",
+      "bytes": 2032403,
+      "sha256": "9aeae14bdc7d12e9ac103da714b5234012f0310c2eed0b21d5df1e6348d3b0be"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/super-yuta-thanks.png",
+      "bytes": 2028903,
+      "sha256": "b1223892687347ad4f4beace37191813dfc668fffca6ccbf31babb08358f8cbf"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/three-full-supers.json",
+      "bytes": 3514,
+      "sha256": "f1eedfd23e536d774b3780447e1a063177d708ec6f0d0ae295f2c98ace0c5393"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/video-review-samples.json",
+      "bytes": 13567,
+      "sha256": "8017ece23f86f24c6e9dc4cfc305a6e0ba4d1239a3857cfb0ce447ceaf41d965"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/xampp-alias-publication.json",
+      "bytes": 552,
+      "sha256": "f3032e54357216e35efcdb77d6c307c4e7c23121782e3a2069fb3cdb1fae64d0"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/xampp-alias-sprites.json",
+      "bytes": 7398,
+      "sha256": "9d98c11a9c02e4ea6b444ee4b720a7e9a13c84993620fb8e5189aa73ff6dea27"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/xampp-publication.json",
+      "bytes": 580,
+      "sha256": "e0e3feab884364b90f4674031018fd03d9b8c05768e7a94df76725add53d4be6"
+    },
+    {
+      "file": "docs/characters/johnny/evidence/rework-v8/xampp-sprites.json",
+      "bytes": 7412,
+      "sha256": "d64a07b38de7d7647239782fb7fd6857135f99beb74a840e1e7ba8ef7c22283d"
+    },
+    {
+      "file": "docs/characters/johnny/rework-v8-validation.md",
+      "bytes": 7982,
+      "sha256": "042413f5dfc6f161ab96c3954fab11defdca5c4881f9cfa362fc2f05f2e44037"
+    },
+    {
+      "file": "public/sprites/johnny/act3-uppercut-v3.png",
+      "bytes": 1776421,
+      "sha256": "01d3eb1dca291aef4d27fecaa30cb7f8801de7ffb7380ace385f792e6f2843b2"
+    },
+    {
+      "file": "public/sprites/johnny/act4-heavy-v3.png",
+      "bytes": 2794297,
+      "sha256": "1fc4e02d3600e81483d75cbfa02553c15b657057a9494210f9392bb11a057e66"
+    },
+    {
+      "file": "public/sprites/johnny/act4-impact-v2.png",
+      "bytes": 1671410,
+      "sha256": "fb788c1c4fb78a89bdd6639e5433cf73ab1a106b3579c373ebf2d98537823fb3"
+    },
+    {
+      "file": "public/sprites/johnny/act4-pursuit-v3.png",
+      "bytes": 2598689,
+      "sha256": "bc27ab31b8b449992f937472796d569a1acbe8e11befef39156036adf64a568e"
+    },
+    {
+      "file": "public/sprites/johnny/act4-rupture-v7.png",
+      "bytes": 2253631,
+      "sha256": "9a78dfaff3a8c07ea8251af7a30ff040319bb4c68089eb9a37c95590ae30b689"
+    },
+    {
+      "file": "public/sprites/johnny/act4-rush-a-v3.png",
+      "bytes": 2610897,
+      "sha256": "9549cb34974fbf2323a0df9d2ee20b15e68cf8ebbcfeb54dc9165a6be4cdca2b"
+    },
+    {
+      "file": "public/sprites/johnny/act4-rush-b-v3.png",
+      "bytes": 2826129,
+      "sha256": "a58c0d38c28cebb0eb9981bffb5105b14ee3c9335e4142cfcb9a4f9c95d22ab7"
+    },
+    {
+      "file": "public/sprites/johnny/act4-super-v1.png",
+      "bytes": 2949472,
+      "sha256": "2a98bd72d1d01753f44771d06aebc07747cfce8a2dab63558c24263ab785f3cb"
+    },
+    {
+      "file": "public/sprites/johnny/air-v1.png",
+      "bytes": 2462979,
+      "sha256": "cc87def93544aed512cea4ab6416cc8ff37da81c034f10d92d2a23e2f6f856d5"
+    },
+    {
+      "file": "public/sprites/johnny/ball-breaker-story-v8.png",
+      "bytes": 1579321,
+      "sha256": "d9bf07ea3c428c9921e68fc54b7b68f9f90cfd1be3f3265df25391aecb104dce"
+    },
+    {
+      "file": "public/sprites/johnny/base.png",
+      "bytes": 1134832,
+      "sha256": "ef7c1060b7878bfb7e276b560b57d6fbe89b10f4d827e3c9086d29fd2f010ee8"
+    },
+    {
+      "file": "public/sprites/johnny/combat-v1.png",
+      "bytes": 1953761,
+      "sha256": "41259e7d39e57a7df1d46bedcac13b0ae31c381b02286cb61f3adbe3e35a969f"
+    },
+    {
+      "file": "public/sprites/johnny/crossfire-v2.png",
+      "bytes": 1069306,
+      "sha256": "837317a36ab48ef89b849173e65475d66f023b3901a9e218dea1216b2172d11f"
+    },
+    {
+      "file": "public/sprites/johnny/d4c-story-v8.png",
+      "bytes": 2207836,
+      "sha256": "e062a3b150887833582b58ebdc47b1f09b8a4a28443d5f34c78c128bf0a7d583"
+    },
+    {
+      "file": "public/sprites/johnny/entrance-v5.png",
+      "bytes": 1294088,
+      "sha256": "c7fb9460b7bc78ff2fc1327238ee9ce211532186dd8546c5adebbd0f5de861bd"
+    },
+    {
+      "file": "public/sprites/johnny/final-lesson-acting-v8.png",
+      "bytes": 2410388,
+      "sha256": "145eedc4ece7ed8e5a9faf8167ebbe471c533a09703422763e52ed90715d205b"
+    },
+    {
+      "file": "public/sprites/johnny/final-lesson-landscape-v8.png",
+      "bytes": 2487337,
+      "sha256": "fc2cd7f5529ed7d224dd1ed7e522fd39f2c77c44f8bca8ef02b0703bf45187e8"
+    },
+    {
+      "file": "public/sprites/johnny/gyro-cooperation-v5.png",
+      "bytes": 2721932,
+      "sha256": "e3fa5316c642b1f07ab020f5b18d3665d9dfab5d2958da54f5ec31755b2fcb2e"
+    },
+    {
+      "file": "public/sprites/johnny/gyro-relay-v1.png",
+      "bytes": 2123601,
+      "sha256": "e66e250d340334264ec69f3e051c579ccd3538fb9dc0ed1de3c059ecd3516260"
+    },
+    {
+      "file": "public/sprites/johnny/gyro-tactics-v3.png",
+      "bytes": 2567679,
+      "sha256": "92232d2df85d88d5ec75f10bb2cf02c1d6ed05038cf12a383532e45d9e8ead3a"
+    },
+    {
+      "file": "public/sprites/johnny/gyro-v1.png",
+      "bytes": 1975612,
+      "sha256": "33effc84c820d470e45cbe8db9b701eedbc5cb85830b204c5915278240fe436d"
+    },
+    {
+      "file": "public/sprites/johnny/gyro-v2.png",
+      "bytes": 1965270,
+      "sha256": "5f49502215d2aed605dad38fe35d5f56c6df02ea457ee28f541be6cbb8699ce7"
+    },
+    {
+      "file": "public/sprites/johnny/johnny-physical-v5.png",
+      "bytes": 2649433,
+      "sha256": "40e0d0818ed07c77827b216c68f7df3a9c715063494fed7e98f6f4244d2fad9d"
+    },
+    {
+      "file": "public/sprites/johnny/johnny-relay-v1.png",
+      "bytes": 2527399,
+      "sha256": "80df2a3a22c4ba463ac09f30f524441c059b117b7dc546b86b10856acc9411ad"
+    },
+    {
+      "file": "public/sprites/johnny/johnny-techniques-v3.png",
+      "bytes": 2482886,
+      "sha256": "6e44dbbe15ddd887054ab282ed5f8cd4fb5defb349f18f7fbc7d3a4caf379cc4"
+    },
+    {
+      "file": "public/sprites/johnny/mount-transitions-v2.png",
+      "bytes": 1437234,
+      "sha256": "f1c1cbd5aadbbb2887ed408bd84436965e690dd34b32544fdcde6dac25560469"
+    },
+    {
+      "file": "public/sprites/johnny/mounted-motion-v5.png",
+      "bytes": 2538234,
+      "sha256": "4a726cb64cc676684fc91dea81d8424b33c27636685fef855bdff23afda74b86"
+    },
+    {
+      "file": "public/sprites/johnny/mounted-reactions-v1.png",
+      "bytes": 2198199,
+      "sha256": "de1a462e32a2e388f908b509321871a8f4097efd5ab7ee9d399c401e5c423c63"
+    },
+    {
+      "file": "public/sprites/johnny/mounted-rider-v5.png",
+      "bytes": 2745504,
+      "sha256": "649e066fe1df037e92c37a2ddfe6baee239b9e62a0b329ded0707058a3ea5557"
+    },
+    {
+      "file": "public/sprites/johnny/mounted-strikes-v5.png",
+      "bytes": 2653211,
+      "sha256": "ddb957c7ad797d7561cbf0380c06ebacc0c16274b2ebad04798b4fa8fd47ee6c"
+    },
+    {
+      "file": "public/sprites/johnny/mounted-v1.png",
+      "bytes": 2088944,
+      "sha256": "4755138f84de193043a5a67e015fc7501b7625d3ac6d885a456501f24bfdef2e"
+    },
+    {
+      "file": "public/sprites/johnny/movement-v1.png",
+      "bytes": 1683329,
+      "sha256": "eb0cca9f573bd9b401eeed76f78af8b97192303358616a0b86856ef2fc1d2c0a"
+    },
+    {
+      "file": "public/sprites/johnny/portals-v2.png",
+      "bytes": 1267400,
+      "sha256": "c357c6cf98aba8056c6be7986a2f97f471d55e9b8d5cb66d992c6776751a7697"
+    },
+    {
+      "file": "public/sprites/johnny/reactions-v1.png",
+      "bytes": 1891501,
+      "sha256": "05fd3c39d5a390b06a704dfad1c9b969932ff48719de15016769e629b2872c00"
+    },
+    {
+      "file": "public/sprites/johnny/self-shot-v7.png",
+      "bytes": 1637816,
+      "sha256": "b2fe9d20462876a0b5731db6a2f926e956ff827abd60e1f87dc05ddeac9b60d5"
+    },
+    {
+      "file": "public/sprites/johnny/slow-dancer-lesson-v8.png",
+      "bytes": 949952,
+      "sha256": "773fa700f991b2c9677085a18ad68ea11ba6eb0add13346841ab69243df857fc"
+    },
+    {
+      "file": "public/sprites/johnny/slow-dancer-v1.png",
+      "bytes": 2549581,
+      "sha256": "55af167b6a96408d34b41fe1546020bd78f354d6b7d22b7504b027e515f4f490"
+    },
+    {
+      "file": "public/sprites/johnny/specials-v2.png",
+      "bytes": 2579995,
+      "sha256": "7c3b58d1c1f950d3d003cb44ed7c3e2a7fb7bbbfa6e608de5c1d9770b1b74fda"
+    },
+    {
+      "file": "public/sprites/johnny/spin-fx-v5.png",
+      "bytes": 2030823,
+      "sha256": "c333310f3004575de7acd9368379d334466a2f2b4f1e89478ec49da5a529598d"
+    },
+    {
+      "file": "public/sprites/johnny/tea-v1.png",
+      "bytes": 3325946,
+      "sha256": "a80010805421b509fc5b973b81f20bae04f3a24f46fd695218c181e7eb8949ea"
+    },
+    {
+      "file": "public/sprites/johnny/tea-v2.png",
+      "bytes": 3806380,
+      "sha256": "e36e605c057d3cf7aa10de1f32fd3d0dee0a473afce11af3fedc05d6f48d9788"
+    },
+    {
+      "file": "public/sprites/johnny/tusk-act1-v2.png",
+      "bytes": 2026275,
+      "sha256": "01d0ce278f4e50f2775ee6203fc722b11164eefd4b04c66cb6cc9f5ce4d3bea9"
+    },
+    {
+      "file": "public/sprites/johnny/tusk-act2-v2.png",
+      "bytes": 2167664,
+      "sha256": "3714abf617adb320f448c9e60ae6c5d7e0e4753f089937cb0f7b8bac9c0c9e1f"
+    },
+    {
+      "file": "public/sprites/johnny/tusk-act3-v2.png",
+      "bytes": 3587446,
+      "sha256": "218f33b732bf098489698ff53654026d9f5d92d1d25bf894b35a522180ceaa75"
+    },
+    {
+      "file": "public/sprites/johnny/tusk-act4-v2.png",
+      "bytes": 2817360,
+      "sha256": "9131f3fecd308c5f6a0be600e0d742358ff447aea08f92faac5cfef391206111"
+    },
+    {
+      "file": "public/sprites/johnny/tusk-physical-v5.png",
+      "bytes": 2458873,
+      "sha256": "3e110712160f0bd142c99064463c3bc5a0be450144cce3865cd7d87ceeb04a5a"
+    },
+    {
+      "file": "public/sprites/johnny/valentine-story-v8.png",
+      "bytes": 1582714,
+      "sha256": "02d21cb7c740bf5aa95576acc7daf76b29bd5dae6c34511f95371e786e54ebb0"
+    },
+    {
+      "file": "public/sprites/johnny/valkyrie-actions-v5.png",
+      "bytes": 3027846,
+      "sha256": "7b6e7177961c1da4a772b362f593520ba0537d5987b7ac01d02b8069d1ce9191"
+    },
+    {
+      "file": "public/sprites/johnny/valkyrie-v1.png",
+      "bytes": 1759261,
+      "sha256": "72a46d8accc8974717fd16fd9cfc98a159aa860f639e1ee32043c7d584d46af7"
+    },
+    {
+      "file": "src/engine/johnny-ammo.ts",
+      "bytes": 1681,
+      "sha256": "9d6fab231ab935ba48b18a509a7d28b194f4a1c5955b39a3120f00cf4cb7d972"
+    },
+    {
+      "file": "src/engine/johnny-assist.ts",
+      "bytes": 15628,
+      "sha256": "46ae29e855338779be964cfc5525231b400b578430e80e457ced13d41beeb901"
+    },
+    {
+      "file": "src/engine/johnny-combos.ts",
+      "bytes": 2737,
+      "sha256": "4c84cbad62a08ad62f8a15211fa35d502fd00e0976cd6f22e5fd8c5e854255c6"
+    },
+    {
+      "file": "src/engine/johnny-field.ts",
+      "bytes": 17007,
+      "sha256": "3064b5b71c87eed083dd813e5e6adffd4179f12f3da11c785df4df8e657eeead"
+    },
+    {
+      "file": "src/engine/johnny-final-lesson.ts",
+      "bytes": 4042,
+      "sha256": "45e1b4979673e3a3f543590f2c85fe253d1a8cdcdef2d5a4f557f99b4f863dbb"
+    },
+    {
+      "file": "src/engine/johnny-horse.ts",
+      "bytes": 14141,
+      "sha256": "5094dad7b26d6691b7c55b7025954b68a74c09074678d1afede6fa933b564798"
+    },
+    {
+      "file": "src/engine/johnny-network.ts",
+      "bytes": 23667,
+      "sha256": "fea64cd2aa29ce51cb795a0cd87794910b8733c7166433c00df33243be7c5218"
+    },
+    {
+      "file": "src/engine/johnny-powers.ts",
+      "bytes": 24381,
+      "sha256": "279335df4c4b2b1f5b42a958948f9b63803fbc140dd8142053a128e84cbb3c0c"
+    },
+    {
+      "file": "src/engine/johnny-reload.ts",
+      "bytes": 2560,
+      "sha256": "c9223ef8e2df1640b136df8a12529b4baaa489a59c53ce411eae6eecc9e97fba"
+    },
+    {
+      "file": "src/engine/johnny-scene-data.ts",
+      "bytes": 3636,
+      "sha256": "237a25717508be16237c57ab932c59d2b3517b7058a6cd69eefe4509e52a90e2"
+    },
+    {
+      "file": "src/engine/johnny-scenes.ts",
+      "bytes": 7890,
+      "sha256": "707220c37d9b001611c7036e66b419890a437b98171110922662914d0e3ec569"
+    },
+    {
+      "file": "src/engine/johnny-specials.ts",
+      "bytes": 4560,
+      "sha256": "4f01be1c9410ac766440c03d46137448405ba2da90aa83af1e400678baf8d68f"
+    },
+    {
+      "file": "src/engine/johnny-tactics.ts",
+      "bytes": 14482,
+      "sha256": "252b7bb0cdc4b472a95cdb48ecec659ff86a3d1da91fbc194024eebf16d6e972"
+    },
+    {
+      "file": "src/engine/johnny-team.ts",
+      "bytes": 10371,
+      "sha256": "99697391c56d2012e02508c721585a002d559321bb1998f9f8731f056fe628c1"
+    },
+    {
+      "file": "src/engine/johnny.ts",
+      "bytes": 3894,
+      "sha256": "00f146284324ec39837c7517bc1a13025bfb29355b4646dbcf41a665291bd943"
+    },
+    {
+      "file": "src/net/version.ts",
+      "bytes": 116,
+      "sha256": "4768d433319d44b2be92f397e111cefa8381e97cdbd91ff9aa592d275349346b"
+    },
+    {
+      "file": "src/render/johnny-animations.ts",
+      "bytes": 13221,
+      "sha256": "0e3e7a68297711c5800ec3f8ba5970e4d0552a9a5875e8b040b874941fe259cc"
+    },
+    {
+      "file": "src/render/johnny-art.ts",
+      "bytes": 6941,
+      "sha256": "21d22702aef79b1c9effb2e81e8ed3578e7e8d5d7eec63df4fa0c3bbcaa10909"
+    },
+    {
+      "file": "src/render/johnny-fx.ts",
+      "bytes": 17554,
+      "sha256": "fe5da40eca9762292437f61cdb4404cc7609c8c997694dfc477e4d9911d1b004"
+    },
+    {
+      "file": "src/render/johnny-horse-animations.ts",
+      "bytes": 5865,
+      "sha256": "4ee8cd37f90c91cbecc0332dee6ad3a2b3ac169955af855126bcb590b878e25b"
+    },
+    {
+      "file": "src/render/johnny-scene-fx.ts",
+      "bytes": 9681,
+      "sha256": "c133a893cb03c195de62a14dbee324acb0d13aedb6a5b38d6a02e6fc4d535755"
+    },
+    {
+      "file": "src/render/johnny-spin-fx.ts",
+      "bytes": 1980,
+      "sha256": "931d8468adbd979987db375ac11fa1abbcf810179a284a19b407cedd66f38f6a"
+    }
+  ]
+}

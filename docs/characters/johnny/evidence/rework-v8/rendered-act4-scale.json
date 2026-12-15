@@ -1,0 +1,311 @@
+{
+  "scenarios": [
+    {
+      "side": 1,
+      "mounted": false,
+      "frames": 1238,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 431,
+        "hits": 10,
+        "clock": 1189,
+        "acts": [
+          "battle",
+          "ballBreaker",
+          "fall",
+          "silence",
+          "lesson",
+          "horse",
+          "rupture",
+          "reveal",
+          "upper",
+          "ora",
+          "heavy",
+          "ora2",
+          "thanks",
+          "rotation"
+        ]
+      },
+      "uniqueCells": 120,
+      "phases": [
+        "battle",
+        "ballBreaker",
+        "fall",
+        "silence",
+        "lesson",
+        "horse",
+        "rupture",
+        "reveal",
+        "upper",
+        "ora",
+        "heavy",
+        "ora2",
+        "thanks",
+        "rotation",
+        "release"
+      ],
+      "hits": [
+        "johnnySuper:700",
+        "johnnySuper:750",
+        "johnnySuper:790",
+        "johnnySuper:834",
+        "johnnySuper:864",
+        "johnnySuper:894",
+        "johnnySuper:930",
+        "johnnySuper:966",
+        "johnnySuper:1005",
+        "johnnySuper:1110"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horses": [
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        }
+      ],
+      "measure": {
+        "act": {
+          "sourceHeight": 204,
+          "scale": 0.7839999899864196
+        },
+        "human": {
+          "sourceHeight": 119,
+          "scale": 1.1200000047683716,
+          "spriteScale": 1
+        },
+        "actWorldHeight": 142.7999975681305,
+        "humanWorldHeight": 130,
+        "ratio": 1.09846151975485
+      }
+    },
+    {
+      "side": -1,
+      "mounted": false,
+      "frames": 1238,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 431,
+        "hits": 10,
+        "clock": 1189,
+        "acts": [
+          "battle",
+          "ballBreaker",
+          "fall",
+          "silence",
+          "lesson",
+          "horse",
+          "rupture",
+          "reveal",
+          "upper",
+          "ora",
+          "heavy",
+          "ora2",
+          "thanks",
+          "rotation"
+        ]
+      },
+      "uniqueCells": 120,
+      "phases": [
+        "battle",
+        "ballBreaker",
+        "fall",
+        "silence",
+        "lesson",
+        "horse",
+        "rupture",
+        "reveal",
+        "upper",
+        "ora",
+        "heavy",
+        "ora2",
+        "thanks",
+        "rotation",
+        "release"
+      ],
+      "hits": [
+        "johnnySuper:700",
+        "johnnySuper:750",
+        "johnnySuper:790",
+        "johnnySuper:834",
+        "johnnySuper:864",
+        "johnnySuper:894",
+        "johnnySuper:930",
+        "johnnySuper:966",
+        "johnnySuper:1005",
+        "johnnySuper:1110"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horses": [
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        }
+      ],
+      "measure": {
+        "act": {
+          "sourceHeight": 204,
+          "scale": 0.7839999899864196
+        },
+        "human": {
+          "sourceHeight": 119,
+          "scale": 1.1200000047683716,
+          "spriteScale": 1
+        },
+        "actWorldHeight": 142.7999975681305,
+        "humanWorldHeight": 130,
+        "ratio": 1.09846151975485
+      }
+    },
+    {
+      "side": 1,
+      "mounted": true,
+      "frames": 1239,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 431,
+        "hits": 10,
+        "clock": 1189,
+        "acts": [
+          "battle",
+          "ballBreaker",
+          "fall",
+          "silence",
+          "lesson",
+          "horse",
+          "rupture",
+          "reveal",
+          "upper",
+          "ora",
+          "heavy",
+          "ora2",
+          "thanks",
+          "rotation"
+        ]
+      },
+      "uniqueCells": 120,
+      "phases": [
+        "battle",
+        "ballBreaker",
+        "fall",
+        "silence",
+        "lesson",
+        "horse",
+        "rupture",
+        "reveal",
+        "upper",
+        "ora",
+        "heavy",
+        "ora2",
+        "thanks",
+        "rotation",
+        "release"
+      ],
+      "hits": [
+        "johnnySuper:700",
+        "johnnySuper:750",
+        "johnnySuper:790",
+        "johnnySuper:834",
+        "johnnySuper:864",
+        "johnnySuper:894",
+        "johnnySuper:930",
+        "johnnySuper:966",
+        "johnnySuper:1005",
+        "johnnySuper:1110"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horses": [
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        }
+      ],
+      "measure": {
+        "act": {
+          "sourceHeight": 204,
+          "scale": 0.7839999899864196
+        },
+        "human": {
+          "sourceHeight": 119,
+          "scale": 1.1200000047683716,
+          "spriteScale": 1
+        },
+        "actWorldHeight": 142.7999975681305,
+        "humanWorldHeight": 130,
+        "ratio": 1.09846151975485
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "act4-beatdown-right-v3",
+      "p95": 6,
+      "frames": 480
+    },
+    {
+      "name": "act4-beatdown-left-v3",
+      "p95": 6.199999999254942,
+      "frames": 480
+    }
+  ],
+  "errors": []
+}
