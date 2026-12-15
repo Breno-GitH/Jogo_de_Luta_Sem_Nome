@@ -175,4 +175,11 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
       deflectJohnnyNetworkNail(q.a,b);expect(q.s.tactics.redirects).toBe(0);
     }
   });
+  it("Whirling Fortress intercepts at most three eligible projectiles on real contact",()=>{
+    const q=setup(),ball=q.s.powers.balls[0];Object.assign(ball,{phase:"orbit",x:450,y:500,projectilesStopped:0});
+    const knife=(id:number,x=450)=>({id,owner:1,move:"knives",x,y:500,previousX:x,previousY:500,vx:-9,vy:0,facing:-1,age:0,life:30,sprite:0,damage:20,stun:14,blockstun:10});
+    q.m.projectiles.push(knife(800,800));interceptJohnnyProjectiles(q.m);expect(ball.projectilesStopped).toBe(0);expect(q.m.projectiles).toHaveLength(1);
+    for(let i=0;i<4;i++){q.m.projectiles=[knife(900+i)];interceptJohnnyProjectiles(q.m);expect(q.m.projectiles.length).toBe(i<3?0:1);}
+    expect(ball.projectilesStopped).toBe(3);expect(ball.phase).toBe("orbit");
+  });
 });

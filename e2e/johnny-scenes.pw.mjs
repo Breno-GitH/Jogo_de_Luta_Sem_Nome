@@ -29,10 +29,10 @@ test("Johnny 3.0 has no permanent partner or QTE, and the six mixups remain ordi
     for (const [route, move] of [
       ["ricochet", "johnnyNailBarrage"],
       ["ambush", "johnnyCrossfire"],
-      ["launcher", "crouch_heavy"],
-      ["predator", "crouch_medium"],
+      ["launcher", "johnnyGoldenTandem"],
+      ["predator", "johnnyTrackingHole"],
       ["horseback", "johnnyNailBarrage"],
-      ["spiral", "johnnyCrossfire"],
+      ["spiral", "johnnyGoldenTandem"],
     ]) {
       l.reset("dojo", "johnny", "samurai");
       l.pause();
@@ -53,13 +53,13 @@ test("Johnny 3.0 has no permanent partner or QTE, and the six mixups remain ordi
       let ball = false;
       for (let t = 0; t < 220; t++) {
         if (route === "launcher") {
-          m.step([n(), t === 30 ? { ...n(), pressed: ["jump"] } : n()]);
+          m.step([t===4?{...n(),up:true,pressed:["medium"]}:n(), t === 20 ? { ...n(), pressed: ["jump"] } : n()]);
           l.renderer.tick(m);
           l.renderer.draw(m);
         } else
           l.advance(
             1,
-            t === 5 && ["ricochet", "ambush"].includes(route)
+            t === 5 && ["ricochet", "ambush", "predator", "spiral"].includes(route)
               ? { ...n(), pressed: ["medium"] }
               : t > 90
                 ? { ...n(), direction: -1 }

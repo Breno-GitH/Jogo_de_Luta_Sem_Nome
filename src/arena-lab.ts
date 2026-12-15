@@ -75,7 +75,7 @@ window.addEventListener("keydown", e => {
 window.addEventListener("keyup", e => held.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => { held.clear(); pressed = []; });
 const lab = {
-  reset, advance, event, renderer,
+  reset, advance, event, renderer, sound,
   beginBotMatch(opponent:CharacterId,seed=731,mode:"classico"|"interativo"="classico",seat:0|1=0) {
     running=false;match=new Match(characters[seat===0?"johnny":opponent],{arenaId:"dojo",arenaMode:mode},characters[seat===0?opponent:"johnny"]);
     renderer.resetAnimations();render();return [new Bot("hard",seed,0),new Bot("hard",seed+1,1)] as const;

@@ -220,7 +220,7 @@ test("7.0 all nine ground/mounted commands, physical maze, exposed body and comp
             id === "johnnyCrossfire" && t === 14
               ? { pressed: ["heavy"] }
               : id === "johnnyCrossfire" && t === 70
-                ? { pressed: ["medium"] }
+                ? { up: true, pressed: ["medium"] }
                 : id === "johnnyGoldenTandem" && t === 4
                   ? { pressed: ["medium"] }
                   : {};

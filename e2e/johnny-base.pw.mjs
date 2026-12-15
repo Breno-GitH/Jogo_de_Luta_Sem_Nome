@@ -144,7 +144,7 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
     for (const [name, image] of sprites) {
       if (!name.startsWith("johnny/")) continue;
       const celWidth =
-          name === "johnny/slow-dancer-v1.png" ||
+          ["johnny/slow-dancer-v1.png","johnny/slow-dancer-lesson-v8.png"].includes(name) ||
           /johnny\/(mounted-(motion|rider|strikes)|valkyrie-actions)-v5\.png/.test(
             name,
           )
@@ -193,6 +193,11 @@ test("registered cels have clean alpha, stable baseline and mirrored geometry", 
   writeFileSync(`${out}/atlas-audit.json`, JSON.stringify(audit, null, 2));
   expect(audit.map((s) => s.name).sort()).toEqual(
     [
+      "valentine-story-v8",
+      "d4c-story-v8",
+      "ball-breaker-story-v8",
+      "final-lesson-acting-v8",
+      "slow-dancer-lesson-v8",
       "mounted-motion-v5",
       "mounted-rider-v5",
       "mounted-strikes-v5",

@@ -45,15 +45,19 @@ test("8.0 original narrative atlases have complete registered cels and clean alp
 });
 test("8.0 records the complete uncut Final Lesson against three real opponents",async()=>{
   test.setTimeout(240000);const errors=[];page8.on("pageerror",e=>errors.push(e.message));
+  await page8.locator("canvas").first().click({position:{x:20,y:200}});
   const result=await page8.evaluate(async()=>{
     const l=window.arenaLab,c=document.querySelector("canvas"),neutral=()=>({direction:0,down:false,pressed:[]}),photos=[],videos=[],rows=[];
     for(const [other,side] of [["goku",1],["yuta",-1],["asta",1]]){
       l.reset("dojo","johnny",other);l.pause();const m=l.match,[a,b]=m.fighters;
       m.arena.mode="classico";a.x=side===1?300:980;b.x=a.x+side*300;a.facing=side;b.facing=-side;a.meter=100;
-      const chunks=[],stream=c.captureStream(60),rec=new MediaRecorder(stream,{mimeType:"video/webm"});rec.ondataavailable=e=>chunks.push(e.data);rec.start();
+      await l.sound.unlock();const destination=l.sound.context?.createMediaStreamDestination();
+      if(destination){l.sound.master.connect(destination);l.sound.musicGain.connect(destination);}
+      const chunks=[],stream=c.captureStream(60);if(destination)destination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+      const rec=new MediaRecorder(stream,{mimeType:"video/webm"});rec.ondataavailable=e=>chunks.push(e.data);rec.start();
       const started=a.attack("johnnyInfiniteRotation"),phases=[],counts={},seen=new Set();let frames=0,confirmed=false,confirmedAt=-1,duplicate=false;
       while(frames<1400){
-        await new Promise(requestAnimationFrame);m.step([neutral(),neutral()]);l.renderer.tick(m);l.renderer.draw(m);frames++;
+        await new Promise(requestAnimationFrame);m.step([neutral(),neutral()]);l.sound.tick(m);l.renderer.tick(m);l.renderer.draw(m);frames++;
         const s=a.johnny.cinema;
         if(s){confirmed=true;if(confirmedAt<0)confirmedAt=frames;if(phases.at(-1)!==s.phase)phases.push(s.phase);
           const ids=s.story.actors.map(a=>a.id);duplicate ||= new Set(ids).size!==ids.length;
@@ -64,12 +68,13 @@ test("8.0 records the complete uncut Final Lesson against three real opponents",
         if(confirmed&&!s)break;
       }
       await new Promise(resolve=>{rec.onstop=resolve;rec.stop();});stream.getTracks().forEach(t=>t.stop());
+      if(destination){l.sound.master.disconnect(destination);l.sound.musicGain.disconnect(destination);}
       const data=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(new Blob(chunks,{type:"video/webm"}));});videos.push({name:"full-super-"+other,data});
-      rows.push({other,side,started,confirmed,frames,confirmedAt,phases,counts,duplicate,last:a.johnny.lastSuper,victimState:b.state,nails:a.johnny.nails,health:b.health});
+      rows.push({other,side,started,confirmed,frames,confirmedAt,phases,counts,duplicate,last:a.johnny.lastSuper,victimState:b.state,nails:a.johnny.nails,health:b.health,audioTracks:stream.getAudioTracks().length,audioState:l.sound.state});
     }
     return {rows,photos,videos};
   });save(result,"three-full-supers");
-  expect(errors).toEqual([]);for(const r of result.rows){expect(r.started).toBe(true);expect(r.confirmed).toBe(true);expect(r.last?.reason).toBe("finished");expect(r.last?.damage).toBe(431);expect(r.last.clock).toBeGreaterThanOrEqual(1080);expect(r.last.clock).toBeLessThanOrEqual(1200);expect(r.duplicate).toBe(false);expect(r.victimState).not.toBe("grabbed");for(const id of ["valentine","d4c","ballBreaker","gyro","horse"])expect(r.counts[id]).toBeGreaterThan(0);}
+  expect(errors).toEqual([]);for(const r of result.rows){expect(r.started).toBe(true);expect(r.confirmed).toBe(true);expect(r.audioTracks).toBe(1);expect(r.audioState).toBe("running");expect(r.last?.reason).toBe("finished");expect(r.last?.damage).toBe(431);expect(r.last.clock).toBeGreaterThanOrEqual(1080);expect(r.last.clock).toBeLessThanOrEqual(1200);expect(r.duplicate).toBe(false);expect(r.victimState).not.toBe("grabbed");for(const id of ["valentine","d4c","ballBreaker","gyro","horse"])expect(r.counts[id]).toBeGreaterThan(0);}
 });
 
 test("8.0 records nine ground and nine mounted specials in the real renderer",async()=>{

@@ -7,7 +7,7 @@ import {slowDancerAnimations} from "./johnny-horse-animations";
 import {drawGoldenSpiral} from "./johnny-spin-fx";
 type Sheets=Map<string,HTMLImageElement|HTMLCanvasElement>;
 const gyro=new Animator(gyroAnimations),horse=new Animator(slowDancerAnimations),act4=new Animator(act4SuperAnimations);
-export const ACT4_SCENE_SCALE=.72;
+export const ACT4_SCENE_SCALE=.70;
 const unit=(t:number,a:number,b:number)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
 function draw(c:CanvasRenderingContext2D,sheets:Sheets,a:Animator,clip:string,t:number,x:number,y:number,facing:number,alpha=1,scale=1){
   a.update(clip);a.seekTick(t);const s=a.sprite(),im=sheets.get(s.sheet);if(!im)return;
