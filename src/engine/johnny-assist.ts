@@ -135,7 +135,7 @@ export function requestJohnnyAssist(
     kind,
     tick: 0,
     age: 0,
-    cooldown: ["guard", "retreat"].includes(kind) ? 100 : 74,
+    cooldown: ["guard", "retreat"].includes(kind) ? 100 : 60,
     cast: ++a.sequence,
     actions: 1,
     context: f.moveId === "johnnyGoldenTandem" ? "tandem" : "other",
@@ -213,7 +213,7 @@ export function continueJohnnyAssist(
     !selecting &&
     (!["action", "recover"].includes(a.phase) ||
       (a.phase === "action" && a.tick < 20) ||
-      a.actions >= 2)
+      a.actions >= 3)
   )
     return false;
   if (needsBall(kind)) {
@@ -498,10 +498,10 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
             startup: 0,
             active: 1,
             recovery: 0,
-            damage: 28,
+            damage: 45,
             stun: 18,
             blockstun: 10,
-            push: 16,
+            push: 19,
             launch: -2,
             rank: 2,
             level: "mid",
@@ -556,7 +556,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
     g.tick = a.tick;
     if (
       a.tick >=
-      (a.context === "tandem" && a.actions < 2 && a.age < 180 ? 36 : 7)
+      (a.context === "tandem" && a.actions < 3 && a.age < 180 ? 36 : 7)
     ) {
       for (const ball of s.powers.balls)
         if (ball.phase === "windup") {

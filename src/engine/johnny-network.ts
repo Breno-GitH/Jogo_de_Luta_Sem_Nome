@@ -332,7 +332,7 @@ export function orderJohnnyNetwork(
     !a.launched &&
     !a.releases.length &&
     (a.phase === "enter" || (a.phase === "action" && a.tick < 10));
-  if (!selecting && f.meter < 8) return false;
+  if(kind==="guard" && !selecting && f.meter<8)return false;
   const point = input.up ? preparedPoint(f) : null;
   s.field.coverage =
     input.direction === -f.facing
@@ -354,19 +354,19 @@ export function orderJohnnyNetwork(
       a.target = x;
   }
   a.context = "tandem";
-  if (!selecting) f.meter -= 8;
+  if(kind==="guard"&&!selecting)f.meter-=8;
   consume(f, input);
   return true;
 }
 export function inputJohnnyTeaSupport(f: Fighter, input: InputFrame) {
-  if (f.johnny!.reload.phase !== "prepare" || f.johnny!.reload.tick > 15)
+  if (f.johnny!.reload.phase === "off" || f.johnny!.reload.phase === "recover")
     return false;
   const b = input.pressed.find((b) => ["light", "medium", "heavy"].includes(b));
   return (
     !!b &&
     orderJohnnyNetwork(
       f,
-      b === "light" ? "ground" : b === "medium" ? "spiral" : "spinRicochet",
+      b === "light" ? (input.down?"guard":"ground") : b === "medium" ? "spiral" : "recoil",
       input,
     )
   );

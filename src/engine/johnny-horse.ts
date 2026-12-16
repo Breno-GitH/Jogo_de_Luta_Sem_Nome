@@ -93,7 +93,6 @@ export function canJohnnyMount(f: Fighter) {
     f.airborne ||
     f.x < 110 ||
     f.x > 1170 ||
-    Math.abs(f.opponent!.x - f.x) < 175 ||
     johnnyStageMoving(m)
   )
     return false;
@@ -431,12 +430,18 @@ export function stepJohnnyHorse(f: Fighter, m: Match) {
     f.vx = 0;
     h.y = f.groundY;
     if (h.phase === "approach") {
-      h.x += Math.max(-19, Math.min(19, f.x - h.x));
+      const previous=h.x;
+      h.x += (f.x-h.x)/Math.max(1,27-h.tick);
+      const volume={x:Math.min(previous,h.x)-62,y:h.y-110,w:Math.abs(h.x-previous)+124,h:106};
+      if(!h.hit && h.tick>=12 && !johnnySolid(m,volume))
+        h.hit=!!m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:46,stun:20,blockstun:12,
+          push:18,launch:-3,rank:2,level:"mid",box:volume,cancels:[],hitstop:5},
+          `johnnyHorse:entry:${h.serial}`,volume,h.facing);
       if (Math.abs(h.x - f.x) < 1) {
         h.phase = "mounting";
         h.tick = 0;
       }
-    } else if (h.tick >= 24) {
+    } else if (h.tick >= 16) {
       h.phase = "mounted";
       h.tick = 0;
       h.x = f.x;
@@ -562,3 +567,4 @@ export function stepJohnnyHorse(f: Fighter, m: Match) {
     h.remaining = 0;
   }
 }
+

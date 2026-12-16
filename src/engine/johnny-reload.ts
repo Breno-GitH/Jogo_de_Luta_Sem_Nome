@@ -2,11 +2,11 @@ import { inputJohnnyTeaSupport } from "./johnny-network";
 import type { Fighter } from "./combat";
 import type { InputFrame } from "./types";
 export const reloadTiming = {
-  prepare: 12,
-  interval: 11,
-  ingest: 66,
-  recover: 10,
-  max: 4,
+  prepare: 6,
+  interval: 8,
+  ingest: 54,
+  recover: 8,
+  max: 6,
 };
 export interface JohnnyReload {
   phase: "off" | "prepare" | "drink" | "recover";
@@ -88,6 +88,7 @@ export function inputJohnnyReload(f: Fighter, input: InputFrame) {
       r.loaded++;
     }
   }
+  if(r.loaded>0 && !input.nailHeld){recover();return true;}
   if (r.tick >= reloadTiming.ingest) {
     if (!s.teaCooldown) {
       const heal = Math.max(

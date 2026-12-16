@@ -340,8 +340,8 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
         !a.launched &&
         !a.releases.length &&
         (a.phase === "enter" || a.tick < 10);
-      if ((selecting || f.meter >= 8) && continueJohnnyAssist(f, kind)) {
-        if (!selecting) f.meter -= 8;
+      if ((kind!=="guard" || selecting || f.meter>=8) && continueJohnnyAssist(f, kind)) {
+        if(kind==="guard"&&!selecting) f.meter-=8;
         f.buffer.clear();
         return true;
       }

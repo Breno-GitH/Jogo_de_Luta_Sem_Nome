@@ -1,3 +1,4 @@
+import { johnnyCommand } from "./johnny-specials";
 import { inputJohnnyField } from "./johnny-field";
 import type { Fighter, Match } from "./combat";
 import type { InputFrame, Rect } from "./types";
@@ -169,6 +170,15 @@ export function beginJohnnyTactics(f: Fighter, id: string) {
 export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     t = s.tactics;
+  const independent=input.pressed.find(b=>b==="light"||b==="medium"||b==="heavy");
+  if(independent && input.down && f.state==="attack" && f.stateFrame>=10 &&
+      !["johnnyGoldenTandem","johnnyTea"].includes(f.moveId) && !johnnyInterrupted(f) &&
+      !f.match?.capture && !f.match?.cinematicActive && !johnnyCommand(f.buffer,independent)){
+    const kind=independent==="light"?"recoil":independent==="medium"?(input.up?"launcher":"spiral"):"double";
+    if(s.assist.phase==="absent"?requestJohnnyAssist(f,kind):continueJohnnyAssist(f,kind)){
+      s.assist.context="tandem";f.buffer.consume(independent);return true;
+    }
+  }
   if (inputJohnnyField(f, input)) return true;
   if (johnnyInterrupted(f) || f.match?.capture || f.match?.cinematicActive)
     return false;
@@ -225,13 +235,11 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   ) => {
     if (
       !pressed(button) ||
-      f.meter < 8 ||
       !(s.assist.phase === "absent"
         ? requestJohnnyAssist(f, kind)
         : continueJohnnyAssist(f, kind))
     )
       return false;
-    f.meter -= 8;
     f.buffer.consume(button);
     return true;
   };

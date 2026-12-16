@@ -231,7 +231,7 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     kind = johnnyMounted(f) ? "horseback" : "ground";
   else if (id === "johnnyCrossfire")
     kind = johnnyMounted(f) ? "horseback" : undefined;
-  else if (id === "johnnyTea") kind = "tea";
+  else if (id === "johnnyTea") kind = "ground";
   else if (id === "johnnySlowDancer" && !f.johnny!.horse.castMounted)
     kind = "mount";
   else if (id === "johnnyGoldenTandem")
@@ -363,7 +363,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
     ) {
       p.cast.released.push(99);
       p.tandem = { remaining: 0, bonusLeft: 0 };
-      p.tandemCooldown = johnnyMounted(f) ? 240 : 30;
+      p.tandemCooldown = johnnyMounted(f) ? 65 : 30;
     }
   }
   if (
@@ -553,14 +553,14 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         }
         continue;
       }
-      const pulse = Math.floor(ball.zoneAge / 30);
+      const pulse = Math.floor(ball.zoneAge / 28);
       const volume = {
         x: Math.min(ball.x, ball.previousX) - 8,
         y: Math.min(ball.y, ball.previousY) - 8,
         w: Math.abs(ball.x - ball.previousX) + 16,
         h: Math.abs(ball.y - ball.previousY) + 16,
       };
-      if (ball.zoneAge > 90 || johnnySolid(match, volume)) {
+      if (ball.zoneAge > 112 || johnnySolid(match, volume)) {
         ball.phase = "return";
         ball.age = 0;
         continue;
@@ -569,7 +569,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
         ball.covered = true;ball.projectilesStopped=(ball.projectilesStopped??0)+1;
       }
       if (
-        pulse < 3 &&
+        pulse < 4 &&
         !ball.pulses.includes(pulse) &&
         match.applyCompanionContact(
           f,
@@ -577,7 +577,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
             startup: 0,
             active: 1,
             recovery: 0,
-            damage: 23,
+            damage: 29,
             stun: 12,
             blockstun: 9,
             push: 4,
