@@ -175,6 +175,8 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
     ) {
       self.mode = input.direction && self.prepared ? "transfer" : "feint";
       self.phase = "feint";
+      const exit=s.field.exits.find(e=>e.id===self.exit);
+      if(exit){exit.signal="feint";exit.signalTick=0;}
       s.field.remote = null;
       s.powers.portal = null;
       n.feints++;
@@ -471,7 +473,7 @@ export function stepJohnnyNetwork(f: Fighter) {
           y: exit.y,
           direction: exit.direction,
           aim: self.mode === "upper" ? 1 : 0,
-          part: self.mode === "upper" ? "torso" : "hand",
+          part: self.mode === "upper" || (self.shots??0)>=2 ? "torso" : "hand",
           age: 0,
           fired: false,
         };

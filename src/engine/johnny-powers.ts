@@ -99,6 +99,8 @@ export interface JohnnyPortal {
   committed: boolean;
 }
 export interface JohnnyPowers {
+  resonance?: null | {age:number;x:number;y:number;direction:number;ball:0|1;sourceCast:number;hit:boolean};
+  resonanceCooldown?: number;
   balls: [SteelBall, SteelBall];
   holes: TrackingHole[];
   portal: JohnnyPortal | null;
@@ -422,6 +424,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
   for (const ball of p.balls) {
     const home = ballHome(f, ball.slot),
       hand = gyroReleaseHand(f);
+    if(ball.phase==="cinematic")continue;
     if (ball.phase === "available") {
       ball.x = home.x;
       ball.y = home.y;
@@ -778,7 +781,7 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       f.data.specialMoves?.[p.move] ??
       f.data.superMoves?.[p.move];
     if (!move || p.life <= 0 || p.x < 0 || p.x > 1280) {
-      if (p.kind === "drill" && !p.pierced && hasMainFloor(match.arena,Math.max(46,Math.min(1234,p.x))))
+      if (p.kind === "drill" && !p.pierced && (p.x<0||p.x>1280||p.y>=mainFloorHeight(match.arena,p.x)-6) && hasMainFloor(match.arena,Math.max(46,Math.min(1234,p.x))))
         residualJohnnySpin(f, Math.max(46,Math.min(1234,p.x)), mainFloorHeight(match.arena,Math.max(46,Math.min(1234,p.x))), p.property);
       rememberJohnnyMiss(f, p);
       return false;
@@ -846,8 +849,7 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       p.direction,
     );
 
-    if (!hit && p.kind === "drill" && p.life === 1)
-      residualJohnnySpin(f, p.x, p.y, p.property);
+
     if (hit && p.kind === "holeSeed") {
       p.pierced = true;
       return true;

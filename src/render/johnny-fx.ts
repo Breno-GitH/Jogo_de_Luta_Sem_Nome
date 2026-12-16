@@ -192,6 +192,15 @@ export function drawJohnnyPartner(
     if (ball.phase === "orbit")
       drawGoldenSpiral(c, ball.zoneX, ball.zoneY, ball.zoneAge, 24);
   }
+  const resonance=p.resonance;
+  if(resonance){
+    const im=sheets.get("johnny/ball-breaker-story-v8.png");
+    if(im){const frame=Math.min(11,Math.floor(resonance.age/3));c.save();
+      c.globalAlpha=Math.min(1,resonance.age/8,(38-resonance.age)/6);
+      c.translate(Math.round(resonance.x),Math.round(resonance.y+65));c.scale(resonance.direction,1);
+      c.imageSmoothingEnabled=false;c.drawImage(im,(frame%6)*256,Math.floor(frame/6)*256,256,256,-128,-224,256,256);c.restore();}
+    drawGoldenSpiral(c,resonance.x,resonance.y,resonance.age,24);
+  }
   const remote = s.field.remote;
   if (remote) drawRemoteHand(c, sheets, remote);
   if (s.tactics.glide.active) {
@@ -364,6 +373,7 @@ export function drawJohnnyPortals(
       Math.min(1, e.age / 8, e.life / 12) *
       (e.signal === "feint" ? Math.max(0.2, 1 - (e.signalTick ?? 0) / 15) : 1);
     portal(c, sheets, e.x, e.y, e.age, false);
+    if(e.signal==="feint" && (e.signalTick??0)<12)drawRemoteHand(c,sheets,{exit:e.id,x:e.x,y:e.y,direction:e.direction,age:8,aim:0,fired:false});
     if (e.signal === "warning" || e.signal === "firing") {
       pixelSpin(c, sheets, 0, e.signalTick ?? 0, e.x, e.y, 0.28, e.direction);
       if (
@@ -397,6 +407,10 @@ export function drawJohnnyPortals(
     c.save();
     c.globalAlpha = h.age < 12 ? 0.5 + h.age / 24 : Math.min(1, h.life / 18);
     portal(c, sheets, h.x, h.y - 1, h.age, true);
+    if(h.landing){
+      if(h.warning){c.strokeStyle="#f4dc9a";c.setLineDash([3,4]);c.strokeRect(h.x-24,h.y-145,48,145);}
+      else if(h.armed&&h.age<=36){for(let i=0;i<3;i++)pixelSpin(c,sheets,0,h.age+i,h.x,h.y-35-i*40,.35,1,-Math.PI/2);}
+    }
     if (h.ready) {
       c.strokeStyle = "#d1e5ee";
       c.lineWidth = 1;
@@ -477,7 +491,7 @@ export function drawJohnnyHud(
   const s = f.johnny;
   if (!s) return;
   const tactic = s.tactics;
-  const execution=f.state==='attack'&&f.moveId==='johnnyNailBullet'&&f.stateFrame>=14&&f.stateFrame<=21&&s.field.plan?.fired.includes(0)&&!s.field.plan.followAt&&!s.field.plan.fired.includes(1)&&s.nails>0;
+  const execution=f.state==='attack'&&f.moveId==='johnnyNailBullet'&&f.stateFrame>=10&&f.stateFrame<=18&&s.field.plan?.fired.includes(0)&&!s.field.plan.followAt&&!s.field.plan.fired.includes(1)&&s.nails>0;
   const detail = execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
@@ -544,7 +558,7 @@ export function drawJohnnyHud(
     c.fillStyle = "#ddcba4";
     c.fillText(
       s.horse.phase === "mounted"
-        ? `SLOW DANCER ${Math.ceil(s.horse.remaining / 60)}s · ↓↓${medium} DESMONTAR`
+        ? `SLOW DANCER ${Math.ceil(s.horse.remaining / 60)}s · SPIN ${Math.min(100,Math.round((s.horse.spin??0)/1.2))}%`
         : `SLOW DANCER · ${Math.ceil(s.horse.cooldown / 60)}s`,
       x + 5,
       691,

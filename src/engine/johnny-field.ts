@@ -245,7 +245,7 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
       f.stateFrame >= 10 && f.stateFrame <= 18 && input.pressed.includes("light") && s.nails > 0) {
     // One fresh press buys a second aimed shot; holding J never repeats it.
     plan.followAt = f.stateFrame + 3;
-    s.aim = input.up ? -1 : input.down ? 1 : 0;
+    s.aim = input.up ? input.direction===f.facing?-2:input.direction===-f.facing?-3:-1 : input.down ? 1 : 0;
     f.buffer.consume("light");
     return true;
   }
@@ -381,7 +381,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     tick = f.stateFrame,
     variant = s.tactics.variant;
   if (tick <= 10) {
-    if (f.input.up) s.aim = -1;
+    if (f.input.up) s.aim = f.input.direction===f.facing?-2:f.input.direction===-f.facing?-3:-1;
     else if (f.input.down) s.aim = 1;
   }
   if (!p.selected && tick >= 8) {

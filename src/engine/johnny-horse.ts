@@ -26,6 +26,7 @@ export type MountedAction =
   | "dismount"
   | null;
 export interface JohnnyHorse {
+  spin?: number;
   action: MountedAction;
   direction: number;
   turn: number;
@@ -151,6 +152,7 @@ export function cleanupJohnnyHorse(f: Fighter) {
   if (!h) return;
   h.phase = "absent";
   h.remaining = 0;
+  h.spin=0;
   h.fall = 0;
   h.castMounted = false;
   h.released = [];
@@ -457,6 +459,7 @@ export function stepJohnnyHorse(f: Fighter, m: Match) {
     return;
   }
   if (h.phase === "mounted") {
+    h.spin=Math.min(180,(h.spin??0)+Math.min(12,Math.abs(f.x-h.x)));
     h.x = f.x;
     h.y = f.y;
     if (h.facing !== f.facing) {

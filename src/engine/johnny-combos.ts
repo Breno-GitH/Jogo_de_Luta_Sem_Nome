@@ -114,6 +114,6 @@ export function johnnyAimVector(
   aim: number,
   airDown = false,
 ) {
-  const angle = aim < 0 ? -0.65 : aim > 0 ? 0.45 : airDown ? 0.23 : 0;
+  const angle = aim === -2 ? -.32 : aim === -3 ? -1.02 : aim < 0 ? -0.65 : aim > 0 ? 0.45 : airDown ? 0.23 : 0;
   return { vx: Math.cos(angle) * speed * facing, vy: Math.sin(angle) * speed };
 }

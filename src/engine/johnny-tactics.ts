@@ -1,3 +1,4 @@
+import { inputJohnnyResonance } from "./johnny-resonance";
 import { johnnyCommand } from "./johnny-specials";
 import { inputJohnnyField } from "./johnny-field";
 import type { Fighter, Match } from "./combat";
@@ -170,6 +171,7 @@ export function beginJohnnyTactics(f: Fighter, id: string) {
 export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     t = s.tactics;
+  if(inputJohnnyResonance(f,input))return true;
   const independent=input.pressed.find(b=>b==="light"||b==="medium"||b==="heavy");
   if(independent && input.down && f.state==="attack" && f.stateFrame>=10 &&
       !["johnnyGoldenTandem","johnnyTea"].includes(f.moveId) && !johnnyInterrupted(f) &&
@@ -348,7 +350,7 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
     t.direction = d;
     if (t.hold >= 4) t.variant = d === -f.facing ? "back" : "forward";
     if (f.moveId === "johnnyNailBullet" || f.moveId === "johnnyNailBarrage")
-      s.aim = t.variant === "up" ? -1 : t.variant === "down" ? 1 : 0;
+      s.aim = f.input.up ? f.input.direction===f.facing?-2:f.input.direction===-f.facing?-3:-1 : t.variant === "down" ? 1 : 0;
   }
   t.echoes = t.echoes.filter((e) => {
     e.age++;

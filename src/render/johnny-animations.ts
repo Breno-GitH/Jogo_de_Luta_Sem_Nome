@@ -295,7 +295,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     f.johnny?.field.network.self
   ) {
     a.update("johnnySelfShot");
-    a.seekTick(f.stateFrame);
+    a.seekTick(f.stateFrame<6?f.stateFrame*2:f.stateFrame<16?12+(f.stateFrame-6)*2.2:34+(f.stateFrame-16)*.8);
     return;
   }
   if (f.state === "attack" && f.moveId === "johnnyInfiniteRotation") {
@@ -331,11 +331,11 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     const tick =
       leg < 0
         ? t
-        : leg < 2
+        : leg < 1
           ? refs[leg] +
             ((t - times[leg]) * (refs[leg + 1] - refs[leg])) /
               (times[leg + 1] - times[leg])
-          : 34 + ((t - times[2]) * 32) / Math.max(1, 40 - times[2]);
+          : 24 + (t-times[1])*3;
     if (f.johnny!.horse.castMounted) {
       a.update("horseBarrage");
       a.seekTick(tick);

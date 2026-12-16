@@ -94,7 +94,7 @@ export function johnnyMountedPose(
       clip: h.phase === "panic" ? "horseFall" : "horseLeave",
       tick: 24 - h.fall,
     };
-  if (h.phase === "mounting") return { clip: "horseMount", tick: h.tick };
+  if (h.phase === "mounting") return { clip: "horseMount", tick: h.tick*24/16 };
   if (h.phase === "approach") return { clip: "idle", tick: f.stateFrame };
   if (h.phase !== "mounted") return;
   let id =
@@ -156,6 +156,6 @@ export function johnnyBodyYOffset(f: Fighter) {
     : h.fall
       ? (-70 * h.fall) / 24
       : h.phase === "mounting"
-        ? (-70 * h.tick) / 24
+        ? (-70 * h.tick) / 16
         : 0;
 }

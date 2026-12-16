@@ -1,3 +1,4 @@
+import {stepJohnnyResonance} from "./johnny-resonance";
 import {
   newJohnnyField,
   beginJohnnyField,
@@ -278,6 +279,7 @@ export function auditJohnnyTeam(match: Match) {
         p.portal = null;
         p.crossfire = null;
         p.tusk = null;
+        p.resonance=null;
         p.tandem.remaining = 0;
         for (const ball of p.balls)
           if (["flight", "windup", "orbit", "ricochet"].includes(ball.phase)) {
@@ -304,6 +306,7 @@ export function auditJohnnyTeam(match: Match) {
       p.portal = null;
       p.crossfire = null;
       p.tusk = null;
+      p.resonance=null;
       p.tandem.remaining = 0;
       for (const ball of p.balls) {
         ball.phase = "available";
@@ -389,6 +392,7 @@ export function stepJohnny(f: Fighter, match: Match) {
       });
     }
   }
+  stepJohnnyResonance(f,match);
   stepJohnnyPowers(f, match);
   stepJohnnyNails(f, match);
   stepJohnnyFieldObjects(f, match);
