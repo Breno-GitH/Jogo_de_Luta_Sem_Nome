@@ -41,7 +41,11 @@ export function inputJohnnyReload(f: Fighter, input: InputFrame) {
     r.progress = 0;
     return false;
   }
-  if (s.horse.fall > 0 && r.phase === "prepare") return true;
+  if (s.horse.fall > 0 && r.phase === "prepare") {
+    // The physical dismount must not consume the subsequent sip/recovery budget.
+    // Damage reactions are handled above and never rewound here.
+    f.stateFrame=0;return true;
+  }
   if (inputJohnnyTeaSupport(f, input))
     input = { ...input, direction: 0, pressed: [] };
   f.vx = 0;

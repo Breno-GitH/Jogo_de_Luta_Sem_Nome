@@ -46,3 +46,4 @@ it('Time Stop freezes the new resonance, reserved ball and mounted Spin, then re
  const frozen=JSON.stringify(a.johnny!.powers);for(let t=0;t<30;t++)m.step([neutral(),neutral()]);expect(JSON.stringify(a.johnny!.powers)).toBe(frozen);
  const copy=restore(snapshot(m));for(let t=0;t<220;t++){m.step([neutral(),neutral()]);copy.step([neutral(),neutral()]);expect(hashState(snapshot(copy))).toBe(hashState(snapshot(m)))}
 });
+it('mounted tea preserves the complete vulnerable recovery after a long six-nail reload',()=>{const q=setup();q.s.horse.phase='mounted';q.s.horse.remaining=300;q.s.horse.x=q.a.x;q.s.nails=0;q.a.health-=100;expect(q.a.attack('johnnyTea')).toBe(true);for(let t=0;t<100&&q.s.reload.phase!=='recover';t++)q.step({nailHeld:true});expect(q.s.nails).toBe(6);expect(q.s.reload.phase).toBe('recover');q.ticks(6,{nailHeld:true});expect(q.s.reload.phase).toBe('recover');q.ticks(3);expect(q.s.reload.phase).toBe('off');});
