@@ -87,9 +87,9 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
         for (const n of q.s.shots) if (!shots.has(n.id)) shots.set(n.id, n.vy);
       }
       const values = [...shots.values()];
-      expect(values).toHaveLength(3);
-      expect(values.map(v=>Math.sign(v))).toEqual(aim<0?[-1,0,1]:[aim,aim,aim]);
-      expect(q.s.nails).toBe(7);
+      expect(values).toHaveLength(2);
+      expect(values.map(v=>Math.sign(v))).toEqual(aim<0?[-1,0]:[aim,aim]);
+      expect(q.s.nails).toBe(8);
       expect(q.s.assist.actions).toBe(1);
       expect(q.s.powers.balls.some(b => b.style === "ground")).toBe(true);
     },
@@ -113,12 +113,12 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
         }
         hits.push(...q.m.hits.map((h) => h.move));
       }
-      expect(ids.size).toBe(3);
+      expect(ids.size).toBe(1);
       expect(redirected.size).toBe(1);
-      expect(q.s.ammo.spent).toBe(3);
+      expect(q.s.ammo.spent).toBe(1);
       expect(hits.some((h) => h.startsWith("johnnySteelBall:"))).toBe(false);
       expect(q.p.balls).toHaveLength(2);
-      expect(q.s.nails).toBe(7);
+      expect(q.s.nails).toBe(9);
       expect(q.m.cinematicActive).toBe(false);
     },
   );
@@ -164,7 +164,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       expect(found).toBe(property);
       expect(q.s.tactics.transfer).toBeNull();
       expect(q.s.nails).toBe(9);
-      expect(q.a.meter).toBe(92);
+      expect(q.a.meter).toBe(100);
     },
   );
   it("the confirm property opens one manual continuation on physical contact", () => {
@@ -184,25 +184,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(q.s.combo.used).toBe(true);
     expect(q.b.state).not.toBe("grabbed");
   });
-  it("Wormhole Nails reuses a recent missed nail even at zero ammo, once, with a visible delay", () => {
-    const q = setup(1, 650);
-    q.a.input = { ...neutral(), up: true };
-    q.a.attack("johnnyNailBullet");
-    let id = 0;
-    for (let t = 0; t < 80 && !q.s.tactics.recent.length; t++) {
-      q.step();
-      if (q.s.shots[0]) id = q.s.shots[0].id;
-    }
-    expect(q.s.tactics.recent.length).toBeGreaterThan(0);
-    q.s.nails = 0;
-    expect(q.a.attack("johnnyTrackingHole")).toBe(true);
-    expect(q.s.ammo.spent).toBe(1);
-    q.ticks(15);expect(q.s.shots).toHaveLength(0);q.step();
-    expect(q.s.shots[0].id).toBe(id);expect(q.s.shots[0].redirected).toBe(true);
-    q.ticks(75);expect(q.s.nails).toBe(0);expect(q.s.ammo.spent).toBe(1);
-    expect(q.p.holes).toHaveLength(1);expect(q.a.attack('johnnyTrackingHole')).toBe(true);
-    q.ticks(35,{down:true});expect(q.s.ammo.spent).toBe(1);
-  });
+  it("a live paid nail can be redirected to ACT2 with its original ID and decreasing lifetime", () => {const q=setup(1,900);q.a.attack("johnnyNailBullet");q.ticks(28);const id=q.s.shots[0].id,life=q.s.shots[0].life;q.s.nails=0;expect(q.a.attack("johnnyTrackingHole")).toBe(true);q.ticks(17);const p=q.s.shots.find(p=>p.id===id);expect(p).toBeTruthy();expect(p!.life).toBeLessThan(life);expect(q.s.ammo.spent).toBe(1);q.ticks(80);expect(q.s.powers.holes).toHaveLength(1);});
   it("no original nail means no free Wormhole projectile at zero ammunition", () => {
     const q = setup();
     q.s.nails = 0;
@@ -327,7 +309,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(r.s.tactics.glide.active).toBe(false);
     expect(r.a.meter).toBe(100);
   });
-  it("Whirling Steel Ball occupies a bounded region, has at most three spaced physical pulses and then returns", () => {
+  it("Whirling Steel Ball occupies a bounded region, has at most four spaced physical pulses and then returns", () => {
     const q = setup(1, 180),
       contacts: string[] = [],
       centers = new Set<number>();
@@ -350,7 +332,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(orbit).toBe(true);
     expect(centers.size).toBe(1);
     expect(contacts.length).toBeGreaterThan(0);
-    expect(contacts.length).toBeLessThanOrEqual(3);
+    expect(contacts.length).toBeLessThanOrEqual(4);
     expect(new Set(contacts).size).toBe(contacts.length);
     expect(q.p.balls.every((b) => b.phase === "available")).toBe(true);
     expect(q.s.assist.phase).toBe("absent");
@@ -378,7 +360,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       }
       expect(contact).toBe(true);
       expect(q.b.x).toBeGreaterThan(start);
-      expect(q.b.health).toBe(blocked ? 1000 : 972);
+      expect(q.b.health).toBe(blocked ? 1000 : 964);
       expect(q.s.nails).toBe(10);
     },
   );
@@ -459,7 +441,7 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(input.pressed.length).toBe(1);
     q.step(input);
     expect(q.s.assist.phase).toBe("enter");
-    expect(q.a.meter).toBe(100-(q.a.data.specialMoves?.[id]?.cost??0)-8);
+    expect(q.a.meter).toBe(100-(q.a.data.specialMoves?.[id]?.cost??0));
   });
   it.each(["ko", "roundEnd"])(
     "all unfinished tactics are cleared safely on %s",

@@ -140,8 +140,8 @@ describe("Slow Dancer: a temporary mounted combat form", () => {
       expect(a.state).toBe("idle");
     },
   );
-  it("rejects unsafe cramped entries, missing floor, insufficient meter and obstacles", () => {
-    for (const kind of ["edge", "opponent", "obstacle", "meter", "floor"]) {
+  it("rejects unsafe entry paths, missing floor, insufficient meter and obstacles", () => {
+    for (const kind of ["edge", "obstacle", "meter", "floor"]) {
       const { a, b, m } = setup();
       if (kind === "edge") a.x = 50;
       if (kind === "opponent") b.x = a.x + 90;

@@ -52,20 +52,12 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
       expect(q.s.ammo.spent).toBe(1);
     },
   );
-  it("J hold delays launch without debit and has an absolute twelve-tick limit", () => {
-    const q = setup();
-    q.a.attack("johnnyNailBullet");
-    q.ticks(18, { nailHeld: true });
-    expect(q.s.nails).toBe(10);
-    q.ticks(12, { nailHeld: true });
-    expect(q.s.ammo.spent).toBe(1);
-    expect(q.s.field.plan!.delay).toBe(12);
-  });
+  it("held J fires by frame seven and never repeats without a fresh press", () => {const q=setup();q.a.attack("johnnyNailBullet");q.ticks(6,{nailHeld:true});expect(q.s.ammo.spent).toBe(0);q.step({nailHeld:true});expect(q.s.ammo.spent).toBe(1);q.ticks(40,{nailHeld:true});expect(q.s.ammo.spent).toBe(1);});
   it("releasing J launches promptly and interruption before launch costs zero", () => {
     for (const interrupt of [false, true]) {
       const q = setup();
       q.a.attack("johnnyNailBullet");
-      q.ticks(15, { nailHeld: true });
+      q.ticks(5, { nailHeld: true });
       if (interrupt) {
         q.a.setState("hitstun");
         q.a.stun = 30;
@@ -95,35 +87,20 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
           emissions.push({ at: t + 1, vy: q.s.shots.at(-1)!.vy });
         }
       }
-      expect(emissions).toHaveLength(3);
+      expect(emissions).toHaveLength(2);
       expect(q.s.field.plan!.mode).toBe(mode);
       expect(emissions.map((x) => x.at)).toEqual(
         mode === "stagger"
-          ? [13, 25, 37]
+          ? [9, 21]
           : mode === "spread"
-            ? [13, 23, 33]
-            : [13, 21, 29],
+            ? [9, 21]
+            : [9, 21],
       );
       if (mode === "spread")
-        expect(emissions.map((x) => Math.sign(x.vy))).toEqual([-1, 0, 1]);
+        expect(emissions.map((x) => Math.sign(x.vy))).toEqual([-1, 0]);
     },
   );
-  it("Golden Rectangle leaves a finite, initially unarmed residual after an actual hit", () => {
-    const q = setup();
-    q.b.x = q.a.x + 340;
-    q.a.attack("johnnyGoldenDrill");
-    q.ticks(55);
-    const h = q.s.powers.holes[0];
-    expect(h).toBeDefined();
-    expect(h.armed).toBe(false);
-    expect(h.ready).toBe(true);
-    const hp = q.b.health;
-    q.ticks(70);
-    expect(q.b.health).toBe(hp);
-    expect(q.s.field.residual).not.toBeNull();
-    q.ticks(230);
-    expect(q.s.powers.holes).toHaveLength(0);
-  });
+  it("a confirmed Golden Rectangle cannot create an additional residual damage credit", () => {const q=setup();q.b.x=q.a.x+340;q.a.attack("johnnyGoldenDrill");q.ticks(55);expect(q.b.health).toBeLessThan(q.b.data.health);expect(q.s.powers.holes).toHaveLength(0);expect(q.s.field.residual).toBeNull();});
   it.each([1, -1])(
     "Moving Wormhole travels visibly, and reactivation is free, side %s",
     (side) => {
@@ -150,21 +127,21 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     q.ticks(20);
     expect(q.s.field.remote?.x).toBe(520);
     expect(q.s.field.exits[0].source).toBe("hole");
-    expect(q.s.ammo.spent).toBe(0);
-    q.ticks(15);
+    expect(q.s.ammo.spent).toBe(1);
+    q.ticks(5);
     expect(q.s.ammo.spent).toBe(1);
     expect(q.s.shots[0].x).toBeGreaterThan(520);
     expect(q.a.x).toBe(220);
   });
   it.each([1, -1])(
-    "cold ACT3 escape and advance pay only the self-shot, with no outgoing attack, side %s",
+    "cold ACT3 direction does not request automatic body transfer, side %s",
     (side) => {
       for (const d of [-1, 1]) {
         const q = setup(side),
           x = q.a.x;
         q.a.attack("johnnyWormhole");
         q.ticks(35, { direction: (d * side) as -1 | 1 });
-        expect((q.a.x - x) * d * side).toBeGreaterThan(70);
+        expect(q.a.x).toBe(x);
         expect(q.s.ammo.spent).toBe(1);
         expect(q.b.health).toBe(q.b.data.health);
         expect(q.s.field.remote).toBeNull();
@@ -185,7 +162,7 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
         spent = q.s.ammo.spent;
       }
     }
-    expect(at).toEqual([20]);
+    expect(at).toEqual([10]);
     expect(q.s.ammo.spent).toBe(1);
     expect(q.m.cinematicActive).toBe(false);
   });

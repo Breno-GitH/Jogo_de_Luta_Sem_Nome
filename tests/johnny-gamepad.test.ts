@@ -82,7 +82,7 @@ describe("Johnny with the real standard USB gamepad mapper", () => {
     }
     expect(q.a.moveId).toBe(id);
   });
-  it("holding the configured light button delays one precision shot, and release launches it", () => {
+  it("holding gamepad light emits one fast precision shot without repeated inputs", () => {
     const q = controller();
     q.step([13]);
     q.step([13, 15]);
@@ -92,7 +92,7 @@ describe("Johnny with the real standard USB gamepad mapper", () => {
       expect(i.pressed).not.toContain("light");
       expect(i.nailHeld).toBe(true);
     }
-    expect(q.a.johnny!.ammo.spent).toBe(0);
+    expect(q.a.johnny!.ammo.spent).toBe(1);
     for (let t = 0; t < 3; t++) q.step();
     expect(q.a.johnny!.ammo.spent).toBe(1);
     expect(q.disconnect().nailHeld).not.toBe(true);

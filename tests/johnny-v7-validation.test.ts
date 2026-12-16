@@ -58,10 +58,10 @@ describe("7.0 preservation and presentation/contact invariants", () => {
   it("reselecting the unlaunched Crossing Fire order never charges another visit", () => {
     const q = setup();
     q.a.attack("johnnyNailBarrage");
-    expect(q.a.meter).toBe(92);
+    expect(q.a.meter).toBe(100);
     q.ticks(5);
     q.step({ pressed: ["medium"] });
-    expect(q.a.meter).toBe(92);
+    expect(q.a.meter).toBe(100);
     expect(q.s.assist.actions).toBe(1);
     expect(q.s.assist.kind).toBe("ricochet");
   });

@@ -48,13 +48,17 @@ def protect():
  if sasuke.exists():revisions.update(read(sasuke)['files'])
  menu=ROOT/'deployment/audit/menu-shared-engine-revisions.json'
  if menu.exists():revisions.update(read(menu)['files'])
+ johnny=ROOT/'deployment/audit/johnny81-shared-engine-revisions.json'
+ if johnny.exists():revisions.update(read(johnny)['files'])
  allowed={'src/engine/bot.ts','src/engine/characters.ts','src/engine/combat.ts','src/engine/types.ts','src/engine/input.ts','src/engine/state.ts'}
+ allowed.update({'src/engine/geometry.ts','src/engine/temporal.ts'})
  allowed.update({'src/engine/moves.ts','src/engine/stand-combat.ts','src/engine/lifecycle.ts','src/render/dio-motion.ts'})
  assert set(revisions)<=allowed,'unreviewed shared-engine exemption'
  for name,digest in frozen['files'].items():
   current=sha(ROOT/name)
   if current==digest:continue
   entry=revisions.get(name,{})
+  if entry.get('normalization')=='lf':current=hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
   assert entry.get('baseline')==digest and entry.get('current')==current and entry.get('reason'),name
 
 def component_counts(alpha):

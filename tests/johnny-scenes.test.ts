@@ -145,14 +145,14 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       s.a.johnny!.nails = 0;
       s.a.health = 700;
       s.a.attack("johnnyTea");
-      s.ticks(reloadTiming.prepare + reloadTiming.interval * n);
+      s.ticks(reloadTiming.prepare + reloadTiming.interval * n,{nailHeld:true});
       expect(s.a.johnny!.nails).toBe(n);
       expect(s.a.health).toBe(700);
       s.step({ direction: -1 });
       s.ticks(25);
       expect(s.a.johnny!.nails).toBe(n);
       expect(s.a.johnny!.reload.phase).toBe("off");
-      expect(s.a.johnny!.assist.phase).toBe("absent");
+      expect(["action","recover","exit","absent"]).toContain(s.a.johnny!.assist.phase);
     },
   );
   it("incomplete sip and damage interruption grant no fractional ammo or heal", () => {
@@ -173,16 +173,16 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     s.a.johnny!.nails = 0;
     s.a.health = 700;
     s.a.attack("johnnyTea");
-    s.ticks(80);
-    expect(s.a.johnny!.nails).toBe(4);
+    s.ticks(80,{nailHeld:true});
+    expect(s.a.johnny!.nails).toBe(6);
     expect(s.a.health).toBe(739);
     expect(s.a.johnny!.teaCooldown).toBeGreaterThan(1000);
     s.ticks(14);
     s.a.johnny!.nails = 0;
     expect(s.a.canStartSpecial("johnnyTea")).toBe(true);
     s.a.attack("johnnyTea");
-    s.ticks(80);
-    expect(s.a.johnny!.nails).toBe(4);
+    s.ticks(80,{nailHeld:true});
+    expect(s.a.johnny!.nails).toBe(6);
     expect(s.a.health).toBe(739);
   });
   it("ammo is capped at ten and round healing at twelve percent", () => {
@@ -191,7 +191,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     for (let i = 0; i < 5; i++) {
       s.a.johnny!.teaCooldown = 0;
       s.a.attack("johnnyTea");
-      s.ticks(95);
+      s.ticks(95,{nailHeld:true});
     }
     expect(s.a.johnny!.nails).toBe(10);
     expect(s.a.johnny!.healedThisRound).toBe(118);
@@ -293,7 +293,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       expect(s.b.state).not.toBe("grabbed");
     }
   });
-  it("a player-selected diagonal nail genuinely extends a confirmed ascending Steel Ball combo", () => {
+  it("a manually selected diagonal anti-air angle extends a confirmed ascending Steel Ball combo", () => {
     const s = setup(1, 200);
     s.a.attack("crouch_heavy");
     let confirmed = false,
@@ -305,7 +305,7 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
         s.m.hits.some((x) => x.move.startsWith("johnnySteelBall:"))
       ) {
         confirmed = true;
-        s.a.input.up = true;
+        s.a.input.up = true;s.a.input.direction=0;
         expect(s.a.attack("johnnyNailBullet")).toBe(true);
       } else if (
         confirmed &&

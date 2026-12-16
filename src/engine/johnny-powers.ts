@@ -54,6 +54,7 @@ export interface SteelBall {
     | "return"
     | "recovery"
     | "cinematic"
+    | "resonance"
     | "orbit"
     | "ricochet";
   x: number;
@@ -426,7 +427,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
   for (const ball of p.balls) {
     const home = ballHome(f, ball.slot),
       hand = gyroReleaseHand(f);
-    if(ball.phase==="cinematic")continue;
+    if(ball.phase==="cinematic"||ball.phase==="resonance")continue;
     if (ball.phase === "available") {
       ball.x = home.x;
       ball.y = home.y;
@@ -499,6 +500,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
           active: 1,
           recovery: 0,
           damage: 12,
+          meterGain:2,
           stun: 12,
           blockstun: 9,
           push: 5,
@@ -695,6 +697,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       active: 1,
       recovery: 0,
       damage: ball.style === "spiral" ? 31 : 24,
+      meterGain:4,
       stun: ball.style === "launcher" ? 29 : ball.style === "spiral" ? 25 : 17,
       blockstun: 11,
       push: ball.style === "retreat" ? 10 : 6,

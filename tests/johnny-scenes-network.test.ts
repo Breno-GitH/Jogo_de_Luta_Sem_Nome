@@ -18,6 +18,7 @@ describe("Johnny through two actual LAN clients", () => {
     "spatial",
     "glide",
     "whirl",
+    "resonance",
   ] as const)(
     "replicates %s physical assistance or ACT4 beatdown, impacts and cleanup over two sockets",
     async (mode) => {
@@ -89,6 +90,7 @@ describe("Johnny through two actual LAN clients", () => {
         a.health = 700;
         a.meter = 100;
         a.johnny!.nails = 4;
+        if(mode==="resonance"){a.johnny!.horse.spin=120;}
         const syncs = players.map(
           (s) =>
             new Promise<StartPacket>((resolve) =>
@@ -109,6 +111,7 @@ describe("Johnny through two actual LAN clients", () => {
           const frame: InputFrame = neutral(),
             opponentFrame: InputFrame = neutral(),
             scene = johnnyScene(m);
+          if(mode==="resonance"&&tick===1){frame.up=true;frame.pressed=["heavy"];}
           if (mode === "super" && tick === 1) frame.pressed = ["ultimate"];
           if (mode === "assist" && tick === 1) frame.down = true;
           if (mode === "assist" && tick === 2) {
@@ -131,7 +134,7 @@ describe("Johnny through two actual LAN clients", () => {
             if (tick === 9) frame.pressed=['medium'];
           }
           if (mode === "spatial" || mode === "wormhole") {
-            const start = mode === "wormhole" ? 65 : 1,
+            const start = mode === "wormhole" ? 30 : 1,
               local = tick - start;
             if (mode === "wormhole" && tick <= 3) {
               frame.down = tick < 3;
@@ -150,7 +153,7 @@ describe("Johnny through two actual LAN clients", () => {
             }
           }
           tactical ||=
-            mode === "glide"
+            mode === "resonance" ? !!a.johnny!.powers.resonance : mode === "glide"
               ? a.johnny!.tactics.glide.active
               : mode === "wormhole"
                 ? a.johnny!.powers.holes.length > 0

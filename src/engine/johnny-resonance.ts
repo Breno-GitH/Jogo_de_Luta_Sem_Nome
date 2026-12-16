@@ -13,7 +13,7 @@ export function inputJohnnyResonance(f:Fighter,input:InputFrame){
  const ball=p.balls.find(b=>b.phase==='available');if(!ball)return false;
  if(s.assist.phase==='absent'&&!requestJohnnyAssist(f,'transfer'))return false;
  if(s.assist.phase==='exit')return false;
- const hand=assistHand(f);ball.phase='cinematic';ball.x=hand.x;ball.y=hand.y;ball.hit=false;
+ const hand=assistHand(f);ball.phase='resonance';ball.x=hand.x;ball.y=hand.y;ball.hit=false;
  p.resonance={age:0,x:hand.x,y:hand.y,direction:f.facing,ball:ball.slot,sourceCast:s.cast,hit:false};
  p.resonanceCooldown=360;h.spin=0;f.meter-=25;f.buffer.consume('heavy');return true;
 }

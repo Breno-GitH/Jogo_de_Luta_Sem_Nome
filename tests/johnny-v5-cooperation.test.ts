@@ -154,7 +154,7 @@ describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
       }
     },
   );
-  it("a visit performs only two explicitly requested actions without replacing launched balls", () => {
+  it("a visit permits three explicit actions, preserves launched balls and refuses a fourth", () => {
     const q = setup(false, 1, 300);
     q.a.attack("johnnyGoldenTandem");
     q.ticks(4);q.step({pressed:["medium"]});
@@ -174,8 +174,8 @@ describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
       t++
     )
       q.step();
-    expect(continueJohnnyAssist(q.a, "recoil")).toBe(false);
-    expect(q.s.assist.actions).toBe(2);
+    expect(continueJohnnyAssist(q.a, "recoil")).toBe(true);
+    expect(q.s.assist.actions).toBe(3);
     q.ticks(22);
     expect(continueJohnnyAssist(q.a, "transfer")).toBe(false);
     q.ticks(100);

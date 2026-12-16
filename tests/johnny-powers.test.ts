@@ -97,8 +97,8 @@ describe("Johnny ACT1–3: physical special attacks", () => {
       for (const s of a.johnny!.shots) seen.add(s.id);
       expect(a.johnny!.powers.balls).toHaveLength(2);
     }
-    expect(seen.size).toBe(3);
-    expect(a.johnny!.nails).toBe(7);
+    expect(seen.size).toBe(2);
+    expect(a.johnny!.nails).toBe(8);
   });
   it("cannot start a special without its ammunition or cancel an interrupted charge into free shots", () => {
     const { a, step } = setup();
@@ -119,7 +119,8 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     (side) => {
       const { a, p, step } = setup(side);
       a.attack("johnnyNailBarrage");
-      expect(requestJohnnyAssist(a,"ambush")).toBe(true);
+      expect(a.johnny!.assist.phase).toBe("enter");
+      a.johnny!.assist.kind="ambush";a.johnny!.powers.balls[0].style="ambush";
       let fired = false;
       for (let t = 0; t < 100; t++) {
         step();
@@ -140,7 +141,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     const { a, p, step, m } = setup();
     const all: typeof m.hits = [];
     a.attack("johnnyNailBarrage");
-      expect(requestJohnnyAssist(a,"ambush")).toBe(true);
+      expect(a.johnny!.assist.phase).toBe("enter");
     for (let t = 0; t < 180; t++) {
       step();
       all.push(...m.hits);
@@ -157,7 +158,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
   it("cancels a reserved windup safely when Johnny is interrupted", () => {
     const { a, p, step } = setup();
     a.attack("johnnyNailBarrage");
-      expect(requestJohnnyAssist(a,"ambush")).toBe(true);
+      expect(a.johnny!.assist.phase).toBe("enter");
     for (let t = 0; t < 8; t++) step();
     expect(p.balls.some((b) => b.phase === "windup")).toBe(true);
     a.setState("hitstun");
@@ -180,7 +181,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     expect(p.holes[0].x).toBe(start);
     for (let t = 0; t < 130; t++) step();
     expect(p.holes).toHaveLength(3);
-    for(let t=0;t<170;t++)step();
+    for(let t=0;t<300;t++)step();
     expect(p.holes).toHaveLength(0);
   });
   it("requires the ACT2 seed to touch the floor before opening a hole", () => {
@@ -208,7 +209,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
       expect(a.state).not.toBe("grabbed");
     },
   );
-  it("travels backward or a short height, never grants a superjump or a permanent invulnerability", () => {
+  it("ACT3 direction alone cannot teleport and never grants a superjump or invulnerability", () => {
     const { a, step, p } = setup(),
       start = a.x;
     a.attack("johnnyWormhole");
@@ -217,11 +218,11 @@ describe("Johnny ACT1–3: physical special attacks", () => {
       step(t < 11 ? { direction: -1, up: true } : {});
       high = Math.min(high, a.y);
     }
-    expect(a.x).toBeLessThan(start - 100);
+    expect(a.x).toBe(start);
     expect(580 - high).toBeLessThan(55);
     expect(a.y).toBe(580);
     expect(p.portal).toBeNull();
-    expect(a.canStartSpecial("johnnyWormhole")).toBe(false);
+    expect(a.canStartSpecial("johnnyWormhole")).toBe(true);
   });
   it("stops ACT3 before a solid obstacle without altering the obstacle during path prediction", () => {
     const { a, m } = setup();
@@ -252,7 +253,7 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     const { a, p, step } = setup();
     a.meter = 100;
     a.attack("johnnyGoldenTandem");
-    expect(a.meter).toBe(80);
+    expect(a.meter).toBe(100);
     for (let t = 0; t < 55; t++) step();
     expect(p.tandem.remaining).toBe(0);
     expect(a.johnny!.assist.phase).not.toBe("absent");

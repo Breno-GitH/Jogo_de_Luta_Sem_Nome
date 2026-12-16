@@ -69,9 +69,9 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
         q.step();
         q.s.shots.forEach((p) => ids.add(p.id));
       }
-      expect(ids.size).toBe(ammo);
-      expect(q.s.nails).toBe(0);
-      expect(q.s.ammo.spent).toBe(ammo);
+      expect(ids.size).toBe(Math.min(2,ammo));
+      expect(q.s.nails).toBe(Math.max(0,ammo-2));
+      expect(q.s.ammo.spent).toBe(Math.min(2,ammo));
       expect(q.a.state).not.toBe("attack");
     },
   );
@@ -85,7 +85,7 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
   it("Golden Rectangle costs one nail at the release frame", () => {
     const q = setup();
     q.a.attack("johnnyGoldenDrill");
-    q.ticks(20);
+    q.ticks(16);
     expect(q.s.nails).toBe(10);
     q.step();
     expect(q.s.nails).toBe(9);
@@ -145,24 +145,7 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
     expect(q.s.shots[0].vy).toBeGreaterThan(0);
     expect(q.s.shots[0].y).toBeLessThan(470);
   });
-  it("redirecting a charged nail preserves its ID and does not debit twice", () => {
-    const q = setup();
-    q.b.x = 1150;
-    q.a.input = { ...neutral(), up: true };
-    q.a.attack("johnnyNailBullet");
-    for (let t = 0; t < 80 && !q.s.tactics.recent.length; t++)
-      q.step({ up: t < 10 });
-    const id = q.s.tactics.recent[0].nail.id;
-    q.s.nails = 0;
-    expect(q.a.attack("johnnyTrackingHole")).toBe(true);
-    q.ticks(22);
-    expect(q.s.shots[0].id).toBe(id);
-    expect(q.s.nails).toBe(0);
-    expect(q.s.ammo.spent).toBe(1);
-    q.ticks(80);
-    expect(q.a.attack("johnnyTrackingHole")).toBe(true);
-    for(let t=0;t<35;t++)q.step({down:true});expect(q.s.ammo.spent).toBe(1);
-  });
+  it("redirecting a charged nail preserves its ID and does not debit twice", () => {const q=setup();q.b.x=1150;q.a.attack("johnnyNailBullet");q.ticks(28);const id=q.s.shots[0].id;q.s.nails=0;expect(q.a.attack("johnnyTrackingHole")).toBe(true);q.ticks(17);expect(q.s.shots.some(p=>p.id===id)).toBe(true);expect(q.s.ammo.spent).toBe(1);q.ticks(100);expect(q.s.shots).toHaveLength(0);});
   it.each(["classico", "interativo"] as const)(
     "snapshot restore includes emitted ammo and mounted states in %s",
     (mode) => {
@@ -179,8 +162,8 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
         expect(hashState(snapshot(copy))).toBe(hashState(snapshot(q.m)));
         if (t === 35) copy = restore(snapshot(copy));
       }
-      expect(q.s.ammo.spent).toBe(3);
-      expect(q.s.nails).toBe(7);
+      expect(q.s.ammo.spent).toBe(2);
+      expect(q.s.nails).toBe(8);
     },
   );
 });

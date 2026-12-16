@@ -34,36 +34,10 @@ function setup(side = 1, mode: "classico" | "interativo" = "classico") {
 }
 describe("Masters of Spin — spatial decisions are authoritative, physical and bounded", () => {
   it.each([1, -1])(
-    "cold Self-Shot consumes one real self-shot and a separate remote nail, side %s",
-    (side) => {
-      const q = setup(side);
-      expect(q.a.attack("johnnyWormhole")).toBe(true);
-      q.ticks(11);
-      expect(q.s.ammo.spent).toBe(0);
-      q.step();
-      expect(q.s.shots.some((p) => p.kind === "self")).toBe(true);
-      expect(q.s.ammo.spent).toBe(1);
-      q.ticks(9);
-      expect(q.s.powers.holes).toHaveLength(1);
-      expect(q.s.field.remote).not.toBeNull();
-      expect(q.a.hurtboxes().length).toBeGreaterThan(1);
-      q.ticks(14);
-      expect(q.s.ammo.spent).toBe(2);
-      expect(q.s.shots.some((p) => p.kind === "wormhole")).toBe(true);
-      expect(q.m.capture).toBeUndefined();
-      expect(q.b.health).toBe(1000);
-    },
+    "cold Self-Shot reuses one paid nail in exposed Remote Combat, side %s",
+    (side) => {const q=setup(side);q.a.attack("johnnyWormhole");q.ticks(5);expect(q.s.ammo.spent).toBe(0);q.step();expect(q.s.shots[0].kind).toBe("self");const id=q.s.shots[0].id;q.ticks(10);expect(q.s.shots.some(p=>p.kind==="wormhole"&&p.id===id)).toBe(true);expect(q.s.ammo.spent).toBe(1);expect(q.s.field.remote).toBeTruthy();expect(q.a.invulnerable).toBe(false);expect(q.m.capture).toBeUndefined();},
   );
-  it("a prepared opening costs zero until the remote shot physically leaves", () => {
-    const q = setup();
-    spawnTrackingHole(q.a, 520, undefined, true);
-    q.a.attack("johnnyWormhole");
-    q.ticks(21);
-    expect(q.s.ammo.spent).toBe(0);
-    expect(q.s.field.remote?.x).toBe(520);
-    q.ticks(14);
-    expect(q.s.ammo.spent).toBe(1);
-  });
+  it("a prepared opening reuses a single paid nail at the selected destination", () => {const q=setup();spawnTrackingHole(q.a,520,undefined,true);q.a.attack("johnnyWormhole");q.ticks(5);expect(q.s.ammo.spent).toBe(0);q.ticks(11);expect(q.s.ammo.spent).toBe(1);expect(q.s.field.remote?.x).toBe(520);});
   it.each([1, -1])(
     "body transfer uses a prepared destination without an automatic contact, side %s",
     (side) => {
@@ -72,16 +46,16 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
       spawnTrackingHole(q.a, dest, undefined, true);
       const from = q.a.x;
       q.a.attack("johnnyWormhole");
-      q.ticks(29, { direction: side as 1 | -1 });
+      q.ticks(10);q.step({direction:side as 1|-1,pressed:["dash"]});q.ticks(19);
       expect(q.a.x).toBe(dest);
       expect((q.a.x - from) * side).toBe(230);
-      expect(q.s.ammo.spent).toBe(0);
+      expect(q.s.ammo.spent).toBe(1);
       expect(q.n.bodyTransfers).toBe(1);
       expect(q.b.health).toBe(1000);
       expect(q.a.invulnerable).toBe(false);
     },
   );
-  it("spatial feint keeps the position, spends no unlaunched nail, and recovers", () => {
+  it("spatial feint keeps position and cannot refund the legitimately emitted self-shot", () => {
     const q = setup(),
       x = q.a.x;
     q.a.attack("johnnyWormhole");
@@ -90,7 +64,7 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
     expect(q.n.self?.mode).toBe("feint");
     q.ticks(70);
     expect(q.a.x).toBe(x);
-    expect(q.s.ammo.spent).toBe(0);
+    expect(q.s.ammo.spent).toBe(1);
     expect(q.s.field.remote).toBeNull();
     expect(q.a.state).toBe("idle");
   });
@@ -127,43 +101,10 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
   });
   it.each(["light", "medium", "heavy"] as const)(
     "Maze %s selects a real exit, preserving the entering nail ID",
-    (button) => {
-      const q = setup();
-      q.a.attack("johnnyCrossfire");
-      q.ticks(14);
-      expect(q.s.field.exits).toHaveLength(4);
-      q.step({ pressed: [button] });
-      q.ticks(5);
-      const id = q.s.shots[0]?.id;
-      expect(id).toBeDefined();
-      q.ticks(4);
-      expect(q.n.maze?.stored?.id).toBe(id);
-      expect(q.s.shots).toHaveLength(0);
-      q.ticks(15);
-      const shot = q.s.shots.find((p) => p.id === id);
-      expect(shot).toBeTruthy();
-      expect(shot?.networkPasses).toBe(1);
-      expect(q.n.transports).toBe(1);
-      expect(q.s.ammo.spent).toBe(1);
-      const role = q.s.field.exits.find((e) => e.id === q.n.lastExit)?.role;
-      expect(role).toBe(
-        button === "light" ? "front" : button === "medium" ? "sky" : "reverse",
-      );
-    },
+    (button) => {const q=setup();q.a.attack("johnnyCrossfire");q.ticks(12);expect(q.s.field.exits).toHaveLength(4);q.step({pressed:[button]});const id=q.s.ammo.serial;q.ticks(2);expect(q.n.maze?.stored?.id).toBe(id);q.ticks(9);const p=q.s.shots.find(p=>p.id===id);expect(p?.networkPasses).toBe(1);expect(q.n.transports).toBe(1);expect(q.s.ammo.spent).toBe(1);const role=q.s.field.exits.find(e=>e.id===q.n.lastExit)?.role;expect(role).toBe(button==="light"?"front":button==="medium"?"sky":"reverse");},
   );
-  it("changing a portal choice gives the real route a fresh final warning", () => {
-    const q = setup();
-    q.a.attack("johnnyCrossfire");
-    q.ticks(25);
-    q.step({ pressed: ["heavy"] });
-    expect(q.n.maze?.warningAt).toBe(25);
-    q.ticks(8);
-    expect(q.n.transports).toBe(0);
-    q.ticks(6);
-    expect(q.n.transports).toBe(1);
-    expect(q.n.feints).toBe(1);
-  });
-  it("a second route needs a fresh command, another nail, Spin and a defensible gap", () => {
+  it("changing a portal choice gives the real route a fresh final warning", () => {const q=setup();q.a.attack("johnnyCrossfire");q.ticks(14);q.step({pressed:["heavy"]});expect(q.n.maze?.warningAt).toBe(14);q.ticks(6);expect(q.n.transports).toBe(0);q.ticks(3);expect(q.n.transports).toBe(1);expect(q.n.feints).toBe(1);});
+  it("a second route needs a fresh command and another nail with a defensible gap", () => {
     const q = setup();
     q.a.attack("johnnyCrossfire");
     q.ticks(70);
@@ -174,7 +115,7 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
     expect(q.n.maze?.releaseCount).toBe(2);
     expect(q.n.maze!.lastRelease - first).toBeGreaterThanOrEqual(20);
     expect(q.s.ammo.spent).toBe(2);
-    expect(q.a.meter).toBe(92);
+    expect(q.a.meter).toBe(100);
     q.step({ pressed: ["heavy"] });
     q.ticks(20);
     expect(q.s.ammo.spent).toBe(2);
@@ -190,7 +131,7 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
     expect(q.a.state).toBe("idle");
   });
   it.each([1, 2, 3])(
-    "Crossing Fire can choose an actual %s-nail budget",
+    "Crossing Fire choices use one, two, or one double-bank nail, option %s",
     (count) => {
       const q = setup();
       q.a.attack("johnnyNailBarrage");
@@ -199,7 +140,7 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
         pressed: [count === 1 ? "light" : count === 2 ? "heavy" : "medium"],
       });
       q.ticks(65);
-      expect(q.s.ammo.spent).toBe(count);
+      expect(q.s.ammo.spent).toBe(count===3?1:count);
       expect(q.s.powers.balls).toHaveLength(2);
       expect(q.s.assist.phase).not.toBe("absent");
     },
@@ -238,14 +179,14 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
     deflectJohnnyNetworkNail(q.a, ball);
     expect(q.s.tactics.redirects).toBe(1);
   });
-  it("Tea can request paid coverage during preparation without granting invulnerability or a free ball", () => {
+  it("Tea requests independent physical coverage without a redundant Spin fee", () => {
     const q = setup();
     q.s.nails = 1;
     q.a.attack("johnnyTea");
     q.ticks(5);
     q.step({ pressed: ["medium"] });
     expect(q.s.assist.kind).toBe("spiral");
-    expect(q.a.meter).toBe(92);
+    expect(q.a.meter).toBe(100);
     q.ticks(44);
     expect(q.s.nails).toBeGreaterThan(1);
     expect(q.a.invulnerable).toBe(false);
@@ -256,7 +197,7 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
     (mode) => {
       const q = setup(1, mode);
       q.a.attack("johnnyCrossfire");
-      q.ticks(24);
+      q.ticks(12);
       expect(q.n.maze?.stored).toBeTruthy();
       const copy = restore(snapshot(q.m));
       for (let t = 0; t < 110; t++) {

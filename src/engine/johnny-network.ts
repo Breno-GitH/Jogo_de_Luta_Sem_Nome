@@ -578,8 +578,8 @@ export function stepJohnnyNetwork(f: Fighter) {
       if (
         maze.stored &&
         exit &&
-        maze.age >= maze.warningAt + 12 &&
-        maze.age - maze.lastRelease >= 20
+        maze.age >= maze.warningAt + 8 &&
+        maze.age - maze.lastRelease >= 14
       ) {
         const p = maze.stored;
         if (validJohnnyPortal(f, exit.x, exit.y)) {

@@ -223,7 +223,7 @@ export function johnnySpecialCommand(buffer: CommandBuffer, b: Button) {
 export function beginJohnny(f: Fighter, id: string) {
   const s = f.johnny!;
   s.aim = f.input.up
-    ? -1
+    ? f.input.direction===f.facing?-2:f.input.direction===-f.facing?-3:-1
     : f.input.down && (isJohnnySpecial(id) || f.airborne)
       ? 1
       : 0;
@@ -282,7 +282,7 @@ export function auditJohnnyTeam(match: Match) {
         p.resonance=null;
         p.tandem.remaining = 0;
         for (const ball of p.balls)
-          if (["flight", "windup", "orbit", "ricochet"].includes(ball.phase)) {
+          if (["flight", "windup", "orbit", "ricochet", "resonance"].includes(ball.phase)) {
             ball.phase = "return";
             ball.age = 0;
           }

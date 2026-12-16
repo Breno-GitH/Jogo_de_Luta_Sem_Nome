@@ -349,7 +349,7 @@ export function stepJohnnyTactics(f: Fighter, m: Match) {
     t.direction = d;
     if (t.hold >= 4) t.variant = d === -f.facing ? "back" : "forward";
     if (f.moveId === "johnnyNailBullet" || f.moveId === "johnnyNailBarrage")
-      s.aim = f.input.up ? f.input.direction===f.facing?-2:f.input.direction===-f.facing?-3:-1 : t.variant === "down" ? 1 : 0;
+      s.aim = f.input.up ? f.input.direction===f.facing?-2:f.input.direction===-f.facing?-3:-1 : t.variant === "up" ? (s.aim<0?s.aim:-1) : t.variant === "down" ? 1 : 0;
   }
   t.echoes = t.echoes.filter((e) => {
     e.age++;

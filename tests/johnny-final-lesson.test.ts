@@ -22,7 +22,7 @@ function setup(side=1){
 }
 describe("The Final Lesson — real resource and spatial decisions",()=>{
   it.each([1,-1])("a second Nail Execution needs a fresh press and independently chosen aim, side %s",side=>{
-    const q=setup(side);q.a.attack("johnnyNailBullet");q.ticks(8);
+    const q=setup(side);q.a.attack("johnnyNailBullet");q.ticks(6);
     expect(q.s.ammo.spent).toBe(0);q.step();expect(q.s.ammo.spent).toBe(1);
     q.ticks(6);q.step({up:true,pressed:["light"]});q.ticks(5);
     expect(q.s.ammo.spent).toBe(2);
@@ -38,7 +38,7 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     const q=setup();[380,480,580,680].forEach(x=>spawnTrackingHole(q.a,x));
     expect(q.s.powers.holes).toHaveLength(3);
     expect(new Set(q.s.powers.holes.map(h=>h.id)).size).toBe(3);
-    q.ticks(320);expect(q.s.powers.holes).toHaveLength(0);
+    q.ticks(440);expect(q.s.powers.holes).toHaveLength(0);
   });
   it("holding J during Hunting Ground creates another paid seed instead of reactivating a hole",()=>{
     const q=setup();spawnTrackingHole(q.a,420,undefined,true);
@@ -55,8 +55,8 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     expect(q.s.field.exits.find(e=>e.id===q.s.field.network.lastExit)?.role).toBe("low");
     expect(q.m.capture).toBeUndefined();
   });
-  it("a recursive route keeps one live nail ID, one debit and at most two transports",()=>{
-    const q=setup();q.a.attack("johnnyCrossfire");q.ticks(37);
+  it("a recursive route keeps one live nail ID, one debit and at most three transports",()=>{
+    const q=setup();q.a.attack("johnnyCrossfire");q.ticks(22);
     const p=q.s.shots.find(p=>p.networkPasses===1)!;
     expect(p).toBeTruthy();const id=p.id;
     q.step({up:true,pressed:["dash"]});q.ticks(24);
@@ -64,7 +64,7 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     expect(q.s.ammo.spent).toBe(1);
     expect(q.s.shots.filter(p=>p.id===id).length).toBeLessThanOrEqual(1);
     q.step({up:true,pressed:["dash"]});q.ticks(20);
-    expect(q.s.field.network.transports).toBe(2);
+    expect(q.s.field.network.transports).toBe(3);
   });
   it.each([1,-1])("occluded ACT3 flesh has no old hurtbox, while the remaining body and remote flesh are exposed, side %s",side=>{
     const q=setup(side);q.a.attack("johnnyWormhole");q.ticks(23,{up:true});
@@ -77,7 +77,7 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
   });
   it("a second exposed manifestation pays a separate nail and keeps its final warning",()=>{
     const q=setup();spawnTrackingHole(q.a,500,undefined,true);
-    q.a.attack("johnnyWormhole");q.ticks(37);
+    q.a.attack("johnnyWormhole");q.ticks(18);
     expect(q.s.ammo.spent).toBe(1);
     const x=q.s.field.remote?.x;q.step({pressed:["medium"]});
     q.ticks(6);expect(q.s.ammo.spent).toBe(1);q.ticks(3);
@@ -99,8 +99,8 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     q.ticks(8);expect(q.b.health).toBeLessThan(1000);expect(q.s.ammo.spent).toBe(0);
     expect(q.s.powers.balls.every(b=>b.phase!=="available")).toBe(true);
   });
-  it("Tea completes the first unit on frame 23 and partial cancellation grants no unfinished unit",()=>{
-    const q=setup();q.s.nails=0;q.a.attack("johnnyTea");q.ticks(22);
+  it("Tea completes frame fourteen and cancellation grants no fractional next unit",()=>{
+    const q=setup();q.s.nails=0;q.a.attack("johnnyTea");q.ticks(13);
     expect(q.s.nails).toBe(0);q.step();expect(q.s.nails).toBe(1);
     q.ticks(4);q.step({direction:-1});q.ticks(12);
     expect(q.s.nails).toBe(1);expect(q.s.reload.phase).toBe("off");
@@ -119,7 +119,7 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     const knife=(id:number,superMove=false)=>({id,owner:1,move:superMove?"fakeSuper":"knives",x:450,y:500,previousX:450,previousY:500,vx:-9,vy:0,facing:-1,age:0,life:30,sprite:0,damage:50,stun:14,blockstun:10});
     q.m.projectiles.push(knife(900));interceptJohnnyProjectiles(q.m);
     expect(q.m.projectiles).toHaveLength(0);expect(q.s.shots[0].clashes).toBe(1);
-    q.m.projectiles.push(knife(901));interceptJohnnyProjectiles(q.m);
+    for(let i=0;i<3;i++){q.m.projectiles.push(knife(901+i));interceptJohnnyProjectiles(q.m);}
     expect(q.m.projectiles).toHaveLength(1);
     q.b.data={...q.b.data,superMoves:{fakeSuper:{...characters.samurai.moves.stand_light,super:true}}};
     q.s.shots[0].clashes=0;q.m.projectiles=[knife(902,true)];interceptJohnnyProjectiles(q.m);
@@ -142,7 +142,7 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     const q=setup(side);q.a.attack("johnnyNailBarrage");q.ticks(5);q.step({pressed:["medium"]});
     expect(q.s.assist.slots).toHaveLength(2);q.ticks(23);
     const twice=q.s.shots.find(p=>p.deflections===2);expect(twice?.id).toBe(1);expect(twice?.spinInteractions).toBe(2);q.ticks(77);
-    expect(q.s.tactics.redirects).toBe(2);expect(q.s.ammo.spent).toBe(3);
+    expect(q.s.tactics.redirects).toBe(2);expect(q.s.ammo.spent).toBe(1);
     expect(q.s.powers.balls).toHaveLength(2);expect(q.s.shots).toHaveLength(0);
   });
   it.each([false,true])("Golden Return requires a manually armed returning ball (%s)",armed=>{
@@ -159,8 +159,8 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     let redirected=false,originalId=0;
     for(let t=0;t<140;t++){
       const input:Partial<InputFrame>={};if(t===4)input.pressed=["heavy"];
-      if(t===38)expect(q.a.attack("johnnyGoldenDrill")).toBe(true);
-      if(t===50){input.direction=-side as -1|1;input.pressed=["light"];}
+      if(t===42)expect(q.a.attack("johnnyGoldenDrill")).toBe(true);
+      if(t===54){input.direction=-side as -1|1;input.pressed=["light"];}
       q.step(input);
       if(q.s.shots.length&&!originalId)originalId=q.s.shots[0].id;
       const p=q.s.shots.find(p=>p.redirected);if(p){redirected=true;expect(p.id).toBe(originalId);expect(p.vx*side).toBeLessThan(0);break;}

@@ -90,6 +90,7 @@ describe("Johnny through two actual LAN clients", () => {
         const opponentFrame: InputFrame = neutral();
         if (tick === 1 || tick === 4) frame.down = true;
         if (tick === 4) frame.pressed = ["light"];
+        if(tick>=5&&tick<65)frame.nailHeld=true;
         if (tick > 90 && tick < 115) frame.direction = 1;
         if (tick === 125) frame.pressed = ["jump"];
         if (tick === 167) frame.pressed = ["light"];
@@ -169,8 +170,8 @@ describe("Johnny through two actual LAN clients", () => {
       expect(seen.has("johnnySlowDancer")).toBe(true);
       expect(horsePhases.has("mounted")).toBe(true);
       expect(horsePhases.has("panic")).toBe(true);
-      expect(a.johnny!.nails).toBe(2);
-      expect(a.johnny!.ammo.spent).toBe(6);
+      expect(a.johnny!.nails).toBe(6);
+      expect(a.johnny!.ammo.spent).toBe(4);
       expect(a.health).toBeLessThan(739);
       expect(a.health).toBeGreaterThan(0);
       expect(580 - lowest).toBeGreaterThan(20);

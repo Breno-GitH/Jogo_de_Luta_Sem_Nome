@@ -137,7 +137,7 @@ describe("Johnny base combat and deterministic resources", () => {
         step();
         hits.push(...m.hits.filter((h) => h.attacker === 0));
       }
-      expect(b.health).toBe(hp - 39);
+      expect(b.health).toBe(hp - 43);
       expect(hits).toHaveLength(1);
       expect(a.johnny!.shots).toHaveLength(0);
       expect(a.johnny!.nails).toBe(9);
@@ -198,24 +198,24 @@ describe("Johnny base combat and deterministic resources", () => {
     a.health = 600;
     a.johnny!.nails = 2;
     a.attack("johnnyTea");
-    for (let n = 0; n < 20; n++) step();
+    for (let n = 0; n < 13; n++) step();
     expect(a.health).toBe(600);
     expect(a.johnny!.nails).toBe(2);
     a.setState("hitstun");
     a.stun = 12;
-    for (let n = 0; n < 96; n++) step();
+    for (let n = 0; n < 96; n++) step({nailHeld:true});
     expect(a.health).toBe(600);
     expect(a.johnny!.nails).toBe(2);
     expect(a.canStartSpecial("johnnyTea")).toBe(true);
     a.johnny!.teaCooldown = 0;
     a.attack("johnnyTea");
-    for (let n = 0; n < 96; n++) step();
-    expect(a.johnny!.nails).toBe(6);
+    for (let n = 0; n < 96; n++) step({nailHeld:true});
+    expect(a.johnny!.nails).toBe(8);
     expect(a.health).toBe(639);
     for (let i = 0; i < 5; i++) {
       a.johnny!.teaCooldown = 0;
       a.attack("johnnyTea");
-      for (let n = 0; n < 96; n++) step();
+      for (let n = 0; n < 96; n++) step({nailHeld:true});
     }
     expect(a.johnny!.healedThisRound).toBeLessThanOrEqual(
       Math.round(a.data.health * 0.12),
