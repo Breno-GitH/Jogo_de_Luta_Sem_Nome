@@ -95,8 +95,8 @@ export const johnnyBarrageTimes = (mode: string): readonly number[] =>
   mode === "stagger"
     ? [9, 21, 99]
     : mode === "spread"
-      ? [9, 17, 99]
-      : [9, 17, 99];
+      ? [9, 21, 99]
+      : [9, 21, 99];
 export function beginJohnnyField(f: Fighter, move: string) {
   const s = f.johnny!,
     q = s.field;
@@ -443,6 +443,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
       // The second release has its own visible recovery, never a free recovery cancel.
       f.stateFrame = 8;
     });
+  if(p.move==="johnnyNailBarrage" && q.network.crossing?.count===1 && p.fired.includes(0) && tick===13) f.stateFrame=27;
   if (p.move === "johnnyNailBarrage") {
     const times = johnnyBarrageTimes(p.mode);
     times.forEach((at, i) =>

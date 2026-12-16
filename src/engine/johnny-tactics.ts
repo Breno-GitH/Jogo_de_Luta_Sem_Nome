@@ -87,8 +87,7 @@ export function redirectableNail(f: Fighter) {
     y = mainFloorHeight(f.match.arena, x) - (f.input.up ? 150 : 23);
   if (!validJohnnyPortal(f, x, y)) return;
   return (
-    s.shots.find(eligible) ??
-    s.tactics.recent.find((x) => x.life > 0 && eligible(x.nail))?.nail
+    s.shots.find(eligible)
   );
 }
 export function rememberJohnnyMiss(f: Fighter, p: JohnnyShot) {

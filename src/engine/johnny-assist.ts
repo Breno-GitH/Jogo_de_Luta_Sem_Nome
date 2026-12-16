@@ -28,6 +28,7 @@ export interface JohnnyAssist {
   kind: AssistKind | SupportKind;
   actions: number;
   sequence: number;
+  originCast?: number;
   context: "tandem" | "other";
   tick: number;
   age: number;
@@ -135,8 +136,9 @@ export function requestJohnnyAssist(
     kind,
     tick: 0,
     age: 0,
-    cooldown: ["guard", "retreat"].includes(kind) ? 100 : 60,
+    cooldown: ["guard", "retreat"].includes(kind) ? 100 : 90,
     cast: ++a.sequence,
+    originCast:s.cast,
     actions: 1,
     context: f.moveId === "johnnyGoldenTandem" ? "tandem" : "other",
     slot: selected[0]?.slot ?? -1,
@@ -498,10 +500,11 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
             startup: 0,
             active: 1,
             recovery: 0,
-            damage: 45,
+            damage: 36,
+            meterGain: 3,
             stun: 18,
             blockstun: 10,
-            push: 19,
+            push: 17,
             launch: -2,
             rank: 2,
             level: "mid",

@@ -445,7 +445,7 @@ export function stepJohnnyNetwork(f: Fighter) {
         const x=f.x+20*f.facing,y=f.y-48;
         if(emitJohnnyNail(f,{move:f.moveId,cast:s.cast,kind:"self",x,y,previousX:x,previousY:y,vx:-7*f.facing,vy:0,direction:-f.facing,life:70})) {
           self.shotId=s.ammo.serial;self.phase="selfShot";
-        } else self.mode="feint";
+        } else if(!self.prepared) self.mode="feint";
       }
       if(t===8 && self.mode!=="feint") {
         self.credit=s.shots.find(p=>p.id===self.shotId);

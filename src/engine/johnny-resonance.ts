@@ -26,7 +26,7 @@ export function stepJohnnyResonance(f:Fighter,m:Match){
  else {const old=r.x;r.x=Math.round((r.x+12.8*r.direction)*256)/256;
    const box={x:Math.min(old,r.x)-24,y:r.y-65,w:Math.abs(r.x-old)+48,h:105};
    if(johnnySolid(m,box)){release();return;}
-   if(!r.hit&&r.age>=14)r.hit=!!m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:72,
+   if(!r.hit&&r.age>=14)r.hit=!!m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:72,meterGain:0,
      stun:24,blockstun:13,push:15,launch:-4,rank:3,level:'mid',box,cancels:[],hitstop:6},
      `johnnyResonance:${r.sourceCast}`,box,r.direction);
  }

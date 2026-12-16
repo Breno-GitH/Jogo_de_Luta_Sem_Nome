@@ -78,6 +78,7 @@ export interface TrackingHole {
   ready?: boolean;
   turns?: number;
   contacts?: number[];
+  sourceCast?: number;
   nail?: JohnnyShot;
   released?: boolean;
   id: number;
@@ -275,6 +276,7 @@ export function spawnTrackingHole(
     ready: residual,
     turns: 0,
     contacts: [],
+    sourceCast:nail?.cast??f.johnny!.cast,
     nail: nail ? { ...nail, redirected: true } : undefined,
     released: false,
     x,
@@ -581,6 +583,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
             active: 1,
             recovery: 0,
             damage: 29,
+            meterGain: 2,
             stun: 12,
             blockstun: 9,
             push: 4,

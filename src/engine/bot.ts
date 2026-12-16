@@ -153,7 +153,7 @@ export class Bot {
     if (match.temporal.isFrozen(self.id)) return neutral();
     if(johnnyScene(match))return neutral();
     if(self.johnny){
-      const s=self.johnny,t=s.tactics,age=self.stateFrame,ready=self.meter>=8&&(s.assist.phase==='absent'&&!s.assist.cooldown||s.assist.phase==='enter'&&!s.assist.launched);
+      const s=self.johnny,t=s.tactics,age=self.stateFrame,ready=(s.assist.phase==='absent'&&!s.assist.cooldown||s.assist.phase==='enter'&&!s.assist.launched);
       if(ready&&self.state==='attack'&&age>=5&&age<=7){
         if(self.moveId==='johnnyNailBarrage')return {...neutral(),up:!!self.opponent?.airborne,pressed:['medium']};
         if(self.moveId==='johnnyGoldenDrill')return {...neutral(),down:true,pressed:['light']};
@@ -161,6 +161,9 @@ export class Bot {
         if(self.moveId==='johnnyCrossfire')return {...neutral(),pressed:[s.powers.balls.every(b=>b.phase==='available'||b.phase==='windup'&&s.assist.slots.includes(b.slot))?'heavy':'medium']};
       }
 
+      if(s.horse.phase==='mounted' && (s.horse.spin??0)>=120 && self.meter>=25 && !s.powers.resonanceCooldown &&
+          s.powers.balls.some(b=>b.phase==='available') && !s.powers.resonance && !self.move?.super)
+        return {...neutral(),up:true,pressed:['heavy']};
       if(self.state==='attack'&&self.moveId==='johnnyGoldenTandem'&&age===5)return {...neutral(),up:!!self.opponent?.airborne,pressed:[Math.abs(self.opponent!.x-self.x)<125?'light':'medium']};
       if(self.state==='attack'&&self.moveId==='johnnyNailBullet'&&age<=12)return {...neutral(),up:!!self.opponent?.airborne,nailHeld:false};
       if(self.state==='attack'&&self.moveId==='johnnyNailBullet'&&age===15&&s.nails>=3)return {...neutral(),up:!!self.opponent?.airborne,pressed:['light']};
@@ -170,14 +173,14 @@ export class Bot {
         if(maze.age===14)return {...neutral(),pressed:[self.opponent?.airborne?'medium':(Math.floor(match.combatFrame/120)%2?'heavy':'light')]};
       }
       if(maze&&maze.releaseCount===1&&maze.nextAt===20&&maze.age-maze.lastRelease>=24&&maze.age<110&&s.nails>0&&self.meter>=8&&(['idle','walk','crouch'].includes(self.state)||self.state==='attack'&&self.moveId==='johnnyCrossfire'))return {...neutral(),up:true,pressed:[self.opponent?.airborne?'medium':'heavy']};
-      if(self.state==='attack'&&self.moveId==='johnnyWormhole'&&network.self?.age===4&&Math.abs(self.opponent!.x-self.x)<180)return {...neutral(),direction:-self.facing as 1|-1};
+      if(self.state==='attack'&&self.moveId==='johnnyWormhole'&&network.self?.age===10&&this.perceived&&Math.abs(this.perceived.x-self.x)<180&&network.self.prepared)return {...neutral(),direction:-self.facing as 1|-1,pressed:['dash']};
       if(self.state==='attack'&&self.moveId==='johnnyWormhole'&&network.self && network.self.age<8&&Math.abs(self.opponent!.x-self.x)<180)return {...neutral(),direction:-self.facing as 1|-1};
       if(s.reload.phase==='off'&&s.assist.context==='tandem'&&s.assist.phase==='recover'&&s.assist.actions<2&&s.assist.tick===3&&self.meter>=8)return {...neutral(),down:true,pressed:[Math.abs(self.opponent!.x-self.x)<125?'light':s.powers.balls.some(b=>b.phase==='available')?'medium':'light']};
       if(s.tactics.glide.active)return s.tactics.glide.age===11&&s.powers.holes.some(h=>h.ready)?{...neutral(),pressed:['medium']}:neutral();
       if(['idle','walk','crouch'].includes(self.state)&&!self.airborne&&!t.glide.cooldown&&self.meter>=6&&s.nails<3&&Math.abs(self.x-self.opponent!.x)<130)return {...neutral(),direction:-self.facing as 1|-1,down:true,pressed:['dash']};
     }
 
-    if(self.johnny?.reload.phase!=='off'&&self.johnny?.reload){const protectedSip=self.johnny.powers.balls.some(b=>b.phase==='orbit')&&Math.abs(self.opponent!.x-self.x)>260;return self.johnny.reload.loaded>=(protectedSip?4:2)?{...neutral(),direction:-self.facing as 1|-1}:neutral();}
+    if(self.johnny?.reload.phase!=='off'&&self.johnny?.reload){const safe=this.perceived&&Math.abs(this.perceived.x-self.x)>360;return {...neutral(),nailHeld:self.johnny.reload.loaded<(safe?4:2)};}
 
     if (
       match.phase !== "fight" ||
@@ -449,6 +452,8 @@ export class Bot {
           id = "johnnyNailBarrage"; button = "medium";
         } else if (team.nails && choice < .8) {
           id = "johnnyGoldenDrill"; button = "heavy";
+        } else if(choice>.8 && choice<.88 && distance>430 && self.canStartSpecial("johnnySlowDancer")){
+          id="johnnySlowDancer";pattern=[2,5,2];button="medium";
         } else if (!team.nails || choice > .92) {
           id = "johnnyGoldenTandem"; pattern = [2,5,2]; button = "heavy";
         }
