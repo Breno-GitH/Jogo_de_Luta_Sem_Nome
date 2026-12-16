@@ -128,7 +128,7 @@ export function beginJohnnyNetwork(f: Fighter, id: string) {
       mounted: johnnyMounted(f),
     };
   if (id === "johnnyNailBarrage")
-    n.crossing = { cast: s.cast, choice: "parallel", count: 3, feint: false };
+    n.crossing = { cast: s.cast, choice: "parallel", count: 2, feint: false };
 }
 export function clearJohnnyNetwork(f: Fighter) {
   const n = networkOf(f);
@@ -263,7 +263,7 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
         : button === "medium"
           ? "ricochet"
           : "parallel";
-    n.crossing.count = button === "light" ? 1 : button === "heavy" ? 2 : 3;
+    n.crossing.count = button === "heavy" ? 2 : 1;
     if (button === "medium") orderJohnnyNetwork(f, "ricochet", input);
     else if (button === "light") orderJohnnyNetwork(f, "ground", input);
     consume(f, input);
@@ -767,7 +767,10 @@ export function deflectJohnnyNetworkNail(f: Fighter, ball: SteelBall) {
   nail.deflections=(nail.deflections??0)+1;nail.spinInteractions=(nail.spinInteractions??0)+1;
   ball.nailRedirected = true;
   nail.vx = (Math.sign(returning?ball.x-ball.previousX:ball.vx) || f.facing) * (nail.kind==="drill"?20:14);
-  nail.vy = s.aim > 0 ? 5.5 : -6.2;
+  if (nail.kind === "drill") {
+    // A real Steel Ball contact starts a finite arc, never target tracking.
+    nail.curve = { remaining: 12, bend: s.aim > 0 ? .055 : -.055 };
+  } else nail.vy = s.aim > 0 ? 5.5 : -6.2;
   nail.direction = Math.sign(nail.vx);
   ball.vx *= 0.8;
   s.tactics.redirects++;

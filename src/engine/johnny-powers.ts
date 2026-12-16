@@ -70,6 +70,8 @@ export interface SteelBall {
   crossfire: boolean;
 }
 export interface TrackingHole {
+  landing?: boolean;
+  warning?: number;
   speed?: number;
   mode?: "advance" | "retreat" | "park";
   armed?: boolean;
@@ -226,7 +228,7 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     p.tusk = null;
     return;
   } else if (id === "johnnyNailBarrage")
-    kind = johnnyMounted(f) ? "horseback" : f.meter >= 8 ? "ground" : undefined;
+    kind = johnnyMounted(f) ? "horseback" : "ground";
   else if (id === "johnnyCrossfire")
     kind = johnnyMounted(f) ? "horseback" : undefined;
   else if (id === "johnnyTea") kind = "tea";
@@ -239,7 +241,6 @@ export function beginJohnnyPower(f: Fighter, id: string) {
   if (kind && requestJohnnyAssist(f, kind) && id === "johnnyNailBarrage") {
     s.assist.context = "tandem";
     s.assist.riding = johnnyMounted(f);
-    f.meter -= 8;
   }
   if (id === "johnnyTea") return;
   if (id === "johnnyWormhole") p.wormholeCooldown = 78;
@@ -760,6 +761,11 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
 export function stepJohnnyNails(f: Fighter, match: Match) {
   const s = f.johnny!;
   s.shots = s.shots.filter((p: JohnnyShot) => {
+    if (p.curve && p.curve.remaining-- > 0) {
+      const angle = p.curve.bend * p.direction, x = p.vx, y = p.vy;
+      p.vx = Math.round((x*Math.cos(angle)-y*Math.sin(angle))*256)/256;
+      p.vy = Math.round((x*Math.sin(angle)+y*Math.cos(angle))*256)/256;
+    }
     p.previousX = p.x;
     p.previousY = p.y;
     p.x += p.vx;
@@ -772,8 +778,8 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       f.data.specialMoves?.[p.move] ??
       f.data.superMoves?.[p.move];
     if (!move || p.life <= 0 || p.x < 0 || p.x > 1280) {
-      if (p.kind === "drill" && p.life <= 0 && p.x > 45 && p.x < 1235)
-        residualJohnnySpin(f, p.x, p.y, p.property);
+      if (p.kind === "drill" && !p.pierced && hasMainFloor(match.arena,Math.max(46,Math.min(1234,p.x))))
+        residualJohnnySpin(f, Math.max(46,Math.min(1234,p.x)), mainFloorHeight(match.arena,Math.max(46,Math.min(1234,p.x))), p.property);
       rememberJohnnyMiss(f, p);
       return false;
     }
@@ -839,7 +845,7 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       volume,
       p.direction,
     );
-    if (hit && p.kind === "drill") residualJohnnySpin(f, p.x, p.y, p.property);
+
     if (!hit && p.kind === "drill" && p.life === 1)
       residualJohnnySpin(f, p.x, p.y, p.property);
     if (hit && p.kind === "holeSeed") {

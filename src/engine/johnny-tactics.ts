@@ -404,7 +404,7 @@ export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect, power
     (p) =>
       p.owner !== f.id &&
       p.state === "flight" &&
-      p.move === "ki" &&
+      p.move.startsWith("ki") &&
       !p.wave &&
       overlaps(volume, {
         x: Math.min(p.x, p.x + p.vx) - p.radius,
@@ -471,8 +471,8 @@ export function interceptJohnnyProjectiles(m: Match) {
         {ball.covered = true;ball.projectilesStopped=(ball.projectilesStopped??0)+1;}
     for (const nail of s.shots)
       if (
-        (nail.kind === "drill" || nail.kind === "infinite" || nail.property === "pierce") &&
-        (nail.clashes ?? 0) < (nail.kind === "infinite" ? 4 : nail.property === "pierce" ? 2 : 1) &&
+        (nail.kind === "drill" || nail.kind === "infinite" || nail.kind === "nail" || !nail.kind || nail.property === "pierce") &&
+        (nail.clashes ?? 0) < (nail.kind === "infinite" ? 4 : nail.kind === "drill" ? 3 : nail.property === "pierce" ? 2 : 1) &&
         absorbJohnnyProjectile(m, f, {
           x: nail.x - 12,
           y: nail.y - 12,

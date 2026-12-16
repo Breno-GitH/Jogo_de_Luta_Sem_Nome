@@ -91,10 +91,10 @@ export const fieldSpecials = new Set([
 ]);
 export const johnnyBarrageTimes = (mode: string): readonly number[] =>
   mode === "stagger"
-    ? [13, 25, 37]
+    ? [9, 21, 99]
     : mode === "spread"
-      ? [13, 23, 33]
-      : [13, 21, 29];
+      ? [9, 17, 99]
+      : [9, 17, 99];
 export function beginJohnnyField(f: Fighter, move: string) {
   const s = f.johnny!,
     q = s.field;
@@ -216,12 +216,20 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
   if (f.match?.cinematicActive || f.match?.capture)
     return false;
   if (inputJohnnyNetwork(f, input)) return true;
+  if (q.residual && input.down && input.pressed.includes("heavy")) {
+    const h = s.powers.holes.find(h => h.ready && Math.abs(h.x-q.residual!.x)<2);
+    if (h && !h.contacts?.length) {
+      h.ready=false; h.armed=true; h.mode="park"; h.age=12;
+      h.landing=true; h.warning=12;
+      q.residual=null; f.buffer.consume("heavy"); return true;
+    }
+  }
   const plan = q.plan;
   if (plan?.move === "johnnyNailBullet" && f.moveId === plan.move && f.state === "attack" &&
       plan.fired.includes(0) && !plan.followAt && !plan.fired.includes(1) &&
-      f.stateFrame >= 14 && f.stateFrame <= 21 && input.pressed.includes("light") && s.nails > 0) {
+      f.stateFrame >= 10 && f.stateFrame <= 18 && input.pressed.includes("light") && s.nails > 0) {
     // One fresh press buys a second aimed shot; holding J never repeats it.
-    plan.followAt = f.stateFrame + 4;
+    plan.followAt = f.stateFrame + 3;
     s.aim = input.up ? -1 : input.down ? 1 : 0;
     f.buffer.consume("light");
     return true;
@@ -361,16 +369,6 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     if (f.input.up) s.aim = -1;
     else if (f.input.down) s.aim = 1;
   }
-  if (
-    p.move === "johnnyNailBullet" &&
-    tick === 8 &&
-    f.input.nailHeld &&
-    p.delay < 12
-  ) {
-    p.delay++;
-    f.stateFrame = 7;
-    return;
-  }
   if (!p.selected && tick >= 8) {
     p.selected = true;
     if (p.move === "johnnyNailBarrage")
@@ -410,7 +408,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     y: f.y - (mounted ? 145 : 51),
   };
   if (p.move === "johnnyNailBullet")
-    released(0, 9, () => {
+    released(0, 7, () => {
       if (mounted)
         emitJohnnyNail(f, {
           move: p.move,
@@ -428,13 +426,13 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
     released(1, p.followAt, () => {
       fire(f, p.move, origin.x, origin.y, f.facing, s.aim, 17);
       // The second release has its own visible recovery, never a free recovery cancel.
-      f.stateFrame = 10;
+      f.stateFrame = 8;
     });
   if (p.move === "johnnyNailBarrage") {
     const times = johnnyBarrageTimes(p.mode);
     times.forEach((at, i) =>
       released(i, at, () => {
-        if (i >= (q.network.crossing?.count ?? 3)) return;
+        if (i >= (q.network.crossing?.count ?? 2)) return;
         if (mounted)
           emitJohnnyNail(f, {
             move: p.move,
@@ -458,14 +456,14 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
             origin.x,
             origin.y,
             f.facing,
-            p.mode === "spread" ? i - 1 : s.aim,
+            p.mode === "spread" ? (i === 0 ? -1 : 0) : s.aim,
             p.mode === "stagger" && i === 1 ? 8 : 13,
           );
       }),
     );
   }
   if (p.move === "johnnyGoldenDrill")
-    released(0, 21, () => {
+    released(0, 17, () => {
       if (mounted)
         emitJohnnyNail(f, {
           move: p.move,
@@ -474,7 +472,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
           ...origin,
           previousX: origin.x,
           previousY: origin.y,
-          ...mountedNailVector(f, origin.x, origin.y, 22),
+          ...mountedNailVector(f, origin.x, origin.y, 25),
           direction: f.facing,
           life: 65,
         });
@@ -486,7 +484,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
           origin.y,
           f.facing,
           s.tactics.transfer?.property === "angle" ? -1 : 0,
-          22,
+          25,
           "drill",
         );
     });

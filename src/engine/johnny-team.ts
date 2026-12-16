@@ -65,6 +65,7 @@ import {
 } from "./johnny-powers";
 
 export interface JohnnyShot {
+  curve?: { remaining: number; bend: number };
   clashes?: number;
   spinInteractions?: number;
   deflections?: number;

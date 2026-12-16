@@ -145,7 +145,7 @@ export const johnnyAnimations: AnimationData = {
     taunt: movement(0, [7, 7, 7, 7, 7, 7], false),
     victory: movement(0),
     entrance: movement(1),
-    johnnyNailBullet: attack("combat", 0, 9, 1, 16),
+    johnnyNailBullet: attack("combat", 0, 7, 1, 14),
     johnnyNailBarrage: cel(
       "specials",
       [0, 1, 2, 3, 2, 3, 2, 4, 5],
@@ -156,7 +156,7 @@ export const johnnyAnimations: AnimationData = {
     johnnyGoldenDrill: cel(
       "specials",
       seq(6),
-      [11, 10, 1, 8, 8, 9],
+      [8, 9, 1, 7, 7, 8],
       false,
       2,
     ),
@@ -326,7 +326,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     const mode = f.johnny!.field.plan?.mode ?? "focus",
       times = johnnyBarrageTimes(mode),
       t = f.stateFrame;
-    const leg = t >= times[2] ? 2 : t >= times[1] ? 1 : t >= times[0] ? 0 : -1,
+    const leg = t >= times[1] ? 1 : t >= times[0] ? 0 : -1,
       refs = [17, 24, 34];
     const tick =
       leg < 0
@@ -363,7 +363,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     }
     if (f.moveId === "johnnyNailBullet" && f.johnny?.aim)
       { clip = f.johnny.aim < 0 ? "johnnyAimUp" : "johnnyAimDown";
-        tick = f.stateFrame < 9 ? f.stateFrame * 12 / 9 : 12 + f.stateFrame - 9; }
+        tick = f.stateFrame < 7 ? f.stateFrame * 12 / 7 : 12 + f.stateFrame - 7; }
     if (
       f.moveId === "johnnyNailBarrage" &&
       f.johnny?.aim &&
