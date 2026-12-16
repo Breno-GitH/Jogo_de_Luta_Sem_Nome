@@ -285,7 +285,7 @@ const evasive: Move = {
 const cavalry: Move = {
   ...physical(22, 10, 34, 62, { x: 42, y: -112, w: 106, h: 105 }, "mid", -3),
   special: "johnny",
-  cost: 35,
+  cost: 0,
   drive: { from: 12, to: 32, speed: 6.2 },
   cancels: [],
 };

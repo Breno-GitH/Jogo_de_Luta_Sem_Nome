@@ -101,7 +101,7 @@ export interface JohnnyPortal {
   committed: boolean;
 }
 export interface JohnnyPowers {
-  resonance?: null | {age:number;x:number;y:number;direction:number;ball:0|1;sourceCast:number;hit:boolean};
+  resonance?: null | {age:number;x:number;y:number;direction:number;vy?:number;ball:0|1;sourceCast:number;hit:boolean};
   resonanceCooldown?: number;
   balls: [SteelBall, SteelBall];
   holes: TrackingHole[];
