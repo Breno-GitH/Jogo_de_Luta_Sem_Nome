@@ -59,6 +59,7 @@ export interface JohnnyField {
     part?: "hand" | "torso";
   };
   residual: null | { x: number; y: number; life: number };
+  hunt: null | { age:number; pending:{id:number;at:number}[] };
   coverage: number;
   ballBank: boolean;
   banks: number;
@@ -76,6 +77,7 @@ export const newJohnnyField = (): JohnnyField => ({
   exits: [],
   remote: null,
   residual: null,
+  hunt: null,
   coverage: 200,
   ballBank: false,
   banks: 0,
@@ -129,6 +131,7 @@ export function clearJohnnyField(f: Fighter) {
   q.exits = [];
   q.residual = null;
   q.lesson = null;
+  q.hunt=null;
   q.ballBank = false;
 }
 export function addSpatialExit(
@@ -225,6 +228,18 @@ export function inputJohnnyField(f: Fighter, input: InputFrame) {
     }
   }
   const plan = q.plan;
+  if(plan?.move==="johnnyTrackingHole" && f.moveId===plan.move && f.state==="attack" && f.stateFrame>=4 && f.stateFrame<=15){
+    if(input.pressed.includes("medium") && s.powers.holes.length>=2){
+      q.hunt={age:0,pending:s.powers.holes.filter(h=>!h.contacts?.length).map((h,i)=>({id:h.id,at:12+i*20}))};
+      for(const h of s.powers.holes){h.armed=false;h.ready=true;h.mode="park";}
+      plan.mode="reactivate";plan.selected=true;f.buffer.consume("medium");return true;
+    }
+    if(input.pressed.includes("heavy") && s.powers.holes.length){
+      const h=s.powers.holes[q.serial++%s.powers.holes.length];
+      if(!h.contacts?.length){h.landing=true;h.warning=12;h.armed=true;h.ready=false;h.mode="park";h.age=12;
+        plan.mode="reactivate";plan.selected=true;f.buffer.consume("heavy");return true;}
+    }
+  }
   if (plan?.move === "johnnyNailBullet" && f.moveId === plan.move && f.state === "attack" &&
       plan.fired.includes(0) && !plan.followAt && !plan.fired.includes(1) &&
       f.stateFrame >= 10 && f.stateFrame <= 18 && input.pressed.includes("light") && s.nails > 0) {
@@ -510,7 +525,7 @@ export function stepJohnnyFieldCast(f: Fighter, m: Match) {
           previousY: origin.y,
           ...v,
           direction: f.facing,
-          life: 65,
+          life: Math.min(65,nail.life),
         });
         s.tactics.redirects++;
       } else fire(f, p.move, origin.x, origin.y, f.facing, 1, 11, "holeSeed");
@@ -529,9 +544,18 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
       !johnnySolid(m, { x: e.x - 12, y: e.y - 20, w: 24, h: 40 })
     );
   });
+  if(q.hunt){q.hunt.age++;
+    for(const pending of q.hunt.pending.filter(p=>p.at===q.hunt!.age)){
+      const h=s.powers.holes.find(h=>h.id===pending.id);
+      if(h&&!h.contacts?.length){h.ready=false;h.armed=true;h.mode="advance";h.age=12;h.warning=8;h.landing=false;}
+    }
+    if(q.hunt.age>70)q.hunt=null;
+  }
   s.powers.holes = s.powers.holes.filter((h) => {
     h.age++;
     h.life--;
+    if(h.warning && h.warning>0)h.warning--;
+    if(h.landing && h.age>36){h.armed=false;h.ready=true;}
     if (h.life <= 0 || !hasMainFloor(m.arena, h.x)) return false;
     h.mode ??= "advance";
     h.armed ??= true;
@@ -540,16 +564,6 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
     h.contacts ??= [];
     const old = h.x;
     if (h.age >= 18 && h.life > 18 && h.mode !== "park" && !h.ready) {
-      // At most one coarse correction; jumping and crossing the hole remain useful.
-      if (
-        h.mode === "advance" &&
-        h.age === 42 &&
-        h.turns < 1 &&
-        Math.abs(f.opponent!.x - h.x) < 160
-      ) {
-        h.direction = Math.sign(f.opponent!.x - h.x) || h.direction;
-        h.turns++;
-      }
       const next = h.x + h.direction * (h.speed ?? 2.4);
       const floor = mainFloorHeight(m.arena, next);
       if (
@@ -572,7 +586,7 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
       }
     }
     if (
-      h.armed &&
+      h.armed && !h.warning &&
       h.age >= 24 &&
       h.life > 18 &&
       !h.contacts.length &&
@@ -580,21 +594,21 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
     ) {
       const box = {
         x: Math.min(old, h.x) - 19,
-        y: h.y - 24,
-        w: Math.abs(h.x - old) + 38,
-        h: 26,
+        y: h.y - (h.landing?145:24),
+        w: Math.abs(h.x - old) + (h.landing?48:38),
+        h: h.landing?147:26,
       };
       const move: Move = {
         startup: 0,
         active: 1,
         recovery: 0,
-        damage: 27,
-        stun: 20,
+        damage: h.landing?45:39,
+        stun: 22,
         blockstun: 10,
         push: 5,
-        launch: 0,
+        launch: h.landing?-6:0,
         rank: 2,
-        level: "low",
+        level: h.landing?"mid":"low",
         box,
         cancels: [],
         hitstop: 3,

@@ -36,6 +36,8 @@ export interface JohnnyNetwork {
     fromY: number;
     prepared: boolean;
     shotId: number | null;
+    credit?: JohnnyShot;
+    shots?: number;
     fired: boolean;
     transported: boolean;
     exit: number | null;
@@ -58,6 +60,7 @@ export interface JohnnyNetwork {
     mounted: boolean;
     recursiveId?: number;
     recursiveUsed?: boolean;
+    recursions?: number;
   };
   crossing: null | {
     cast: number;
@@ -119,10 +122,10 @@ export function beginJohnnyNetwork(f: Fighter, id: string) {
       entryY: f.y - (johnnyMounted(f) ? 145 : 51),
       exits: [],
       selected: 0,
-      warningAt: 24,
+      warningAt: 12,
       stored: null,
       emitted: 0,
-      nextAt: 20,
+      nextAt: 10,
       lastRelease: -100,
       releaseCount: 0,
       mounted: johnnyMounted(f),
@@ -155,18 +158,14 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
       johnnyCommand(f.buffer,button)) return false;
   const self = n.self;
   if (self && f.moveId === "johnnyWormhole" && f.state === "attack") {
-    if (button && !input.down && self.fired && !self.secondAt && self.age >= 36 &&
-        self.age <= 48 && s.nails > 0 && f.meter >= 6 && self.mode !== "transfer") {
-      const old = s.field.exits.find(e => e.id === self.exit);
-      const x = (old?.x ?? f.x) + f.facing * (button === "heavy" ? 110 : -90);
-      const e = addSpatialExit(f, x, mainFloorHeight(f.match!.arena, x) - (button === "medium" ? 165 : 51), "hand");
-      if (e) {
-        e.signal = "warning"; e.signalTick = 0;
-        self.exit = e.id; self.secondAt = self.age + 8;
-        s.field.remote = null;
-        f.meter -= 6; f.stateFrame = 28;
-        consume(f, input); return true;
-      }
+    if (button && !input.down && self.fired && !self.secondAt && self.age >= 17 &&
+        self.age <= 32 && (self.shots??1)<3 && s.nails>0 && self.mode!=="transfer") {
+      const x=Math.max(55,Math.min(1225,f.x+f.facing*(button==="medium"?310:210)));
+      const y=mainFloorHeight(f.match!.arena,x)-(input.up?165:button==="heavy"?24:51);
+      const e=addSpatialExit(f,x,y,"hand",button==="medium"?-f.facing:f.facing);
+      if(e){e.signal="warning";e.signalTick=0;self.exit=e.id;self.secondAt=self.age+8;
+        self.secondFired=false;s.field.remote=null;f.stateFrame=18;
+        consume(f,input);return true;}
     }
     if (
       input.pressed.includes("dash") &&
@@ -174,7 +173,7 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
       self.age <= 26 &&
       !self.transported
     ) {
-      self.mode = "feint";
+      self.mode = input.direction && self.prepared ? "transfer" : "feint";
       self.phase = "feint";
       s.field.remote = null;
       s.powers.portal = null;
@@ -217,17 +216,16 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
         n.feints++;
       }
       maze.selected = Math.min(pick, Math.max(0, maze.exits.length - 1));
-      maze.warningAt = Math.max(24, maze.age);
+      maze.warningAt = Math.max(12, maze.age);
       consume(f, input);
       return true;
     }
     if (
-      maze.releaseCount === 1 &&
-      maze.emitted === 1 &&
-      maze.age - maze.lastRelease >= 20 &&
-      maze.age <= 120 &&
-      s.nails > 0 &&
-      f.meter >= 8
+      maze.releaseCount > 0 &&
+      maze.emitted < 3 &&
+      maze.age - maze.lastRelease >= 14 &&
+      maze.age <= 195 &&
+      s.nails > 0
     ) {
       maze.selected = Math.min(pick, Math.max(0, maze.exits.length - 1));
       maze.warningAt = maze.age + 8;
@@ -236,15 +234,14 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
       return true;
     }
   }
-  if (maze && maze.releaseCount === 1 && !maze.recursiveUsed && input.up &&
-      input.pressed.includes("dash") && f.meter >= 8) {
-    const nail = s.shots.find(p => p.cast === maze.cast && p.move === "johnnyCrossfire" &&
-      !p.pierced && (p.networkPasses ?? 0) === 1 && p.life > 18);
+  if (maze && maze.releaseCount > 0 && (maze.recursions??0)<2 && input.up &&
+      input.pressed.includes("dash") && f.meter >= 4) {
+    const nail = s.shots.find(p => !p.pierced && p.charged && (p.networkPasses ?? 0)>0 && (p.networkPasses??0)<3 && p.life>18);
     if (nail) {
-      maze.recursiveUsed = true; maze.recursiveId = nail.id;
+      maze.recursiveUsed = true; maze.recursions=(maze.recursions??0)+1; maze.recursiveId = nail.id;
       maze.entryX = nail.x + nail.vx * 3; maze.entryY = nail.y + nail.vy * 3;
       maze.selected = (maze.selected + 1) % maze.exits.length;
-      maze.warningAt = maze.age; f.meter -= 8;
+      maze.warningAt = maze.age; f.meter -= 4;
       consume(f, input); return true;
     }
   }
@@ -406,6 +403,7 @@ function createMazeExits(f: Fighter) {
   for (const point of choices) {
     const e = addSpatialExit(f, point.x, point.y, "crossfire");
     if (e) {
+      e.life=220;
       e.role = point.role;
       e.signal = "idle";
       e.signalTick = 0;
@@ -439,74 +437,29 @@ export function stepJohnnyNetwork(f: Fighter) {
       q.remote = null;
     } else {
       self.age++;
+      if(self.credit)self.credit.life--;
       const t = f.stateFrame;
-      if (t === 8 && self.mode !== "transfer")
-        self.mode =
-          s.tactics.variant === "back" || s.tactics.variant === "forward"
-            ? "transfer"
-            : s.tactics.variant === "up"
-              ? "upper"
-              : "finger";
-      if (t === 12 && self.mode !== "feint") {
-        if (!self.prepared) {
-          const x = f.x + 20 * f.facing,
-            y = f.y - 48;
-          if (
-            emitJohnnyNail(f, {
-              move: f.moveId,
-              cast: s.cast,
-              kind: "self",
-              x,
-              y,
-              previousX: x,
-              previousY: y,
-              vx: -7 * f.facing,
-              vy: 0,
-              direction: -f.facing,
-              life: 4,
-            })
-          ) {
-            self.shotId = s.ammo.serial;
-            self.phase = "selfShot";
-          } else self.mode = "feint";
-        } else self.phase = "enter";
+      if(t===6 && self.mode!=="feint") {
+        const x=f.x+20*f.facing,y=f.y-48;
+        if(emitJohnnyNail(f,{move:f.moveId,cast:s.cast,kind:"self",x,y,previousX:x,previousY:y,vx:-7*f.facing,vy:0,direction:-f.facing,life:70})) {
+          self.shotId=s.ammo.serial;self.phase="selfShot";
+        } else self.mode="feint";
       }
-      if (t === 16 && self.mode !== "feint") {
-        self.phase = "enter";
-        if (self.shotId !== null) {
-          s.shots = s.shots.filter((p) => p.id !== self.shotId);
-          spawnTrackingHole(f, f.x, undefined, true);
-        }
-        const backwards = s.tactics.variant === "back";
-        const prepared = self.prepared
-          ? preparedPoint(f, self.mode === "upper")
-          : null;
-        const usePrepared =
-          prepared &&
-          (self.mode !== "transfer" ||
-            !backwards ||
-            (prepared.x - f.x) * f.facing < 0);
-        const point = usePrepared
-          ? prepared
-          : {
-              x:
-                f.x +
-                f.facing *
-                  (self.mode === "transfer" ? (backwards ? -175 : 140) : 230),
-              y: f.y - (self.mode === "upper" ? 165 : 51),
-              source: "hand" as const,
-            };
-        const e = addSpatialExit(f, point.x, point.y, point.source);
-        if (e) {
-          self.exit = e.id;
-          e.signal = "warning";
-          e.signalTick = 0;
-        }
+      if(t===8 && self.mode!=="feint") {
+        self.credit=s.shots.find(p=>p.id===self.shotId);
+        s.shots=s.shots.filter(p=>p.id!==self.shotId);
+        self.phase="enter";
+        if(f.input.up) self.mode="upper";
+        const point=self.prepared?preparedPoint(f,self.mode==="upper"):null;
+        const x=point?.x??Math.max(55,Math.min(1225,f.x+f.facing*230));
+        const y=point?.y??f.y-(self.mode==="upper"?165:f.input.down?24:51);
+        const e=addSpatialExit(f,x,y,point?.source??"hand",f.facing);
+        if(e){self.exit=e.id;e.signal="warning";e.signalTick=0;}
       }
       const exit = q.exits.find((e) => e.id === self.exit);
       if (
-        t >= 20 &&
-        t < 48 &&
+        t >= 10 &&
+        t < 34 &&
         exit &&
         self.mode !== "feint" &&
         self.mode !== "transfer"
@@ -523,35 +476,27 @@ export function stepJohnnyNetwork(f: Fighter) {
           fired: false,
         };
         q.remote.age++;
-        if (t < 31) {
+        if (!self.fired) {
           if (f.input.up) q.remote.aim = 1;
           else if (f.input.down) q.remote.aim = -1;
         }
-        if ((t >= 34 && !self.fired) ||
+        if ((t >= 16 && !self.fired) ||
             (self.secondAt && self.age >= self.secondAt && !self.secondFired)) {
-          if (self.fired) self.secondFired = true;
-          self.fired = true;
-          const r = q.remote,
-            v = johnnyAimVector(r.direction, 13, r.aim);
-          r.fired = emitJohnnyNail(f, {
-            move: f.moveId,
-            cast: s.cast,
-            kind: "wormhole",
-            x: r.x + 26 * r.direction,
-            y: r.y,
-            previousX: r.x + 26 * r.direction,
-            previousY: r.y,
-            ...v,
-            direction: r.direction,
-            life: 55,
-          });
+          const first=!self.fired;
+          if(!first){self.secondFired=true;self.secondAt=undefined;}
+          self.fired=true; self.shots=(self.shots??0)+1;
+          const r=q.remote,v=johnnyAimVector(r.direction,17,r.aim);
+          const shot={move:f.moveId,cast:s.cast,kind:"wormhole" as const,x:r.x+26*r.direction,y:r.y,
+            previousX:r.x+26*r.direction,previousY:r.y,...v,direction:r.direction,life:55};
+          if(first && self.credit){s.shots.push({...self.credit,...shot,life:Math.min(self.credit.life,55)});self.credit=undefined;r.fired=true;}
+          else r.fired=emitJohnnyNail(f,shot);
           if (r.fired) {
             exit.signal = "firing";
             exit.signalTick = 0;
           }
         }
       }
-      if (t >= 28 && self.mode === "transfer" && !self.transported && exit) {
+      if (t >= 18 && self.mode === "transfer" && !self.transported && exit) {
         self.transported = true;
         self.phase = "transfer";
         const x = exit.x,
@@ -572,7 +517,7 @@ export function stepJohnnyNetwork(f: Fighter) {
           n.lastExit = exit.id;
         }
       }
-      if (t >= 48) {
+      if (t >= 34) {
         self.phase = "recover";
         q.remote = null;
       }
@@ -580,16 +525,16 @@ export function stepJohnnyNetwork(f: Fighter) {
   }
   const maze = n.maze;
   if (maze) {
-    if (johnnyInterrupted(f) || maze.age > 145 || !maze.exits.length && !live(f, maze.cast, "johnnyCrossfire")) {
+    if (johnnyInterrupted(f) || maze.age > 210 || !maze.exits.length && !live(f, maze.cast, "johnnyCrossfire")) {
       n.maze = null;
     } else {
       maze.age++;
-      if (maze.age === 10) createMazeExits(f);
+      if (maze.age === 6) createMazeExits(f);
       const exit = q.exits.find((e) => e.id === maze.exits[maze.selected]);
       if (
         exit &&
         maze.age >= maze.warningAt &&
-        maze.age < maze.warningAt + 12
+        maze.age < maze.warningAt + 8
       ) {
         if (exit.signal !== "warning") {
           exit.signal = "warning";
@@ -598,10 +543,10 @@ export function stepJohnnyNetwork(f: Fighter) {
       }
       if (
         maze.age >= maze.nextAt &&
-        maze.emitted < 2 &&
-        maze.emitted === maze.releaseCount &&
+        maze.emitted < 3 &&
+        !maze.stored && (maze.emitted === 0 || maze.nextAt > maze.lastRelease) &&
         maze.exits.length &&
-        (maze.emitted === 0 || maze.nextAt > 20)
+        (maze.emitted === 0 || maze.nextAt > 10)
       ) {
         const x = f.x + f.facing * (maze.mounted ? 50 : 36),
           y = f.y - (maze.mounted ? 145 : 51);
@@ -621,8 +566,9 @@ export function stepJohnnyNetwork(f: Fighter) {
             networkPasses: 0,
           })
         ) {
-          if (maze.emitted) f.meter -= 8;
+
           maze.emitted++;
+          maze.nextAt=9999;
           maze.entryX = x + 52 * f.facing;
           maze.entryY = y;
         } else maze.nextAt = 9999;
@@ -676,10 +622,9 @@ export function transportJohnnyNail(f: Fighter, p: JohnnyShot, volume: Rect) {
     p.kind === "infinite" ||
     p.kind === "self" ||
     p.pierced ||
-    (p.spinInteractions ?? 0) >= 3 ||
-    (p.networkPasses ?? 0) >= (maze.recursiveId === p.id ? 2 : 1) ||
-    p.cast !== maze.cast ||
-    p.move !== "johnnyCrossfire"
+    (p.spinInteractions ?? 0) >= 4 ||
+    (p.networkPasses ?? 0) >= (maze.recursiveId === p.id ? 3 : 1) ||
+    !p.charged
   )
     return false;
   if (
@@ -697,7 +642,7 @@ export function transportJohnnyNail(f: Fighter, p: JohnnyShot, volume: Rect) {
 /** The exact same mask is used by the renderer and physical body subtraction. */
 export function johnnyOccludedBody(f: Fighter): Rect | undefined {
   const self = f.johnny?.field.network?.self;
-  if (!self || f.state !== "attack" || f.stateFrame < 16 || f.stateFrame >= 48 ||
+  if (!self || f.state !== "attack" || f.stateFrame < 10 || f.stateFrame >= 34 ||
       self.mode === "feint" || self.mode === "transfer") return;
   return self.mode === "upper"
     ? {x:f.x-(f.facing>0?22:48), y:f.y-77, w:70, h:43}

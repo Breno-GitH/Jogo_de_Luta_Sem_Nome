@@ -243,7 +243,7 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     s.assist.riding = johnnyMounted(f);
   }
   if (id === "johnnyTea") return;
-  if (id === "johnnyWormhole") p.wormholeCooldown = 78;
+  if (id === "johnnyWormhole") p.wormholeCooldown = 30;
   const act = isJohnnySpecial(id)
     ? johnnyTechniques[id].act
     : id.endsWith("heavy")
@@ -280,7 +280,7 @@ export function spawnTrackingHole(
     origin: x,
     age: 0,
     direction: f.facing,
-    life: 300,
+    life: 420,
   });
 }
 function firePowerNail(f: Fighter, id: string, index: number) {

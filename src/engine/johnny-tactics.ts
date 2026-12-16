@@ -65,6 +65,7 @@ export const johnnyInterrupted = (f: Fighter) =>
     "victory",
   ].includes(f.state);
 const eligible = (p: JohnnyShot) =>
+  p.life>0 &&
   !p.redirected &&
   !p.pierced &&
   !p.move.includes("InfiniteRotation") &&

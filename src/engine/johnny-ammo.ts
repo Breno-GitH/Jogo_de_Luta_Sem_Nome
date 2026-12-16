@@ -9,7 +9,7 @@ export function johnnyEntryNails(f: Fighter, id: string, reuse = false) {
     return 0;
   if (id === "johnnyCrossfire") return 0;
   if (id === "johnnyWormhole" && f.johnny?.horse.phase !== "mounted")
-    return preparedJohnnyBody(f) ? 0 : 1;
+    return 1;
   if (
     [
       "johnnyNailBullet",
