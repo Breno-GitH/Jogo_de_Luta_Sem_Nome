@@ -1,0 +1,134 @@
+[
+  {
+    "command": "node scripts/run_art.mjs tests/test_ben_final_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "...\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.399s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_samurai_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_alpha_is_binary_and_background_is_empty (__main__.SamuraiArtTests.test_alpha_is_binary_and_background_is_empty) ... ok\r\ntest_apng_and_nearest_neighbor_preview (__main__.SamuraiArtTests.test_apng_and_nearest_neighbor_preview) ... ok\r\ntest_frames_are_not_copies_or_translations (__main__.SamuraiArtTests.test_frames_are_not_copies_or_translations) ... ok\r\ntest_height_baseline_and_feet_are_stable (__main__.SamuraiArtTests.test_height_baseline_and_feet_are_stable) ... ok\r\ntest_limited_palette_and_player_two_identity (__main__.SamuraiArtTests.test_limited_palette_and_player_two_identity) ... ok\r\ntest_png_cells_and_sheet_are_consistent (__main__.SamuraiArtTests.test_png_cells_and_sheet_are_consistent) ... ok\r\ntest_runtime_metadata_matches_the_actual_export (__main__.SamuraiArtTests.test_runtime_metadata_matches_the_actual_export) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 7 tests in 0.260s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_movement_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_required_counts_and_pivots (__main__.MovementArtTests.test_all_required_counts_and_pivots) ... ok\r\ntest_approved_idle_bytes_are_untouched (__main__.MovementArtTests.test_approved_idle_bytes_are_untouched) ... ok\r\ntest_face_pixels_are_rigid_and_never_redrawn (__main__.MovementArtTests.test_face_pixels_are_rigid_and_never_redrawn) ... ok\r\ntest_grounded_contact_and_no_art_below_floor (__main__.MovementArtTests.test_grounded_contact_and_no_art_below_floor) ... ok\r\ntest_palette_two_matches_geometry (__main__.MovementArtTests.test_palette_two_matches_geometry) ... ok\r\ntest_transparent_native_pixel_atlases_and_real_poses (__main__.MovementArtTests.test_transparent_native_pixel_atlases_and_real_poses) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 1.317s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_attack_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_approved_movement_and_face_are_preserved (__main__.AttackArtTests.test_approved_movement_and_face_are_preserved) ... ok\r\ntest_binary_alpha_palette_pivot_and_player_two (__main__.AttackArtTests.test_binary_alpha_palette_pivot_and_player_two) ... ok\r\ntest_capsule_geometry_follows_visible_metal_in_every_pose (__main__.AttackArtTests.test_capsule_geometry_follows_visible_metal_in_every_pose) ... ok\r\ntest_exactly_nine_attacks_and_45_distinct_poses (__main__.AttackArtTests.test_exactly_nine_attacks_and_45_distinct_poses) ... ok\r\ntest_timings_are_identical_in_combat_atlas_and_clip (__main__.AttackArtTests.test_timings_are_identical_in_combat_atlas_and_clip) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 5 tests in 1.891s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_complete_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_active_blades_follow_metal_pixels (__main__.CompleteArtTests.test_active_blades_follow_metal_pixels) ... ok\r\ntest_collision_holds_match_visual_holds_and_attack_phases (__main__.CompleteArtTests.test_collision_holds_match_visual_holds_and_attack_phases) ... ok\r\ntest_complete_required_actions_and_native_transparent_atlases (__main__.CompleteArtTests.test_complete_required_actions_and_native_transparent_atlases) ... ok\r\ntest_effects_are_separate_native_pixel_transparent_cells (__main__.CompleteArtTests.test_effects_are_separate_native_pixel_transparent_cells) ... ok\r\ntest_nonlooping_actions_have_distinct_articulated_poses (__main__.CompleteArtTests.test_nonlooping_actions_have_distinct_articulated_poses) ... ok\r\ntest_previous_art_bytes_preserved (__main__.CompleteArtTests.test_previous_art_bytes_preserved) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 2.264s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_audit_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_exported_cells_have_clean_transparency_and_no_clipping (__main__.AuditRegressionTests.test_all_exported_cells_have_clean_transparency_and_no_clipping) ... ok\r\ntest_arm_targets_do_not_require_stretching_beyond_anatomical_reach (__main__.AuditRegressionTests.test_arm_targets_do_not_require_stretching_beyond_anatomical_reach) ... ok\r\ntest_full_active_blade_segments_are_aligned_and_keep_length (__main__.AuditRegressionTests.test_full_active_blade_segments_are_aligned_and_keep_length) ... ok\r\ntest_leg_targets_do_not_require_stretching_beyond_anatomical_reach (__main__.AuditRegressionTests.test_leg_targets_do_not_require_stretching_beyond_anatomical_reach) ... ok\r\ntest_no_identical_or_translation_only_cells_within_each_clip (__main__.AuditRegressionTests.test_no_identical_or_translation_only_cells_within_each_clip) ... ok\r\ntest_planted_keyframes_track_real_movement_speed (__main__.AuditRegressionTests.test_planted_keyframes_track_real_movement_speed) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 5.064s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_linked_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_adding_the_new_bases_does_not_change_any_samurai_png (__main__.LinkedArtTests.test_adding_the_new_bases_does_not_change_any_samurai_png) ... ok\r\ntest_independent_native_bases_are_transparent_and_have_requested_heights (__main__.LinkedArtTests.test_independent_native_bases_are_transparent_and_have_requested_heights) ... ok\r\ntest_original_source_pose_is_separate_from_the_new_animation_atlases (__main__.LinkedArtTests.test_original_source_pose_is_separate_from_the_new_animation_atlases) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.309s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_linked_movement_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_approved_bases_and_opaque_face_pixels_are_preserved (__main__.LinkedMovementArtTests.test_approved_bases_and_opaque_face_pixels_are_preserved) ... ok\r\ntest_bones_do_not_stretch_and_grounded_images_do_not_penetrate_floor (__main__.LinkedMovementArtTests.test_bones_do_not_stretch_and_grounded_images_do_not_penetrate_floor) ... ok\r\ntest_exported_pixels_are_clean_and_have_no_translations_masquerading_as_poses (__main__.LinkedMovementArtTests.test_exported_pixels_are_clean_and_have_no_translations_masquerading_as_poses) ... ok\r\ntest_previous_release_is_immutable_and_new_poses_are_actually_replaced (__main__.LinkedMovementArtTests.test_previous_release_is_immutable_and_new_poses_are_actually_replaced) ... ok\r\ntest_twenty_six_clips_and_178_real_cells (__main__.LinkedMovementArtTests.test_twenty_six_clips_and_178_real_cells) ... ok\r\ntest_walk_keys_match_real_walk_speed_during_plant (__main__.LinkedMovementArtTests.test_walk_keys_match_real_walk_speed_during_plant) ... ok\r\ntest_walks_have_opposite_plant_and_swing_phases_and_different_drawings (__main__.LinkedMovementArtTests.test_walks_have_opposite_plant_and_swing_phases_and_different_drawings) ... ok\r\ntest_world_far_arm_has_no_duplicate_hand_spikes_outside_the_actual_limb (__main__.LinkedMovementArtTests.test_world_far_arm_has_no_duplicate_hand_spikes_outside_the_actual_limb) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 3.786s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_stand_normals_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_exported_pixels_are_crisp_paletted_transparent_and_not_idle_translations (__main__.StandNormalsArtTests.test_all_exported_pixels_are_crisp_paletted_transparent_and_not_idle_translations) ... ok\r\ntest_all_required_sheets_and_independent_gestures_exist (__main__.StandNormalsArtTests.test_all_required_sheets_and_independent_gestures_exist) ... ok\r\ntest_approved_movement_and_samurai_are_byte_identical (__main__.StandNormalsArtTests.test_approved_movement_and_samurai_are_byte_identical) ... ok\r\ntest_canonical_dio_attack_files_only_contain_commands (__main__.StandNormalsArtTests.test_canonical_dio_attack_files_only_contain_commands) ... ok\r\ntest_combo_bridge_endpoints_match_the_actual_source_and_target_drawings (__main__.StandNormalsArtTests.test_combo_bridge_endpoints_match_the_actual_source_and_target_drawings) ... ok\r\ntest_download_has_all_atlases_referenced_by_its_metadata (__main__.StandNormalsArtTests.test_download_has_all_atlases_referenced_by_its_metadata) ... ok\r\ntest_face_and_limb_lengths_stay_consistent (__main__.StandNormalsArtTests.test_face_and_limb_lengths_stay_consistent) ... ok\r\ntest_hitboxes_are_actual_fist_surfaces_in_the_correct_game_windows (__main__.StandNormalsArtTests.test_hitboxes_are_actual_fist_surfaces_in_the_correct_game_windows) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 8.266s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_dio_specials_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_requested_phases_and_seven_usable_moves_exist (__main__.DioSpecialArt.test_all_requested_phases_and_seven_usable_moves_exist) ... ok\r\ntest_combo_bridge_endpoints_are_actual_normal_and_rush_poses (__main__.DioSpecialArt.test_combo_bridge_endpoints_are_actual_normal_and_rush_poses) ... ok\r\ntest_crisp_native_palettes_transparency_and_real_distinct_drawings (__main__.DioSpecialArt.test_crisp_native_palettes_transparency_and_real_distinct_drawings) ... ok\r\ntest_download_contains_every_promised_sheet_and_cell (__main__.DioSpecialArt.test_download_contains_every_promised_sheet_and_cell) ... ok\r\ntest_each_rush_hit_uses_the_alternating_real_fist_once (__main__.DioSpecialArt.test_each_rush_hit_uses_the_alternating_real_fist_once) ... ok\r\ntest_fx_projectiles_are_independent_transparent_pixel_assets (__main__.DioSpecialArt.test_fx_projectiles_are_independent_transparent_pixel_assets) ... ok\r\ntest_no_body_hitboxes_and_every_release_matches_a_drawn_hand (__main__.DioSpecialArt.test_no_body_hitboxes_and_every_release_matches_a_drawn_hand) ... ok\r\ntest_preserves_every_approved_png_character_and_clip (__main__.DioSpecialArt.test_preserves_every_approved_png_character_and_clip) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 4.092s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_road_roller_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_anatomical_bone_lengths_and_faces_are_preserved (__main__.RoadArtTests.test_anatomical_bone_lengths_and_faces_are_preserved) ... ok\r\ntest_barrage_contact_ids_have_exactly_the_configured_punch_ticks (__main__.RoadArtTests.test_barrage_contact_ids_have_exactly_the_configured_punch_ticks) ... ok\r\ntest_effects_pivots_are_correct_and_machine_damage_does_not_loop_back_to_intact (__main__.RoadArtTests.test_effects_pivots_are_correct_and_machine_damage_does_not_loop_back_to_intact) ... ok\r\ntest_every_super_cancel_bridge_matches_both_actual_endpoints (__main__.RoadArtTests.test_every_super_cancel_bridge_matches_both_actual_endpoints) ... ok\r\ntest_export_zip_contains_every_sheet_frame_and_configuration (__main__.RoadArtTests.test_export_zip_contains_every_sheet_frame_and_configuration) ... ok\r\ntest_initial_contact_is_a_real_stand_fist_and_dio_only_commands (__main__.RoadArtTests.test_initial_contact_is_a_real_stand_fist_and_dio_only_commands) ... ok\r\ntest_native_pixel_palettes_binary_alpha_and_real_nontranslation_poses (__main__.RoadArtTests.test_native_pixel_palettes_binary_alpha_and_real_nontranslation_poses) ... ok\r\ntest_preserves_all_previously_approved_images_data_and_clips (__main__.RoadArtTests.test_preserves_all_previously_approved_images_data_and_clips) ... ok\r\ntest_required_character_object_and_separate_effect_sheets_exist (__main__.RoadArtTests.test_required_character_object_and_separate_effect_sheets_exist) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 9 tests in 3.137s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_dio_secondary_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_required_separate_transparent_sheets_have_matching_clocks (__main__.SecondaryArt.test_all_required_separate_transparent_sheets_have_matching_clocks) ... ok\r\ntest_animated_body_poses_are_not_translations_of_a_single_image (__main__.SecondaryArt.test_animated_body_poses_are_not_translations_of_a_single_image) ... ok\r\ntest_expressions_change_the_face_pixels_and_keep_hair_outline (__main__.SecondaryArt.test_expressions_change_the_face_pixels_and_keep_hair_outline) ... ok\r\ntest_grounded_poses_do_not_penetrate_floor_and_reactions_have_no_hitboxes (__main__.SecondaryArt.test_grounded_poses_do_not_penetrate_floor_and_reactions_have_no_hitboxes) ... ok\r\ntest_preserves_all_old_images_data_and_animation_entries (__main__.SecondaryArt.test_preserves_all_old_images_data_and_animation_entries) ... ok\r\ntest_stand_dissolves_to_fully_transparent_and_reappears_complete (__main__.SecondaryArt.test_stand_dissolves_to_fully_transparent_and_reappears_complete) ... ok\r\ntest_zip_contains_all_character_sheets_and_data (__main__.SecondaryArt.test_zip_contains_all_character_sheets_and_data) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 7 tests in 1.377s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_goku_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_old_and_new_clips_use_whole_drawings (__main__.CompleteGokuRebuild.test_all_old_and_new_clips_use_whole_drawings) ... ok\r\ntest_anatomical_pose_depth_and_whole_frame_seams (__main__.CompleteGokuRebuild.test_anatomical_pose_depth_and_whole_frame_seams) ... ok\r\ntest_base_and_manifest_match_the_current_export (__main__.CompleteGokuRebuild.test_base_and_manifest_match_the_current_export) ... ok\r\ntest_complete_connected_alpha_and_safe_margins_for_every_cel (__main__.CompleteGokuRebuild.test_complete_connected_alpha_and_safe_margins_for_every_cel) ... ok\r\ntest_drawings_not_confused_with_ticks_and_air_has_tucked_legs (__main__.CompleteGokuRebuild.test_drawings_not_confused_with_ticks_and_air_has_tucked_legs) ... ok\r\ntest_exact_uniform_whole_source_import_no_limb_reconstruction (__main__.CompleteGokuRebuild.test_exact_uniform_whole_source_import_no_limb_reconstruction) ... ok\r\ntest_hurtboxes_cover_opaque_pose_and_no_offensive_boxes (__main__.CompleteGokuRebuild.test_hurtboxes_cover_opaque_pose_and_no_offensive_boxes) ... ok\r\ntest_no_translated_duplicate_cels_inside_a_clip (__main__.CompleteGokuRebuild.test_no_translated_duplicate_cels_inside_a_clip) ... ok\r\ntest_one_scale_per_calibration_sheet_not_per_pose (__main__.CompleteGokuRebuild.test_one_scale_per_calibration_sheet_not_per_pose) ... ok\r\ntest_other_characters_and_shared_physics_remain_exact (__main__.CompleteGokuRebuild.test_other_characters_and_shared_physics_remain_exact) ... ok\r\ntest_packing_reconstructs_standalone_cells_and_individual_durations (__main__.CompleteGokuRebuild.test_packing_reconstructs_standalone_cells_and_individual_durations) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 11 tests in 39.568s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_goku_walk_clean_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_atlases_reconstruct_the_complete_native_cells_without_wrong_pivots (__main__.CompleteGokuWalkFrames.test_atlases_reconstruct_the_complete_native_cells_without_wrong_pivots) ... ok\r\ntest_contract_describes_complete_poses_and_no_active_mesh_stops (__main__.CompleteGokuWalkFrames.test_contract_describes_complete_poses_and_no_active_mesh_stops) ... ok\r\ntest_each_direction_contains_distinct_complete_poses_not_translated_duplicates (__main__.CompleteGokuWalkFrames.test_each_direction_contains_distinct_complete_poses_not_translated_duplicates) ... ok\r\ntest_export_is_exactly_uniform_scale_palette_and_translation_of_each_whole_source (__main__.CompleteGokuWalkFrames.test_export_is_exactly_uniform_scale_palette_and_translation_of_each_whole_source) ... ok\r\ntest_full_goku_rebuild_preserves_other_characters_and_existing_physics (__main__.CompleteGokuWalkFrames.test_full_goku_rebuild_preserves_other_characters_and_existing_physics) ... ok\r\ntest_gi_skin_hair_and_boot_materials_remain_present (__main__.CompleteGokuWalkFrames.test_gi_skin_hair_and_boot_materials_remain_present) ... ok\r\ntest_no_obsolete_mesh_cells_are_left_in_the_published_walk_export (__main__.CompleteGokuWalkFrames.test_no_obsolete_mesh_cells_are_left_in_the_published_walk_export) ... ok\r\ntest_the_character_is_connected_not_a_collection_of_detached_parts (__main__.CompleteGokuWalkFrames.test_the_character_is_connected_not_a_collection_of_detached_parts) ... ok\r\ntest_transparency_palette_margins_and_real_floor_contact (__main__.CompleteGokuWalkFrames.test_transparency_palette_margins_and_real_floor_contact) ... ok\r\ntest_every_prepared_cell_passes_complete_figure_checks_before_atlas_export (__main__.WholePoseSourceProtocol.test_every_prepared_cell_passes_complete_figure_checks_before_atlas_export) ... ok\r\ntest_normalized_sources_are_exact_raw_whole_pose_crops_without_alpha_cleanup (__main__.WholePoseSourceProtocol.test_normalized_sources_are_exact_raw_whole_pose_crops_without_alpha_cleanup) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 11 tests in 6.413s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_goku_combat_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_apng_frames_are_the_real_exported_cels_with_individual_ticks (__main__.GokuCombatArt.test_apng_frames_are_the_real_exported_cels_with_individual_ticks) ... ok\r\ntest_approved_locomotion_samurai_dio_and_world_remain_byte_identical (__main__.GokuCombatArt.test_approved_locomotion_samurai_dio_and_world_remain_byte_identical) ... ok\r\ntest_complete_binary_palette_connected_silhouettes_and_floor (__main__.GokuCombatArt.test_complete_binary_palette_connected_silhouettes_and_floor) ... ok\r\ntest_download_contains_usable_sheets_animation_metadata_and_combat_data (__main__.GokuCombatArt.test_download_contains_usable_sheets_animation_metadata_and_combat_data) ... ok\r\ntest_durations_active_windows_and_real_limb_contacts (__main__.GokuCombatArt.test_durations_active_windows_and_real_limb_contacts) ... ok\r\ntest_every_atlas_recrops_to_the_standalone_cel_in_order (__main__.GokuCombatArt.test_every_atlas_recrops_to_the_standalone_cel_in_order) ... ok\r\ntest_exact_whole_pose_source_reconstruction (__main__.GokuCombatArt.test_exact_whole_pose_source_reconstruction) ... ok\r\ntest_grab_and_combo_rules_use_the_shared_data_contract (__main__.GokuCombatArt.test_grab_and_combo_rules_use_the_shared_data_contract) ... ok\r\ntest_no_cels_are_duplicates_or_just_translated_inside_a_clip (__main__.GokuCombatArt.test_no_cels_are_duplicates_or_just_translated_inside_a_clip) ... ok\r\ntest_pose_hurtboxes_cover_the_drawn_character (__main__.GokuCombatArt.test_pose_hurtboxes_cover_the_drawn_character) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 10 tests in 17.810s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_goku_specials_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_effect_layers_are_independent_clean_pixel_sheets (__main__.GokuCommonSpecialArt.test_all_effect_layers_are_independent_clean_pixel_sheets) ... ok\r\ntest_body_has_no_baked_offensive_shapes_and_releases_track_actual_hands (__main__.GokuCommonSpecialArt.test_body_has_no_baked_offensive_shapes_and_releases_track_actual_hands) ... ok\r\ntest_common_special_balance_has_no_super_or_cinematic_contract (__main__.GokuCommonSpecialArt.test_common_special_balance_has_no_super_or_cinematic_contract) ... ok\r\ntest_distinct_cels_not_just_translations_and_real_apng_frames (__main__.GokuCommonSpecialArt.test_distinct_cels_not_just_translations_and_real_apng_frames) ... ok\r\ntest_every_approved_old_asset_and_data_file_is_unchanged (__main__.GokuCommonSpecialArt.test_every_approved_old_asset_and_data_file_is_unchanged) ... ok\r\ntest_exact_whole_source_import_without_morphing_or_limb_assembly (__main__.GokuCommonSpecialArt.test_exact_whole_source_import_without_morphing_or_limb_assembly) ... ok\r\ntest_full_connected_bodies_binary_alpha_palette_margin_and_ground (__main__.GokuCommonSpecialArt.test_full_connected_bodies_binary_alpha_palette_margin_and_ground) ... ok\r\ntest_packing_timings_and_pivots_match_both_combat_and_animator (__main__.GokuCommonSpecialArt.test_packing_timings_and_pivots_match_both_combat_and_animator) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 12.752s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_goku_fury_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_all_approved_characters_movement_normals_and_specials_are_preserved (__main__.FuryArt.test_all_approved_characters_movement_normals_and_specials_are_preserved) ... ok\r\ntest_all_cells_packing_binary_alpha_margins_pivots (__main__.FuryArt.test_all_cells_packing_binary_alpha_margins_pivots) ... ok\r\ntest_all_real_apng_frames_match_exported_pngs (__main__.FuryArt.test_all_real_apng_frames_match_exported_pngs) ... ok\r\ntest_complete_whole_pose_import_no_morphing_or_limb_compositing (__main__.FuryArt.test_complete_whole_pose_import_no_morphing_or_limb_compositing) ... ok\r\ntest_contact_metadata_points_are_on_actual_fists_boots_and_palms (__main__.FuryArt.test_contact_metadata_points_are_on_actual_fists_boots_and_palms) ... ok\r\ntest_fx_are_separate_bounded_transparent_pixel_atlases (__main__.FuryArt.test_fx_are_separate_bounded_transparent_pixel_atlases) ... ok\r\ntest_gold_and_base_return_are_actual_hair_drawings_not_global_tints (__main__.FuryArt.test_gold_and_base_return_are_actual_hair_drawings_not_global_tints) ... ok\r\ntest_no_duplicate_translation_only_padding_in_individual_action_clips (__main__.FuryArt.test_no_duplicate_translation_only_padding_in_individual_action_clips) ... ok\r\ntest_reviewed_energy_origin_follows_the_cupped_palms_not_the_elbow (__main__.FuryArt.test_reviewed_energy_origin_follows_the_cupped_palms_not_the_elbow) ... ok\r\ntest_timing_not_confused_with_unique_drawings_and_first_hit_only_active (__main__.FuryArt.test_timing_not_confused_with_unique_drawings_and_first_hit_only_active) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 10 tests in 14.758s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_sasuke_hebi_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_every_active_contact_sits_on_the_authored_weapon_or_limb (__main__.SasukeHebiArt.test_every_active_contact_sits_on_the_authored_weapon_or_limb) ... ok\r\ntest_movement_has_45_distinct_binary_alpha_cels_and_correct_ground_pivot (__main__.SasukeHebiArt.test_movement_has_45_distinct_binary_alpha_cels_and_correct_ground_pivot) ... ok\r\ntest_throw_cells_and_grip_match_the_two_approved_forms (__main__.SasukeHebiArt.test_throw_cells_and_grip_match_the_two_approved_forms) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.395s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_sasuke_special_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "..\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.115s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_sasuke_curse_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "..\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.489s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_sasuke_kirin_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "..\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.308s\r\n\r\nOK\r\n"
+  },
+  {
+    "command": "node scripts/run_art.mjs tests/test_kaneki_art.py",
+    "status": 0,
+    "stdout": "",
+    "stderr": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\tests\\test_kaneki_art.py:35: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\r\n  reds = [pixel for pixel in head.getdata()\r\n.....\r\n----------------------------------------------------------------------\r\nRan 5 tests in 0.402s\r\n\r\nOK\r\n"
+  }
+]

@@ -143,9 +143,7 @@ test("Slow Dancer is summoned with real keyboard input and has mounted attacks",
   });
   await c.focus();
   await doubleDown(page, "k");
-  await expect(c).toHaveAttribute("data-animation", "horseMount", {
-    timeout: 5000,
-  });
+  await expect.poll(()=>c.getAttribute("data-animation"),{intervals:[16],timeout:5000}).toBe("horseMount");
   await save(page, "mounting");
   await expect(c).toHaveAttribute("data-animation", "horseIdle", {
     timeout: 3000,

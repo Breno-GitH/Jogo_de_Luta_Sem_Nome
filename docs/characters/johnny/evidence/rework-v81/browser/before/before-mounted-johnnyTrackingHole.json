@@ -1,0 +1,160 @@
+{
+  "label": "before",
+  "move": "johnnyTrackingHole",
+  "other": "ben",
+  "problem": "landing-trap",
+  "mounted": true,
+  "calls": [
+    {
+      "id": "johnnyTrackingHole",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyTrackingHole",
+      "t": 40,
+      "accepted": true
+    },
+    {
+      "id": "johnnyTrackingHole",
+      "t": 80,
+      "accepted": true
+    },
+    {
+      "id": "johnnyTrackingHole",
+      "t": 120,
+      "accepted": true
+    },
+    {
+      "id": "johnnyTrackingHole",
+      "t": 170,
+      "accepted": true
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 10,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        626.5000000000003
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        582.4000000000005
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        975
+      ],
+      "positions": [
+        300,
+        573.2028025336838
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 7,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        950
+      ],
+      "positions": [
+        300,
+        554.9703144248699
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 7,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        950
+      ],
+      "positions": [
+        300,
+        545.17031442487
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 7,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        923
+      ],
+      "positions": [
+        300,
+        516.4666307017025
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 31,
+      "move": "johnnyTrackingHole",
+      "attacker": 0,
+      "damage": 25,
+      "blocked": false
+    },
+    {
+      "at": 69,
+      "move": "johnnyTrackingHole",
+      "attacker": 0,
+      "damage": 25,
+      "blocked": false
+    },
+    {
+      "at": 212,
+      "move": "johnnyFieldHole:3",
+      "attacker": 0,
+      "damage": 27,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 3,
+  "maxExits": 0,
+  "gyroFrames": 42,
+  "horseFrames": 270,
+  "damageDealt": 77,
+  "damageTaken": 0,
+  "initialNails": 10,
+  "spent": 3,
+  "finalNails": 7,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 4.699999995529652
+}

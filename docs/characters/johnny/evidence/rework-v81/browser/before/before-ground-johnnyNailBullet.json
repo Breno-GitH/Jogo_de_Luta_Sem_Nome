@@ -1,0 +1,123 @@
+{
+  "label": "before",
+  "move": "johnnyNailBullet",
+  "other": "goku",
+  "problem": "anti-air",
+  "mounted": false,
+  "calls": [
+    {
+      "id": "johnnyNailBullet",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyNailBullet",
+      "t": 33,
+      "accepted": true
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        608.7999999999997
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        540.3999999999995
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 8,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        395.9999999999991
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 8,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        260.29999999999944,
+        323.29999999999944
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 8,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        260.29999999999944,
+        323.29999999999944
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 8,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        260.29999999999944,
+        323.29999999999944
+      ]
+    }
+  ],
+  "hits": [],
+  "maxHoles": 0,
+  "maxExits": 0,
+  "gyroFrames": 0,
+  "horseFrames": 0,
+  "damageDealt": 0,
+  "damageTaken": 0,
+  "initialNails": 10,
+  "spent": 2,
+  "finalNails": 8,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 3.899999998509884
+}

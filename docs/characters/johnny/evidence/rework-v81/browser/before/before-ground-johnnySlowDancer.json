@@ -1,0 +1,164 @@
+{
+  "label": "before",
+  "move": "johnnySlowDancer",
+  "other": "luffy",
+  "problem": "offensive-entry",
+  "mounted": false,
+  "calls": [
+    {
+      "id": "johnnySlowDancer",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "stand_medium",
+      "t": 55,
+      "accepted": true
+    },
+    {
+      "id": "crouch_heavy",
+      "t": 85,
+      "accepted": true
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 10,
+      "state": "attack",
+      "assist": "action",
+      "horse": "approach",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        535.5000000000007
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 10,
+      "state": "attack",
+      "assist": "action",
+      "horse": "mounting",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        496.80000000000086
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 10,
+      "state": "hitstun",
+      "assist": "exit",
+      "horse": "leaving",
+      "health": [
+        918,
+        1000
+      ],
+      "positions": [
+        300,
+        458.10000000000076
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 10,
+      "state": "attack",
+      "assist": "action",
+      "horse": "leaving",
+      "health": [
+        918,
+        1000
+      ],
+      "positions": [
+        291.86940255267547,
+        393.6000000000006
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 10,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        918,
+        938
+      ],
+      "positions": [
+        291.86940255267547,
+        392.91255796630026
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 10,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        746,
+        938
+      ],
+      "positions": [
+        262.06601718225517,
+        392.91255796630026
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 40,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 62,
+      "blocked": false
+    },
+    {
+      "at": 101,
+      "move": "crouch_heavy",
+      "attacker": 0,
+      "damage": 62,
+      "blocked": false
+    },
+    {
+      "at": 171,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 57,
+      "blocked": false
+    },
+    {
+      "at": 205,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 53,
+      "blocked": false
+    },
+    {
+      "at": 240,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 62,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 0,
+  "maxExits": 0,
+  "gyroFrames": 68,
+  "horseFrames": 0,
+  "damageDealt": 62,
+  "damageTaken": 234,
+  "initialNails": 10,
+  "spent": 0,
+  "finalNails": 10,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 5.600000001490116
+}

@@ -1,0 +1,123 @@
+{
+  "label": "after",
+  "move": "johnnyTea",
+  "other": "dio",
+  "problem": "emergency-reload",
+  "mounted": true,
+  "calls": [
+    {
+      "id": "johnnyTea",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyNailBullet",
+      "t": 38,
+      "accepted": false
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 0,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "leaving",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        651.9999999999993
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 0,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "leaving",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        623.1999999999989
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 1,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "leaving",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        562.399999999998
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 1,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "leaving",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        402.39999999999776
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 1,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        402.39999999999776
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 1,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        402.39999999999776
+      ]
+    }
+  ],
+  "hits": [],
+  "maxHoles": 0,
+  "maxExits": 0,
+  "gyroFrames": 0,
+  "horseFrames": 0,
+  "damageDealt": 0,
+  "damageTaken": 0,
+  "initialNails": 0,
+  "spent": 0,
+  "finalNails": 1,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 5.5
+}

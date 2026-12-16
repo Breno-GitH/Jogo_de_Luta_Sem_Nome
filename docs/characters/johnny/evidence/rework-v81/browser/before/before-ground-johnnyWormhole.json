@@ -1,0 +1,145 @@
+{
+  "label": "before",
+  "move": "johnnyWormhole",
+  "other": "sasuke",
+  "problem": "remote-pressure",
+  "mounted": false,
+  "calls": [
+    {
+      "id": "johnnyWormhole",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyWormhole",
+      "t": 75,
+      "accepted": false
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        630.2500000000003
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        607.0000000000005
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 8,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        495.3999999999998
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 8,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        289.40000000000003,
+        352.40000000000003
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 8,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        862,
+        1000
+      ],
+      "positions": [
+        267.80316107653687,
+        352.40000000000003
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 8,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        803,
+        1000
+      ],
+      "positions": [
+        256.08963378212394,
+        352.40000000000003
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 106,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 59,
+      "blocked": false
+    },
+    {
+      "at": 139,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 59,
+      "blocked": false
+    },
+    {
+      "at": 172,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 59,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 1,
+  "maxExits": 1,
+  "gyroFrames": 0,
+  "horseFrames": 0,
+  "damageDealt": 0,
+  "damageTaken": 177,
+  "initialNails": 10,
+  "spent": 2,
+  "finalNails": 8,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 4.5
+}
