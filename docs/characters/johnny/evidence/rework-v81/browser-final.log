@@ -1,0 +1,12 @@
+
+Running 3 tests using 1 worker
+
+(node:18268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny-final-lesson.pw.mjs:46:1 › 8.0 records the complete uncut Final Lesson against three real opponents (1.1m)
+  ok 2 e2e\johnny81-resonance.pw.mjs:4:1 › 8.1 Golden Resonance is prepared by actual riding and uses one ordinary physical ball (43.6s)
+  ok 3 e2e\johnny81-resonance.pw.mjs:15:1 › 8.1 manual territorial decisions create a real landing contact and spaced Chain Hunt (39.0s)
+
+  3 passed (3.3m)
