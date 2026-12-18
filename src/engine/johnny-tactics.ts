@@ -1,5 +1,6 @@
 import { inputJohnnyResonance } from "./johnny-resonance";
 import { inputJohnnyArsenal } from './johnny-arsenal';
+import {inputJohnnySpatialArsenal} from './johnny-spatial-arsenal';
 import { johnnyCommand } from "./johnny-specials";
 import { inputJohnnyField } from "./johnny-field";
 import type { Fighter, Match } from "./combat";
@@ -172,6 +173,7 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     t = s.tactics;
   if(inputJohnnyArsenal(f,input))return true;
+  if(inputJohnnySpatialArsenal(f,input))return true;
   if(inputJohnnyResonance(f,input))return true;
   const independent=input.pressed.find(b=>b==="light"||b==="medium"||b==="heavy");
   if(independent && input.down && f.state==="attack" && f.stateFrame>=10 &&

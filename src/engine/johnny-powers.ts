@@ -234,7 +234,7 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     return;
   } else if (id === "johnnyNailBarrage" && !arsenalMoves.has(id))
     kind = johnnyMounted(f) ? "horseback" : "ground";
-  else if (id === "johnnyCrossfire")
+  else if (id === "johnnyCrossfire" && !arsenalMoves.has(id))
     kind = johnnyMounted(f) ? "horseback" : undefined;
   else if (id === "johnnyTea") kind = "ground";
   else if (id === "johnnySlowDancer" && !f.johnny!.horse.castMounted)

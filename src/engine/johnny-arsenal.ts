@@ -10,6 +10,7 @@ import { mainFloorHeight } from './arena-terrain';
 import { hasMainFloor } from './arena-layouts';
 import { johnnySolid } from './johnny-powers';
 import { johnnyCommand } from './johnny-specials';
+import {newJohnnySpatialArsenal,type JohnnySpatialArsenal} from './johnny-spatial-arsenal';
 
 export interface SpinArtillery {
   id:number; cast:number; seed:JohnnyShot; x:number; y:number; targetX:number; targetY:number;
@@ -17,14 +18,15 @@ export interface SpinArtillery {
   age:number; life:number; sky:boolean; delayed:boolean; hit:boolean; infused:boolean;
 }
 export interface JohnnyArsenal {
+  spatial:JohnnySpatialArsenal;
   serial:number;
   plan:null|{move:string;cast:number;age:number;fired:number;aim:number;charged:boolean;
     followAt:number;targetX:number;mode:'ground'|'sky'|'delayed';emergency:boolean;mounted:boolean};
   mortars:SpinArtillery[];
   contests:number;
 }
-export const newJohnnyArsenal=():JohnnyArsenal=>({serial:0,plan:null,mortars:[],contests:0});
-export const arsenalMoves=new Set(['johnnyNailBullet','johnnyNailBarrage','johnnyGoldenDrill']);
+export const newJohnnyArsenal=():JohnnyArsenal=>({spatial:newJohnnySpatialArsenal(),serial:0,plan:null,mortars:[],contests:0});
+export const arsenalMoves=new Set(['johnnyNailBullet','johnnyNailBarrage','johnnyGoldenDrill','johnnyTrackingHole','johnnyWormhole','johnnyCrossfire']);
 const locked=(f:Fighter)=>['hitstun','blockstun','grabbed','grabbing','getup','ko','cinematic','entrance','defeat','victory'].includes(f.state)||f.health<=0||!!f.match?.capture||!!f.match?.cinematicActive;
 const point=(f:Fighter)=>({x:f.x+f.facing*(johnnyMounted(f)?50:36),y:f.y-(johnnyMounted(f)?145:51)});
 const aim=(f:Fighter,i:InputFrame)=>i.up?i.direction===f.facing?-2:i.direction===-f.facing?-3:-1:i.down?1:0;
@@ -33,7 +35,7 @@ function consume(f:Fighter,b:'light'|'medium'|'heavy'){f.buffer.consume(b);f.buf
 export function beginJohnnyArsenal(f:Fighter,id:string){
  const s=f.johnny!,q=s.arsenal;
  q.plan=null;
- if(!arsenalMoves.has(id))return;
+ if(!['johnnyNailBullet','johnnyNailBarrage','johnnyGoldenDrill'].includes(id))return;
  q.plan={move:id,cast:s.cast,age:0,fired:0,aim:aim(f,f.input),charged:false,followAt:0,
    targetX:region(f,f.input),mode:f.input.up?'sky':'ground',emergency:id==='johnnyNailBullet'&&Math.abs(f.opponent!.x-f.x)<150,mounted:johnnyMounted(f)};
 }

@@ -7,6 +7,7 @@ import {
   type JohnnyNetwork,
 } from "./johnny-network";
 import {arsenalMoves} from './johnny-arsenal';
+import {preparedArsenalPoint} from './johnny-spatial-arsenal';
 import type { Fighter, Match } from "./combat";
 import type { InputFrame, Move } from "./types";
 import { emitJohnnyNail } from "./johnny-ammo";
@@ -159,6 +160,8 @@ export function addSpatialExit(
   return e;
 }
 export function preparedPoint(f: Fighter, high = false) {
+  const prepared=preparedArsenalPoint(f);
+  if(prepared)return {...prepared,y:prepared.y-(high?115:0)};
   const s = f.johnny!,
     q = s.field;
   const mark = s.tactics.mark;

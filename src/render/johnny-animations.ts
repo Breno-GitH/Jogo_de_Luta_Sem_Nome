@@ -296,7 +296,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
   if (
     f.state === "attack" &&
     f.moveId === "johnnyWormhole" &&
-    f.johnny?.field.network.self
+    (f.johnny?.field.network.self || f.johnny?.arsenal.spatial.shell)
   ) {
     a.update("johnnySelfShot");
     a.seekTick(f.stateFrame<6?f.stateFrame*2:f.stateFrame<16?12+(f.stateFrame-6)*2.2:34+(f.stateFrame-16)*.8);

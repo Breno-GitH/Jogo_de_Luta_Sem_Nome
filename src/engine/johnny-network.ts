@@ -1,4 +1,5 @@
 import type { Fighter } from "./combat";
+import {preparedArsenalPoint,johnnyShellMask,johnnyArsenalRemoteHurtboxes,transportArsenalNail} from './johnny-spatial-arsenal';
 import type { InputFrame, Rect } from "./types";
 import { overlaps } from "./types";
 import type { JohnnyShot } from "./johnny-team";
@@ -88,6 +89,7 @@ export const networkOf = (f: Fighter) => f.johnny!.field.network;
 export function preparedJohnnyBody(f: Fighter) {
   const s = f.johnny!;
   return !!(
+    preparedArsenalPoint(f) ||
     (s.tactics.mark &&
       validJohnnyPortal(f, s.tactics.mark.x, s.tactics.mark.y)) ||
     s.powers.holes.some((h) => h.ready && validJohnnyPortal(f, h.x, h.y - 45))
@@ -617,6 +619,7 @@ export function stepJohnnyNetwork(f: Fighter) {
 }
 /** Actual swept contact with the entrance. A transported nail keeps its ID, life and debit. */
 export function transportJohnnyNail(f: Fighter, p: JohnnyShot, volume: Rect) {
+  if(transportArsenalNail(f,p,volume))return true;
   const maze = networkOf(f).maze;
   if (
     !maze ||
@@ -643,6 +646,7 @@ export function transportJohnnyNail(f: Fighter, p: JohnnyShot, volume: Rect) {
 }
 /** The exact same mask is used by the renderer and physical body subtraction. */
 export function johnnyOccludedBody(f: Fighter): Rect | undefined {
+  const shell=johnnyShellMask(f);if(shell)return shell;
   const self = f.johnny?.field.network?.self;
   if (!self || f.state !== "attack" || f.stateFrame < 10 || f.stateFrame >= 34 ||
       self.mode === "feint" || self.mode === "transfer") return;
@@ -668,6 +672,7 @@ export function johnnySpatialBodyHurtboxes(f: Fighter, boxes: Rect[]): Rect[] {
 }
 /** Remote flesh remains punishable. The normal body is never made invulnerable. */
 export function johnnyNetworkHurtboxes(f: Fighter): Rect[] {
+  const arsenal=johnnyArsenalRemoteHurtboxes(f);if(arsenal.length)return arsenal;
   const self = f.johnny?.field.network?.self,
     r = f.johnny?.field.remote;
   if (

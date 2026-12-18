@@ -368,18 +368,23 @@ export function drawJohnnyPortals(
   const maze = network.maze;
   if (maze && maze.age >= 8)
     portal(c, sheets, maze.entryX, maze.entryY, maze.age);
+  const remoteArsenal=f.johnny!.arsenal.spatial.remotes;
+  for(const r of remoteArsenal){
+    c.save();c.globalAlpha=Math.min(1,r.age/6,((r.feint?16:24)-r.age)/6);
+    drawRemoteHand(c,sheets,r);c.restore();
+  }
   for (const e of f.johnny!.field.exits) {
     c.save();
     c.globalAlpha =
       Math.min(1, e.age / 8, e.life / 12) *
       (e.signal === "feint" ? Math.max(0.2, 1 - (e.signalTick ?? 0) / 15) : 1);
     portal(c, sheets, e.x, e.y, e.age, false);
-    if(e.signal==="feint" && (e.signalTick??0)<12)drawRemoteHand(c,sheets,{exit:e.id,x:e.x,y:e.y,direction:e.direction,age:8,aim:0,fired:false});
+    if(e.signal==="feint" && (e.signalTick??0)<12 && !remoteArsenal.some(r=>r.exit===e.id))drawRemoteHand(c,sheets,{exit:e.id,x:e.x,y:e.y,direction:e.direction,age:8,aim:0,fired:false});
     if (e.signal === "warning" || e.signal === "firing") {
       pixelSpin(c, sheets, 0, e.signalTick ?? 0, e.x, e.y, 0.28, e.direction);
       if (
-        (e.source === "crossfire" && (e.signalTick ?? 0) >= 6) ||
-        (e.source === "crossfire" && e.signal === "firing")
+        !remoteArsenal.some(r=>r.exit===e.id) && ((e.source === "crossfire" && (e.signalTick ?? 0) >= 6) ||
+        (e.source === "crossfire" && e.signal === "firing"))
       )
         drawRemoteHand(c, sheets, {
           exit: e.id,
@@ -497,7 +502,8 @@ export function drawJohnnyHud(
   const arsenalPlan=s.arsenal.plan;
   const execution=f.state==='attack'&&arsenalPlan?.move==='johnnyNailBullet'&&arsenalPlan.age>=9&&arsenalPlan.age<=22&&arsenalPlan.fired===1&&!arsenalPlan.followAt&&s.nails>0;
   const artillery=s.arsenal.mortars;
-  const detail = execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`ARTILHARIA ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : tactic.transfer
+  const spatial=s.arsenal.spatial;
+  const detail = spatial.shell ? `SHELL · ${spatial.shell.age<8?'PREPARA':spatial.shell.age<27?'OCULTAÇÃO PARCIAL':'RECUPERA'} · ${spatial.shell.orders}/2 RESPOSTAS` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`ARTILHARIA ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`ARSENAL · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/4 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
       ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`
@@ -535,9 +541,9 @@ export function drawJohnnyHud(
     c.fillStyle = "#67849e";
     c.fillRect(x + 95, 665, 110, 5);
     c.fillStyle = "#fff0bc";
-    c.fillRect(x + 95, 665, (110 * s.reload.progress) / 14, 5);
+    c.fillRect(x + 95, 665, (110 * s.reload.progress) / 8, 5);
     c.fillStyle = "#eadba7";
-    c.fillText(`RECARGA ${s.reload.loaded}/4`, x + 95, 682);
+    c.fillText(`RECARGA ${s.reload.loaded}/6`, x + 95, 682);
   }
   c.fillStyle =
     s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
