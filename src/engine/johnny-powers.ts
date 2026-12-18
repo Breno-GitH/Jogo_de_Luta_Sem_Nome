@@ -1,4 +1,5 @@
 import {arsenalMoves,johnnyArsenalShotMove,stepJohnnyCannon} from './johnny-arsenal';
+import {stepJohnnyArsenalBall,type ArsenalBall} from './johnny-gyro-arsenal';
 import {
   transportJohnnyNail,
   deflectJohnnyNetworkNail,
@@ -32,6 +33,7 @@ import {
 } from "./johnny-horse";
 
 export interface SteelBall {
+  arsenal?:ArsenalBall;
   projectilesStopped?: number;
   returnArmed?: boolean;
   returnAge?: number;
@@ -236,11 +238,8 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     kind = johnnyMounted(f) ? "horseback" : "ground";
   else if (id === "johnnyCrossfire" && !arsenalMoves.has(id))
     kind = johnnyMounted(f) ? "horseback" : undefined;
-  else if (id === "johnnyTea") kind = "ground";
   else if (id === "johnnySlowDancer" && !f.johnny!.horse.castMounted)
     kind = "mount";
-  else if (id === "johnnyGoldenTandem")
-    kind = johnnyMounted(f) ? "cavalry" : "recoil";
   else if (id === "crouch_heavy") kind = "launcher";
   else if (id === "crouch_medium") kind = "predator";
   if (kind && requestJohnnyAssist(f, kind) && id === "johnnyNailBarrage") {
@@ -426,6 +425,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
     if (t.mode === "withdraw" && t.tick >= 18) p.tusk = null;
   }
   for (const ball of p.balls) {
+    if(stepJohnnyArsenalBall(f,match,ball))continue;
     const home = ballHome(f, ball.slot),
       hand = gyroReleaseHand(f);
     if(ball.phase==="cinematic"||ball.phase==="resonance")continue;

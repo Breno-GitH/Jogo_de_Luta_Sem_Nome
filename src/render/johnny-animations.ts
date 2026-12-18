@@ -197,6 +197,10 @@ export const gyroAnimations: AnimationData = {
   pivot: { x: 128, y: 224 },
   scale: 1,
   clips: {
+    arsenalDeception:cel('gyro-arsenal',[0,1,2,4,5],[4,4,4,4,12],false,9),
+    arsenalFake:cel('gyro-arsenal',[0,1,2,3,5],[4,4,4,4,12],false,9),
+    arsenalPuppeteer:cel('gyro-arsenal',seq(6),[3,3,3,3,3,12],false,9),
+    arsenalInterception:cel('gyro-arsenal',seq(12),[2,2,2,2,5,14],false,9),
     idle: cel("gyro", seq(0), [8, 8, 8, 8, 8, 8], true, 2),
     forward: cel("gyro", seq(6), [6, 6, 6, 6, 6, 6], true, 2),
     backward: cel("gyro", seq(12), [6, 6, 6, 6, 6, 6], true, 2),

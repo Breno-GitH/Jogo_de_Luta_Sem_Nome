@@ -1,4 +1,5 @@
 import type { Fighter } from "./combat";
+import {inputJohnnyGyroArsenal} from './johnny-gyro-arsenal';
 import {preparedArsenalPoint,johnnyShellMask,johnnyArsenalRemoteHurtboxes,transportArsenalNail} from './johnny-spatial-arsenal';
 import type { InputFrame, Rect } from "./types";
 import { overlaps } from "./types";
@@ -363,17 +364,7 @@ export function orderJohnnyNetwork(
   return true;
 }
 export function inputJohnnyTeaSupport(f: Fighter, input: InputFrame) {
-  if (f.johnny!.reload.phase === "off" || f.johnny!.reload.phase === "recover")
-    return false;
-  const b = input.pressed.find((b) => ["light", "medium", "heavy"].includes(b));
-  return (
-    !!b &&
-    orderJohnnyNetwork(
-      f,
-      b === "light" ? (input.down?"guard":"ground") : b === "medium" ? "spiral" : "recoil",
-      input,
-    )
-  );
+  return inputJohnnyGyroArsenal(f,input);
 }
 function createMazeExits(f: Fighter) {
   const s = f.johnny!,

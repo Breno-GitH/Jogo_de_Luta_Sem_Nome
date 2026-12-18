@@ -1,6 +1,7 @@
 import { inputJohnnyResonance } from "./johnny-resonance";
 import { inputJohnnyArsenal } from './johnny-arsenal';
 import {inputJohnnySpatialArsenal} from './johnny-spatial-arsenal';
+import {inputJohnnyGyroArsenal,johnnyArsenalSkin} from './johnny-gyro-arsenal';
 import { johnnyCommand } from "./johnny-specials";
 import { inputJohnnyField } from "./johnny-field";
 import type { Fighter, Match } from "./combat";
@@ -174,9 +175,10 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
     t = s.tactics;
   if(inputJohnnyArsenal(f,input))return true;
   if(inputJohnnySpatialArsenal(f,input))return true;
+  if(inputJohnnyGyroArsenal(f,input))return true;
   if(inputJohnnyResonance(f,input))return true;
   const independent=input.pressed.find(b=>b==="light"||b==="medium"||b==="heavy");
-  if(independent && input.down && f.state==="attack" && f.stateFrame>=10 &&
+  if(!s.arsenal.gyro.visit && independent && input.down && f.state==="attack" && f.stateFrame>=10 &&
       !["johnnyGoldenTandem","johnnyTea"].includes(f.moveId) && !johnnyInterrupted(f) &&
       !f.match?.capture && !f.match?.cinematicActive && !johnnyCommand(f.buffer,independent)){
     const kind=independent==="light"?"recoil":independent==="medium"?(input.up?"launcher":"spiral"):"double";
@@ -229,6 +231,7 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
       f.buffer.consume("medium");
     }
   }
+  if(s.arsenal.gyro.visit)return false;
   const pressed = (button: "light" | "medium" | "heavy") =>
     input.pressed.includes(button) ||
     f.buffer.actions.some(
@@ -461,7 +464,7 @@ export function interceptJohnnyProjectiles(m: Match) {
     const a = s.assist,
       g = s.gyro;
     if (
-      a.kind === "guard" &&
+      !s.arsenal.gyro.visit && a.kind === "guard" &&
       !johnnyInterrupted(f) &&
       a.phase === "action" &&
       a.tick >= 8 &&
@@ -503,7 +506,9 @@ export function interceptJohnnyProjectiles(m: Match) {
 }
 /** Manual Golden Skin reduces one eligible hit; it never escapes a confirmed combo or removes stun. */
 export function johnnyGoldenSkin(f: Fighter, move: Move) {
+  const skin=johnnyArsenalSkin(f,move);if(skin<1)return skin;
   const s=f.johnny,a=s?.assist;
+  if(s?.arsenal.gyro.visit)return 1;
   if (!s || !a || a.kind!=="guard" || a.phase!=="action" || a.tick<8 || a.tick>25 ||
       a.launched || f.combo || johnnyInterrupted(f) || move.super || move.kind==="grab" ||
       move.level==="throw" || move.beam || move.damage>90) return 1;

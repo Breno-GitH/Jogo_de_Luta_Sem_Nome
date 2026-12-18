@@ -29,6 +29,7 @@ const layouts: Record<
   "johnny/self-shot-v7.png": { rows: 2, columns: 3, reference: 0, target: 74 },
   "johnny/arsenal-shooting-v9.png": {rows:2,columns:6,reference:0,target:74,packed:true},
   "johnny/arsenal-fx-v9.png": {rows:4,columns:6,reference:0,target:174,rowTargets:[174,60,95,145],effect:true,groundRows:[0,3],packed:true},
+  "johnny/gyro-arsenal-v9.png": {rows:3,columns:6,reference:0,target:135,packed:true},
   "johnny/entrance-v5.png": { rows: 2, reference: 0, target: 74 },
   "johnny/mounted-strikes-v5.png": {
     rows: 4,

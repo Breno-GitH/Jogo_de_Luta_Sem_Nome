@@ -1,4 +1,5 @@
 import {stepJohnnyResonance} from "./johnny-resonance";
+import {beginJohnnyGyroArsenal,newJohnnyGyroArsenal,stepJohnnyArsenalSkin} from './johnny-gyro-arsenal';
 import {beginJohnnySpatialArsenal,stepJohnnySpatialArsenal,newJohnnySpatialArsenal} from './johnny-spatial-arsenal';
 import {newJohnnyArsenal,beginJohnnyArsenal,stepJohnnyArsenal,clearJohnnyArsenal,type JohnnyArsenal} from './johnny-arsenal';
 import {
@@ -241,6 +242,7 @@ export function beginJohnny(f: Fighter, id: string) {
   beginJohnnyPower(f, id);
   beginJohnnyArsenal(f,id);
   beginJohnnySpatialArsenal(f,id);
+  beginJohnnyGyroArsenal(f,id);
   if (id === "johnnyTea") beginJohnnyReload(f);
   if (s.combo.window) {
     s.combo.window = 0;
@@ -263,6 +265,7 @@ export function auditJohnnyTeam(match: Match) {
       f.johnny.horse ??= newJohnnyHorse();
       f.johnny.arsenal ??= newJohnnyArsenal();
       f.johnny.arsenal.spatial ??= newJohnnySpatialArsenal();
+      f.johnny.arsenal.gyro ??= newJohnnyGyroArsenal();
     }
   if (
     match.phase !== "fight" ||
@@ -338,6 +341,7 @@ export function stepJohnny(f: Fighter, match: Match) {
   s.impacts = s.impacts.filter((x) => --x.life > 0);
   stepJohnnyCombo(f);
   stepJohnnyAssist(f, match);
+  stepJohnnyArsenalSkin(f);
   stepJohnnyTactics(f, match);
   stepJohnnyArsenal(f, match);
   stepJohnnySpatialArsenal(f, match);

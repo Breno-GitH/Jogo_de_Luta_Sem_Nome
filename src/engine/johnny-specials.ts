@@ -81,7 +81,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyTea: {
-    name: "Gyro's Protection: Emergency Tea",
+    name: "Gyro's Safe Haven",
     family: 2,
     button: "light",
     nails: 0,
@@ -107,7 +107,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyGoldenTandem: {
-    name: "Gyro: Absolute Checkmate",
+    name: "Gyro Zeppeli: The Master's Gambit",
     family: 2,
     button: "heavy",
     nails: 0,

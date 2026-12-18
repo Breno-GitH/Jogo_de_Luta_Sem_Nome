@@ -11,6 +11,7 @@ import { hasMainFloor } from './arena-layouts';
 import { johnnySolid } from './johnny-powers';
 import { johnnyCommand } from './johnny-specials';
 import {newJohnnySpatialArsenal,type JohnnySpatialArsenal} from './johnny-spatial-arsenal';
+import {newJohnnyGyroArsenal,type JohnnyGyroArsenal} from './johnny-gyro-arsenal';
 
 export interface SpinArtillery {
   id:number; cast:number; seed:JohnnyShot; x:number; y:number; targetX:number; targetY:number;
@@ -18,6 +19,7 @@ export interface SpinArtillery {
   age:number; life:number; sky:boolean; delayed:boolean; hit:boolean; infused:boolean;
 }
 export interface JohnnyArsenal {
+  gyro:JohnnyGyroArsenal;
   spatial:JohnnySpatialArsenal;
   serial:number;
   plan:null|{move:string;cast:number;age:number;fired:number;aim:number;charged:boolean;
@@ -25,7 +27,7 @@ export interface JohnnyArsenal {
   mortars:SpinArtillery[];
   contests:number;
 }
-export const newJohnnyArsenal=():JohnnyArsenal=>({spatial:newJohnnySpatialArsenal(),serial:0,plan:null,mortars:[],contests:0});
+export const newJohnnyArsenal=():JohnnyArsenal=>({gyro:newJohnnyGyroArsenal(),spatial:newJohnnySpatialArsenal(),serial:0,plan:null,mortars:[],contests:0});
 export const arsenalMoves=new Set(['johnnyNailBullet','johnnyNailBarrage','johnnyGoldenDrill','johnnyTrackingHole','johnnyWormhole','johnnyCrossfire']);
 const locked=(f:Fighter)=>['hitstun','blockstun','grabbed','grabbing','getup','ko','cinematic','entrance','defeat','victory'].includes(f.state)||f.health<=0||!!f.match?.capture||!!f.match?.cinematicActive;
 const point=(f:Fighter)=>({x:f.x+f.facing*(johnnyMounted(f)?50:36),y:f.y-(johnnyMounted(f)?145:51)});
@@ -39,7 +41,7 @@ export function beginJohnnyArsenal(f:Fighter,id:string){
  q.plan={move:id,cast:s.cast,age:0,fired:0,aim:aim(f,f.input),charged:false,followAt:0,
    targetX:region(f,f.input),mode:f.input.up?'sky':'ground',emergency:id==='johnnyNailBullet'&&Math.abs(f.opponent!.x-f.x)<150,mounted:johnnyMounted(f)};
 }
-export function clearJohnnyArsenal(f:Fighter){if(f.johnny)f.johnny.arsenal=newJohnnyArsenal();}
+export function clearJohnnyArsenal(f:Fighter){if(f.johnny){for(const b of f.johnny.powers.balls)delete b.arsenal;f.johnny.arsenal=newJohnnyArsenal();}}
 /** Orders are explicit inputs, not a render event or autonomous partner decision. */
 export function inputJohnnyArsenal(f:Fighter,i:InputFrame){
  const s=f.johnny,q=s?.arsenal;if(!s||!q||locked(f))return false;

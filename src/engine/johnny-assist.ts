@@ -1,4 +1,5 @@
 import type { Fighter, Match } from "./combat";
+import {stepJohnnyGyroVisit} from './johnny-gyro-arsenal';
 import { mainFloorHeight } from "./arena-terrain";
 import { johnnyStageMoving } from "./johnny-horse";
 import { johnnySolid } from "./johnny-powers";
@@ -359,6 +360,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
     a = s.assist,
     g = s.gyro;
   if (a.cooldown) a.cooldown--;
+  if(stepJohnnyGyroVisit(f,m))return;
   if (
     f.state === "dash" &&
     f.dashDirection === -f.facing &&
@@ -585,6 +587,8 @@ export function assistHand(f: Fighter) {
     g = s.gyro,
     t = a.coordinated ? a.tick * 2 : a.tick;
   if (a.riding) return { x: g.x + 45 * a.facing, y: g.y - 154 };
+  const order=s.arsenal.gyro.visit?.order;
+  if(order)return {x:g.x+(order.kind==='deception'?(order.age<12?-15:60):order.kind==='puppeteer'?20:45)*a.facing,y:g.y-(order.kind==='deception'?75:83)};
   if (a.coordinated) return { x: g.x + 54 * a.facing, y: g.y - 70 };
   if (a.kind === "launcher")
     return {

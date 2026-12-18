@@ -158,6 +158,9 @@ export function drawJohnnyPartner(
                                   : "gyroRelayCharge"
               : "cover";
     const animator = a.riding ? valkyrieAnim : gyroAnim;
+    const visit=s.arsenal.gyro.visit,order=visit?.order;
+    const arsenalClip=visit&&a.phase==='action'&&!a.riding
+      ?visit.pose==='deception'?(order?.variant==='fake'?'arsenalFake':'arsenalDeception'):visit.pose==='puppeteer'?'arsenalPuppeteer':'arsenalInterception':null;
     animator.update(
       a.riding
         ? a.phase === "exit"
@@ -167,9 +170,11 @@ export function drawJohnnyPartner(
               ? "cavalry"
               : "throw"
             : "gallop"
-        : clip,
+        : arsenalClip??clip,
     );
-    animator.seekTick(a.tick);
+    const poseTick=order?.kind==='deception'&&order.variant==='delay'
+      ?order.age<30?Math.min(10,order.age):12+order.age-30:visit?.poseTick??a.tick;
+    animator.seekTick(arsenalClip?poseTick:a.tick);
     body(c, sheets, animator, g.x, g.y, g.facing);
   }
   for (const ball of p.balls) {

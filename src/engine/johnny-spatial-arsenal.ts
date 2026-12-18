@@ -51,7 +51,7 @@ function consume(f: Fighter, i: InputFrame) {
   f.buffer.consume('jump');
 }
 export function preparedArsenalPoint(f: Fighter) {
-  const h = f.johnny?.arsenal.spatial?.mines.find(h => ['ready', 'warning'].includes(h.phase) && h.life > 25 && !h.contacted);
+  const h = f.johnny?.arsenal.spatial?.mines.find(h => ['ready', 'warning'].includes(h.phase) && h.life > 25 && !h.contacted && Math.abs(h.x-f.x)<=520 && hasMainFloor(f.match!.arena,h.x));
   return h ? { x: h.x, y: h.y - 48, source: 'hole' as const } : undefined;
 }
 export function beginJohnnySpatialArsenal(f: Fighter, move: string) {
