@@ -1,0 +1,19 @@
+{
+  "frames": 180,
+  "elapsedMs": 2968.5,
+  "averageFps": 60.6366851945427,
+  "frameIntervalsMs": {
+    "median": 16.69999999999709,
+    "p95": 16.80000000000291,
+    "max": 216.70000000000073
+  },
+  "simulationAndDrawMs": {
+    "median": 1.7999999970197678,
+    "p95": 2.4000000059604645,
+    "max": 4.299999997019768
+  },
+  "heapMiB": 54.85379409790039,
+  "horsePhase": "mounted",
+  "remaining": 90,
+  "notes": "Local headless Chrome, production preview. Includes actual requestAnimationFrame intervals; not a guarantee for other hardware or network latency."
+}

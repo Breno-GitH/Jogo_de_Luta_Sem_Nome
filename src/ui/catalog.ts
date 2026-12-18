@@ -13,6 +13,9 @@ export const roster: {
   status: string;
   prototype?: boolean;
 }[] = [
+  { id: 'johnny', name: 'Johnny Joestar & Gyro Zeppeli',
+    style: 'Zoner/mix-up. Munição tática, rastejamento, portais e assistências temporárias de Gyro.',
+      status: 'Recarga manual · Gyro contextual · Slow Dancer · Tusk ACT4' },
   {
     id: "yuta", name: "Yuta Okkotsu",
     style: "Espadachim de cooperação. Katana técnica e ataques coordenados com Rika.",
@@ -128,6 +131,26 @@ export function movesContent(id: CharacterId, b: Bindings) {
   const [light, medium, heavy] = [b.light, b.medium, b.heavy].map(keyLabel);
   const atk = `${light} / ${medium} / ${heavy}`;
   const moves: Record<CharacterId, string[]> = {
+    johnny: [
+      `Identidade|Absolute Spin Network: dez unhas, três buracos ACT2, quatro saídas ACT3 e duas Steel Balls físicas. Johnny rasteja; Gyro é uma assistência intermitente sob suas ordens, sem QTE ou IA ofensiva.`,
+      `Movimento|A/D rastejam; W dá salto curto; Shift é arrancada baixa. S+Shift: Nail Glide por 6 de Spin. ${light} nos quadros 8–18 dispara uma unha; ${medium} com uma saída preparada permite cancelar para Body Transfer. Corpos, piso e obstáculos continuam válidos.`,
+      `ACT1: Perfect Execution|↓→ + ${light}: primeiro tiro em 7 quadros. W mira alto, W+frente usa inclinação rasa e W+trás mira íngreme; S mira baixo. Novo toque em ${light} nos quadros 10–18 solicita outro tiro com nova mira. Uma unha por emissão. Prioridade limitada contra projétil leve, sem vencer Supers.`,
+      `Zeppeli's Ambush|↓→ + ${medium}: dois tiros e apoio independente de Gyro quando disponível, sem taxa extra de Spin. ${light} durante a preparação escolhe False Barrage de um tiro; ${medium} usa uma unha com duas bolas de ricochete; ${heavy} mantém dois tiros. Trás escalona os contatos. Johnny volta a agir enquanto Gyro conclui a ordem.`,
+      `Golden Rectangle: Second Chance|↓→ + ${heavy}: disparo pesado em 17 quadros, com prioridade finita. Erro em piso, obstáculo ou limite válido deixa crédito residual. S+${heavy} arma uma ameaça vertical; ACT2/ACT3 podem utilizar o ponto preparado. Contato físico com Steel Ball selecionada pode curvar a mesma unha ainda viva. Acertar não cria crédito adicional.`,
+      `ACT2: Predator's Domain|↓← + ${light}: até três buracos finitos. Segure ${light} na preparação para criar outro pago; repetir sem segurar comanda um existente. ${medium} na preparação seleciona Chain Hunt com ativações espaçadas de 20 quadros. ${heavy} seleciona Landing Trap no ponto preparado, com aviso e ameaça vertical curta. O buraco não prevê onde o alvo vai cair.`,
+      `ACT3: Dimensional Body Assault|↓← + ${medium}: Self-Shot e primeira mão remota reutilizam uma única unha. Disparo inicial remoto no quadro 16, sem uppercut. W seleciona a região superior. Novos toques após o primeiro tiro escolhem mão frontal, reversa (${medium}) ou baixa (${heavy}); W eleva a saída. Até três unhas emitidas, cada continuação com aviso próprio. Carne remota permanece vulnerável.`,
+      `Dimensional Refuge / False Manifestation|Shift nos quadros 10–26 finta a saída. Shift+direção com ponto preparado solicita deslocamento corporal validado por piso, obstáculos e adversário. O ← do comando básico não pede fuga automática. Apenas a parte realmente escondida perde sua hurtbox; o restante continua exposto.`,
+      `ACT3: Impossible Labyrinth|↓← + ${heavy}: quatro saídas persistem por até 210 quadros enquanto Johnny volta a agir. ${light} frontal, ${medium} superior, ${heavy} reversa, W+${heavy} baixa. Trocar saída deixa uma ameaça falsa sem dano e aviso verdadeiro de 8 quadros. Outras unhas pagas podem atravessar a entrada. W+Shift permite até duas reentradas manuais por 4 de Spin cada; mantém ID e vida, no máximo três passagens.`,
+      `Gyro: Absolute Checkmate|↓↓ + ${heavy}: apoio básico sem custo de barra ou unhas. ${light} Repulse, ${medium} Fortress com quatro pulsos finitos, W+${medium} anti-aéreo, ${heavy} duas Steel Balls. S+${light}/${medium}/${heavy} dá até três ordens por visita sem cancelar o ataque atual de Johnny. S+${medium} na seleção inicial usa Golden Skin para um contato elegível, sem apagar stun. W+${heavy} com Golden Spin preparado por deslocamento montado ativa Golden Resonance: 25 de Spin, uma bola reservada e Ball Breaker breve com um único impacto físico. A trajetória padrão desce para ameaçar o chão; W+trás+L mantém a cobertura alta.`,
+      `Cobertura e Golden Guard|Backdash próximo chama o recuo físico de Gyro, por 8 de Spin. ${medium} durante sua entrada troca o soco por uma defesa ativa: intercepta um único projétil pequeno elegível. Não protege de combos confirmados, feixes ou Supers.`,
+      `Steel Ball Return|Só duas bolas físicas, com retorno individual. Trás+${light} durante a recuperação de Gyro arma um retorno ofensivo por 8 de Spin: aviso de 18 quadros, um contato próprio, defensável pela direção real. Sem essa ordem, o retorno não causa dano. Saltar, defender e sair da trajetória continuam válidos.`,
+      `Gyro's Protection: Emergency Tea|↓↓ + ${light}: uma unha no quadro 14; segure ${light} para mais uma a cada 8 quadros, até seis. Soltar após a primeira inicia recuperação curta. ${light}/${medium}/${heavy} pede cobertura frontal, Fortress ou Repulse, conforme disponibilidade. Ingestão longa cura até 4%, cooldown 18 s e teto 12% por round. Interrupções não concedem frações de recarga.`,
+      `Slow Dancer: Cavalry Breaker|↓↓ + ${medium}: entrada física e embarque em cerca de 42 quadros, 20 de Spin e até cinco segundos montado. Contato inicial legítimo afasta o alvo. Repita para desmontar. ${medium} coice frontal, trás+${medium} traseiro, ${heavy} investida; S+${medium} patas baixas e S+${heavy} pisoteio. Golpes físicos gastam zero unhas. Deslocamento montado prepara Golden Spin.`,
+      `Especiais montados|↓→ J/K/L: Galloping Execution, Double Cavalry Crossfire com Valkyrie e Golden Gallop. ↓← J/K/L: Hunting Trail, Dimensional Evasion sem transportar o cavalo, Cavalry Nightmare. ↓↓ J/K/L: Dismount and Recovery, Controlled Dismount e Zeppeli Cavalry física. Apenas disparos reais consomem unhas.`,
+      `Fuga instintiva|O segundo golpe confirmado de um combo derruba Johnny da sela, preservando dano e stun. O cavalo foge e pode atingir uma vez por colisão; é possível defender ou evitar. Agarrões e Supers encerram a montaria com segurança.`,
+      `Corpo a corpo|Todos os normais no chão são físicos e gastam zero unhas. No ar: ${light} físico, ${medium} unha diagonal (1), ${heavy} Tusk descendente. S+${medium} após confirmação chama o launcher de Gyro. U agarra um alvo próximo.`,
+      `Arigato Gyro: The Final Lesson|R: 100 de Spin. A unha sai no quadro 48; só contato legítimo não bloqueado confirma a cinematográfica. Sem unhas comuns, há uma única unha emergencial exclusiva da Super. A lembrança da última batalha, a queda de Gyro e a quinta lição não causam dano ao adversário. Slow Dancer transmite a rotação; ACT4 rompe a barreira e retorna ao alvo real para dez impactos limitados. Sem QTE. Erro, defesa e interrupção encerram com recuperação.`,
+    ],
     yuta: [
       `Em pé|${light} Corte Curto · ${medium} Corte Diagonal · ${heavy} Corte Reforçado`,
       `Agachado|${light} Corte Baixo · ${medium} Varredura · ${heavy} Corte Ascendente`,

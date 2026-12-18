@@ -1,0 +1,520 @@
+{
+  "version": 8,
+  "created": "2026-12-05",
+  "status": "Final Lesson narrative artwork integrated; validation recorded separately",
+  "references": [
+    {
+      "url": "https://www.youtube.com/watch?v=XOdC5G4B-fc",
+      "author": "Dry.",
+      "status": "motion reference only; no extracted assets"
+    },
+    {
+      "url": "https://jojo-portal.com/anime/sbr/character/01/",
+      "status": "official identity reference only"
+    },
+    {
+      "url": "https://jojo-portal.com/anime/sbr/character/02/",
+      "status": "official identity reference only"
+    },
+    {
+      "source": "User-supplied Johnny and Gyro manga images",
+      "status": "design reference only; not redistributed as gameplay sprites"
+    },
+    {
+      "status": "Official Gyro/Valkyrie mounted anatomy study only; no extracted game sprites",
+      "url": "https://jojoasbr.bn-ent.net/character/character.php?chara=a2sbpxq8"
+    },
+    {
+      "url": "https://your-bizarre-adventure.fandom.com/wiki/Tusk_(Act_4)",
+      "status": "Secondary YBA mechanics reference; no imported sprites, code or audio"
+    },
+    {
+      "url": "https://your-bizarre-adventure.fandom.com/wiki/Spin",
+      "status": "Secondary YBA Spin reference; indexed text consulted, direct page access restricted"
+    },
+    {
+      "url": "https://your-bizarre-adventure.fandom.com/wiki/Tusk_(Act_4)/Combos_and_Tips",
+      "status": "Secondary combo ideas only; wiki itself flags reliability limitations"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WiCgAdt2kl0&t=143s",
+      "status": "Beatdown movement reference viewed in browser around 2:23â€“2:53; no downloads or extracted audio"
+    },
+    {
+      "source": "User-provided manga reference codex-clipboard-bdb0b96a-4bb2-4281-a71f-0f6d91312afd.png",
+      "author": "Hirohiko Araki / manga character designs; specific coloring credit not established",
+      "status": "Visual reference only; not redistributed as sprites. Pink Valentine and cyan/pink D4C guide the new narrative artwork."
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/sprites/johnny/movement-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/combat-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/reactions-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/air-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/tea-v1.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "path": "public/sprites/johnny/base.png",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "status": "asset original",
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "promptFile": "docs/characters/johnny/sprite-prompts.json",
+      "changes": "Original drawing from provided character references; alpha cleanup where needed; runtime cell registration only."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/specials-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/portals-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/crossfire-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/gyro-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tea-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act1-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act2-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act3-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "originGame": null,
+      "thirdPartySpriteImport": false,
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "path": "public/sprites/johnny/tusk-act4-v2.png",
+      "promptFile": "docs/characters/johnny/animation-prompts-v2.json",
+      "changes": "New authored anatomy and animation cels from approved models; original alpha preserved; runtime cel registration without body-part rotation."
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/slow-dancer-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mounted-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mount-transitions-v2.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/mounted-reactions-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "status": "asset original",
+      "changes": "Original horse/rider anatomy and animation; background and clipped-feather corrections generated before integration. Raw alpha preserved; fixed-scale runtime atlas. Valkyrie is prepared for the later cooperative routes.",
+      "path": "public/sprites/johnny/valkyrie-v1.png",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "promptFile": "docs/characters/johnny/horse-prompts-v1.json"
+    },
+    {
+      "path": "public/sprites/johnny/johnny-relay-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512Ã—384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-relay-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512Ã—384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/act4-super-v1.png",
+      "status": "asset original",
+      "creator": "Original raster artwork generated for M.S.F.D. with OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/scene-prompts-v1.json",
+      "changes": "New 24-cel library based on the original approved project masters. Real alpha retained. Fixed scale registration, anatomy and cell margins inspected in the game. ACT4 uses its own 512Ã—384 cinematic cells."
+    },
+    {
+      "path": "public/sprites/johnny/act4-impact-v2.png",
+      "status": "asset original",
+      "creator": "Original project pixel artwork generated using the integrated image tool",
+      "promptFile": "docs/characters/johnny/rework-v2-prompts.json",
+      "thirdPartySpriteImport": false,
+      "changes": "Twelve new complete-body uppercut/heavy-finisher cels based on the previously approved original model. Gutters repaired before integration. 185px canonical registration; no colossal scaling."
+    },
+    {
+      "path": "public/sprites/johnny/act4-rush-a-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "9549cb34974fbf2323a0df9d2ee20b15e68cf8ebbcfeb54dc9165a6be4cdca2b",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act4-rush-b-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "a58c0d38c28cebb0eb9981bffb5105b14ee3c9335e4142cfcb9a4f9c95d22ab7",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act4-pursuit-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "bc27ab31b8b449992f937472796d569a1acbe8e11befef39156036adf64a568e",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act4-heavy-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "1fc4e02d3600e81483d75cbfa02553c15b657057a9494210f9392bb11a057e66",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/act3-uppercut-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "01d3eb1dca291aef4d27fecaa30cb7f8801de7ffb7380ace385f792e6f2843b2",
+      "cels": 18,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/johnny-techniques-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "6e44dbbe15ddd887054ab282ed5f8cd4fb5defb349f18f7fbc7d3a4caf379cc4",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-tactics-v3.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v3-prompts.json",
+      "sha256": "92232d2df85d88d5ec75f10bb2cf02c1d6ed05038cf12a383532e45d9e8ead3a",
+      "cels": 24,
+      "changes": "New complete-body poses based on approved original masters; transparent margin repairs through the image generator. Actual loaded atlas alpha, margins and mirrored scale audited in Chrome. Effects rendered separately."
+    },
+    {
+      "path": "public/sprites/johnny/entrance-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "c7fb9460b7bc78ff2fc1327238ee9ce211532186dd8546c5adebbd0f5de861bd",
+      "cels": 12,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/gyro-cooperation-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "e3fa5316c642b1f07ab020f5b18d3665d9dfab5d2958da54f5ec31755b2fcb2e",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported. Background alpha cleanup through integrated image generation; verified alpha-zero empty space and preserved solid artwork; runtime isolation discards low-alpha fringe.",
+      "previousSha256": "635ad60747f3ab25e329a403a9d550deab0b9eb2db6bb4cb4150ef253201bfba"
+    },
+    {
+      "path": "public/sprites/johnny/johnny-physical-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "40e0d0818ed07c77827b216c68f7df3a9c715063494fed7e98f6f4244d2fad9d",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/mounted-motion-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "4a726cb64cc676684fc91dea81d8424b33c27636685fef855bdff23afda74b86",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/mounted-rider-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "649e066fe1df037e92c37a2ddfe6baee239b9e62a0b329ded0707058a3ea5557",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/mounted-strikes-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "ddb957c7ad797d7561cbf0380c06ebacc0c16274b2ebad04798b4fa8fd47ee6c",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/spin-fx-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "c333310f3004575de7acd9368379d334466a2f2b4f1e89478ec49da5a529598d",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/tusk-physical-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "3e110712160f0bd142c99064463c3bc5a0be450144cce3865cd7d87ceeb04a5a",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/valkyrie-actions-v5.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "promptFile": "docs/characters/johnny/rework-v5-prompts.json",
+      "sha256": "7b6e7177961c1da4a772b362f593520ba0537d5987b7ac01d02b8069d1ce9191",
+      "cels": 24,
+      "changes": "New authored complete poses; true alpha, shared pivots, nearest-neighbour registration. Larger 384x320 mounted cels. FX use maximum-row scale and a fixed center. No third-party sprites imported."
+    },
+    {
+      "path": "public/sprites/johnny/valentine-story-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "02d21cb7c740bf5aa95576acc7daf76b29bd5dae6c34511f95371e786e54ebb0",
+      "gameUsedCels": 12,
+      "brief": "Pink/magenta manga costume, blond ringlets, coat and physical reaction poses.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/d4c-story-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "e062a3b150887833582b58ebdc47b1f09b8a4a28443d5f34c78c128bf0a7d583",
+      "gameUsedCels": 12,
+      "brief": "Full redraw: narrow face, broad fin-like head projections, pink stitches, organic dark torso pattern; removed cross emblem, pink briefs and robotic knee pads. Shared 180px full height includes the long projections; body height stays comparable to Valentine.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed.",
+      "promptFile": "docs/characters/johnny/rework-v8-d4c-prompts.json"
+    },
+    {
+      "path": "public/sprites/johnny/ball-breaker-story-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "d9bf07ea3c428c9921e68fc54b7b68f9f90cfd1be3f3265df25391aecb104dce",
+      "gameUsedCels": 12,
+      "brief": "Lean hunched silhouette, wide lateral head brim, pink spots and dark mesh.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/final-lesson-acting-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "145eedc4ece7ed8e5a9faf8167ebbe471c533a09703422763e52ed90715d205b",
+      "gameUsedCels": 12,
+      "brief": "Johnny: six seated emotional body poses. Gyro: six last-throw/fall poses. Third source row of face studies is excluded from the game-used atlas and never displayed.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/slow-dancer-lesson-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "773fa700f991b2c9677085a18ad68ea11ba6eb0add13346841ab69243df857fc",
+      "gameUsedCels": 6,
+      "brief": "Six full-body hindleg kick poses matching approved tan horse, dark mane and turquoise tack.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    },
+    {
+      "path": "public/sprites/johnny/final-lesson-landscape-v8.png",
+      "status": "asset original",
+      "creator": "Original project artwork produced with integrated OpenAI image generation",
+      "thirdPartySpriteImport": false,
+      "originGame": null,
+      "sha256": "fc2cd7f5529ed7d224dd1ed7e522fd39f2c77c44f8bca8ef02b0703bf45187e8",
+      "gameUsedCels": 1,
+      "brief": "Original riverside prairie memory background, separated from gameplay terrain.",
+      "changes": "Separate new artwork; approved 43 PNGs unchanged. Body atlases use shared pivots, nearest-neighbour sampling and binary alpha at registration. No face close-ups loaded or displayed."
+    }
+  ],
+  "updated": "2026-12-15"
+}

@@ -1,0 +1,171 @@
+{
+  "label": "before",
+  "move": "johnnyCrossfire",
+  "other": "goku",
+  "problem": "persistent-network",
+  "mounted": false,
+  "calls": [
+    {
+      "id": "johnnyCrossfire",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyNailBullet",
+      "t": 44,
+      "accepted": false
+    },
+    {
+      "id": "johnnyTea",
+      "t": 70,
+      "accepted": true
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 10,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        591.9999999999993
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        527.1999999999989
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        404.799999999999
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 9,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        914,
+        963
+      ],
+      "positions": [
+        293.7282405089119,
+        374.79719746631605
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 9,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        848,
+        963
+      ],
+      "positions": [
+        286.6869062538933,
+        364.61484278756467
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 9,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        680,
+        963
+      ],
+      "positions": [
+        265.8193618831989,
+        364.61484278756467
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 73,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 66,
+      "blocked": false
+    },
+    {
+      "at": 85,
+      "move": "johnnyNail:1",
+      "attacker": 0,
+      "damage": 37,
+      "blocked": false
+    },
+    {
+      "at": 139,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 66,
+      "blocked": false
+    },
+    {
+      "at": 172,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 61,
+      "blocked": false
+    },
+    {
+      "at": 205,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 56,
+      "blocked": false
+    },
+    {
+      "at": 238,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 51,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 0,
+  "maxExits": 4,
+  "gyroFrames": 0,
+  "horseFrames": 0,
+  "damageDealt": 37,
+  "damageTaken": 300,
+  "initialNails": 10,
+  "spent": 1,
+  "finalNails": 9,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 3.600000001490116
+}

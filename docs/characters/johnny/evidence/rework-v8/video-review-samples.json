@@ -1,0 +1,677 @@
+{
+  "method": "Native browser video decoding; three chronological samples from each complete BOT recording. Review contact sheets are extracted gameplay frames, not concept art.",
+  "samples": [
+    {
+      "file": "bot-asta-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-asta-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-ben-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-dio-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-goku-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-luffy-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-sasuke-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-xebec-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p1-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p1-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p1-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p1-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p1-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p1-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p2-classico.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p2-classico.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p2-classico.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p2-interativo.webm",
+      "requested": 1,
+      "actual": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p2-interativo.webm",
+      "requested": 2,
+      "actual": 2,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "bot-yuta-p2-interativo.webm",
+      "requested": 3,
+      "actual": 3,
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

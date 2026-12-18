@@ -1,0 +1,21 @@
+{
+  "url": "http://127.0.0.1:3001",
+  "version": "acfb64c0a90e33be2a207e85",
+  "counts": [
+    687,
+    687
+  ],
+  "fightFrames": [
+    430,
+    430
+  ],
+  "matchingStepHashes": 687,
+  "commands": [
+    "johnnyNailBullet",
+    "johnnyTea",
+    "johnnyCrossfire"
+  ],
+  "assisted": true,
+  "maxSpent": 3,
+  "divergences": 0
+}

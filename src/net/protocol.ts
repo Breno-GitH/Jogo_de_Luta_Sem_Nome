@@ -2,7 +2,7 @@ import type { InputFrame } from "../engine/types";
 import type { MatchState } from "../engine/state";
 import type { ArenaId, ArenaMode } from "../engine/arenas";
 export const PROTOCOL = 6;
-export const ONLINE_CHARACTERS = ["samurai", "dio", "goku", "luffy", "sasuke", "kaneki", "ben", "xebec", "asta", "yuta"] as const;
+export const ONLINE_CHARACTERS = ["samurai", "dio", "goku", "luffy", "sasuke", "kaneki", "ben", "xebec", "asta", "yuta", 'johnny'] as const;
 export type OnlineCharacter = (typeof ONLINE_CHARACTERS)[number];
 export const INPUT_DELAY = 6;
 export const MAX_AHEAD = 90;
@@ -96,6 +96,7 @@ export function validInput(value: unknown): value is InputFrame {
   const extended = "omnitrix" in value;
   const flying = "up" in value;
   const skipping = "skipIntro" in value;
+  if("nailHeld" in value){if(typeof value.nailHeld!=="boolean")return false;keys.push("nailHeld");}
   if(skipping) keys.push("skipIntro");
   if (extended) keys.push("omnitrix");
   if (flying) keys.push("up");

@@ -1,0 +1,77 @@
+{
+  "scope": "Restore exact-hash art protection after already integrated characters; no original Goku freeze replacement",
+  "files": {
+    "src/engine/bot.ts": {
+      "baseline": "0c3a5f1be8210a087fd11b16c6386887502a866835d440d3504effb4c20ac07b",
+      "current": "5581595bdb332e3370ebf570dd2bd0ad7a36d8d1b567a2d0910296cd400dceb1",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "66c99c38b42c95458b0c755ec388dad6b85241982d4ac47c76016e349673426b",
+      "reason": "8.1 changes only the Johnny-specific decisions: held partial reload, prepared spatial retreat and mounted Golden Resonance. The frozen 8.0 opponent BOT is retained for the mechanical comparison."
+    },
+    "src/engine/characters.ts": {
+      "baseline": "49a870d85ddd10eb2d68332996192b3a1950b3ab549e8a4f33abd43c924be77a",
+      "current": "5aa294a8d2438db5ec02f944736b0abfe394cf9b04db2bea2e230230a2265c2f",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "5aa294a8d2438db5ec02f944736b0abfe394cf9b04db2bea2e230230a2265c2f",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    },
+    "src/engine/combat.ts": {
+      "baseline": "ed1676686f0e2b68ab9e730a4f1e58a5d99c6d0b4146e956b2aaaf6d02eb5f7b",
+      "current": "1188a59794e82cd0b9280bdd5c6da370f01bd7e78509d577a92369c0568fd6bb",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "1188a59794e82cd0b9280bdd5c6da370f01bd7e78509d577a92369c0568fd6bb",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    },
+    "src/engine/geometry.ts": {
+      "baseline": "c0a9f249624e3550a3e7db4e6ea45e4b380e0c008b73409a7a16bcf7d626318c",
+      "current": "c0414aeb25c3d1ad329ec3f3703b2c31dae6baef53592102e2f38e36088b8cec",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "c0414aeb25c3d1ad329ec3f3703b2c31dae6baef53592102e2f38e36088b8cec",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    },
+    "src/engine/input.ts": {
+      "baseline": "a03d90a5eec3424bd8372acd3a7947408e30d36136f9aa8092bd22c7ed96f127",
+      "current": "a00b79c95fbf814da1231f3b20069ed953a4f762969e924951b4ff107d2758d0",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "a00b79c95fbf814da1231f3b20069ed953a4f762969e924951b4ff107d2758d0",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    },
+    "src/engine/lifecycle.ts": {
+      "baseline": "ab76e858b33e5613daff0cfd00c48c7646be91a25f844aab6bc7a05cb2dc8b65",
+      "current": "a860be29042f1ed639d9673125bd9bf0d856946e3f5b5c4917c39c66c9c4f3e6",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "a860be29042f1ed639d9673125bd9bf0d856946e3f5b5c4917c39c66c9c4f3e6",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    },
+    "src/engine/state.ts": {
+      "baseline": "1c97abf7a8f7b7ad163bf91b0f63a54292d51766803bd010f7e3a5f8b8328ac2",
+      "current": "4a7eb047965ed62a6df194327a4ae168c992a2c430571ea3be57ce8dcf649e3f",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "4a7eb047965ed62a6df194327a4ae168c992a2c430571ea3be57ce8dcf649e3f",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    },
+    "src/engine/temporal.ts": {
+      "baseline": "787d6ab494975299168bd7fa9c9171396af1445def4b448f2ce787bc3c9c97b3",
+      "current": "6b21b9731dbce6b40196174f3899501e4dff534ade32c186a235903110eef357",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "6b21b9731dbce6b40196174f3899501e4dff534ade32c186a235903110eef357",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    },
+    "src/engine/types.ts": {
+      "baseline": "f11f713bbf8e86186d53542d53ed343fc3d8e3ded8a3d4d1b6971cbc56c95c96",
+      "current": "5c625d1e9009e44b6014f17c46bd6da6bcad3484ed085f1bbb1f0df5f60a8874",
+      "normalization": "lf",
+      "startingCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+      "startingCanonical": "5c625d1e9009e44b6014f17c46bd6da6bcad3484ed085f1bbb1f0df5f60a8874",
+      "reason": "Existing shared engine preserved exactly from the reviewed starting 8.0 commit; the older Goku ledger predates Yuta/Johnny integration. No gameplay modification to this file in 8.1."
+    }
+  }
+}

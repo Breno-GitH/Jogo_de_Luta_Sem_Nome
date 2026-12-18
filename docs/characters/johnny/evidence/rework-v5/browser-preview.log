@@ -1,0 +1,47 @@
+
+Running 12 tests using 1 worker
+
+(node:18668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\johnny-base.pw.mjs:20:1 › Johnny movement reference: real menu, keyboard, crawl, retreat and short hop (46.9s)
+  ok  2 e2e\johnny-base.pw.mjs:122:1 › registered cels have clean alpha, stable baseline and mirrored geometry (35.0s)
+  ok  3 e2e\johnny-horse.pw.mjs:4:1 › records an actual mounted combo, fall and escape from deterministic player inputs (35.3s)
+  ok  4 e2e\johnny-horse.pw.mjs:120:1 › Slow Dancer is summoned with real keyboard input and has mounted attacks (40.3s)
+  ok  5 e2e\johnny-horse.pw.mjs:175:1 › two real combo contacts dismount Johnny without softlock, followed by a visible fleeing horse (32.5s)
+  ok  6 e2e\johnny-performance.pw.mjs:3:1 › mounted combat runs on actual animation frames with bounded presentation cost (34.2s)
+  ok  7 e2e\johnny-powers.pw.mjs:7:1 › approved Tusk models execute the real special attacks, portals and two physical Steel Balls (32.7s)
+  ok  8 e2e\johnny-scenes.pw.mjs:15:1 › Johnny 3.0 has no permanent partner or QTE, and the six mixups remain ordinary playable combat (40.4s)
+  ok  9 e2e\johnny-scenes.pw.mjs:184:1 › manual tea reload grants one unit per complete sip, can stop partially and preserves healing (32.2s)
+  ok 10 e2e\johnny-scenes.pw.mjs:236:1 › ACT4 3.0 beatdown has original full-body poses, correct rendered scale, both facings and uninterrupted video (50.0s)
+  ok 11 e2e\johnny-tactics.pw.mjs:8:1 › Johnny 3.0 real gameplay: nine commands, strategic Gyro calls and defensible mobility on both sides (1.7m)
+  x  12 e2e\johnny-v5.pw.mjs:7:1 › Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and full ACT4 (2.2m)
+
+
+  1) e2e\johnny-v5.pw.mjs:7:1 › Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and full ACT4 
+
+    Error: expect(received).not.toContain(expected) // indexOf
+
+    Matcher error: received value must not be null nor undefined
+
+    Received has value: undefined
+
+      375 |       expect(row.last?.reason).toBe("finished");
+      376 |     }
+    > 377 |     expect(row.states).not.toContain("grabbed");
+          |                            ^
+      378 |   }
+      379 | });
+      380 |
+        at C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\e2e\johnny-v5.pw.mjs:377:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\johnny-v5.pw.mjs-Johnny-5--9a284-ro-ammo-panic-and-full-ACT4\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\johnny-v5.pw.mjs-Johnny-5--9a284-ro-ammo-panic-and-full-ACT4\error-context.md
+
+  1 failed
+    e2e\johnny-v5.pw.mjs:7:1 › Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and full ACT4 
+  11 passed (10.2m)

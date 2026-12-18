@@ -1,0 +1,923 @@
+{
+  "codeCommit": "650badace81ecf75808abe1b7337d6d6b540d7e2",
+  "engine": "811636d231a19805eca9aa80",
+  "before": {
+    "referenceCommit": "85f62db5aee77349d210d2eeeace27e1b92ecb41",
+    "compiledCommit": "569401b",
+    "note": "git diff 569401b..85f62db -- src public server is empty; only earlier evidence changed."
+  },
+  "after": {
+    "sourceCommit": "650badace81ecf75808abe1b7337d6d6b540d7e2",
+    "url": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/"
+  },
+  "controls": {
+    "sourceCommit": "a17adfb",
+    "note": "Selection/keyboard/crawl/hop/mounted controls passed before the later isolated Resonance trajectory and cost adjustment."
+  },
+  "counts": {
+    "videos": 42,
+    "frames": 138
+  },
+  "media": [
+    {
+      "file": "browser/after/after-ground-johnnyCrossfire-f12.png",
+      "bytes": 1915488,
+      "sha256": "6e84c7d37411702b12681424a593b82649a1de2bf14b8a658078466c64a9e855"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyCrossfire-f20.png",
+      "bytes": 1909340,
+      "sha256": "44f25c44614466cfc2b4d3a6f5282136fbe2fda6a0ed44da699feb1c55d66b20"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyCrossfire-f35.png",
+      "bytes": 1911173,
+      "sha256": "4c286637a50e576e1a04284a7c68d4049d4c2bd29bb3121dd34862c07ec4da80"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyCrossfire.png",
+      "bytes": 1909406,
+      "sha256": "653d37a032efefe315811d3488c36d2c9813d0329fa05a006260d8d817c17525"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyCrossfire.webm",
+      "bytes": 995064,
+      "sha256": "598f84cece469eadad3f06b2bd58c8658384a71ce8ecfbecfebbcb632f7826d9"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenDrill-f17.png",
+      "bytes": 1909264,
+      "sha256": "d5d89b55860f9ae8aa4834939c9623f43c37b00c897c16032547d3d9a136fa29"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenDrill-f30.png",
+      "bytes": 1907752,
+      "sha256": "7598c6bdc7276059a8aec8f44c828569c2297bb09b0d2bed3dc27fcfaf96cd1a"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenDrill-f60.png",
+      "bytes": 1910237,
+      "sha256": "1d7518b07564ab5c74e4354aeadfad854dd60d65bb151df201455983eb098526"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenDrill.png",
+      "bytes": 1906408,
+      "sha256": "b2febf81b0038d009dd8f62a7f7ec0a65b6b0b6b2f4dfa59a3ffdc26c4ae8459"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenDrill.webm",
+      "bytes": 1037285,
+      "sha256": "700ccf00bb309fb67253921e7d040d072e870365e3278e2040716a013eb29eca"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenTandem-f35.png",
+      "bytes": 1916678,
+      "sha256": "860b54951cf886b8717433f9cb93213b1f4f317dff1b1b8c246d958c728bc246"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenTandem-f45.png",
+      "bytes": 1923956,
+      "sha256": "3af2c77104e08749ab36e72fc96c30d891518dff571445a3c3e507bb97386d39"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenTandem-f8.png",
+      "bytes": 1925463,
+      "sha256": "9d7aff834271d1593da8b03ee51982a0b84180a8006069ecb364871706d1aaee"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenTandem.png",
+      "bytes": 1917517,
+      "sha256": "2a9c07ff81442cc9d426bca166b1d5783333e2ebf16be621c9d550c9d955f641"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyGoldenTandem.webm",
+      "bytes": 1037098,
+      "sha256": "38fdc1bd75be4c9ef82c60e3787741c9d24e51b477bfd8f025d60a9ea03170b4"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBarrage-f15.png",
+      "bytes": 1923730,
+      "sha256": "6c88be9a499e6586f229d581d8a47142032e376a04bc6853bff430644af21ba3"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBarrage-f25.png",
+      "bytes": 1924650,
+      "sha256": "ea5559f6218f97c817c51657573f2a915909b72d945f3a586cfad44d1a098175"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBarrage-f9.png",
+      "bytes": 1925153,
+      "sha256": "14708d117ba3e1bf9dd0ef1c9525daecb8350cb63010914062acd17b8fda18b7"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBarrage.png",
+      "bytes": 1918887,
+      "sha256": "def7146ca3c0352458c5b3ea47d41b63b54ab73d6ca20ecf6ad886e91a49c88e"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBarrage.webm",
+      "bytes": 1019278,
+      "sha256": "271169e5f2f14b7931d1fbd5c1cb81523d2032627ba973d514f892d0d53db5fc"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBullet-f14.png",
+      "bytes": 1909312,
+      "sha256": "90292f90840b2680606a1603b47fe7386ccd921446c17385394bce97743325d2"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBullet-f25.png",
+      "bytes": 1910058,
+      "sha256": "3c1457404b2685138e5b18d0d3a84c545947af0a44b04782acfa84eabf0d0638"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBullet-f7.png",
+      "bytes": 1907529,
+      "sha256": "d4a688c6167696bd3707db77a8db5af331dc06e3d9d0799643997036133bf38f"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBullet.png",
+      "bytes": 1907601,
+      "sha256": "b516cc8e585941e4b8fdc6d5c59f40d22107798681714ff872d8b70f540126e3"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyNailBullet.webm",
+      "bytes": 1345126,
+      "sha256": "2130d99d74a90baaba497597724aa7a0fa2cfb3913b371b90697eed1dfe66b55"
+    },
+    {
+      "file": "browser/after/after-ground-johnnySlowDancer-f24.png",
+      "bytes": 1920282,
+      "sha256": "b262887330f5c60599c73fb0013ab3f6e3f5a4deed705bcf6dc695024958051e"
+    },
+    {
+      "file": "browser/after/after-ground-johnnySlowDancer-f42.png",
+      "bytes": 1919085,
+      "sha256": "e551bea44ff70fe9de859eb107854ad9b5f475474c73b8c74f64d8b4fc4136ab"
+    },
+    {
+      "file": "browser/after/after-ground-johnnySlowDancer-f72.png",
+      "bytes": 1919217,
+      "sha256": "3f9befbfd514e4cd56b63afb4f90618eaf08ab330d4909f5930a24446c941e97"
+    },
+    {
+      "file": "browser/after/after-ground-johnnySlowDancer.png",
+      "bytes": 1907503,
+      "sha256": "462849a886c2eba3567d8089130b04972c9e59a4853f7e7d349239c5e767dff0"
+    },
+    {
+      "file": "browser/after/after-ground-johnnySlowDancer.webm",
+      "bytes": 1203844,
+      "sha256": "64c4d578e574baef16aa1e4c43ce9caf3b0379748b6661c1edb0bf1ccc2eee4c"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTea-f14.png",
+      "bytes": 1908362,
+      "sha256": "7dfd8a51a861cf652d0e093207a21508462c60d00dc98d49478a476e317b36ef"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTea-f27.png",
+      "bytes": 1910228,
+      "sha256": "56d3ff154fe18e6e8e1e410b753a56e5157c68474a8df1bd6b184be16675c912"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTea-f40.png",
+      "bytes": 1908638,
+      "sha256": "ef60eeb28e91af72861e60c116eb1ed44887e5ba77a321ad70bcbb6e730a9458"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTea.png",
+      "bytes": 1909794,
+      "sha256": "7bfe33f0ff55cd497fc28fabdc919d5e2ed7dc28d55e5cb48c5d6a35e8428df7"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTea.webm",
+      "bytes": 1001926,
+      "sha256": "7f9162310f7d3172369d3670511cca6954e0a0f832b00d83eb4b10fedaa66d14"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTrackingHole-f100.png",
+      "bytes": 1885466,
+      "sha256": "1683aab06f774a3c393fae4279df4cdbca2c63ad4498cefa3ef1dfa093cf7232"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTrackingHole-f140.png",
+      "bytes": 1886700,
+      "sha256": "7f3b4835a0e0cd844a74df8dd8f500034215167f63c7ba48307dddebd6e7541b"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTrackingHole-f26.png",
+      "bytes": 1884335,
+      "sha256": "95d517e7ee88e7f221d57d925c79a65f274c5be6c9be7df006f6187ea53d8cba"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTrackingHole.png",
+      "bytes": 1884797,
+      "sha256": "65dfcf4f0e6df11d40918472049897011ad8343fa56dd90753dae2fb75172e8a"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyTrackingHole.webm",
+      "bytes": 1098901,
+      "sha256": "8b7261b1cc78c10e24cf1e4b1dcda2a8ce1969cb483a01417f58c5ad3e773ca7"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyWormhole-f10.png",
+      "bytes": 1908396,
+      "sha256": "b8b0a2a6ae31e31fa460725f7c2946c8c770f6f0a23d90804c4655a3a42c79be"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyWormhole-f16.png",
+      "bytes": 1908727,
+      "sha256": "b05a97c0c212d491d34abcc82193cbad0bef977c143ea51decd1381c9aa6b31c"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyWormhole-f28.png",
+      "bytes": 1911828,
+      "sha256": "62fbf6cd7e98e7d959a521ae6b0054ecd662fd7f103909d5f107a2b15daf1a2e"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyWormhole.png",
+      "bytes": 1914135,
+      "sha256": "92554a3efeca26cd18ff40b46984b021fb110dc36ad8e9abf3e997af30d09918"
+    },
+    {
+      "file": "browser/after/after-ground-johnnyWormhole.webm",
+      "bytes": 1060770,
+      "sha256": "a70eec2b7c1a757480f1a8b19e813530dc195f479b2eaf0ac569a5a03a193669"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyCrossfire-f12.png",
+      "bytes": 1919391,
+      "sha256": "90eb8917b137b95a0c7439d5daabcb9c814331c8beb544cbd9dd227fbae5c0af"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyCrossfire-f20.png",
+      "bytes": 1913786,
+      "sha256": "323ea8bb3bd137a477cdc033c5a435f3493432229185ca956b4bab130c31f328"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyCrossfire-f35.png",
+      "bytes": 1919835,
+      "sha256": "aaaeecc99789f4fdcfa0b427ff3379a826da3d0f00fc2d5dfb8ef6bce15cb838"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyCrossfire.png",
+      "bytes": 1903839,
+      "sha256": "f84aa6ba253cdb40f764a214c09c01c7d26273ad43432c1a10f0f7118bedf367"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyCrossfire.webm",
+      "bytes": 1012836,
+      "sha256": "5202da4c073afa742e5de3a8a326219b18f8b04e663a9b43085b05b1bb5be377"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenDrill-f17.png",
+      "bytes": 1908867,
+      "sha256": "786c538592a0169696174245027887bfbe9b8fd03149883e256324be40e47278"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenDrill-f30.png",
+      "bytes": 1909564,
+      "sha256": "7091b366254972bf4910e1273e6fa68a92d503047e278ba02682578755adcfec"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenDrill-f60.png",
+      "bytes": 1909499,
+      "sha256": "56681cc925f6ea774427ce138578f7abd2e0ef6766f8cdc64c1964cfe436506b"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenDrill.png",
+      "bytes": 1909189,
+      "sha256": "ce91290f7507179f2f5f85f9f4feecf4a0a26cb51ddd278ca28600a3f68651c4"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenDrill.webm",
+      "bytes": 1067645,
+      "sha256": "5a2a1bf007a9a5832a1b42774343fbda2f91603107c07e6cb27913d142d7a87e"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenTandem-f35.png",
+      "bytes": 1920124,
+      "sha256": "15417da7c893733889d45d57afec0bd2ca8bbcb3186dc55804515da3e33d5eb1"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenTandem-f45.png",
+      "bytes": 1917628,
+      "sha256": "c800fc0e1b880813dac7b40bbf7cdfffd9a51af287ef5c413d3fd01b3872bace"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenTandem-f8.png",
+      "bytes": 1934199,
+      "sha256": "013654ebe189afdd421188187495972afc135cd447db4efae72f4aa37e515c60"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenTandem.png",
+      "bytes": 1912724,
+      "sha256": "1dbd0e62b508756b82be4798237815fba72833c9c4ee03a785bac2d01d9e4241"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyGoldenTandem.webm",
+      "bytes": 926717,
+      "sha256": "f79d40c77ac02f0e83a855c6fcff4cdd7d4ce4c978c63235c8e4874f873c861a"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBarrage-f15.png",
+      "bytes": 1918846,
+      "sha256": "b6e4dad10c8e25f57ab4dadb4ac3d7a9526290da7cc32e7617c662a16893b459"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBarrage-f25.png",
+      "bytes": 1919283,
+      "sha256": "1875364134fdd491d4256bd5205dd15bc64a77ca00f53ff3e2b807585ced1f5f"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBarrage-f9.png",
+      "bytes": 1920086,
+      "sha256": "0953d8fffcb6e2b16b42517381c38dd4d3523db39ecb9bc8291b4a6fdd3a17ef"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBarrage.png",
+      "bytes": 1921923,
+      "sha256": "4202ef85647762db20a4e9e8ef4ba90a1848bf2d74da587a96d588d17fbe15f3"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBarrage.webm",
+      "bytes": 919542,
+      "sha256": "f0aac557202c2cef30cc91a44874e179a7274f8b4ebd9f8df9f503bd217120a6"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBullet-f14.png",
+      "bytes": 1911450,
+      "sha256": "a828a47a79e0c4dd0ffeae1512ea267cafe92e9306f6ccdaef88e302e77bf51e"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBullet-f25.png",
+      "bytes": 1911662,
+      "sha256": "35ff2a437cfd5398d19a1f1a96cb41c342bd8082ea35b4eeaa665ae399110174"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBullet-f7.png",
+      "bytes": 1909556,
+      "sha256": "5605ff36be209674a5d5a3e74a4b2131730e26b0cbbb5325a9fede3533d69416"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBullet.png",
+      "bytes": 1910438,
+      "sha256": "234bcf018b8ebb0069b86a0f64ee9310417003b3c168e418d899ac5d10ff75ac"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyNailBullet.webm",
+      "bytes": 1185344,
+      "sha256": "764148c70841d6f788d66c1b3ea3c67c899488bc8291900386e47cd9c2f1f108"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnySlowDancer-f24.png",
+      "bytes": 1917742,
+      "sha256": "10ac7aba7a495ab1bdcaed99528ec5cf6553f9a252c832fc13ed40cb9af1594c"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnySlowDancer-f42.png",
+      "bytes": 1916668,
+      "sha256": "66aedaee9f2c8b18e6b64db7cd433b1b98d1e816da3a568ec92983feb5ef8ac7"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnySlowDancer-f72.png",
+      "bytes": 1918340,
+      "sha256": "85a633cecd9a0eeecb1e3ab93396accc4994bb4eb2c73980ab3576a35b10c427"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnySlowDancer.png",
+      "bytes": 1907526,
+      "sha256": "a0a13fdce2e87e57f89cbc6fcd1a14cfcb421ea5bc734258bb5657345dd24e43"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnySlowDancer.webm",
+      "bytes": 1058988,
+      "sha256": "d44666cda4241b493589fbdc70c92be41f6b8e752d0e7599c853e5bf0f1b616f"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTea-f14.png",
+      "bytes": 1911908,
+      "sha256": "80e5370208284a4d265441796dcf58cabfbd7c4c1f007a7b6785c011476247b5"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTea-f27.png",
+      "bytes": 1911568,
+      "sha256": "59efa3f1ac321cbdca5bd5443f0d07f554524a6c55137e34ee22309c88090931"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTea-f40.png",
+      "bytes": 1913529,
+      "sha256": "36b231dc2650752775cff7f5fc5744949dcb77b1e8249786cd2e482ab5ec14e0"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTea.png",
+      "bytes": 1904228,
+      "sha256": "a80f5a7eee95ba27695863ea1674cd7b0436b09e75e92b0626b88b32e121095a"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTea.webm",
+      "bytes": 904119,
+      "sha256": "d60d1a965e72ab8893b3837af71203705c5098d9c7e8120f13e2eae28cf4ed73"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTrackingHole-f100.png",
+      "bytes": 1895540,
+      "sha256": "ec526653c2236add4a5444d9ad49f991e69a826d4f9bbf32b8eabda2159160af"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTrackingHole-f140.png",
+      "bytes": 1898654,
+      "sha256": "2b8c4cb6204aef99edc7274219ad3cb018ae076d707af422d2ac700fd77087f6"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTrackingHole-f26.png",
+      "bytes": 1893958,
+      "sha256": "881a5e4ce17fe2d5938ce6c14dda1fbde6e196e6a6d40f1b4e068d80665af8d5"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTrackingHole.png",
+      "bytes": 1891071,
+      "sha256": "b9d271b38d1ae2af5f2d19d63bb2b75ef8a24231aac20789d9c339d1e16cd3c4"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyTrackingHole.webm",
+      "bytes": 920869,
+      "sha256": "4a92813ab72e49fbe381a24db8d711993d907d8a659cda79a2a3d9836749d0c3"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyWormhole-f10.png",
+      "bytes": 1920285,
+      "sha256": "9b8f45d2a16b1afa94e611e22f90b571d23c3a21254230231ce21752f8a06043"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyWormhole-f16.png",
+      "bytes": 1920430,
+      "sha256": "b9415cfdfa8b46ee5852856a1d1666f9557902cf9cae6c5fed1e135e7de8ebf4"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyWormhole-f28.png",
+      "bytes": 1916574,
+      "sha256": "be53d72b81c4e7f3d9a820cb58d40fd54a583f508fdd643c3927ed0ae383afab"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyWormhole.png",
+      "bytes": 1916422,
+      "sha256": "012c089bfc35edde01b7eb2ec1532e7a7e541064e998a6158a29bbffdfad0ce1"
+    },
+    {
+      "file": "browser/after/after-mounted-johnnyWormhole.webm",
+      "bytes": 1065801,
+      "sha256": "be370da57713462cfe16cf8934abdb1a4170bc44d7533561b21783cadcc99a51"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyCrossfire.png",
+      "bytes": 1909611,
+      "sha256": "e05961b53edfc326f07e98ebd755d9175eb4cfd14137c8dc876ca8b1c7ecaceb"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyCrossfire.webm",
+      "bytes": 1065929,
+      "sha256": "81dcd8db8b20957f71b101b036ba6539de3473d2b2bceafd6d3d2a2ae4e8077c"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyGoldenDrill.png",
+      "bytes": 1901093,
+      "sha256": "bd6d9a99de39f66f594f683ee43cae3c7143e1370682315041e1e301b4454c62"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyGoldenDrill.webm",
+      "bytes": 971002,
+      "sha256": "f7366b237093abb1e2da73f9d66aefd0c8a1d617e6f241b463f350a011796417"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyGoldenTandem.png",
+      "bytes": 1912204,
+      "sha256": "f9a5e49cfee323acf50c45132ec04f2af39d0c60ad9dfbc1ced25f26ec081f03"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyGoldenTandem.webm",
+      "bytes": 1178555,
+      "sha256": "9629eead5bc2c28229a4554d68c0a8d94fd15a0cd28f653259674ce52b96cd6e"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyNailBarrage.png",
+      "bytes": 1918097,
+      "sha256": "a3ee3db344bc381b518a617f8e1af83050660542846ade3608601ef54906a867"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyNailBarrage.webm",
+      "bytes": 937830,
+      "sha256": "bfc40db8d74844e21c19c48f9c5b3b1a2d237e5d2fd56da320e2a2d06275ce16"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyNailBullet.png",
+      "bytes": 1907703,
+      "sha256": "618930e9703eb2fcb7aaeabbab8347122b36943d69c43cea32a8f0600a055114"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyNailBullet.webm",
+      "bytes": 938680,
+      "sha256": "5d66ad7962e263797421037aadc7e260aaf54dffdb720f6e17643b60f13634a3"
+    },
+    {
+      "file": "browser/before/before-ground-johnnySlowDancer.png",
+      "bytes": 1907466,
+      "sha256": "4e920d2f94eed35bccf84b0b3a5da2ec46849f950f50371cb90fed1af22a8236"
+    },
+    {
+      "file": "browser/before/before-ground-johnnySlowDancer.webm",
+      "bytes": 978942,
+      "sha256": "9e1d621f78f6c7d773415f2e73ccc34c7917df6f74be15ddd2a5d01e40cbf140"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyTea.png",
+      "bytes": 1909972,
+      "sha256": "b6f14f33b120791904b9b3138184bbf414dc6d9e414e1b98a8211ac517262d05"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyTea.webm",
+      "bytes": 905465,
+      "sha256": "7ba7aa33a93da1621604e7660543e08d1e97803d500af419855cf8d7d8c9a85d"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyTrackingHole.png",
+      "bytes": 1881662,
+      "sha256": "c01b7295002b76604dd487e3b9350b643421183b5c36f92d7bacba3e0a260cac"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyTrackingHole.webm",
+      "bytes": 966258,
+      "sha256": "c96ed655d3c9dac1a87a21d50445357f31fb45fe872e3d70e0bdb3eb17e62ea0"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyWormhole.png",
+      "bytes": 1909281,
+      "sha256": "9ed805d37e563457fe58e1338834c6671c1e1b0e137f07c22993a38e6a1e958d"
+    },
+    {
+      "file": "browser/before/before-ground-johnnyWormhole.webm",
+      "bytes": 973578,
+      "sha256": "a22a7c999d7210e5bfe72319417033691ed33ab99930c72526494da290b4c106"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyCrossfire.png",
+      "bytes": 1903922,
+      "sha256": "0cb556361417660bfc63c50d12ed885a1d1c9ab5e52fc14a937f91185e1c367f"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyCrossfire.webm",
+      "bytes": 857843,
+      "sha256": "9643afcdf5d866f8d91b4cb3aa592d04d8c270aaee49540512fa8dc1689343ef"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyGoldenDrill.png",
+      "bytes": 1909327,
+      "sha256": "d7747f26a6da54b68bab321ae79300510988e077f29a1601c70a590e4e81e943"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyGoldenDrill.webm",
+      "bytes": 1067215,
+      "sha256": "d00d4e5dcd49e6dbddd65cb52758295fba2e2f960590a8566c8e9edfc8db5ad5"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyGoldenTandem.png",
+      "bytes": 1912252,
+      "sha256": "99132069a2d5fa5bcc96229d22a83df6223eea04073f25db9d5c53d70397e079"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyGoldenTandem.webm",
+      "bytes": 843930,
+      "sha256": "788ec2d1e346afe021295d1e7a2ea92f4e3e67c5047e425aaad68de27d7879e4"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyNailBarrage.png",
+      "bytes": 1921766,
+      "sha256": "5ed6371606b24869823987c8f313d60f1bfec18e3b14b13112e03a93c6c1f6de"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyNailBarrage.webm",
+      "bytes": 1143169,
+      "sha256": "cc8a3d18f385d9e9f1baa8c593b42196625320f8453b33658fa12bed1bae7dd1"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyNailBullet.png",
+      "bytes": 1909963,
+      "sha256": "5d897a5207e794f6cfcaa14f25cc9fd4f266c286c4b7b8b11f52a378f6e66e21"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyNailBullet.webm",
+      "bytes": 1268648,
+      "sha256": "205e494f1c0199251f85390982f4cd77818ec32a8b87b5ffee09d8ba47d7b4b0"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnySlowDancer.png",
+      "bytes": 1907742,
+      "sha256": "e53945b026032bbd79972c3c5ffd063d2108cc7321fb0a2841941b90894499c6"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnySlowDancer.webm",
+      "bytes": 1061013,
+      "sha256": "70baa8d1823e4edfd417d9ca29ffeb56ae0180a7b3fcf640cff535d0361016b2"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyTea.png",
+      "bytes": 1904478,
+      "sha256": "a85da10e9739a641345a3184103840c6d87755ed243cee5a9a42271f56d0bbfa"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyTea.webm",
+      "bytes": 977523,
+      "sha256": "6545f40e7705cc7bd3328b479e87c0579b8a6cff015463aa1c423c1027017549"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyTrackingHole.png",
+      "bytes": 1890949,
+      "sha256": "2eeb4b7471fef3e3e5b3d8b7ce312111886acc64f56a15c992ed8b95a2fb2dbd"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyTrackingHole.webm",
+      "bytes": 1066575,
+      "sha256": "28bb0a176e34e0f266d3313a6897112cbe5efde1509ac5dbbc7025edaead97c6"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyWormhole.png",
+      "bytes": 1916583,
+      "sha256": "6a8fafa3703c4454b4c8d936818ee7bbbbc3dcee98db1c20324b82c58d305183"
+    },
+    {
+      "file": "browser/before/before-mounted-johnnyWormhole.webm",
+      "bytes": 1176140,
+      "sha256": "0af14366e4c3d1d4fced9233ba7234ddc7e4d0f14ceba93c73f6d70da1f8daff"
+    },
+    {
+      "file": "browser/controls/crawl-backward.png",
+      "bytes": 1942351,
+      "sha256": "0ba58f48578947b981301f9a3922d217dbaa8aafd9a674ec2cf18a433222bfe4"
+    },
+    {
+      "file": "browser/controls/crawl-forward.png",
+      "bytes": 1941471,
+      "sha256": "5182d7761e9ed5d861dabafa0f10d4133e1cf6f31e9e5ea8dd0efd19628423ff"
+    },
+    {
+      "file": "browser/controls/idle.png",
+      "bytes": 1942305,
+      "sha256": "97d4f7cd06d9923a3b55523f4098e6bbae111aceef8b5c033e51c94f358f2c9d"
+    },
+    {
+      "file": "browser/controls/low-dash.png",
+      "bytes": 1941085,
+      "sha256": "ff2fe62228c57ad216ee5bbaa8c9570102c6864213ceed3f1972a7ee80964169"
+    },
+    {
+      "file": "browser/controls/mounted-barrage.png",
+      "bytes": 1943675,
+      "sha256": "81afd068e3e77c3d363b527f93af7b93ce40224f679d89790814d29977caa540"
+    },
+    {
+      "file": "browser/controls/mounted-charge.png",
+      "bytes": 1945354,
+      "sha256": "2d0c58825d525c298d329bc86871e3e69a646a7dfddc961c3debe672eb1ca2f4"
+    },
+    {
+      "file": "browser/controls/mounted-idle.png",
+      "bytes": 1949811,
+      "sha256": "a5f74ae28c71a6c12683af69e49d03956de28aa02e0bd5d05b98076326835561"
+    },
+    {
+      "file": "browser/controls/mounted-nail.png",
+      "bytes": 1944857,
+      "sha256": "42c5dd486f8df224bd1d070dc16e9ff4b6f2dae8d8674ac76b024436c323332c"
+    },
+    {
+      "file": "browser/controls/mounted-walk.png",
+      "bytes": 1944291,
+      "sha256": "44c05016ee38ce0629d6a10be0fa6b12dd36911f4242f92f3477e17e5a9fdcb7"
+    },
+    {
+      "file": "browser/controls/mounting.png",
+      "bytes": 1950072,
+      "sha256": "cded75d6dbc9c06f842a6943676850d7dd78af4506ed83ffbe7b0da73de6e19a"
+    },
+    {
+      "file": "browser/controls/movement-keyboard.webm",
+      "bytes": 1500437,
+      "sha256": "ca5fa51d91c685519a22a303ca008c80acd5953f5d75cba2e78b61fc61023437"
+    },
+    {
+      "file": "browser/controls/nail-glide-keyboard.png",
+      "bytes": 1936089,
+      "sha256": "c4ba1b46d66c3c6f83257d8931d5122296a5362da4c05b485c9ccfceadfbdd04"
+    },
+    {
+      "file": "browser/controls/physical-hand.png",
+      "bytes": 1942852,
+      "sha256": "5d38219d3ac03043e3ab07740d937207a10f12eac9d4f5c5ec642d9e8a78d1cf"
+    },
+    {
+      "file": "browser/controls/short-hop.png",
+      "bytes": 1935867,
+      "sha256": "e7b997ed00a90142222656fb000bb6a49afff9c1b6430d55d9526a922685c961"
+    },
+    {
+      "file": "browser/controls/tea.png",
+      "bytes": 1948309,
+      "sha256": "ba7b30fd681f0ae108161cf921b95544efbcc5c8314f2137f6576f6df7f42d99"
+    },
+    {
+      "file": "browser/resonance/golden-resonance-f116.png",
+      "bytes": 1960089,
+      "sha256": "aa3a198aad42d1fc10c7175c92c7e558b83bbebcf63863aa6ec2902ac804ff38"
+    },
+    {
+      "file": "browser/resonance/golden-resonance-f129.png",
+      "bytes": 1962971,
+      "sha256": "779149379472f0b75ab9fb87453ac46743f0c44bfae641aab020a412c107b106"
+    },
+    {
+      "file": "browser/resonance/golden-resonance-f141.png",
+      "bytes": 1959670,
+      "sha256": "85f7f285ef55ec9c9801d799cd3ea0892d7e9124158b88591cc1b0cb41ed2d96"
+    },
+    {
+      "file": "browser/resonance/golden-resonance-f153.png",
+      "bytes": 1956846,
+      "sha256": "f3e365b828172bc7930f4f83f6f5621f88544f7a0aa7a5237535222aaea91728"
+    },
+    {
+      "file": "browser/resonance/golden-resonance-f219.png",
+      "bytes": 1943037,
+      "sha256": "71d62b5b544bad1d8cd72c896a1191961f16cf291a044cda7dcffaf07fed3777"
+    },
+    {
+      "file": "browser/resonance/golden-resonance-f44.png",
+      "bytes": 1952278,
+      "sha256": "26918b6536598245907a4fbbd6fccd89790d65b5fb9aa2d1d1978b659edfc1dd"
+    },
+    {
+      "file": "browser/resonance/golden-resonance-f74.png",
+      "bytes": 1945732,
+      "sha256": "d032105f11ca0dffb0b2b6cec99575034794ebb49dedd1d70e322cc955b7d50e"
+    },
+    {
+      "file": "browser/resonance/golden-resonance.webm",
+      "bytes": 1238657,
+      "sha256": "68829e7fecbd6aafb475dc4e27e8c11646ae9c9645c746d78d9ebc16896f3f78"
+    },
+    {
+      "file": "browser/resonance/territorial-decisions.webm",
+      "bytes": 1583635,
+      "sha256": "7da232397fba46f9a4d62ef0bffa255b0ad22fc27081c686c48795a8648d53ed"
+    },
+    {
+      "file": "browser/resonance/territorial-f110.png",
+      "bytes": 1939141,
+      "sha256": "33616ba333fbbfdbe5e143d660cbfb84ff964e73b15870d05fb0fb103a6890fb"
+    },
+    {
+      "file": "browser/resonance/territorial-f277.png",
+      "bytes": 1943009,
+      "sha256": "bd0f8d7bca3ffb0af306692c3d04a678469d76c5c0d08d715174b17ec0f1566e"
+    },
+    {
+      "file": "browser/resonance/territorial-f289.png",
+      "bytes": 1939796,
+      "sha256": "15c765414044b5daffd581d68b83f222c8b03af4ece0c9b432c31aa63ed2fdac"
+    },
+    {
+      "file": "browser/resonance/territorial-f309.png",
+      "bytes": 1938995,
+      "sha256": "66f35eae24b347911cd1fe0ac240c58c19d9ccf16e25db7b6d85a59d9861e301"
+    },
+    {
+      "file": "browser/resonance/territorial-f359.png",
+      "bytes": 1940236,
+      "sha256": "61c2326ba90883a5310be8b25c0d51023e65fb0788ad7caae8c1ebddc011267c"
+    },
+    {
+      "file": "browser/resonance/territorial-f49.png",
+      "bytes": 1941933,
+      "sha256": "7020c1b9fbf60b5c8acbff9d9dabf2e93a38ba5a3fd0b175d70f020cb48653f1"
+    },
+    {
+      "file": "browser/resonance/territorial-f86.png",
+      "bytes": 1942058,
+      "sha256": "11505944a7913700bc4299c783fc1d02acf9252ebd8716de5b432cab0fedabee"
+    },
+    {
+      "file": "browser/resonance/territorial-f99.png",
+      "bytes": 1940792,
+      "sha256": "d37867e90d4da3b1c62716f2fa33789b58f0632caf48bec9faa05e56f9836029"
+    },
+    {
+      "file": "browser/super/full-super-asta.webm",
+      "bytes": 6519610,
+      "sha256": "454bee86c25ab640142fc88eff534a2a017ee60314160f0a1f260fcd8cbd8464"
+    },
+    {
+      "file": "browser/super/full-super-goku.webm",
+      "bytes": 6680940,
+      "sha256": "7d7c9d6f1478dca3cdd87872f04c2126d1ea25991c124b18c1892e21f7abee8d"
+    },
+    {
+      "file": "browser/super/full-super-yuta.webm",
+      "bytes": 6775218,
+      "sha256": "118b6ea25b174f3edf3ad65601dae229461783a7f67d3740936570998d5edc0c"
+    },
+    {
+      "file": "browser/super/super-asta-heavy.png",
+      "bytes": 2001444,
+      "sha256": "515e9ed5cea14ac4bffbef91f4ca5b2d7b20160e62c092b4a8171bc430a4c24a"
+    },
+    {
+      "file": "browser/super/super-asta-reveal.png",
+      "bytes": 2019208,
+      "sha256": "14bed3399703fae870b2baa473068fafeea33ee14ab55fb473f1ac1b1108a9b8"
+    },
+    {
+      "file": "browser/super/super-asta-rotation.png",
+      "bytes": 2021242,
+      "sha256": "0d204c56596b529129873dd1d40845a8f3374a6ef5fcd130fc7fab3270bc7c8c"
+    },
+    {
+      "file": "browser/super/super-asta-thanks.png",
+      "bytes": 1972764,
+      "sha256": "2ba1dd668ca19f8e787db08ebc30d9642adfa6568c3e30265d42662e7b84c766"
+    },
+    {
+      "file": "browser/super/super-goku-ballBreaker.png",
+      "bytes": 2066192,
+      "sha256": "373485097c93ace3888ad68d18f44c7376f374651782a7983717b49c6f4f706a"
+    },
+    {
+      "file": "browser/super/super-goku-battle.png",
+      "bytes": 2065728,
+      "sha256": "7f69e16ed09c7987206656f8bac62c7dbe594202329d7878b1e3fd44ab2843ce"
+    },
+    {
+      "file": "browser/super/super-goku-fall.png",
+      "bytes": 2064935,
+      "sha256": "93d20c1da0f75a2410496bef51c8bf28fa1bcfc401c7861c1c6de880a8ccdd17"
+    },
+    {
+      "file": "browser/super/super-goku-heavy.png",
+      "bytes": 1994837,
+      "sha256": "c000090528dac8513df9e2a8c8d1add37c78940fd5bdffae813fd1203c77862b"
+    },
+    {
+      "file": "browser/super/super-goku-horse.png",
+      "bytes": 2062013,
+      "sha256": "1f45a6f890e3c3db87c4faf551d726dec4d2c61be10630245c17820f0efd385b"
+    },
+    {
+      "file": "browser/super/super-goku-lesson.png",
+      "bytes": 1830501,
+      "sha256": "65ee91e51f53a9ab20a815fccb4ba798cd693659af2df190b63765c74b389d80"
+    },
+    {
+      "file": "browser/super/super-goku-reveal.png",
+      "bytes": 2010979,
+      "sha256": "0d561cca2448e384443b3dca726bb640cb3186637ba411ae206a5b8542ec6584"
+    },
+    {
+      "file": "browser/super/super-goku-rotation.png",
+      "bytes": 2016665,
+      "sha256": "e64120667141038ed1705fcc222580d4abfe9c761ab4502a39b585d3b13c1a67"
+    },
+    {
+      "file": "browser/super/super-goku-rupture.png",
+      "bytes": 2099352,
+      "sha256": "2e3ec9a6e201dfeff69c21fd9d1c8979902865118fffc8cfc9dc8e6d0405011d"
+    },
+    {
+      "file": "browser/super/super-goku-silence.png",
+      "bytes": 1459935,
+      "sha256": "57c9195bbf09816dd08484c5c49d0e28ec6de97f0a3f785bb57aa6ec4564032e"
+    },
+    {
+      "file": "browser/super/super-goku-thanks.png",
+      "bytes": 1962766,
+      "sha256": "09c3b9edac5f373b41287d8e7970b0cde9576247a053231e710aebfcbb948e0e"
+    },
+    {
+      "file": "browser/super/super-yuta-heavy.png",
+      "bytes": 2026455,
+      "sha256": "37d0a3cfdbb4e135e231d44cc6bfcf90c5d6c554ad389d1907afb28115541747"
+    },
+    {
+      "file": "browser/super/super-yuta-reveal.png",
+      "bytes": 2030694,
+      "sha256": "c1a313d467f642f83f450d5d4a2724b89278e1ce309eada4d83f028bc2c6c70b"
+    },
+    {
+      "file": "browser/super/super-yuta-rotation.png",
+      "bytes": 2032403,
+      "sha256": "9aeae14bdc7d12e9ac103da714b5234012f0310c2eed0b21d5df1e6348d3b0be"
+    },
+    {
+      "file": "browser/super/super-yuta-thanks.png",
+      "bytes": 2028903,
+      "sha256": "b1223892687347ad4f4beace37191813dfc668fffca6ccbf31babb08358f8cbf"
+    }
+  ]
+}

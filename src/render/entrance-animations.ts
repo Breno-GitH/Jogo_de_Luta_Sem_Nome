@@ -1,5 +1,6 @@
 import art from "../data/entrance-art.json";
 import dio from "../data/dio-animations.json";
+import { johnnyAnimations } from "./johnny-animations";
 import { yutaAnimations } from "./yuta-animations";
 import type { AnimationData, AnimationClip, Animator } from "./animator";
 
@@ -38,6 +39,20 @@ entranceAnimationSets.yuta = {
     ready: yutaAnimations.clips.idle,
   },
 };
+entranceAnimationSets.johnny = {
+  ...johnnyAnimations,
+  clips: {
+    entranceWalk: johnnyAnimations.clips.walkForward,
+    entrance: {
+      sheet: "johnny/entrance-v5.png",
+      frames: Array.from({ length: 12 }, (_, i) => i),
+      durations: [6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 8, 8],
+      ticks: 1,
+      loop: false,
+    },
+    ready: johnnyAnimations.clips.idle,
+  },
+};
 const duration = (clip: AnimationClip) =>
   clip.frames.reduce(
     (sum, _, i) => sum + (clip.durations?.[i] ?? clip.ticks),
@@ -45,7 +60,7 @@ const duration = (clip: AnimationClip) =>
   );
 export function seekEntrance(animator: Animator, id: string, age: number) {
   const set = entranceAnimationSets[id];
-  const walk = id === "dio" || id === "yuta" ? 36 : 0;
+  const walk = id === "dio" || id === "yuta" || id === "johnny" ? 36 : 0;
   let clip = "entrance",
     tick = age - walk;
   if (age < walk) {

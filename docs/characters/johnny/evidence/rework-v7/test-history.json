@@ -1,0 +1,226 @@
+[
+  {
+    "report": "johnny-v7-first.json",
+    "passed": 81,
+    "failed": 7,
+    "failures": [
+      {
+        "test": "Johnny 6.0 — deterministic Spin Field and real ranged contact a prepared hole becomes a telegraphed ACT3 exit without inventing ammunition",
+        "reason": "AssertionError: expected undefined to be 520 // Object.is equality"
+      },
+      {
+        "test": "Johnny 6.0 — deterministic Spin Field and real ranged contact ACT3 escape and advance do not attack or spend nails, side 1",
+        "reason": "AssertionError: expected -230 to be greater than 70"
+      },
+      {
+        "test": "Johnny 6.0 — deterministic Spin Field and real ranged contact ACT3 escape and advance do not attack or spend nails, side -1",
+        "reason": "AssertionError: expected -230 to be greater than 70"
+      },
+      {
+        "test": "Johnny 6.0 — deterministic Spin Field and real ranged contact Crossfire announces at most two exits and separates opposite shots by 22 ticks",
+        "reason": "AssertionError: expected 3 to be less than or equal to 2"
+      },
+      {
+        "test": "Johnny 6.0 — deterministic Spin Field and real ranged contact Territory order light selects ground without an automatic launcher",
+        "reason": "AssertionError: expected 'spinRicochet' to be 'ground' // Object.is equality"
+      },
+      {
+        "test": "Johnny ACT1–3: physical special attacks travels backward or a short height, never grants a superjump or a permanent invulnerability",
+        "reason": "AssertionError: expected 630 to be less than 300"
+      },
+      {
+        "test": "Johnny 5.0: physical combat and bounded cooperative visits a visit performs only explicitly requested actions, at most three, without replacing launched balls",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      }
+    ]
+  },
+  {
+    "report": "johnny-v7-network-first.json",
+    "passed": 22,
+    "failed": 1,
+    "failures": [
+      {
+        "test": "Masters of Spin — spatial decisions are authoritative, physical and bounded a real knife can punish the exposed hand and cancels unfinished remote work",
+        "reason": "AssertionError: expected 980 to be less than 980"
+      }
+    ]
+  },
+  {
+    "report": "johnny-v7-network-second.json",
+    "passed": 23,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "report": "johnny-v7-focused.json",
+    "passed": 124,
+    "failed": 8,
+    "failures": [
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures enters with the short physical 155px approach and exits after a single called action, facing 1",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures enters with the short physical 155px approach and exits after a single called action, facing -1",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures long-range nails work without calling Gyro for every shot",
+        "reason": "AssertionError: expected 'exit' to be 'absent' // Object.is equality"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures interrupts an unlaunched assistance without deleting legitimate projectiles already released",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures two balls must physically return and cooldown prevents overlapping assists",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures portal shot can be blocked from its true incoming side 1",
+        "reason": "TypeError: Cannot read properties of undefined (reading 'direction')"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures portal shot can be blocked from its true incoming side -1",
+        "reason": "TypeError: Cannot read properties of undefined (reading 'direction')"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures wrong-side guard can be hit by the visibly telegraphed crossfire",
+        "reason": "AssertionError: expected 1000 to be less than 1000"
+      }
+    ]
+  },
+  {
+    "report": "johnny-v7-all-johnny.json",
+    "passed": 255,
+    "failed": 13,
+    "failures": [
+      {
+        "test": "Johnny with the real standard USB gamepad mapper a new medium edge manually calls Ricochet; a held attack cannot call it",
+        "reason": "AssertionError: expected 'enter' to be 'absent' // Object.is equality"
+      },
+      {
+        "test": "Johnny through two actual LAN clients replicates whirl physical assistance or ACT4 beatdown, impacts and cleanup over two sockets",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures long-range nails work without calling Gyro for every shot",
+        "reason": "AssertionError: expected 8 to be 7 // Object.is equality"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures portal shot can be blocked from its true incoming side 1",
+        "reason": "AssertionError: expected 0 to be greater than 0"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures portal shot can be blocked from its true incoming side -1",
+        "reason": "AssertionError: expected 0 to be greater than 0"
+      },
+      {
+        "test": "Johnny 2.0: manual zoner resources, physical assists, no relay captures wrong-side guard can be hit by the visibly telegraphed crossfire",
+        "reason": "AssertionError: expected 1000 to be less than 1000"
+      },
+      {
+        "test": "Johnny 3.0: directional nails and manual strategic assistance Barrage direction -1 selects the documented spatial pattern",
+        "reason": "AssertionError: expected 'recover' to be 'absent' // Object.is equality"
+      },
+      {
+        "test": "Johnny 3.0: directional nails and manual strategic assistance Barrage direction 0 selects the documented spatial pattern",
+        "reason": "AssertionError: expected 'recover' to be 'absent' // Object.is equality"
+      },
+      {
+        "test": "Johnny 3.0: directional nails and manual strategic assistance Barrage direction 1 selects the documented spatial pattern",
+        "reason": "AssertionError: expected 'recover' to be 'absent' // Object.is equality"
+      },
+      {
+        "test": "Johnny 3.0: directional nails and manual strategic assistance Spin Transfer supplies only the selected guard property to the next precision nail",
+        "reason": "AssertionError: expected 'stabilize' to be 'guard' // Object.is equality"
+      },
+      {
+        "test": "Johnny 3.0: directional nails and manual strategic assistance remote ACT3 with zero ammunition never invents an uppercut or automatic Gyro hit",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "test": "Johnny 3.0: directional nails and manual strategic assistance Whirling Steel Ball occupies a bounded region, has at most two physical pulses and then returns",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      },
+      {
+        "test": "Johnny 3.0: directional nails and manual strategic assistance BOT manually chooses the contextual assistance for johnnyNailBarrage",
+        "reason": "AssertionError: expected 84 to be 92 // Object.is equality"
+      }
+    ]
+  },
+  {
+    "report": "johnny-v7-all-johnny-2.json",
+    "passed": 266,
+    "failed": 2,
+    "failures": [
+      {
+        "test": "Masters of Spin — spatial decisions are authoritative, physical and bounded Tea can request paid coverage during preparation without granting invulnerability or a free ball",
+        "reason": "AssertionError: expected 100 to be 92 // Object.is equality"
+      },
+      {
+        "test": "Johnny through two actual LAN clients replicates whirl physical assistance or ACT4 beatdown, impacts and cleanup over two sockets",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      }
+    ]
+  },
+  {
+    "report": "johnny-v7-all-johnny-3.json",
+    "passed": 268,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "report": "johnny-v7-preservation.json",
+    "passed": 7,
+    "failed": 1,
+    "failures": [
+      {
+        "test": "Johnny through two actual LAN clients replicates crawl, short hop, nails, tea and partner state through Socket.IO",
+        "reason": "AssertionError: expected false to be true // Object.is equality"
+      }
+    ]
+  },
+  {
+    "report": "johnny-v7-preservation-2.json",
+    "passed": 7,
+    "failed": 1,
+    "failures": [
+      {
+        "test": "Johnny through two actual LAN clients replicates crawl, short hop, nails, tea and partner state through Socket.IO",
+        "reason": "AssertionError: expected 2 to be 3 // Object.is equality"
+      }
+    ]
+  },
+  {
+    "report": "johnny-v7-full-unit.json",
+    "passed": 2350,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "report": "johnny-v7-full-unit-final.json",
+    "passed": 2350,
+    "failed": 0,
+    "note": "Repeated after final ACT4 downward-pose/contact alignment."
+  },
+  {
+    "report": "published-lan",
+    "attemptsWithInsufficientCoverage": 2,
+    "finalMatchingHashes": 877,
+    "finalDivergences": 0,
+    "note": "Second manual route was first requested too early; validator now waits for authoritative opportunity."
+  },
+  {
+    "report": "browser-first.json",
+    "passed": 12,
+    "failed": 1,
+    "note": "Updated whitelist and true cell sizes for the two new separate sheets, preserving all alpha/margin assertions."
+  },
+  {
+    "report": "browser-final.json",
+    "passed": 7,
+    "failed": 0,
+    "note": "Final deployed source 42efd3e, includes art audit, all nine ground/mounted moves, ACT4 and three complete BOT matches."
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "name": "johnny/movement-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 79285
+  },
+  {
+    "name": "johnny/reactions-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 83419
+  },
+  {
+    "name": "johnny/combat-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 76536
+  },
+  {
+    "name": "johnny/air-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 82485
+  },
+  {
+    "name": "johnny/specials-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 78828
+  },
+  {
+    "name": "johnny/portals-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 23189
+  },
+  {
+    "name": "johnny/crossfire-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 16859
+  },
+  {
+    "name": "johnny/tea-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 50893
+  },
+  {
+    "name": "johnny/gyro-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 199028
+  },
+  {
+    "name": "johnny/tusk-act1-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 18236
+  },
+  {
+    "name": "johnny/tusk-act2-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 44674
+  },
+  {
+    "name": "johnny/tusk-act3-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 72063
+  },
+  {
+    "name": "johnny/tusk-act4-v2.png",
+    "red": 0,
+    "margin": 0,
+    "body": 346069
+  }
+]

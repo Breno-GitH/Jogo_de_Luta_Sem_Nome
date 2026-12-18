@@ -1,0 +1,172 @@
+{
+  "url": "http://localhost/2025/M.S.F.D/",
+  "commit": "96cc3f927769fc9632c054ec7d494fdf87f61199",
+  "engine": "7cd50a4b49e6c8ca17c73283",
+  "verifiedAt": "2026-12-13T22:44:49.900Z",
+  "sprites": [
+    {
+      "file": "sprites/johnny/act3-uppercut-v3.png",
+      "sha256": "01d3eb1dca291aef4d27fecaa30cb7f8801de7ffb7380ace385f792e6f2843b2"
+    },
+    {
+      "file": "sprites/johnny/act4-heavy-v3.png",
+      "sha256": "1fc4e02d3600e81483d75cbfa02553c15b657057a9494210f9392bb11a057e66"
+    },
+    {
+      "file": "sprites/johnny/act4-impact-v2.png",
+      "sha256": "fb788c1c4fb78a89bdd6639e5433cf73ab1a106b3579c373ebf2d98537823fb3"
+    },
+    {
+      "file": "sprites/johnny/act4-pursuit-v3.png",
+      "sha256": "bc27ab31b8b449992f937472796d569a1acbe8e11befef39156036adf64a568e"
+    },
+    {
+      "file": "sprites/johnny/act4-rush-a-v3.png",
+      "sha256": "9549cb34974fbf2323a0df9d2ee20b15e68cf8ebbcfeb54dc9165a6be4cdca2b"
+    },
+    {
+      "file": "sprites/johnny/act4-rush-b-v3.png",
+      "sha256": "a58c0d38c28cebb0eb9981bffb5105b14ee3c9335e4142cfcb9a4f9c95d22ab7"
+    },
+    {
+      "file": "sprites/johnny/act4-super-v1.png",
+      "sha256": "2a98bd72d1d01753f44771d06aebc07747cfce8a2dab63558c24263ab785f3cb"
+    },
+    {
+      "file": "sprites/johnny/air-v1.png",
+      "sha256": "cc87def93544aed512cea4ab6416cc8ff37da81c034f10d92d2a23e2f6f856d5"
+    },
+    {
+      "file": "sprites/johnny/base.png",
+      "sha256": "ef7c1060b7878bfb7e276b560b57d6fbe89b10f4d827e3c9086d29fd2f010ee8"
+    },
+    {
+      "file": "sprites/johnny/combat-v1.png",
+      "sha256": "41259e7d39e57a7df1d46bedcac13b0ae31c381b02286cb61f3adbe3e35a969f"
+    },
+    {
+      "file": "sprites/johnny/crossfire-v2.png",
+      "sha256": "837317a36ab48ef89b849173e65475d66f023b3901a9e218dea1216b2172d11f"
+    },
+    {
+      "file": "sprites/johnny/entrance-v5.png",
+      "sha256": "c7fb9460b7bc78ff2fc1327238ee9ce211532186dd8546c5adebbd0f5de861bd"
+    },
+    {
+      "file": "sprites/johnny/gyro-cooperation-v5.png",
+      "sha256": "e3fa5316c642b1f07ab020f5b18d3665d9dfab5d2958da54f5ec31755b2fcb2e"
+    },
+    {
+      "file": "sprites/johnny/gyro-relay-v1.png",
+      "sha256": "e66e250d340334264ec69f3e051c579ccd3538fb9dc0ed1de3c059ecd3516260"
+    },
+    {
+      "file": "sprites/johnny/gyro-tactics-v3.png",
+      "sha256": "92232d2df85d88d5ec75f10bb2cf02c1d6ed05038cf12a383532e45d9e8ead3a"
+    },
+    {
+      "file": "sprites/johnny/gyro-v1.png",
+      "sha256": "33effc84c820d470e45cbe8db9b701eedbc5cb85830b204c5915278240fe436d"
+    },
+    {
+      "file": "sprites/johnny/gyro-v2.png",
+      "sha256": "5f49502215d2aed605dad38fe35d5f56c6df02ea457ee28f541be6cbb8699ce7"
+    },
+    {
+      "file": "sprites/johnny/johnny-physical-v5.png",
+      "sha256": "40e0d0818ed07c77827b216c68f7df3a9c715063494fed7e98f6f4244d2fad9d"
+    },
+    {
+      "file": "sprites/johnny/johnny-relay-v1.png",
+      "sha256": "80df2a3a22c4ba463ac09f30f524441c059b117b7dc546b86b10856acc9411ad"
+    },
+    {
+      "file": "sprites/johnny/johnny-techniques-v3.png",
+      "sha256": "6e44dbbe15ddd887054ab282ed5f8cd4fb5defb349f18f7fbc7d3a4caf379cc4"
+    },
+    {
+      "file": "sprites/johnny/mount-transitions-v2.png",
+      "sha256": "f1c1cbd5aadbbb2887ed408bd84436965e690dd34b32544fdcde6dac25560469"
+    },
+    {
+      "file": "sprites/johnny/mounted-motion-v5.png",
+      "sha256": "4a726cb64cc676684fc91dea81d8424b33c27636685fef855bdff23afda74b86"
+    },
+    {
+      "file": "sprites/johnny/mounted-reactions-v1.png",
+      "sha256": "de1a462e32a2e388f908b509321871a8f4097efd5ab7ee9d399c401e5c423c63"
+    },
+    {
+      "file": "sprites/johnny/mounted-rider-v5.png",
+      "sha256": "649e066fe1df037e92c37a2ddfe6baee239b9e62a0b329ded0707058a3ea5557"
+    },
+    {
+      "file": "sprites/johnny/mounted-strikes-v5.png",
+      "sha256": "ddb957c7ad797d7561cbf0380c06ebacc0c16274b2ebad04798b4fa8fd47ee6c"
+    },
+    {
+      "file": "sprites/johnny/mounted-v1.png",
+      "sha256": "4755138f84de193043a5a67e015fc7501b7625d3ac6d885a456501f24bfdef2e"
+    },
+    {
+      "file": "sprites/johnny/movement-v1.png",
+      "sha256": "eb0cca9f573bd9b401eeed76f78af8b97192303358616a0b86856ef2fc1d2c0a"
+    },
+    {
+      "file": "sprites/johnny/portals-v2.png",
+      "sha256": "c357c6cf98aba8056c6be7986a2f97f471d55e9b8d5cb66d992c6776751a7697"
+    },
+    {
+      "file": "sprites/johnny/reactions-v1.png",
+      "sha256": "05fd3c39d5a390b06a704dfad1c9b969932ff48719de15016769e629b2872c00"
+    },
+    {
+      "file": "sprites/johnny/slow-dancer-v1.png",
+      "sha256": "55af167b6a96408d34b41fe1546020bd78f354d6b7d22b7504b027e515f4f490"
+    },
+    {
+      "file": "sprites/johnny/specials-v2.png",
+      "sha256": "7c3b58d1c1f950d3d003cb44ed7c3e2a7fb7bbbfa6e608de5c1d9770b1b74fda"
+    },
+    {
+      "file": "sprites/johnny/spin-fx-v5.png",
+      "sha256": "c333310f3004575de7acd9368379d334466a2f2b4f1e89478ec49da5a529598d"
+    },
+    {
+      "file": "sprites/johnny/tea-v1.png",
+      "sha256": "a80010805421b509fc5b973b81f20bae04f3a24f46fd695218c181e7eb8949ea"
+    },
+    {
+      "file": "sprites/johnny/tea-v2.png",
+      "sha256": "e36e605c057d3cf7aa10de1f32fd3d0dee0a473afce11af3fedc05d6f48d9788"
+    },
+    {
+      "file": "sprites/johnny/tusk-act1-v2.png",
+      "sha256": "01d0ce278f4e50f2775ee6203fc722b11164eefd4b04c66cb6cc9f5ce4d3bea9"
+    },
+    {
+      "file": "sprites/johnny/tusk-act2-v2.png",
+      "sha256": "3714abf617adb320f448c9e60ae6c5d7e0e4753f089937cb0f7b8bac9c0c9e1f"
+    },
+    {
+      "file": "sprites/johnny/tusk-act3-v2.png",
+      "sha256": "218f33b732bf098489698ff53654026d9f5d92d1d25bf894b35a522180ceaa75"
+    },
+    {
+      "file": "sprites/johnny/tusk-act4-v2.png",
+      "sha256": "9131f3fecd308c5f6a0be600e0d742358ff447aea08f92faac5cfef391206111"
+    },
+    {
+      "file": "sprites/johnny/tusk-physical-v5.png",
+      "sha256": "3e110712160f0bd142c99064463c3bc5a0be450144cce3865cd7d87ceeb04a5a"
+    },
+    {
+      "file": "sprites/johnny/valkyrie-actions-v5.png",
+      "sha256": "7b6e7177961c1da4a772b362f593520ba0537d5987b7ac01d02b8069d1ce9191"
+    },
+    {
+      "file": "sprites/johnny/valkyrie-v1.png",
+      "sha256": "72a46d8accc8974717fd16fd9cfc98a159aa860f639e1ee32043c7d584d46af7"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ export class GamepadInput {
   private up = false;
   keys: readonly string[] = standardChainKeys;
 
-  sample(baseline = false, omnitrix = false, introduction = false): InputFrame {
+  sample(baseline = false, omnitrix = false, introduction = false, johnny = false): InputFrame {
     let pad: Gamepad | null | undefined;
     try {
       pad = Array.from(navigator.getGamepads?.() ?? []).find(
@@ -55,6 +55,7 @@ export class GamepadInput {
         : standardChainKeys;
     const frame: InputFrame = { direction, down: down(13) || vertical > 0.55, pressed };
     if(up)frame.up=true;
+    if(johnny)frame.nailHeld=!baseline&&down(0);
     if(skip)frame.skipIntro=true;
     if (omnitrix) {
       frame.omnitrix = { held: down(3) };

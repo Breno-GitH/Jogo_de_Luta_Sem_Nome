@@ -1,0 +1,214 @@
+import { registerArenaSheet } from "./arena-registration";
+
+const cache = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+const layouts: Record<
+  string,
+  {
+    rows: number;
+    effect?: boolean;
+    packed?: boolean;
+    groundRows?: number[];
+    usedRows?: number;
+    columns?: number;
+    reference: number;
+    target: number;
+    width?: number;
+    height?: number;
+    rowTargets?: number[];
+  }
+> = {
+  "johnny/valentine-story-v8.png": {rows:2,reference:0,target:135},
+  // Count the long head projections separately from human body height.
+  "johnny/d4c-story-v8.png": {rows:2,reference:0,target:180},
+  "johnny/ball-breaker-story-v8.png": {rows:2,reference:310,target:118},
+  // The seated acting pose is taller than the crawl. One shared anatomical scale
+  // keeps its head/torso aligned with movement-v1, rather than forcing equal heights.
+  "johnny/final-lesson-acting-v8.png": {rows:3,usedRows:2,reference:0,target:84,rowTargets:[84,135]},
+  "johnny/slow-dancer-lesson-v8.png": {rows:1,reference:0,target:152,width:384},
+  "johnny/act4-rupture-v7.png": { rows: 2, columns: 3, reference: 0, target: 195, width: 512, height: 384 },
+  "johnny/self-shot-v7.png": { rows: 2, columns: 3, reference: 0, target: 74 },
+  "johnny/arsenal-shooting-v9.png": {rows:2,columns:6,reference:0,target:74,packed:true},
+  "johnny/arsenal-fx-v9.png": {rows:4,columns:6,reference:0,target:174,rowTargets:[174,60,95,145],effect:true,groundRows:[0,3],packed:true},
+  "johnny/gyro-arsenal-v9.png": {rows:3,columns:6,reference:0,target:135,packed:true},
+  "johnny/entrance-v5.png": { rows: 2, reference: 0, target: 74 },
+  "johnny/mounted-strikes-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 195,
+    width: 384,
+    height: 320,
+  },
+  "johnny/mounted-rider-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 195,
+    width: 384,
+    height: 320,
+  },
+  "johnny/mounted-motion-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 195,
+    width: 384,
+    height: 320,
+  },
+  "johnny/valkyrie-actions-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 202,
+    width: 384,
+    height: 320,
+  },
+  "johnny/johnny-physical-v5.png": { rows: 4, reference: 0, target: 74 },
+  "johnny/tusk-physical-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 55,
+    rowTargets: [55, 76, 112, 112],
+  },
+  "johnny/gyro-cooperation-v5.png": { rows: 4, reference: 0, target: 135 },
+  "johnny/spin-fx-v5.png": {
+    rows: 4,
+    reference: 0,
+    target: 40,
+    rowTargets: [40, 82, 22, 58],
+  },
+  "johnny/act4-rush-a-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act4-rush-b-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act4-pursuit-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act4-heavy-v3.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/act3-uppercut-v3.png": { rows: 3, reference: 0, target: 112 },
+  "johnny/johnny-techniques-v3.png": { rows: 4, reference: 0, target: 74 },
+  "johnny/gyro-tactics-v3.png": { rows: 4, reference: 0, target: 135 },
+  "johnny/act4-impact-v2.png": {
+    rows: 2,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/johnny-relay-v1.png": { rows: 4, reference: 0, target: 74 },
+  "johnny/gyro-relay-v1.png": { rows: 4, reference: 0, target: 135 },
+  "johnny/act4-super-v1.png": {
+    rows: 4,
+    reference: 0,
+    target: 185,
+    width: 512,
+    height: 384,
+  },
+  "johnny/movement-v1.png": { rows: 5, reference: 174, target: 74 },
+  "johnny/combat-v1.png": { rows: 5, reference: 174, target: 74 },
+  "johnny/reactions-v1.png": { rows: 5, reference: 174, target: 74 },
+  "johnny/air-v1.png": { rows: 4, reference: 174, target: 74 },
+  "johnny/gyro-v1.png": { rows: 5, reference: 216, target: 135 },
+  "johnny/tea-v1.png": { rows: 2, reference: 235, target: 74 },
+  "johnny/gyro-v2.png": { rows: 5, reference: 216, target: 135 },
+  "johnny/tea-v2.png": { rows: 2, reference: 235, target: 74 },
+  "johnny/specials-v2.png": { rows: 4, reference: 185, target: 74 },
+  "johnny/portals-v2.png": { rows: 2, reference: 286, target: 74 },
+  "johnny/crossfire-v2.png": { rows: 1, reference: 310, target: 74 },
+  "johnny/tusk-act1-v2.png": { rows: 3, reference: 265, target: 55 },
+  "johnny/tusk-act2-v2.png": { rows: 3, reference: 272, target: 76 },
+  "johnny/tusk-act3-v2.png": { rows: 3, reference: 275, target: 112 },
+  "johnny/tusk-act4-v2.png": { rows: 4, reference: 240, target: 140 },
+  "johnny/slow-dancer-v1.png": {
+    rows: 4,
+    reference: 0,
+    target: 152,
+    width: 384,
+  },
+  "johnny/mounted-v1.png": { rows: 5, reference: 0, target: 195 },
+  "johnny/mount-transitions-v2.png": { rows: 3, reference: 0, target: 74 },
+  "johnny/mounted-reactions-v1.png": { rows: 3, reference: 0, target: 195 },
+  "johnny/valkyrie-v1.png": { rows: 2, reference: 0, target: 202 },
+};
+/** Load-time alpha registration; cels share a pivot, without rotating or stretching body parts. */
+export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
+  const layout = layouts[name];
+  if (!layout) return;
+  const found = cache.get(image);
+  if (found) return found;
+  if(layout.packed){
+    const atlas=document.createElement('canvas');atlas.width=image.naturalWidth;atlas.height=image.naturalHeight;
+    const c=atlas.getContext('2d')!;c.imageSmoothingEnabled=false;c.drawImage(image,0,0);cache.set(image,atlas);return atlas;
+  }
+  // The prepared atlas is the cache; do not also retain all temporary full-resolution cels.
+  const rows = registerArenaSheet(
+      image,
+      layout.columns ?? 6,
+      layout.rows,
+      false,
+    ),
+    atlas = document.createElement("canvas");
+  const width = layout.width ?? 256,
+    height = layout.height ?? 256,
+    pivotY = height - 32;
+  atlas.width = (layout.columns ?? 6) * width;
+  atlas.height = height * (layout.usedRows ?? layout.rows);
+  const c = atlas.getContext("2d")!;
+  c.imageSmoothingEnabled = false;
+  rows.forEach((row, y) =>
+    row.forEach((cel, x) => {
+      if(y >= (layout.usedRows ?? layout.rows)) return;
+      if(name.endsWith("-v8.png")||name.endsWith('-v9.png')){
+        // New source cels may contain invisible RGB matte residue. The registered,
+        // game-used atlas has hard alpha, with no translucent colored contour.
+        const gc=cel.image.getContext("2d")!,rgba=gc.getImageData(0,0,cel.width,cel.height);
+        for(let i=3;i<rgba.data.length;i+=4)rgba.data[i]=rgba.data[i]>=128?255:0;
+        gc.putImageData(rgba,0,0);
+      }
+      const effect = name === "johnny/spin-fx-v5.png" || !!layout.effect;
+      const scale =
+        name.includes("tea") && y === 1
+          ? 135 / 442
+          : layout.rowTargets
+            ? layout.rowTargets[y] /
+              (effect
+                ? Math.max(...rows[y].map((c) => c.height))
+                : rows[y === 3 && name.includes("tusk-physical") ? 2 : y][0]
+                    .height)
+            : layout.target / (layout.reference || rows[0][0].height);
+      c.save();
+      c.beginPath();
+      c.rect(x * width, y * height, width, height);
+      c.clip();
+      c.drawImage(
+        cel.image,
+        x * width + width / 2 - Math.round((layout.effect?cel.width/2:cel.pivot) * scale),
+        y * height +
+          (effect && !layout.groundRows?.includes(y)
+            ? height / 2 - Math.round((cel.height * scale) / 2)
+            : pivotY - Math.round(cel.height * scale)),
+        Math.round(cel.width * scale),
+        Math.round(cel.height * scale),
+      );
+      c.restore();
+    }),
+  );
+  cache.set(image, atlas);
+  return atlas;
+}

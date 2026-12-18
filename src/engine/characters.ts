@@ -21,8 +21,10 @@ import { pacedCharacter } from "./pace";
 import { xebec, xebecId } from "./xebec";
 import { asta } from "./asta";
 import { yuta } from "./yuta";
-export type CharacterId = "samurai" | "dio" | "goku" | "luffy" | "sasuke" | "kaneki" | "ben" | typeof xebecId | "asta" | "yuta";
+import { johnny } from './johnny';
+export type CharacterId = "samurai" | "dio" | "goku" | "luffy" | "sasuke" | "kaneki" | "ben" | typeof xebecId | "asta" | "yuta" | 'johnny';
 export const characters: Record<CharacterId, CharacterData> = {
+  johnny,
   yuta,
   xebec,
   asta,

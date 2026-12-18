@@ -1,0 +1,256 @@
+{
+  "rows": [
+    {
+      "kind": "move",
+      "id": "johnnyNailBullet",
+      "mounted": false,
+      "accepted": true,
+      "spent": 1,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 9
+    },
+    {
+      "kind": "move",
+      "id": "johnnyNailBarrage",
+      "mounted": false,
+      "accepted": true,
+      "spent": 3,
+      "sawShot": true,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 7
+    },
+    {
+      "kind": "move",
+      "id": "johnnyGoldenDrill",
+      "mounted": false,
+      "accepted": true,
+      "spent": 1,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 9
+    },
+    {
+      "kind": "move",
+      "id": "johnnyTrackingHole",
+      "mounted": false,
+      "accepted": true,
+      "spent": 1,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 9
+    },
+    {
+      "kind": "move",
+      "id": "johnnyWormhole",
+      "mounted": false,
+      "accepted": true,
+      "spent": 2,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 8
+    },
+    {
+      "kind": "move",
+      "id": "johnnyCrossfire",
+      "mounted": false,
+      "accepted": true,
+      "spent": 2,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 8
+    },
+    {
+      "kind": "move",
+      "id": "johnnyTea",
+      "mounted": false,
+      "accepted": true,
+      "spent": 0,
+      "sawShot": false,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 6
+    },
+    {
+      "kind": "move",
+      "id": "johnnySlowDancer",
+      "mounted": false,
+      "accepted": true,
+      "spent": 0,
+      "sawShot": false,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 10
+    },
+    {
+      "kind": "move",
+      "id": "johnnyGoldenTandem",
+      "mounted": false,
+      "accepted": true,
+      "spent": 0,
+      "sawShot": false,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 10
+    },
+    {
+      "kind": "move",
+      "id": "johnnyNailBullet",
+      "mounted": true,
+      "accepted": true,
+      "spent": 1,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 9
+    },
+    {
+      "kind": "move",
+      "id": "johnnyNailBarrage",
+      "mounted": true,
+      "accepted": true,
+      "spent": 3,
+      "sawShot": true,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 7
+    },
+    {
+      "kind": "move",
+      "id": "johnnyGoldenDrill",
+      "mounted": true,
+      "accepted": true,
+      "spent": 1,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 9
+    },
+    {
+      "kind": "move",
+      "id": "johnnyTrackingHole",
+      "mounted": true,
+      "accepted": true,
+      "spent": 1,
+      "sawShot": true,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 9
+    },
+    {
+      "kind": "move",
+      "id": "johnnyWormhole",
+      "mounted": true,
+      "accepted": true,
+      "spent": 0,
+      "sawShot": false,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 10
+    },
+    {
+      "kind": "move",
+      "id": "johnnyCrossfire",
+      "mounted": true,
+      "accepted": true,
+      "spent": 2,
+      "sawShot": true,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 8
+    },
+    {
+      "kind": "move",
+      "id": "johnnyTea",
+      "mounted": true,
+      "accepted": true,
+      "spent": 0,
+      "sawShot": false,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 6
+    },
+    {
+      "kind": "move",
+      "id": "johnnySlowDancer",
+      "mounted": true,
+      "accepted": true,
+      "spent": 0,
+      "sawShot": false,
+      "sawGyro": false,
+      "captive": false,
+      "nails": 10
+    },
+    {
+      "kind": "move",
+      "id": "johnnyGoldenTandem",
+      "mounted": true,
+      "accepted": true,
+      "spent": 0,
+      "sawShot": false,
+      "sawGyro": true,
+      "captive": false,
+      "nails": 10
+    },
+    {
+      "kind": "self",
+      "variant": "upper",
+      "transfers": 0,
+      "delta": 0,
+      "spent": 2
+    },
+    {
+      "kind": "self",
+      "variant": "transfer",
+      "transfers": 1,
+      "delta": -175,
+      "spent": 1
+    },
+    {
+      "kind": "self",
+      "variant": "reverse",
+      "transfers": 1,
+      "delta": 175,
+      "spent": 1
+    },
+    {
+      "kind": "super",
+      "mounted": false,
+      "confirmed": true,
+      "shot": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 10,
+        "clock": 385
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    },
+    {
+      "kind": "super",
+      "mounted": true,
+      "confirmed": true,
+      "shot": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 10,
+        "clock": 385
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    }
+  ],
+  "errors": []
+}

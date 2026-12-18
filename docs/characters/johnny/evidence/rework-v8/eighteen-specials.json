@@ -1,0 +1,318 @@
+{
+  "rows": [
+    {
+      "id": "johnnyNailBullet",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyNailBullet",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBullet",
+          "damage": 39,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyNailBarrage",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 3,
+      "clips": [
+        "johnnyNailBarrage",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBarrage",
+          "damage": 29,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "damage": 27,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "damage": 25,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyGoldenDrill",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyGoldenDrill",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyGoldenDrill",
+          "damage": 84,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyTrackingHole",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyTrackingHole",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyWormhole",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 2,
+      "clips": [
+        "johnnyWormhole",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyWormhole",
+          "damage": 0,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyCrossfire",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyCrossfire",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyCrossfire",
+          "damage": 37,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyTea",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 0,
+      "clips": [
+        "johnnyTea",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    },
+    {
+      "id": "johnnySlowDancer",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 0,
+      "clips": [
+        "johnnySlowDancer",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyGoldenTandem",
+      "mounted": false,
+      "wasMounted": false,
+      "started": true,
+      "spent": 0,
+      "clips": [
+        "johnnyGoldenTandem",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyNailBullet",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyNailBullet",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBullet",
+          "damage": 39,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyNailBarrage",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 3,
+      "clips": [
+        "johnnyNailBarrage",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBarrage",
+          "damage": 29,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "damage": 27,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "damage": 25,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyGoldenDrill",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyGoldenDrill",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyGoldenDrill",
+          "damage": 84,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyTrackingHole",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyTrackingHole",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyFieldHole:1",
+          "damage": 27,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyWormhole",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 0,
+      "clips": [
+        "johnnyWormhole",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyCrossfire",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 1,
+      "clips": [
+        "johnnyCrossfire",
+        ""
+      ],
+      "hits": [
+        {
+          "move": "johnnyCrossfire",
+          "damage": 37,
+          "blocked": false
+        }
+      ],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyTea",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 0,
+      "clips": [
+        "johnnyTea",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    },
+    {
+      "id": "johnnySlowDancer",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 0,
+      "clips": [
+        "johnnySlowDancer",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    },
+    {
+      "id": "johnnyGoldenTandem",
+      "mounted": true,
+      "wasMounted": true,
+      "started": true,
+      "spent": 0,
+      "clips": [
+        "johnnyGoldenTandem",
+        ""
+      ],
+      "hits": [],
+      "state": "idle"
+    }
+  ]
+}

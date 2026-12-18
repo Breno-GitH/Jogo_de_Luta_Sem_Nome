@@ -1,0 +1,131 @@
+{
+  "records": [
+    {
+      "started": true,
+      "move": "johnnyNailBarrage",
+      "clip": "johnnyNailBarrage",
+      "nails": 7,
+      "act": 1,
+      "balls": [
+        {
+          "phase": "flight",
+          "x": 395,
+          "y": 492.12109375
+        },
+        {
+          "phase": "available",
+          "x": 338,
+          "y": 522
+        }
+      ],
+      "holes": 0
+    },
+    {
+      "started": true,
+      "move": "johnnyGoldenDrill",
+      "clip": "johnnyGoldenDrill",
+      "nails": 8,
+      "act": 2,
+      "balls": [
+        {
+          "phase": "available",
+          "x": 311,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": 338,
+          "y": 522
+        }
+      ],
+      "holes": 0
+    },
+    {
+      "started": true,
+      "move": "johnnyTrackingHole",
+      "clip": "johnnyTrackingHole",
+      "nails": 9,
+      "act": 2,
+      "balls": [
+        {
+          "phase": "available",
+          "x": 311,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": 338,
+          "y": 522
+        }
+      ],
+      "holes": 1
+    },
+    {
+      "started": true,
+      "move": "johnnyWormhole",
+      "clip": "johnnyWormhole",
+      "nails": 9,
+      "act": 3,
+      "balls": [
+        {
+          "phase": "available",
+          "x": 311,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": 338,
+          "y": 522
+        }
+      ],
+      "holes": 0
+    },
+    {
+      "started": true,
+      "move": "johnnyCrossfire",
+      "clip": "johnnyCrossfire",
+      "nails": 8,
+      "act": 3,
+      "balls": [
+        {
+          "phase": "windup",
+          "x": 292,
+          "y": 457
+        },
+        {
+          "phase": "available",
+          "x": 338,
+          "y": 522
+        }
+      ],
+      "holes": 0
+    },
+    {
+      "started": true,
+      "move": "johnnyGoldenTandem",
+      "clip": "johnnyGoldenTandem",
+      "nails": 8,
+      "act": 2,
+      "balls": [
+        {
+          "phase": "windup",
+          "x": 292,
+          "y": 457
+        },
+        {
+          "phase": "available",
+          "x": 338,
+          "y": 522
+        }
+      ],
+      "holes": 0
+    }
+  ],
+  "timing": {
+    "median": 0.7999999970197678,
+    "p95": 1.0999999940395355,
+    "max": 11.099999994039536,
+    "frames": 180
+  },
+  "errors": []
+}

@@ -1,0 +1,39 @@
+
+Running 5 tests using 1 worker
+
+(node:16392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny-base.pw.mjs:20:1 › Johnny movement reference: real menu, keyboard, crawl, retreat and short hop (54.6s)
+  ok 2 e2e\johnny-base.pw.mjs:122:1 › registered cels have clean alpha, stable baseline and mirrored geometry (51.6s)
+  ok 3 e2e\johnny-scenes.pw.mjs:15:1 › Johnny 3.0 has no permanent partner or QTE, and the six mixups remain ordinary playable combat (57.6s)
+  ok 4 e2e\johnny-scenes.pw.mjs:189:1 › manual tea reload grants one unit per complete sip, can stop partially and preserves healing (51.1s)
+  x  5 e2e\johnny-scenes.pw.mjs:241:1 › ACT4 3.0 beatdown has original full-body poses, correct rendered scale, both facings and uninterrupted video (1.2m)
+
+
+  1) e2e\johnny-scenes.pw.mjs:241:1 › ACT4 3.0 beatdown has original full-body poses, correct rendered scale, both facings and uninterrupted video
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1.15
+    Received:    1.1999999795641219
+
+      481 |     expect(s.measure.actWorldHeight).toBeLessThanOrEqual(145);
+      482 |     expect(s.measure.ratio).toBeGreaterThan(1);
+    > 483 |     expect(s.measure.ratio).toBeLessThanOrEqual(1.15);
+          |                             ^
+      484 |     expect(s.horses.every((x) => x.empty + x.ridden <= 1)).toBe(true);
+      485 |     expect(s.states).not.toContain("grabbed");
+      486 |   }
+        at C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\e2e\johnny-scenes.pw.mjs:483:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\johnny-scenes.pw.mjs-ACT4--fd964-ngs-and-uninterrupted-video\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\johnny-scenes.pw.mjs-ACT4--fd964-ngs-and-uninterrupted-video\error-context.md
+
+  1 failed
+    e2e\johnny-scenes.pw.mjs:241:1 › ACT4 3.0 beatdown has original full-body poses, correct rendered scale, both facings and uninterrupted video
+  4 passed (4.8m)

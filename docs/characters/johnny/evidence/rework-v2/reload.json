@@ -1,0 +1,14 @@
+{
+  "before": 0,
+  "one": 1,
+  "partial": {
+    "nails": 1,
+    "hp": 700,
+    "phase": "off"
+  },
+  "full": {
+    "nails": 5,
+    "hp": 739,
+    "cooldown": 1064
+  }
+}

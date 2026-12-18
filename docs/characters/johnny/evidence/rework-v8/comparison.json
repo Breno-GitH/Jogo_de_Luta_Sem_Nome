@@ -1,0 +1,46 @@
+{
+  "setup": {
+    "arena": "dojo",
+    "difficulties": [
+      "hard",
+      "hard"
+    ],
+    "seed": 731,
+    "normalRounds": true,
+    "modifiedHealth": false,
+    "forcedWinner": false,
+    "rendered": false
+  },
+  "before": {
+    "matches": 40,
+    "wins": 8,
+    "johnnyRounds": 24,
+    "opponentRounds": 64,
+    "active": 173811,
+    "coverageFrames": 30246,
+    "damage": 61856,
+    "nails": 1102,
+    "coverage": 0.1740166042425393,
+    "teamDamagePerNail": 56.13067150635209
+  },
+  "after": {
+    "matches": 40,
+    "wins": 13,
+    "johnnyRounds": 35,
+    "opponentRounds": 57,
+    "active": 171574,
+    "coverageFrames": 70073,
+    "damage": 71007,
+    "nails": 1555,
+    "coverage": 0.40841269656241624,
+    "teamDamagePerNail": 45.6636655948553
+  },
+  "measuredCode": "2038f341c3f85117ab3240b849bd205b0c3d834c",
+  "publishedCode": "569401b9732544e50d61d761024dcba35534de61",
+  "engine": "71a6377182c18ca19b26c7c8",
+  "limitations": [
+    "One seed per seat/mode/opponent; BOT comparison, not a competitive win rate.",
+    "Damage per nail includes team/physical damage; nail-and-field damage is reported separately.",
+    "No visual evidence implied by engine-only benchmark; browser recordings are separate."
+  ]
+}

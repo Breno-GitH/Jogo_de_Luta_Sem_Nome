@@ -1,0 +1,173 @@
+{
+  "label": "before",
+  "move": "johnnyNailBarrage",
+  "other": "asta",
+  "problem": "cover-another-action",
+  "mounted": false,
+  "calls": [
+    {
+      "id": "johnnyNailBarrage",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyTea",
+      "t": 28,
+      "accepted": false
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 9,
+      "state": "attack",
+      "assist": "action",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        606.9999999999993
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 9,
+      "state": "attack",
+      "assist": "action",
+      "horse": "absent",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        300,
+        551.1999999999989
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 9,
+      "state": "attack",
+      "assist": "action",
+      "horse": "absent",
+      "health": [
+        980,
+        949
+      ],
+      "positions": [
+        300,
+        574.6736353354303
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 9,
+      "state": "idle",
+      "assist": "exit",
+      "horse": "absent",
+      "health": [
+        980,
+        949
+      ],
+      "positions": [
+        300,
+        403.8817150360893
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 9,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        856,
+        949
+      ],
+      "positions": [
+        275.868796319258,
+        403.8817150360893
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 9,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        670,
+        949
+      ],
+      "positions": [
+        236.08454410981687,
+        397.6817150360893
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 25,
+      "move": "johnnyNailBarrage",
+      "attacker": 0,
+      "damage": 29,
+      "blocked": false
+    },
+    {
+      "at": 40,
+      "move": "johnnySteelBall:0:2",
+      "attacker": 0,
+      "damage": 22,
+      "blocked": false
+    },
+    {
+      "at": 110,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 62,
+      "blocked": false
+    },
+    {
+      "at": 144,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 62,
+      "blocked": false
+    },
+    {
+      "at": 178,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 62,
+      "blocked": false
+    },
+    {
+      "at": 212,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 62,
+      "blocked": false
+    },
+    {
+      "at": 246,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 62,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 0,
+  "maxExits": 0,
+  "gyroFrames": 47,
+  "horseFrames": 0,
+  "damageDealt": 51,
+  "damageTaken": 310,
+  "initialNails": 10,
+  "spent": 1,
+  "finalNails": 9,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 4
+}

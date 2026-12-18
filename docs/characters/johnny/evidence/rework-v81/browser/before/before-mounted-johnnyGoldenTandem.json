@@ -1,0 +1,150 @@
+{
+  "label": "before",
+  "move": "johnnyGoldenTandem",
+  "other": "xebec",
+  "problem": "independent-orders",
+  "mounted": true,
+  "calls": [
+    {
+      "id": "johnnyGoldenTandem",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyNailBullet",
+      "t": 23,
+      "accepted": true
+    },
+    {
+      "id": "johnnyWormhole",
+      "t": 65,
+      "accepted": true
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 10,
+      "state": "attack",
+      "assist": "action",
+      "horse": "absent",
+      "health": [
+        980,
+        972
+      ],
+      "positions": [
+        300,
+        444.28
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 10,
+      "state": "attack",
+      "assist": "action",
+      "horse": "absent",
+      "health": [
+        980,
+        972
+      ],
+      "positions": [
+        300,
+        496.99688076670026
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 9,
+      "state": "attack",
+      "assist": "action",
+      "horse": "absent",
+      "health": [
+        980,
+        933
+      ],
+      "positions": [
+        300,
+        481.2285497374593
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 8,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        933
+      ],
+      "positions": [
+        300,
+        403.89518043916047
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 7,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        933
+      ],
+      "positions": [
+        300,
+        363.71002322672615
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 7,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        933
+      ],
+      "positions": [
+        300,
+        363.71002322672615
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 7,
+      "move": "johnnySpinRecoil:2",
+      "attacker": 0,
+      "damage": 28,
+      "blocked": false
+    },
+    {
+      "at": 37,
+      "move": "johnnyNailBullet",
+      "attacker": 0,
+      "damage": 39,
+      "blocked": false
+    },
+    {
+      "at": 104,
+      "move": "johnnyWormhole",
+      "attacker": 0,
+      "damage": 0,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 1,
+  "maxExits": 1,
+  "gyroFrames": 78,
+  "horseFrames": 0,
+  "damageDealt": 67,
+  "damageTaken": 0,
+  "initialNails": 10,
+  "spent": 3,
+  "finalNails": 7,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 3.600000001490116
+}
