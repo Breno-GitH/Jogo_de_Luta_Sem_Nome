@@ -19,4 +19,4 @@ A simulação controla vida, custos, trajetórias, avisos, impactos e encerramen
 
 ## Estado
 
-Etapa 1 em andamento. As demais etapas ainda não estão implementadas; este documento é o plano, não comprovação de entrega.
+Etapa 1 registrada em `8d4a13f`. Etapa 2 validada com 13 testes de simulação, TypeScript, build e execução gravada dos três especiais no navegador. As etapas 3–8 continuam em desenvolvimento; esta lista não é comprovação de entrega integral.

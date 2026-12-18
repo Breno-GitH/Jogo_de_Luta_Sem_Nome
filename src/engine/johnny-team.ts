@@ -1,4 +1,5 @@
 import {stepJohnnyResonance} from "./johnny-resonance";
+import {newJohnnyArsenal,beginJohnnyArsenal,stepJohnnyArsenal,clearJohnnyArsenal,type JohnnyArsenal} from './johnny-arsenal';
 import {
   newJohnnyField,
   beginJohnnyField,
@@ -66,6 +67,7 @@ import {
 } from "./johnny-powers";
 
 export interface JohnnyShot {
+  arsenal?:{type:'deadEye'|'cannon';budget:number;power:number;radius:number;contest:number;lastPulse:string;holdVx:number;emergency?:boolean};
   curve?: { remaining: number; bend: number };
   clashes?: number;
   spinInteractions?: number;
@@ -85,7 +87,8 @@ export interface JohnnyShot {
     | "crossfire"
     | "wormhole"
     | "infinite"
-    | "self";
+    | "self"
+    | "mortarSeed";
   pierced?: boolean;
   id: number;
   move: string;
@@ -99,6 +102,7 @@ export interface JohnnyShot {
   direction: number;
 }
 export interface JohnnyTeam {
+  arsenal:JohnnyArsenal;
   field: JohnnyField;
   ammo: { serial: number; spent: number; emergency?: number; emergencyCast?: number };
   tactics: JohnnyTactics;
@@ -140,6 +144,7 @@ export interface JohnnyTeam {
 }
 export function newJohnny(x: number, facing: number): JohnnyTeam {
   return {
+    arsenal:newJohnnyArsenal(),
     field: newJohnnyField(),
     ammo: { serial: 0, spent: 0 },
     tactics: newJohnnyTactics(),
@@ -233,6 +238,7 @@ export function beginJohnny(f: Fighter, id: string) {
   beginJohnnyField(f, id);
   beginJohnnyHorse(f, id);
   beginJohnnyPower(f, id);
+  beginJohnnyArsenal(f,id);
   if (id === "johnnyTea") beginJohnnyReload(f);
   if (s.combo.window) {
     s.combo.window = 0;
@@ -253,6 +259,7 @@ export function auditJohnnyTeam(match: Match) {
     if (f.johnny) {
       f.johnny.powers ??= newJohnnyPowers();
       f.johnny.horse ??= newJohnnyHorse();
+      f.johnny.arsenal ??= newJohnnyArsenal();
     }
   if (
     match.phase !== "fight" ||
@@ -267,6 +274,7 @@ export function auditJohnnyTeam(match: Match) {
         f.johnny.reload.phase = "off";
         f.johnny.prelude = null;
         clearJohnnyField(f);
+        clearJohnnyArsenal(f);
         f.johnny.tactics.echoes = [];
         f.johnny.tactics.glide.active = false;
         f.johnny.tactics.mark = null;
@@ -296,6 +304,7 @@ export function auditJohnnyTeam(match: Match) {
       f.johnny.reload.phase = "off";
       f.johnny.prelude = null;
       clearJohnnyField(f);
+      clearJohnnyArsenal(f);
       f.johnny.tactics.echoes = [];
       f.johnny.tactics.glide.active = false;
       f.johnny.tactics.mark = null;
@@ -327,6 +336,7 @@ export function stepJohnny(f: Fighter, match: Match) {
   stepJohnnyCombo(f);
   stepJohnnyAssist(f, match);
   stepJohnnyTactics(f, match);
+  stepJohnnyArsenal(f, match);
   stepJohnnyFieldCast(f, match);
   if (s.prelude) {
     const p = s.prelude;

@@ -1,4 +1,5 @@
 import { drawGoldenSpiral, drawSpinHole } from "./johnny-spin-fx";
+import {drawJohnnyArsenal} from './johnny-arsenal-fx';
 import type { Fighter } from "../engine/combat";
 import { Animator } from "./animator";
 import { gyroAnimations, tuskAnimations } from "./johnny-animations";
@@ -444,6 +445,7 @@ export function drawJohnnyShots(
   sheets: Sheets,
 ) {
   if (!f.johnny) return;
+  drawJohnnyArsenal(c,f,sheets);
   for (const impact of f.johnny.impacts) {
     c.save();
     c.globalAlpha = Math.min(1, impact.life / 6);
@@ -459,6 +461,7 @@ export function drawJohnnyShots(
     c.restore();
   }
   for (const nail of f.johnny.shots) {
+    if(nail.arsenal?.type==='cannon')continue;
     if (nail.kind === "infinite")
       for (let i = 1; i <= 3; i++)
         drawGoldenSpiral(
@@ -491,8 +494,10 @@ export function drawJohnnyHud(
   const s = f.johnny;
   if (!s) return;
   const tactic = s.tactics;
-  const execution=f.state==='attack'&&f.moveId==='johnnyNailBullet'&&f.stateFrame>=10&&f.stateFrame<=18&&s.field.plan?.fired.includes(0)&&!s.field.plan.followAt&&!s.field.plan.fired.includes(1)&&s.nails>0;
-  const detail = execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : tactic.transfer
+  const arsenalPlan=s.arsenal.plan;
+  const execution=f.state==='attack'&&arsenalPlan?.move==='johnnyNailBullet'&&arsenalPlan.age>=9&&arsenalPlan.age<=22&&arsenalPlan.fired===1&&!arsenalPlan.followAt&&s.nails>0;
+  const artillery=s.arsenal.mortars;
+  const detail = execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`ARTILHARIA ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
       ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`

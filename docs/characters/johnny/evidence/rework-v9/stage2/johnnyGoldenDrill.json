@@ -1,0 +1,417 @@
+{
+  "move": "johnnyGoldenDrill",
+  "accepted": true,
+  "mortarActive": false,
+  "contest": true,
+  "spent": 1,
+  "hits": [
+    {
+      "t": 45,
+      "move": "kamehameha_heavy",
+      "damage": 29,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 56,
+      "move": "kamehameha_heavy",
+      "damage": 27,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 67,
+      "move": "kamehameha_heavy",
+      "damage": 25,
+      "blocked": false,
+      "attacker": 1
+    }
+  ],
+  "states": [
+    {
+      "t": 5,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "arsenal": {
+        "serial": 0,
+        "plan": {
+          "move": "johnnyGoldenDrill",
+          "cast": 1,
+          "age": 6,
+          "fired": 0,
+          "aim": 0,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 12,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "arsenal": {
+        "serial": 0,
+        "plan": {
+          "move": "johnnyGoldenDrill",
+          "cast": 1,
+          "age": 13,
+          "fired": 0,
+          "aim": 0,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 24,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "serial": 0,
+        "plan": {
+          "move": "johnnyGoldenDrill",
+          "cast": 1,
+          "age": 25,
+          "fired": 1,
+          "aim": 0,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 1
+      },
+      "shots": [
+        {
+          "move": "johnnyGoldenDrill",
+          "cast": 1,
+          "kind": "drill",
+          "x": 496,
+          "y": 529,
+          "previousX": 496,
+          "previousY": 529,
+          "vx": 0,
+          "vy": 0,
+          "direction": 1,
+          "life": 57,
+          "arsenal": {
+            "type": "cannon",
+            "budget": 4,
+            "power": 110,
+            "radius": 23,
+            "contest": 23,
+            "lastPulse": "1:0",
+            "holdVx": 30
+          },
+          "id": 1,
+          "charged": true
+        }
+      ],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 828,
+          "y": 514,
+          "length": 309,
+          "radius": 25,
+          "age": 1,
+          "life": 39,
+          "state": "active",
+          "hitIds": [],
+          "impactAge": 0
+        }
+      ]
+    },
+    {
+      "t": 32,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "serial": 0,
+        "plan": {
+          "move": "johnnyGoldenDrill",
+          "cast": 1,
+          "age": 33,
+          "fired": 1,
+          "aim": 0,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 2
+      },
+      "shots": [
+        {
+          "move": "johnnyGoldenDrill",
+          "cast": 1,
+          "kind": "drill",
+          "x": 496,
+          "y": 529,
+          "previousX": 496,
+          "previousY": 529,
+          "vx": 0,
+          "vy": 0,
+          "direction": 1,
+          "life": 49,
+          "arsenal": {
+            "type": "cannon",
+            "budget": 2,
+            "power": 110,
+            "radius": 23,
+            "contest": 15,
+            "lastPulse": "1:1",
+            "holdVx": 30
+          },
+          "id": 1,
+          "charged": true
+        }
+      ],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 816,
+          "y": 499,
+          "length": 297,
+          "radius": 25,
+          "age": 9,
+          "life": 31,
+          "state": "active",
+          "hitIds": [],
+          "impactAge": 0
+        }
+      ]
+    },
+    {
+      "t": 42,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 3
+      },
+      "shots": [
+        {
+          "move": "johnnyGoldenDrill",
+          "cast": 1,
+          "kind": "drill",
+          "x": 496,
+          "y": 529,
+          "previousX": 496,
+          "previousY": 529,
+          "vx": 0,
+          "vy": 0,
+          "direction": 1,
+          "life": 39,
+          "arsenal": {
+            "type": "cannon",
+            "budget": 0,
+            "power": 110,
+            "radius": 23,
+            "contest": 5,
+            "lastPulse": "1:2",
+            "holdVx": 30
+          },
+          "id": 1,
+          "charged": true
+        }
+      ],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 816,
+          "y": 499,
+          "length": 297,
+          "radius": 25,
+          "age": 19,
+          "life": 21,
+          "state": "active",
+          "hitIds": [],
+          "impactAge": 0
+        }
+      ]
+    },
+    {
+      "t": 53,
+      "state": "hitstun",
+      "health": [
+        951,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 3
+      },
+      "shots": [],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 819,
+          "y": 504,
+          "length": 819,
+          "radius": 25,
+          "age": 26,
+          "life": 14,
+          "state": "active",
+          "hitIds": [
+            3
+          ],
+          "impactAge": 21
+        }
+      ]
+    },
+    {
+      "t": 70,
+      "state": "hitstun",
+      "health": [
+        899,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 3
+      },
+      "shots": [],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 819,
+          "y": 504,
+          "length": 819,
+          "radius": 25,
+          "age": 36,
+          "life": 4,
+          "state": "active",
+          "hitIds": [
+            3,
+            4,
+            5
+          ],
+          "impactAge": 35
+        }
+      ]
+    },
+    {
+      "t": 120,
+      "state": "idle",
+      "health": [
+        899,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 3
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 179,
+      "state": "idle",
+      "health": [
+        899,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 3
+      },
+      "shots": [],
+      "beams": []
+    }
+  ],
+  "art": [
+    {
+      "name": "arsenal-shooting-v9",
+      "width": 1536,
+      "height": 512,
+      "partial": 0,
+      "opaque": 38044,
+      "red": 0
+    },
+    {
+      "name": "arsenal-fx-v9",
+      "width": 1536,
+      "height": 1024,
+      "partial": 0,
+      "opaque": 70976,
+      "red": 0
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {arsenalMoves,johnnyArsenalShotMove,stepJohnnyCannon} from './johnny-arsenal';
 import {
   transportJohnnyNail,
   deflectJohnnyNetworkNail,
@@ -231,7 +232,7 @@ export function beginJohnnyPower(f: Fighter, id: string) {
     if (s.assist.phase === "absent") requestJohnnyAssist(f, "coach");
     p.tusk = null;
     return;
-  } else if (id === "johnnyNailBarrage")
+  } else if (id === "johnnyNailBarrage" && !arsenalMoves.has(id))
     kind = johnnyMounted(f) ? "horseback" : "ground";
   else if (id === "johnnyCrossfire")
     kind = johnnyMounted(f) ? "horseback" : undefined;
@@ -770,6 +771,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
 export function stepJohnnyNails(f: Fighter, match: Match) {
   const s = f.johnny!;
   s.shots = s.shots.filter((p: JohnnyShot) => {
+    stepJohnnyCannon(p,match);
     if (p.curve && p.curve.remaining-- > 0) {
       const angle = p.curve.bend * p.direction, x = p.vx, y = p.vy;
       p.vx = Math.round((x*Math.cos(angle)-y*Math.sin(angle))*256)/256;
@@ -781,11 +783,12 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
     p.y += p.vy;
     p.life--;
     if (p.kind === "self") return p.life > 0;
-    const move =
+    const sourceMove =
       (p.variant === "mounted" ? mountedJohnnyAttack(p.move) : undefined) ??
       f.data.moves[p.move] ??
       f.data.specialMoves?.[p.move] ??
       f.data.superMoves?.[p.move];
+    const move=sourceMove?johnnyArsenalShotMove(p,sourceMove):undefined;
     if (!move || p.life <= 0 || p.x < 0 || p.x > 1280) {
       if (p.kind === "drill" && !p.pierced && (p.x<0||p.x>1280||p.y>=mainFloorHeight(match.arena,p.x)-6) && hasMainFloor(match.arena,Math.max(46,Math.min(1234,p.x))))
         residualJohnnySpin(f, Math.max(46,Math.min(1234,p.x)), mainFloorHeight(match.arena,Math.max(46,Math.min(1234,p.x))), p.property);
@@ -805,7 +808,7 @@ export function stepJohnnyNails(f: Fighter, match: Match) {
       spawnTrackingHole(f, p.x, p);
       return false;
     }
-    const radius = p.kind === "drill" ? 9 : 5,
+    const radius = p.arsenal?.radius??(p.kind === "drill" ? 9 : 5),
       volume = {
         x: Math.min(p.previousX, p.x) - radius,
         y: Math.min(p.previousY, p.y) - radius,

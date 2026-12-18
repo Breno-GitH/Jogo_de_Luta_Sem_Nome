@@ -1,4 +1,5 @@
 import { inputJohnnyResonance } from "./johnny-resonance";
+import { inputJohnnyArsenal } from './johnny-arsenal';
 import { johnnyCommand } from "./johnny-specials";
 import { inputJohnnyField } from "./johnny-field";
 import type { Fighter, Match } from "./combat";
@@ -170,6 +171,7 @@ export function beginJohnnyTactics(f: Fighter, id: string) {
 export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     t = s.tactics;
+  if(inputJohnnyArsenal(f,input))return true;
   if(inputJohnnyResonance(f,input))return true;
   const independent=input.pressed.find(b=>b==="light"||b==="medium"||b==="heavy");
   if(independent && input.down && f.state==="attack" && f.stateFrame>=10 &&
@@ -416,6 +418,8 @@ export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect, power
       p.state === "flight" &&
       p.move.startsWith("ki") &&
       !p.wave &&
+      (m.fighters[p.owner].data.specialMoves?.[p.move]?.damage??Infinity)<=power &&
+      !m.fighters[p.owner].data.specialMoves?.[p.move]?.super &&
       overlaps(volume, {
         x: Math.min(p.x, p.x + p.vx) - p.radius,
         y: p.y - p.radius,
@@ -482,15 +486,16 @@ export function interceptJohnnyProjectiles(m: Match) {
     for (const nail of s.shots)
       if (
         (nail.kind === "drill" || nail.kind === "infinite" || nail.kind === "nail" || !nail.kind || nail.property === "pierce") &&
-        (nail.clashes ?? 0) < (nail.kind === "infinite" ? 4 : nail.kind === "drill" ? 3 : nail.property === "pierce" ? 2 : 1) &&
+        (nail.arsenal?.type==='cannon'?nail.arsenal.budget>0:(nail.clashes ?? 0) < (nail.kind === "infinite" ? 4 : nail.kind === "drill" ? 3 : nail.property === "pierce" ? 2 : 1)) &&
         absorbJohnnyProjectile(m, f, {
-          x: nail.x - 12,
-          y: nail.y - 12,
-          w: 24,
-          h: 24,
-        }, nail.kind === "infinite" ? 90 : nail.kind === "drill" ? 60 : 40)
+          x: nail.x - (nail.arsenal?.radius??12),
+          y: nail.y - (nail.arsenal?.radius??12),
+          w: (nail.arsenal?.radius??12)*2,
+          h: (nail.arsenal?.radius??12)*2,
+        }, nail.arsenal?.type==='cannon'?90:nail.kind === "infinite" ? 90 : nail.kind === "drill" ? 60 : 40)
       )
         { nail.clashes = (nail.clashes ?? 0) + 1; nail.propertySpent = true;
+          if(nail.arsenal?.type==='cannon'){nail.arsenal.budget-=2;nail.arsenal.power=Math.max(70,Math.round(nail.arsenal.power*.94));if(nail.arsenal.budget<=0)nail.life=0;}
           s.impacts.push({x:nail.x,y:nail.y,kind:"ricochet",life:10}); }
   }
 }

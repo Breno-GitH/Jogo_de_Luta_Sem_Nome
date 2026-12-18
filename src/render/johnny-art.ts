@@ -5,6 +5,9 @@ const layouts: Record<
   string,
   {
     rows: number;
+    effect?: boolean;
+    packed?: boolean;
+    groundRows?: number[];
     usedRows?: number;
     columns?: number;
     reference: number;
@@ -24,6 +27,8 @@ const layouts: Record<
   "johnny/slow-dancer-lesson-v8.png": {rows:1,reference:0,target:152,width:384},
   "johnny/act4-rupture-v7.png": { rows: 2, columns: 3, reference: 0, target: 195, width: 512, height: 384 },
   "johnny/self-shot-v7.png": { rows: 2, columns: 3, reference: 0, target: 74 },
+  "johnny/arsenal-shooting-v9.png": {rows:2,columns:6,reference:0,target:74,packed:true},
+  "johnny/arsenal-fx-v9.png": {rows:4,columns:6,reference:0,target:174,rowTargets:[174,60,95,145],effect:true,groundRows:[0,3],packed:true},
   "johnny/entrance-v5.png": { rows: 2, reference: 0, target: 74 },
   "johnny/mounted-strikes-v5.png": {
     rows: 4,
@@ -146,6 +151,10 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
   if (!layout) return;
   const found = cache.get(image);
   if (found) return found;
+  if(layout.packed){
+    const atlas=document.createElement('canvas');atlas.width=image.naturalWidth;atlas.height=image.naturalHeight;
+    const c=atlas.getContext('2d')!;c.imageSmoothingEnabled=false;c.drawImage(image,0,0);cache.set(image,atlas);return atlas;
+  }
   // The prepared atlas is the cache; do not also retain all temporary full-resolution cels.
   const rows = registerArenaSheet(
       image,
@@ -164,14 +173,14 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
   rows.forEach((row, y) =>
     row.forEach((cel, x) => {
       if(y >= (layout.usedRows ?? layout.rows)) return;
-      if(name.endsWith("-v8.png")){
+      if(name.endsWith("-v8.png")||name.endsWith('-v9.png')){
         // New source cels may contain invisible RGB matte residue. The registered,
         // game-used atlas has hard alpha, with no translucent colored contour.
         const gc=cel.image.getContext("2d")!,rgba=gc.getImageData(0,0,cel.width,cel.height);
         for(let i=3;i<rgba.data.length;i+=4)rgba.data[i]=rgba.data[i]>=128?255:0;
         gc.putImageData(rgba,0,0);
       }
-      const effect = name === "johnny/spin-fx-v5.png";
+      const effect = name === "johnny/spin-fx-v5.png" || !!layout.effect;
       const scale =
         name.includes("tea") && y === 1
           ? 135 / 442
@@ -188,9 +197,9 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
       c.clip();
       c.drawImage(
         cel.image,
-        x * width + width / 2 - Math.round(cel.pivot * scale),
+        x * width + width / 2 - Math.round((layout.effect?cel.width/2:cel.pivot) * scale),
         y * height +
-          (effect
+          (effect && !layout.groundRows?.includes(y)
             ? height / 2 - Math.round((cel.height * scale) / 2)
             : pivotY - Math.round(cel.height * scale)),
         Math.round(cel.width * scale),

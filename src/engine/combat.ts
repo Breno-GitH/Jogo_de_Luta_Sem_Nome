@@ -1,6 +1,7 @@
 import {johnnyNetworkHurtboxes,johnnySpatialBodyHurtboxes} from "./johnny-network";
 import {inputJohnnyReload} from './johnny-reload';
 import {inputJohnnyTactics,driveJohnnyGlide,interceptJohnnyProjectiles,redirectableNail,johnnyGoldenSkin} from './johnny-tactics';
+import {johnnyCannonBeamScreen} from './johnny-arsenal';
 import {canJohnnyFollow,confirmJohnnyRoute} from './johnny-combos';
 import {johnnySuperId} from './johnny-scene-data';
 import {canJohnnySuper,johnnyScene,auditJohnnyScenes,stepJohnnyScene,beginJohnnyScene,johnnyApprovedBeat,type JohnnyScene} from './johnny-scenes';
@@ -2622,6 +2623,8 @@ export class Match {
         0,
         Math.min(move!.beam!.range, b.facing === 1 ? 1280 - b.x : b.x),
       );
+      const spinScreen=johnnyCannonBeamScreen(this,b);
+      if(spinScreen!==undefined)b.length=Math.min(b.length,spinScreen);
       const pulse = Math.floor(b.age / move!.beam!.interval);
       const box = beamBox(b);
       if (pulse < move!.beam!.hits) {

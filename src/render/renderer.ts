@@ -213,6 +213,7 @@ export class Renderer {
     }
     const loads: Promise<void>[] = [];
     sheets.add('johnny/spin-fx-v5.png');
+    sheets.add('johnny/arsenal-fx-v9.png');
     for(const name of ['valentine-story','d4c-story','ball-breaker-story','final-lesson-acting','slow-dancer-lesson','final-lesson-landscape'])sheets.add('johnny/'+name+'-v8.png');
     for (const sheet of arenaEventSheets) sheets.add(sheet);
     for (const id of [...arenaIds, "budokai-world", "budokai-snake", "budokai-earth", "godvalley-port", "godvalley-deck", "godvalley-hold", "cairo-scene", "cairo-stardust-street", "cairo-stardust-mansion", "cairo-stardust-viaduct", "uchiha-structure", "uchiha-structure-ruin", "anteiku-interior", "ben-smoothy", "dojo-damaged", "dojo-west", "dojo-veranda", "dojo-garden", "uchiha-ruin", "enies-lower", "godvalley-lower", "undertown-open", "clover-open", "clover-world", "undertown-world"]) {

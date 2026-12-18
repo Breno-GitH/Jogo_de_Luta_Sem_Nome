@@ -6,6 +6,7 @@ import {
   stepJohnnyNetwork,
   type JohnnyNetwork,
 } from "./johnny-network";
+import {arsenalMoves} from './johnny-arsenal';
 import type { Fighter, Match } from "./combat";
 import type { InputFrame, Move } from "./types";
 import { emitJohnnyNail } from "./johnny-ammo";
@@ -100,6 +101,7 @@ export const johnnyBarrageTimes = (mode: string): readonly number[] =>
 export function beginJohnnyField(f: Fighter, move: string) {
   const s = f.johnny!,
     q = s.field;
+  if(arsenalMoves.has(move)){q.plan=null;q.remote=null;return;}
   q.plan = {
     cast: s.cast,
     move,
