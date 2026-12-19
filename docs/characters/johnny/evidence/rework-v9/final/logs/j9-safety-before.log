@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome
+
+ ❯ tests/johnny9-safety.test.ts (13 tests | 1 failed) 4907ms
+   ❯ 9.0 independent clocks and safe lifecycle boundaries (13)
+     × a scheduled mine chain keeps its remaining delay across Time Stop, not the global wall clock 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/johnny9-safety.test.ts > 9.0 independent clocks and safe lifecycle boundaries > a scheduled mine chain keeps its remaining delay across Time Stop, not the global wall clock
+AssertionError: expected 'warning' to be 'ready' // Object.is equality
+
+Expected: "ready"
+Received: "warning"
+
+ ❯ tests/johnny9-safety.test.ts:19:55
+     17|   expect(first.phase).toBe('warning');expect(second.phase).toBe('ready…
+     18|   q.m.temporal.activate(1);const saved=JSON.stringify(q.sp.chain);q.ti…
+     19|   q.m.temporal.finish();q.step();expect(second.phase).toBe('ready');q.…
+       |                                                       ^
+     20|  });
+     21|  it.each(['intro','roundEnd','ko'] as const)('repeated cleanup on %s r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  13:39:09
+   Duration  7.03s (tests 74%, transform 13%, import 12%)
+

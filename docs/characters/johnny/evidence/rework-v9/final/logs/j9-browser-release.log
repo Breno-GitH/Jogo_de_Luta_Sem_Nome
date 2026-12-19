@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:8312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\johnny-final-lesson.pw.mjs:13:1 › 8.0 compares Johnny's new body poses with his approved body at the same world scale (177ms)
+  ok  2 e2e\johnny-final-lesson.pw.mjs:24:1 › 8.0 original narrative atlases have complete registered cels and clean alpha (552ms)
+  ok  3 e2e\johnny-final-lesson.pw.mjs:46:1 › 8.0 records the complete uncut Final Lesson against three real opponents (1.1m)
+  ok  4 e2e\johnny9-arsenal.pw.mjs:4:1 › 9.0 artillery and projectile contest use real poses, warnings and opposed attacks (55.2s)
+  ok  5 e2e\johnny9-controls.pw.mjs:5:59 › 9.0 production Training accepts all nine keyboard commands (52.5s)
+  ok  6 e2e\johnny9-controls.pw.mjs:5:59 › 9.0 production Training accepts all nine simulated-standard-usb commands (54.7s)
+  ok  7 e2e\johnny9-gyro.pw.mjs:4:1 › 9.0 Gyro uses one physical body, independent finite cover, feints and real ball orders (1.0m)
+  ok  8 e2e\johnny9-matches.pw.mjs:4:1 › 9.0 records four complete opposing BOT matches without imposing damage or winners (1.2m)
+  ok  9 e2e\johnny9-mounted.pw.mjs:5:1 › all nine mounted 9.0 specials use a real mount, finite resources and their own gameplay (1.5m)
+  ok 10 e2e\johnny9-spatial.pw.mjs:4:1 › 9.0 prepared mines, partial Shell counter and independent remote exits run in the real renderer (50.2s)
+
+  10 passed (9.2m)

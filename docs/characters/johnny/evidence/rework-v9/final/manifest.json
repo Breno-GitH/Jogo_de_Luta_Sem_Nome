@@ -6,681 +6,817 @@
     {
       "file": "browser/deception.json",
       "bytes": 28440,
+      "normalization": "lf",
       "sha256": "89217080353cca5311556495103e1bd3883bd98351ff421f0d5dc061eb0247dd"
     },
     {
       "file": "browser/deception.webm",
       "bytes": 983284,
+      "normalization": "binary",
       "sha256": "4ddba7f09a054fbfd076bfeb513124d011dac1da546c915f998bc2ba991b05a5"
     },
     {
       "file": "browser/haven.json",
       "bytes": 30775,
+      "normalization": "lf",
       "sha256": "e7d48dcb1b8ce9eed2cac21b31f5ea31dd9c14e3197a312e93fe1b4ab8c52c27"
     },
     {
       "file": "browser/haven.webm",
       "bytes": 982368,
+      "normalization": "binary",
       "sha256": "541f34ab1d074ead024b4893eb78f244749c16a09bbfe7394e8d2b86de3c9598"
     },
     {
       "file": "browser/interception.json",
       "bytes": 29225,
+      "normalization": "lf",
       "sha256": "121da288467c1f160fc5d0db49fbedfa81b4b5913b5abc807fc09fd91acd5cad"
     },
     {
       "file": "browser/interception.webm",
       "bytes": 937632,
+      "normalization": "binary",
       "sha256": "f97cafc6e3d12a96da9afb34321fd0452832c90c2e3559a1b865f2d8e0d909e4"
     },
     {
       "file": "browser/johnnyGoldenDrill.json",
       "bytes": 12095,
+      "normalization": "lf",
       "sha256": "07f7f90ec2cb2c0c34b5c536b3387d87193879ed3dbdd253679750ea4bcdf200"
     },
     {
       "file": "browser/johnnyGoldenDrill.webm",
       "bytes": 818574,
+      "normalization": "binary",
       "sha256": "2bfcb311a70198653005924285ebb4a7a3e0526fbacf52c1ec719eac4b001804"
     },
     {
       "file": "browser/johnnyNailBarrage.json",
       "bytes": 14858,
+      "normalization": "lf",
       "sha256": "d2f8a3fb7d470b45381510b72570033d2641bd3025aa829108c1f90685a41bab"
     },
     {
       "file": "browser/johnnyNailBarrage.webm",
       "bytes": 759738,
+      "normalization": "binary",
       "sha256": "c3446bc7b42552df0455b40257b598088b3307055228ec2cafca0479eb2c84d9"
     },
     {
       "file": "browser/johnnyNailBullet.json",
       "bytes": 11862,
+      "normalization": "lf",
       "sha256": "43f8b542275f540353a1480e204703d88f213452d433d3fdb79d439a904d8190"
     },
     {
       "file": "browser/johnnyNailBullet.webm",
       "bytes": 806143,
+      "normalization": "binary",
       "sha256": "56673050b4f4db680960503dfd586712cea4663eea4b8624e8e7e9cdc51d9fc8"
     },
     {
       "file": "browser/keyboard.json",
       "bytes": 1004,
+      "normalization": "lf",
       "sha256": "c504a40173cae7ca97a0ca916a3b7c17dd6fda65bc7c1fd76d8dce39d27b247e"
     },
     {
       "file": "browser/match-asta-p2-interativo.json",
       "bytes": 796,
+      "normalization": "lf",
       "sha256": "da7f735395fb428094bb28f28e6208cf8bac4464898f09891d924cd3508ecd93"
     },
     {
       "file": "browser/match-asta-p2-interativo.webm",
       "bytes": 3572415,
+      "normalization": "binary",
       "sha256": "01aa4006390acc346ca9669839edd66fdb3a65985f34f85a071c80c9e351e901"
     },
     {
       "file": "browser/match-goku-p1-classico.json",
       "bytes": 879,
+      "normalization": "lf",
       "sha256": "61fd4ab31d74c3222e2c3f5e3c212e987f416caabff5954c5e17bf63f1c083a2"
     },
     {
       "file": "browser/match-goku-p1-classico.webm",
       "bytes": 1673829,
+      "normalization": "binary",
       "sha256": "5c4f23e554a61fce067c4fc49a1ed318ccc2eb436b83c55c66f2be826a570f79"
     },
     {
       "file": "browser/match-luffy-p2-interativo.json",
       "bytes": 836,
+      "normalization": "lf",
       "sha256": "67837e6b7796531627754660cf899f0061f0bf91b8f0256b35c49119a3948f00"
     },
     {
       "file": "browser/match-luffy-p2-interativo.webm",
       "bytes": 1579602,
+      "normalization": "binary",
       "sha256": "fa71b9bab1bd59e9d83d4bf2daf34ee51ce69ee9973e2f241c848436d8fe790f"
     },
     {
       "file": "browser/match-yuta-p1-classico.json",
       "bytes": 904,
+      "normalization": "lf",
       "sha256": "c5f35ed2fc56c59b84d55c34a09117a3a926cbb6d849af3253252fc938be4c98"
     },
     {
       "file": "browser/match-yuta-p1-classico.webm",
       "bytes": 2350544,
+      "normalization": "binary",
       "sha256": "2afe8f27acdbbe2ab840a3a49fa649d30624b08ea753083590c0e3fd21f84650"
     },
     {
       "file": "browser/mine.json",
       "bytes": 11716,
+      "normalization": "lf",
       "sha256": "2cbe43088182ba67fbc779cd801a3d1a38d5f946f0c144d707dec2df23227bd1"
     },
     {
       "file": "browser/mine.webm",
       "bytes": 858253,
+      "normalization": "binary",
       "sha256": "3f36a9b078a4e57c157eaa791cb058ee6b679e359db38ffd85db02425e5c3115"
     },
     {
       "file": "browser/mounted-johnnyCrossfire.json",
       "bytes": 32322,
+      "normalization": "lf",
       "sha256": "70335deba3a45f08e0bcf0e734c168965844faa371d364b40ad7e44081ef50fc"
     },
     {
       "file": "browser/mounted-johnnyCrossfire.webm",
       "bytes": 1235862,
+      "normalization": "binary",
       "sha256": "068f3c99c2593af844d7a8c758556c0ea6cda39614d30ef4d4830d66e5c03ac4"
     },
     {
       "file": "browser/mounted-johnnyGoldenDrill.json",
       "bytes": 27468,
+      "normalization": "lf",
       "sha256": "844dcfd076a4175f0d45a180d7d505e351ba71dd5fd3bba1264922eaa56987e9"
     },
     {
       "file": "browser/mounted-johnnyGoldenDrill.webm",
       "bytes": 1096926,
+      "normalization": "binary",
       "sha256": "11bab9249c71ac0c7b6e79821c15f30a52aff2f81217b6740332f44b6ce66804"
     },
     {
       "file": "browser/mounted-johnnyGoldenTandem.json",
       "bytes": 31615,
+      "normalization": "lf",
       "sha256": "2403e31118e78059b8c748df2e82fa03e66b070f51471de248919aecfcae6962"
     },
     {
       "file": "browser/mounted-johnnyGoldenTandem.webm",
       "bytes": 1335266,
+      "normalization": "binary",
       "sha256": "39e49d0bb1dc0dd0c0d43feacccec801d18e9a8c17e103b54d14e607e94c2d8b"
     },
     {
       "file": "browser/mounted-johnnyNailBarrage.json",
       "bytes": 31007,
+      "normalization": "lf",
       "sha256": "6898ad1de523877e381c02aff4cfc314564578cc033db5c643bd3d1dbf935907"
     },
     {
       "file": "browser/mounted-johnnyNailBarrage.webm",
       "bytes": 1176678,
+      "normalization": "binary",
       "sha256": "da78d0041fe30690ca1ee61231eaf8ef6f0674775abbbc00197415b8e7f2c9b3"
     },
     {
       "file": "browser/mounted-johnnyNailBullet.json",
       "bytes": 28049,
+      "normalization": "lf",
       "sha256": "2efb455212f69789e37ea9ddeac24b03632c838cab69526e6925a096f1b2b0d4"
     },
     {
       "file": "browser/mounted-johnnyNailBullet.webm",
       "bytes": 1295499,
+      "normalization": "binary",
       "sha256": "6f99897e16296c67859e7c2e47cdc86648ee15fe1370adcadbf677f596d0974f"
     },
     {
       "file": "browser/mounted-johnnySlowDancer.json",
       "bytes": 26430,
+      "normalization": "lf",
       "sha256": "9e1e7514a236db9cc379ec7a9e6c9de06bb963a3db9cf3b07a39a323554c485b"
     },
     {
       "file": "browser/mounted-johnnySlowDancer.webm",
       "bytes": 1198540,
+      "normalization": "binary",
       "sha256": "79c4bf3368453928d90cf936638b73bb6560510afbc2d992bd5e65951310c71a"
     },
     {
       "file": "browser/mounted-johnnyTea.json",
       "bytes": 31825,
+      "normalization": "lf",
       "sha256": "0e623479ca4415db7c77050a05cbf72cc49231e4a571ddd0c69f61ceefe36cd9"
     },
     {
       "file": "browser/mounted-johnnyTea.webm",
       "bytes": 1244709,
+      "normalization": "binary",
       "sha256": "885c0f9683999e9fd732cf168b48be4b3d7f739076446bfbd8213f79ccecc53f"
     },
     {
       "file": "browser/mounted-johnnyTrackingHole.json",
       "bytes": 43618,
+      "normalization": "lf",
       "sha256": "7acb8f2d7469579ecc1e093e850369600cff882d6a225d4dc0ac5ffb081c082c"
     },
     {
       "file": "browser/mounted-johnnyTrackingHole.webm",
       "bytes": 1345426,
+      "normalization": "binary",
       "sha256": "e0555e64a0a505a23008aa7dcb19e099d569bdf04000749f1cf9b9bf0cd5deb0"
     },
     {
       "file": "browser/mounted-johnnyWormhole.json",
       "bytes": 27350,
+      "normalization": "lf",
       "sha256": "5255a571252c85538f5a4aff42e475d5a00545fc4ce2de09cbaab9c008074c7d"
     },
     {
       "file": "browser/mounted-johnnyWormhole.webm",
       "bytes": 1180688,
+      "normalization": "binary",
       "sha256": "387b47078fc6e74c00fc5613d7ec853e29426416d0457dc9745de1157bb77bd1"
     },
     {
       "file": "browser/omni.json",
       "bytes": 25256,
+      "normalization": "lf",
       "sha256": "8916efe9e03ba06b73f3fbc9404ee18350d8d8527bb01eb127e8468218a2d4d0"
     },
     {
       "file": "browser/omni.webm",
       "bytes": 835951,
+      "normalization": "binary",
       "sha256": "4007447e4a0bd8864abf3e57883b35352f91783448764006e4622bce6bc5a5c3"
     },
     {
       "file": "browser/puppeteer.json",
       "bytes": 30858,
+      "normalization": "lf",
       "sha256": "b270824d308e2a7c0c1c6819c3ccd9c5c89a258cfd17091b6bacd8b67094ffa9"
     },
     {
       "file": "browser/puppeteer.webm",
       "bytes": 853870,
+      "normalization": "binary",
       "sha256": "4b06bbb7984bda3006b47b83bfde3ee51774ca153455d7e0ae9d5681d7ef4df9"
     },
     {
       "file": "browser/shell.json",
       "bytes": 8753,
+      "normalization": "lf",
       "sha256": "d30dd7670d7fc1a719bc8e74527cdd06f259821d2027675b8d220552f3ec65ab"
     },
     {
       "file": "browser/shell.webm",
       "bytes": 938492,
+      "normalization": "binary",
       "sha256": "9fb506049a3e64baaee68e1d81d6a01f5eab62abc3b6e3b4caba5bb9f60a627d"
     },
     {
       "file": "browser/simulated-standard-usb.json",
       "bytes": 1018,
+      "normalization": "lf",
       "sha256": "10dab56be69a511d1a448ff8680bba10c1d9158bc6b536318fa7ae9de96527c3"
     },
     {
       "file": "super/art-audit.json",
       "bytes": 10574,
+      "normalization": "lf",
       "sha256": "e39ee5125315bf7f92f982aa727e86dbeaa9098d3a305111d9ca1d9c07568be0"
     },
     {
       "file": "super/body-scale.json",
       "bytes": 2,
+      "normalization": "lf",
       "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
     },
     {
       "file": "super/full-super-asta.webm",
       "bytes": 6878725,
+      "normalization": "binary",
       "sha256": "2d96b91caaac5e2fc11a7c2e50badcdbf7fa36ce4887d0c124faa68d0ce7b8f6"
     },
     {
       "file": "super/full-super-goku.webm",
       "bytes": 6737301,
+      "normalization": "binary",
       "sha256": "74fdba2026aa810e0955225809418a2e2c57c174ae5d46f4469e5890c37e7e9a"
     },
     {
       "file": "super/full-super-yuta.webm",
       "bytes": 6756108,
+      "normalization": "binary",
       "sha256": "6f4ba063c836eaf9348c349fe9a4c3c380434709f99f6df388b05b26e3a20f7e"
     },
     {
       "file": "super/three-full-supers.json",
       "bytes": 3514,
+      "normalization": "lf",
       "sha256": "f1eedfd23e536d774b3780447e1a063177d708ec6f0d0ae295f2c98ace0c5393"
     },
     {
       "file": "defense/corner-response.json",
       "bytes": 3202,
+      "normalization": "lf",
       "sha256": "06bb9a005063a3f774c5a7e1e751f01c8c293cc9ada2e92c8d7b3d3d8e2effde"
     },
     {
       "file": "defense/corner-response.webm",
       "bytes": 1189488,
+      "normalization": "binary",
       "sha256": "10c67dd29a2f70a04a3db2cddc5370a9fb79ba8745e28d5cd83a735dd92fc792"
     },
     {
       "file": "defense/zero-ammo-response.json",
       "bytes": 2955,
+      "normalization": "lf",
       "sha256": "bf84f97fd2d577a01c04f58dc4a80be5f73bd9e614cfa1369428ceb2b58bb643"
     },
     {
       "file": "defense/zero-ammo-response.webm",
       "bytes": 1255852,
+      "normalization": "binary",
       "sha256": "5d9bdb05bced0746c9566e5891c73b75bd61e21fbe80c3d7c014c1cfed94a2c7"
     },
     {
       "file": "browser/johnnyNailBullet-f12.png",
       "bytes": 1944742,
+      "normalization": "binary",
       "sha256": "9c79158aa15d553e098d066f1c6848081f6dd2b161e3ed3d26a5f106db935cb3"
     },
     {
       "file": "browser/johnnyNailBullet-f32.png",
       "bytes": 1943529,
+      "normalization": "binary",
       "sha256": "d13dfebf70101d8c6c5d691d57bd6a4a3434988d6728bc91b029d5ba0851d5d4"
     },
     {
       "file": "browser/johnnyNailBarrage-f42.png",
       "bytes": 1857109,
+      "normalization": "binary",
       "sha256": "120939ad5790c0238cfd9c3bc41a5df8e8465879bda7dbf78c5c087a4239b0e7"
     },
     {
       "file": "browser/johnnyNailBarrage-f53.png",
       "bytes": 1858867,
+      "normalization": "binary",
       "sha256": "f63a35fd23b4a2e0c256d78bed3034b14974deca4dab39002f292e3c2de151d6"
     },
     {
       "file": "browser/johnnyGoldenDrill-f32.png",
       "bytes": 1919934,
+      "normalization": "binary",
       "sha256": "5781f4d5074f11c19177673b8a36b37d754179fdce52ed20efaeb57504ea7ed1"
     },
     {
       "file": "browser/johnnyGoldenDrill-f42.png",
       "bytes": 1920749,
+      "normalization": "binary",
       "sha256": "e093a491fd6ea207cbb55d6e07ea1a861041e98cb12310c139cfe340349deda7"
     },
     {
       "file": "browser/mine-f44.png",
       "bytes": 1938266,
+      "normalization": "binary",
       "sha256": "9403ce80608f37869392fbe4aba8dc08c0ac16d0a9a6f1856f0016dd45b379cb"
     },
     {
       "file": "browser/mine-f115.png",
       "bytes": 1935965,
+      "normalization": "binary",
       "sha256": "6316e51d07534f5aa8c4374ec44529e8ccef073158245f4de104f39ce1341f8d"
     },
     {
       "file": "browser/shell-f32.png",
       "bytes": 1881119,
+      "normalization": "binary",
       "sha256": "fc16d3511112b786f9526edfadc63106dcae33391439dae38bd001d136f38bdd"
     },
     {
       "file": "browser/shell-f44.png",
       "bytes": 1939224,
+      "normalization": "binary",
       "sha256": "289095b3953f290dc6156a636c90a667d95fcba92beb4eee01385ce9bc3aa872"
     },
     {
       "file": "browser/omni-f32.png",
       "bytes": 1945598,
+      "normalization": "binary",
       "sha256": "0d299148052e127f36c51e2703272e9868b984886c9bd9c17fea0bdf5b85e86b"
     },
     {
       "file": "browser/omni-f60.png",
       "bytes": 1946241,
+      "normalization": "binary",
       "sha256": "ba84ac049c088874e409937ee47676f6d6405475b3b156bb52ab790c137aa061"
     },
     {
       "file": "browser/haven-f32.png",
       "bytes": 1899056,
+      "normalization": "binary",
       "sha256": "76122e4b79f25b2b8622cdd73c8d5b2066e4d92bfc937b9d2250b04c7365b8df"
     },
     {
       "file": "browser/haven-f54.png",
       "bytes": 1872625,
+      "normalization": "binary",
       "sha256": "96a9cd4064c60c1f506c328859925ef4758b4e9ccb860954266f39699f4d72ff"
     },
     {
       "file": "browser/deception-f10.png",
       "bytes": 1950675,
+      "normalization": "binary",
       "sha256": "8115fae3336269b0df992d2cd090eae0416aebbd27a1b3ffbaeb5135bfbd4c01"
     },
     {
       "file": "browser/deception-f22.png",
       "bytes": 1949560,
+      "normalization": "binary",
       "sha256": "5fa071c8eb3fcb4554f42d70607c27673f8e5509635c8beed3de8c8cda488cf3"
     },
     {
       "file": "browser/puppeteer-f54.png",
       "bytes": 1942725,
+      "normalization": "binary",
       "sha256": "d1483bdcbf192735b6f1fa78ee8fac65cc890077882b037b9376392f85b3b281"
     },
     {
       "file": "browser/puppeteer-f100.png",
       "bytes": 1948994,
+      "normalization": "binary",
       "sha256": "f70643820029574ef4a4e4ebb2b203deb81127aa84e6768ec0c09f5c2db29776"
     },
     {
       "file": "browser/interception-f32.png",
       "bytes": 1949315,
+      "normalization": "binary",
       "sha256": "e7f4d54f2bb3573b8d74e7b2007e7c28c978cd5ff6a6b58990bfc8bade9035ca"
     },
     {
       "file": "browser/interception-f84.png",
       "bytes": 1870339,
+      "normalization": "binary",
       "sha256": "7d114440343aa107f1cdefa79e7dc3713a51680173f9290b78564d19ecef2e4c"
     },
     {
       "file": "browser/mounted-johnnyNailBullet-f112.png",
       "bytes": 1943678,
+      "normalization": "binary",
       "sha256": "3119feb81bf4d0dd7cfcaddb94f3932d16736be4a542af4be347469410c46da6"
     },
     {
       "file": "browser/mounted-johnnyNailBullet-f145.png",
       "bytes": 1943785,
+      "normalization": "binary",
       "sha256": "d63f8f9de45aa9b3fe147535228b76c850d2b9fda1e566f1caa6faf76861b244"
     },
     {
       "file": "browser/mounted-johnnyNailBarrage-f112.png",
       "bytes": 1943459,
+      "normalization": "binary",
       "sha256": "11f5b5adefb6b13e77d3b0abf80d368693ce77c66b3b8b97843e495ebd0e0bef"
     },
     {
       "file": "browser/mounted-johnnyNailBarrage-f145.png",
       "bytes": 1945173,
+      "normalization": "binary",
       "sha256": "8a7c0f06e8f8f26ba68806ae89ff56e2b4987eb23e78efbe1f18f017d42f6379"
     },
     {
       "file": "browser/mounted-johnnyGoldenDrill-f112.png",
       "bytes": 1942204,
+      "normalization": "binary",
       "sha256": "1ae06cac0efef90dc6413b96e42559d870da97b68d5fa94d5fb809127905d337"
     },
     {
       "file": "browser/mounted-johnnyGoldenDrill-f145.png",
       "bytes": 1941134,
+      "normalization": "binary",
       "sha256": "a8e8953f638273d48f367c2f1b8ee1908d76fb40b8300280602ceabf8fbf976c"
     },
     {
       "file": "browser/mounted-johnnyTrackingHole-f112.png",
       "bytes": 1946224,
+      "normalization": "binary",
       "sha256": "e878c5fabf29115274a758f7a72e26ffb2b83f490bd720eda1b973e03d93dd78"
     },
     {
       "file": "browser/mounted-johnnyTrackingHole-f145.png",
       "bytes": 1947328,
+      "normalization": "binary",
       "sha256": "2ad2a28ee26c1c911a5d9d0f6fc3d25593e346763de2a053942b9d8050706e14"
     },
     {
       "file": "browser/mounted-johnnyWormhole-f112.png",
       "bytes": 1941991,
+      "normalization": "binary",
       "sha256": "0a6565c38f340539973ae0949bb6242acb82f990a45b37f4d7c21b3665ea02b6"
     },
     {
       "file": "browser/mounted-johnnyWormhole-f145.png",
       "bytes": 1943806,
+      "normalization": "binary",
       "sha256": "555a57902ee4d7a62913323c842e3324663cbc26c8c75bab121043289435f4c3"
     },
     {
       "file": "browser/mounted-johnnyCrossfire-f112.png",
       "bytes": 1950371,
+      "normalization": "binary",
       "sha256": "c8de8e02917c9c0a4313548c7addb4f309425360bba869dd64a0f601e3f667ac"
     },
     {
       "file": "browser/mounted-johnnyCrossfire-f145.png",
       "bytes": 1943383,
+      "normalization": "binary",
       "sha256": "25b3fa9e8e027fcf9209a4a6e3e50773567db4bc5daa434f66b52a2d14aba929"
     },
     {
       "file": "browser/mounted-johnnyTea-f112.png",
       "bytes": 1943977,
+      "normalization": "binary",
       "sha256": "b46fb9bbdb8f4626f094cc80aacfd392d1bc1eb76a7bee6d32190d7300728319"
     },
     {
       "file": "browser/mounted-johnnyTea-f145.png",
       "bytes": 1946669,
+      "normalization": "binary",
       "sha256": "ae3765aae7699bcde8cd68312e8089649210da1c3a2d4977b5cf6e3145f080ca"
     },
     {
       "file": "browser/mounted-johnnySlowDancer-f112.png",
       "bytes": 1943016,
+      "normalization": "binary",
       "sha256": "cf8620f1ba234b4d3c5a1229445f9403b6e76b46deac287c34dd38efae234ec6"
     },
     {
       "file": "browser/mounted-johnnySlowDancer-f145.png",
       "bytes": 1944423,
+      "normalization": "binary",
       "sha256": "e18acbf497b36a2e147c2a3de4d703a19f02b8b5c20d34847e7fcbbde411b254"
     },
     {
       "file": "browser/mounted-johnnyGoldenTandem-f112.png",
       "bytes": 1953666,
+      "normalization": "binary",
       "sha256": "6665faea7330f9a74980f0113518c114c20bfc686fe483d81efa697ee315efdd"
     },
     {
       "file": "browser/mounted-johnnyGoldenTandem-f145.png",
       "bytes": 1957182,
+      "normalization": "binary",
       "sha256": "03a794c4be99f9b42b6e416c0efb2d0d830bdaebc47ee62ca2df27fdfdc1ee35"
     },
     {
       "file": "browser/match-goku-p1-classico-f1008.png",
       "bytes": 1912240,
+      "normalization": "binary",
       "sha256": "87668e42082f49efadf24821af950ef34849c87f1a6f2d4a6b2ea88852994d78"
     },
     {
       "file": "browser/match-goku-p1-classico-f6301.png",
       "bytes": 1811085,
+      "normalization": "binary",
       "sha256": "9e9fec2714b5ac533dcccde6877452840ebca14ec4c0b2ae2298c644f3c15c67"
     },
     {
       "file": "browser/match-asta-p2-interativo-f1008.png",
       "bytes": 2043073,
+      "normalization": "binary",
       "sha256": "e4e69289986377251f5c935cad132ba283d4a67a4f3c05228c577e2140e38f9c"
     },
     {
       "file": "browser/match-asta-p2-interativo-f7600.png",
       "bytes": 1939241,
+      "normalization": "binary",
       "sha256": "5436fc0e6f4f2db8210b03289502e93296c6a5251221137db9d56df5120ecf6d"
     },
     {
       "file": "browser/match-yuta-p1-classico-f1008.png",
       "bytes": 1916297,
+      "normalization": "binary",
       "sha256": "f9f13ab3ba36d91c68dce5b1f42ae65d4316500430f10176a7924b48d07281fa"
     },
     {
       "file": "browser/match-yuta-p1-classico-f8294.png",
       "bytes": 1798232,
+      "normalization": "binary",
       "sha256": "f2db1a0f6cf30906a22e62757b59ce38c65666af69db8e5a76f48e050d45f9c4"
     },
     {
       "file": "browser/match-luffy-p2-interativo-f1008.png",
       "bytes": 2048598,
+      "normalization": "binary",
       "sha256": "fbe20cfe97ad96289030932c92bccaca801079b6dd4abd4938ddc705026c78e1"
     },
     {
       "file": "browser/match-luffy-p2-interativo-f4582.png",
       "bytes": 1820460,
+      "normalization": "binary",
       "sha256": "5a575c3ca74e40b3db6ce11aa20b7225ae2e7c5a032eea21e7512fe4507ba3db"
     },
     {
       "file": "browser/arsenal-fx-v9-prepared.png",
       "bytes": 296124,
+      "normalization": "binary",
       "sha256": "6ae9c8986240def9a9c2210bd84b275f3a575c5028c979df11612766b6176649"
     },
     {
       "file": "browser/arsenal-shooting-v9-prepared.png",
       "bytes": 161152,
+      "normalization": "binary",
       "sha256": "babfe9eb779f27fc9ce046b10c630974cebecf97c74bfe01cf0eb883833a247d"
     },
     {
       "file": "browser/gyro-arsenal-v9-prepared.png",
       "bytes": 487222,
+      "normalization": "binary",
       "sha256": "23bea71bf4198e6be4effcee396721ef6f0bdbab006e6d6104d7b0863dc99e74"
     },
     {
       "file": "browser/keyboard-johnnyGoldenTandem.png",
       "bytes": 1265376,
+      "normalization": "binary",
       "sha256": "698e46260e4ef69ba356addd9458d076ee900f2469fa8233ff6c224252c6d802"
     },
     {
       "file": "browser/keyboard-johnnyNailBullet.png",
       "bytes": 1252354,
+      "normalization": "binary",
       "sha256": "36a4210c80bae295c67ffb05aa9cb1a639144518df59ab9ddaab9b9fd444e548"
     },
     {
       "file": "browser/keyboard-johnnyWormhole.png",
       "bytes": 1247071,
+      "normalization": "binary",
       "sha256": "c2dab69480205406af6d44bc822fb2f449f682115123b85fb18c9705f83ebd93"
     },
     {
       "file": "browser/simulated-standard-usb-johnnyGoldenTandem.png",
       "bytes": 1267481,
+      "normalization": "binary",
       "sha256": "3f1d9b89281dc63ecf825d714f6458d8a3c59bc146d2237b7740099f25d39ef7"
     },
     {
       "file": "browser/simulated-standard-usb-johnnyNailBullet.png",
       "bytes": 1252365,
+      "normalization": "binary",
       "sha256": "6ec447709dc7b4815862a04d8159113d1f5e0ef772727197cc71788f7501c62e"
     },
     {
       "file": "browser/simulated-standard-usb-johnnyWormhole.png",
       "bytes": 1250997,
+      "normalization": "binary",
       "sha256": "feabd66da404ded443cdb671452b7129767951739057922c1ad2e3b4755f3d21"
     },
     {
       "file": "super/super-goku-battle.png",
       "bytes": 2065728,
+      "normalization": "binary",
       "sha256": "7f69e16ed09c7987206656f8bac62c7dbe594202329d7878b1e3fd44ab2843ce"
     },
     {
       "file": "super/super-goku-reveal.png",
       "bytes": 2010979,
+      "normalization": "binary",
       "sha256": "0d561cca2448e384443b3dca726bb640cb3186637ba411ae206a5b8542ec6584"
     },
     {
       "file": "super/super-goku-heavy.png",
       "bytes": 1994837,
+      "normalization": "binary",
       "sha256": "c000090528dac8513df9e2a8c8d1add37c78940fd5bdffae813fd1203c77862b"
     },
     {
       "file": "super/super-goku-rotation.png",
       "bytes": 2016665,
+      "normalization": "binary",
       "sha256": "e64120667141038ed1705fcc222580d4abfe9c761ab4502a39b585d3b13c1a67"
     },
     {
       "file": "super/super-yuta-heavy.png",
       "bytes": 2026455,
+      "normalization": "binary",
       "sha256": "37d0a3cfdbb4e135e231d44cc6bfcf90c5d6c554ad389d1907afb28115541747"
     },
     {
       "file": "super/super-asta-heavy.png",
       "bytes": 2001444,
+      "normalization": "binary",
       "sha256": "515e9ed5cea14ac4bffbef91f4ca5b2d7b20160e62c092b4a8171bc430a4c24a"
     },
     {
       "file": "super/registered-narrative-atlases.png",
       "bytes": 318341,
+      "normalization": "binary",
       "sha256": "52f4bd97429c50c965e764942d43eb31ce29277f0fb5c03c14bbf70b4c69db13"
     },
     {
       "file": "super/johnny-body-scale-comparison.png",
       "bytes": 188897,
+      "normalization": "binary",
       "sha256": "8565e000feb73d1150edd3f401e8b6b8c2e67ef9f6e92415489d9166803d28d1"
     },
     {
       "file": "defense/zero-ammo-response-f24.png",
       "bytes": 1950786,
+      "normalization": "binary",
       "sha256": "53a86fd065494caabe73a16e96deed962544beade1caf83f4c173cc2a68e28f2"
     },
     {
       "file": "defense/zero-ammo-response-f100.png",
       "bytes": 1941996,
+      "normalization": "binary",
       "sha256": "17074e416debbd68dd6f663cd964a9030e357d632650ce5cbd20934f0f573bd1"
     },
     {
       "file": "defense/corner-response-f24.png",
       "bytes": 1950830,
+      "normalization": "binary",
       "sha256": "16eb3920db875ec6b3beab9db99f882d324ae509b2a60bffad6ab745bf6fbe5e"
     },
     {
       "file": "defense/corner-response-f100.png",
       "bytes": 1944948,
+      "normalization": "binary",
       "sha256": "f6f09138e9ac5fdfd2e9cd9d05d53a00ffe8f9c270abdc315a4d61753a530db6"
     },
     {
       "file": "logs/j9-general-final.log",
-      "bytes": 16732,
-      "sha256": "6105b9ca77cdc9eeeae08955f0b6c2064708e0184dc8cc24909f9ec09a523574"
+      "bytes": 16551,
+      "normalization": "lf",
+      "sha256": "f20ea14ac1eaec7e5b59a79ee4c9d88d96e629cf95c26cfc491f8c7694807460"
     },
     {
       "file": "logs/j9-art-final.log",
-      "bytes": 9764,
-      "sha256": "74f8e8e6a1c9c5bbc901adf1e8801cf0d888c3d0af4d92d2f5da5128bed3688f"
+      "bytes": 9659,
+      "normalization": "lf",
+      "sha256": "8182593c9d61cb5ea658b54ccb4c0ad2d7ea388215d6d711c9c0133db51d15c7"
     },
     {
       "file": "logs/j9-final-johnny-tests.log",
-      "bytes": 115,
-      "sha256": "f32c9ab37dff1574ee1877c01ff31dc15e5c2c7d2ae6f9aa7100b84f9dc81b67"
+      "bytes": 114,
+      "normalization": "lf",
+      "sha256": "bebd44cc573becea30556abd5447699cd4637e774d30010197bf14024d857aca"
     },
     {
       "file": "logs/j9-version-and-lan-final.log",
-      "bytes": 202,
-      "sha256": "f17e360da62d68d88df26418b9459892f8212bb77bc59093565b495b71da152d"
+      "bytes": 193,
+      "normalization": "lf",
+      "sha256": "2ec4a7fec2be14ddb3d4d3f93e73275c192217c2adf689ab320a895550f6ce16"
     },
     {
       "file": "logs/j9-browser-release.log",
-      "bytes": 1722,
-      "sha256": "0f9101cf3d173169023f1d3b2634d7546361a59ef1cff48654a5e115af7361de"
+      "bytes": 1703,
+      "normalization": "lf",
+      "sha256": "bdaa754a9c52ebb8ddd42f0e84fed4106a9c141c86a36ba152070b2b6e5d1a99"
     },
     {
       "file": "logs/j9-browser-ground-final.log",
-      "bytes": 520,
-      "sha256": "0ccef94c909fac785d07c2a2a2b494eeacdf8ac1d71f8c673e1c3c2db0ca335c"
+      "bytes": 510,
+      "normalization": "lf",
+      "sha256": "ac0214639af8e1e4a54b03482b4103c889116fd90cf4d48ed728874b3861ead3"
     },
     {
       "file": "logs/j9-browser-defense-final.log",
-      "bytes": 515,
-      "sha256": "14c32e97750b86dfe19ed4b68dc5986fe435c32cead520e69fcd450e03e4cc85"
+      "bytes": 505,
+      "normalization": "lf",
+      "sha256": "6826bb5a5ffcf5e9254ca503198fcf0e7ee3e268a61773c7ba7296412959c8c6"
     },
     {
       "file": "logs/j9-typescript-release.log",
       "bytes": 0,
+      "normalization": "lf",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "file": "logs/j9-safety-before.log",
-      "bytes": 1362,
-      "sha256": "93a9fa51a673ed50a6a594bde73edfae19e1e73a8fb1b78187db5cff0c25f84b"
+      "bytes": 1331,
+      "normalization": "lf",
+      "sha256": "b507015c61b6c9cc9f40c86f532c691bf585c420382085a97b5823117d0c2c62"
     },
     {
       "file": "logs/j9-safety-after.log",
-      "bytes": 405,
-      "sha256": "5425103b6da77521a304dccf39b9e022bfa558cc4160716beb4e84ba11f9d080"
+      "bytes": 393,
+      "normalization": "lf",
+      "sha256": "907cb2cdd14cd52c56bc0083f1196a179dca72649cd0bd78f9c0a98bcf32ed6c"
     },
     {
       "file": "logs/j9-final-johnny-tests.json",
       "bytes": 206056,
+      "normalization": "lf",
       "sha256": "bd307b967388181581ea1966289fb3ef8d2fb404001c2f86cdab2722b0dfe283"
     }
   ]

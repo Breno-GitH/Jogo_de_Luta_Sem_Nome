@@ -19,4 +19,8 @@ A simulação controla vida, custos, trajetórias, avisos, impactos e encerramen
 
 ## Estado
 
-Etapa 1 registrada em `8d4a13f`; disparos em `9c95d3d`, terreno/ACT3 em `7facea2` e Gyro em `84864e9`, publicados na branch do PR #25. Os nove especiais, versões montadas e resposta física estão implementados e descritos nas fichas por etapa. A validação específica atual tem 79 testes, vídeos das nove versões montadas e dez cenários com dois clientes LAN reais. BOT, comparação final, migração dos contratos antigos, auditoria completa e publicação XAMPP permanecem em desenvolvimento. Não é comprovação de entrega integral.
+Etapa 1 registrada em `8d4a13f`; disparos em `9c95d3d`, terreno/ACT3 em `7facea2`, Gyro em `84864e9` e montaria em `c02e26b`. O controlador foi adaptado em `7de57aa` e a preservação de intervalos durante Time Stop corrigida em `fec29a4`. Os nove especiais, versões montadas e resposta física estão implementados e descritos nas fichas por etapa.
+
+A validação geral executou 2.548 testes em 114 arquivos; a regressão específica repetida passou 488 testes em 22 arquivos. A cadeia de arte passou 140 testes e os 54 arquivos protegidos permaneceram intactos. Foram registradas 288 partidas comparativas e 28 gravações reais, com limites e resultados desfavoráveis também documentados. [Relatório](rework-v9-validation.md) e [galeria](evidence/rework-v9/gallery.md).
+
+A etapa 8 aguarda apenas a publicação final no XAMPP e a conferência HTTP/LAN do pacote servido. O ajuste competitivo humano permanece dependente de partidas reais; as vitórias dos BOTs não o comprovam. Não haverá merge na main nesta entrega.

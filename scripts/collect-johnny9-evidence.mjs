@@ -3,7 +3,8 @@ import {createHash} from 'node:crypto';
 const root='docs/characters/johnny/evidence/rework-v9/final',proof=[];
 function copy(source,name,folder){
  const target=`${root}/${folder}/${name}`;mkdirSync(`${root}/${folder}`,{recursive:true});copyFileSync(`${source}/${name}`,target);
- proof.push({file:`${folder}/${name}`,bytes:statSync(target).size,sha256:createHash('sha256').update(readFileSync(target)).digest('hex')});
+ const isText=/\.(json|log|md)$/.test(name),raw=readFileSync(target),data=isText?raw.toString('utf8').replace(/\r\n/g,'\n'):raw;
+ proof.push({file:`${folder}/${name}`,bytes:isText?Buffer.byteLength(data):statSync(target).size,normalization:isText?'lf':'binary',sha256:createHash('sha256').update(data).digest('hex')});
 }
 const browser='deployment/msfd-work/j9-release-browser',superDir='deployment/msfd-work/j9-release-super',defense='deployment/msfd-work/j9-release-defense';
 for(const [source,folder]of [[browser,'browser'],[superDir,'super'],[defense,'defense']])for(const name of readdirSync(source).filter(n=>/\.(json|webm)$/.test(n)))copy(source,name,folder);
