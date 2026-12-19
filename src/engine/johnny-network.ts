@@ -297,7 +297,6 @@ export function inputJohnnyNetwork(f: Fighter, input: InputFrame) {
   ) {
     f.setState("idle");
     if (f.attack("johnnyWormhole")) {
-      networkOf(f).self!.mode = "transfer";
       s.tactics.glide.active = false;
       consume(f, input);
       return true;

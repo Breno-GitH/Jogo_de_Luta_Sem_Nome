@@ -174,9 +174,9 @@ export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     t = s.tactics;
   if(inputJohnnyArsenal(f,input))return true;
+  if(inputJohnnyResonance(f,input))return true;
   if(inputJohnnySpatialArsenal(f,input))return true;
   if(inputJohnnyGyroArsenal(f,input))return true;
-  if(inputJohnnyResonance(f,input))return true;
   const independent=input.pressed.find(b=>b==="light"||b==="medium"||b==="heavy");
   if(!s.arsenal.gyro.visit && independent && input.down && f.state==="attack" && f.stateFrame>=10 &&
       !["johnnyGoldenTandem","johnnyTea"].includes(f.moveId) && !johnnyInterrupted(f) &&

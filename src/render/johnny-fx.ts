@@ -235,7 +235,13 @@ export function drawJohnnyPartner(
           : "physical"
         : t.mode,
     );
-    a.seekTick(physical ? f.stateFrame : t.tick);
+    let physicalTick=f.stateFrame;
+    if(physical&&f.move){const anticipation=f.moveId==='air_heavy'?17:11,recovery=f.moveId==='air_heavy'?28:22,m=f.move;
+      physicalTick=f.stateFrame<m.startup?f.stateFrame/Math.max(1,m.startup)*anticipation:
+        f.stateFrame<m.startup+m.active?anticipation+(f.stateFrame-m.startup)/m.active*4:
+        anticipation+4+(f.stateFrame-m.startup-m.active)/Math.max(1,m.recovery)*recovery;
+    }
+    a.seekTick(physical ? physicalTick : t.tick);
     c.save();
     c.globalAlpha =
       t.mode === "appear"
@@ -508,6 +514,7 @@ export function drawJohnnyHud(
   const execution=f.state==='attack'&&arsenalPlan?.move==='johnnyNailBullet'&&arsenalPlan.age>=9&&arsenalPlan.age<=22&&arsenalPlan.fired===1&&!arsenalPlan.followAt&&s.nails>0;
   const artillery=s.arsenal.mortars;
   const spatial=s.arsenal.spatial;
+  const gyroVisit=s.arsenal.gyro.visit;
   const detail = spatial.shell ? `SHELL · ${spatial.shell.age<8?'PREPARA':spatial.shell.age<27?'OCULTAÇÃO PARCIAL':'RECUPERA'} · ${spatial.shell.orders}/2 RESPOSTAS` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`ARTILHARIA ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`ARSENAL · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/4 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
@@ -554,7 +561,8 @@ export function drawJohnnyHud(
     s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
   c.fillText(
     s.assist.phase !== "absent"
-      ? `GYRO ${s.assist.phase === "action" ? { ground: "SOLO", spinRicochet: "RICOCHETE ATIVO", ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO", tea: "CHÁ", mount: "MONTARIA", muscle: "CONTROLE", cavalry: "CAVALARIA" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
+      ? gyroVisit ? `GYRO ${gyroVisit.orders}/3 ${gyroVisit.order?{reversal:'RECUO',puppeteer:'SPIN',deception:'FINTA',interception:'DEFESA',shelter:'ABRIGO',screen:'COBRE',skin:'SKIN',return:'VOLTA'}[gyroVisit.order.kind]:s.assist.phase==='exit'?'SAI':'ESPERA'}`
+      : `GYRO ${s.assist.phase === "action" ? { ground: "SOLO", spinRicochet: "RICOCHETE ATIVO", ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO", tea: "CHÁ", mount: "MONTARIA", muscle: "CONTROLE", cavalry: "CAVALARIA" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
       : s.assist.cooldown
         ? `GYRO ${Math.ceil(s.assist.cooldown / 60)}s`
         : "GYRO PRONTO",

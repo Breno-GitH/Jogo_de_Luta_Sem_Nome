@@ -186,9 +186,7 @@ export function canStartJohnny(f: Fighter, id: string) {
     f.meter <
     (id === "johnnySlowDancer" && johnnyMounted(f)
       ? 0
-      : id === "johnnyWormhole" && johnnyMounted(f)
-        ? 8
-        : (f.data.specialMoves[id].cost ?? 0))
+      : (f.data.specialMoves[id].cost ?? 0))
   )
     return false;
   const p = s.powers;

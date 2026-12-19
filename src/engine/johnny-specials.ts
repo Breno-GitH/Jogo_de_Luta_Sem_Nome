@@ -94,7 +94,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnySlowDancer: {
-    name: "Slow Dancer: Cavalry Breaker",
+    name: "Steel Ball Run: Mobile Artillery",
     family: 2,
     button: "medium",
     nails: 0,

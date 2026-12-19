@@ -115,29 +115,29 @@ export const johnnyAnimations: AnimationData = {
     jumpFall: reaction([28]),
     landing: reaction([28, 29], [4, 5]),
     stand_light: {
-      ...attack("johnny-physical", 0, 7, 4, 14),
+      ...attack("johnny-physical", 0, 5, 4, 12),
       sheet: "johnny/johnny-physical-v5.png",
     },
     stand_medium: {
-      ...attack("johnny-physical", 1, 11, 4, 19),
+      ...attack("johnny-physical", 1, 8, 4, 16),
       sheet: "johnny/johnny-physical-v5.png",
     },
-    stand_heavy: attack("combat", 4, 17, 4, 28),
+    stand_heavy: attack("combat", 4, 14, 4, 24),
     crouch_light: {
-      ...attack("johnny-physical", 0, 7, 4, 14),
+      ...attack("johnny-physical", 0, 5, 4, 12),
       sheet: "johnny/johnny-physical-v5.png",
     },
     crouch_medium: {
-      ...attack("johnny-physical", 2, 11, 4, 19),
+      ...attack("johnny-physical", 2, 8, 4, 16),
       sheet: "johnny/johnny-physical-v5.png",
     },
-    crouch_heavy: attack("combat", 4, 17, 4, 28),
+    crouch_heavy: attack("combat", 4, 14, 4, 24),
     air_light: {
-      ...attack("johnny-physical", 3, 7, 4, 14),
+      ...attack("johnny-physical", 3, 5, 4, 12),
       sheet: "johnny/johnny-physical-v5.png",
     },
-    air_medium: attack("air", 1, 11, 4, 19),
-    air_heavy: attack("air", 2, 17, 4, 28),
+    air_medium: attack("air", 1, 8, 4, 16),
+    air_heavy: attack("air", 2, 14, 4, 24),
     throw: attack("air", 3, 9, 3, 28),
     grabbing: cel("air", seq(18), [5, 5, 6, 7, 6, 5]),
     grabbed: reaction([15]),
@@ -167,7 +167,7 @@ export const johnnyAnimations: AnimationData = {
     johnnyTrackingHole: cel(
       "specials",
       seq(12),
-      [8, 8, 1, 6, 6, 7],
+      [6, 6, 1, 6, 6, 7],
       false,
       2,
     ),
@@ -178,7 +178,7 @@ export const johnnyAnimations: AnimationData = {
       false,
       2,
     ),
-    johnnyCrossfire: cel("crossfire", seq(0), [12, 13, 4, 12, 8, 8], false, 2),
+    johnnyCrossfire: cel("crossfire", seq(0), [4, 4, 4, 4, 5, 5], false, 2),
     johnnyGoldenTandem: cel(
       "specials",
       seq(18),
@@ -275,6 +275,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     a.seekTick(scene.tick);
     return;
   }
+  if(f.johnny?.horse.fall){const fall=johnnyMountedPose(f);if(fall){a.update(fall.clip);a.seekTick(fall.tick);return;}}
   if (
     f.johnny?.reload.phase !== "off" &&
     f.johnny?.reload &&

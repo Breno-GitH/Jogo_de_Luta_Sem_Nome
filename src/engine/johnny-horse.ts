@@ -126,6 +126,10 @@ export function beginJohnnyHorse(f: Fighter, id: string) {
     leaveJohnnyHorse(f, false);
     return;
   }
+  if(h.castMounted&&id==='johnnyWormhole'){
+    leaveJohnnyHorse(f,false);
+    return;
+  }
   if (id !== "johnnySlowDancer") return;
   if (h.phase === "mounted") {
     leaveJohnnyHorse(f, false);
@@ -276,19 +280,6 @@ const dismount: Move = {
   cost: 0,
   cancels: [],
 };
-const evasive: Move = {
-  ...physical(10, 14, 26, 0, { x: 0, y: 0, w: 0, h: 0 }),
-  special: "johnny",
-  cost: 8,
-  cancels: [],
-};
-const cavalry: Move = {
-  ...physical(22, 10, 34, 62, { x: 42, y: -112, w: 106, h: 105 }, "mid", -3),
-  special: "johnny",
-  cost: 0,
-  drive: { from: 12, to: 32, speed: 6.2 },
-  cancels: [],
-};
 export function mountedAction(id: string, rear = false): MountedAction {
   if (/^(stand|crouch|air)_/.test(id))
     return id === "crouch_light"
@@ -336,8 +327,6 @@ export function johnnyHorseMove(f: Fighter, id: string) {
   )
     return dismount;
   if (!johnnyMounted(f) && !(h.castMounted && f.state === "attack")) return;
-  if (id === "johnnyWormhole") return evasive;
-  if (id === "johnnyGoldenTandem") return cavalry;
   const rear =
     h.castMounted && f.state === "attack" && f.moveId === id
       ? h.action === "rearKick"
@@ -369,7 +358,9 @@ export function driveJohnnyHorse(f: Fighter) {
         ? f.input.direction * (h.action === "precision" ? 1.4 : 2.8)
         : 0;
     f.vx = safeJohnnyExit(f, f.x + speed) - f.x;
-  } else if (h.action === "charge" || h.action === "cavalry") {
+  } else if(h.action==='cavalry'){
+    f.vx=safeJohnnyExit(f,f.x+f.input.direction*2.5)-f.x;
+  } else if (h.action === "charge") {
     const speed =
       t >= f.move!.drive!.from && t < f.move!.drive!.to && !f.connected
         ? f.facing * f.move!.drive!.speed

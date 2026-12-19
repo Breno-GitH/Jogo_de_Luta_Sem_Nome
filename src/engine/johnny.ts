@@ -24,13 +24,13 @@ export const johnnyHurtboxes = {
 };
 function normal(rank: number, box: Rect, level = "mid", launch = 0): Move {
   return {
-    startup: [0, 7, 11, 17][rank],
+    startup: [0, 5, 8, 14][rank],
     active: 4,
-    recovery: [0, 14, 19, 28][rank],
+    recovery: [0, 12, 16, 24][rank],
     damage: [0, 25, 39, 62][rank],
     stun: [0, 15, 20, 25][rank],
     blockstun: [0, 10, 13, 17][rank],
-    push: [0, 3, 5, 8][rank],
+    push: [0, 3, 6, 14][rank],
     launch,
     rank,
     level,
@@ -101,7 +101,7 @@ export const johnny: CharacterData = {
     stand_heavy: normal(3, { x: 17, y: -92, w: 63, h: 68 }, "mid", -5),
     crouch_light: normal(1, { x: 16, y: -41, w: 45, h: 34 }, "low"),
     crouch_medium: normal(2, { x: 20, y: -36, w: 82, h: 31 }, "low"),
-    crouch_heavy: normal(3, { x: 13, y: -97, w: 58, h: 79 }, "mid", -10),
+    crouch_heavy: normal(3, { x: 13, y: -126, w: 58, h: 108 }, "mid", -10),
     air_light: normal(1, { x: 12, y: -55, w: 52, h: 43 }),
     air_medium: nailNormal(2),
     air_heavy: normal(3, { x: 17, y: -44, w: 61, h: 48 }, "high", 4),

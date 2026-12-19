@@ -628,8 +628,10 @@ export function stepJohnnyFieldObjects(f: Fighter, m: Match) {
           box,
           h.direction,
         )
-      )
+      ) {
         h.contacts.push(f.opponent!.id);
+        h.life=Math.min(h.life,20);
+      }
     }
     return !johnnySolid(m, { x: h.x - 10, y: h.y - 18, w: 20, h: 20 });
   });

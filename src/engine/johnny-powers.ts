@@ -268,7 +268,7 @@ export function spawnTrackingHole(
 ) {
   const p = f.johnny!.powers,
     m = f.match!;
-  if (p.holes.length >= 3 || !hasMainFloor(m.arena, x) || x < 40 || x > 1240)
+  if (p.holes.length + f.johnny!.arsenal.spatial.mines.length >= 3 || !hasMainFloor(m.arena, x) || x < 40 || x > 1240)
     return;
   p.holes.push({
     id: ++f.johnny!.field.serial,

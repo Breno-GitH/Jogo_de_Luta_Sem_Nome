@@ -21,12 +21,12 @@ export interface PhantomMine {
 }
 export interface RemoteAction {
   id: number; exit: number; x: number; y: number; direction: number; aim: number;
-  age: number; fired: boolean; feint: boolean; part: 'hand' | 'torso'; cast: number;
+  age: number; fired: boolean; resolved?:boolean; feint: boolean; part: 'hand' | 'torso'; cast: number;
   move: 'johnnyWormhole' | 'johnnyCrossfire';
 }
 export interface JohnnySpatialArsenal {
   serial: number;
-  minePlan: null | { cast: number; age: number; type: MineFunction; targetX: number; reuse: boolean; done: boolean };
+  minePlan: null | { cast: number; age: number; type: MineFunction; targetX: number; reuse: boolean; done: boolean; mounted:boolean; laid:number };
   mines: PhantomMine[];
   chain: { id: number; at: number }[];
   shell: null | { cast: number; age: number; prepared: boolean; selfShot: number | null; orders: number; shot: boolean };
@@ -58,9 +58,9 @@ export function beginJohnnySpatialArsenal(f: Fighter, move: string) {
   const q = state(f), s = f.johnny!;
   q.minePlan = null; q.shell = null;
   if (move === 'johnnyTrackingHole') {
-    q.minePlan = { cast: s.cast, age: 0, type: f.input.up ? 'vertical' : f.input.down ? 'ambush' : 'pursuit',
+    q.minePlan = { cast: s.cast, age: 0, type: f.input.up ? 'vertical' : f.input.down||johnnyMounted(f) ? 'ambush' : 'pursuit',mounted:johnnyMounted(f),laid:0,
       targetX: clamp(f.x + f.facing * (f.input.direction === -f.facing ? 110 : f.input.direction === f.facing ? 520 : 300)),
-      reuse: q.mines.some(h => !h.contacted && h.phase !== 'spent') && !(f.input.nailHeld && s.nails > 0 && q.mines.length < 3), done: false };
+      reuse: (q.mines.some(h => !h.contacted && h.phase !== 'spent') || s.powers.holes.some(h=>!h.contacts?.length)) && !(f.input.nailHeld && s.nails > 0 && q.mines.length+s.powers.holes.length < 3), done: false };
   }
   if (move === 'johnnyWormhole') {
     q.shell = { cast: s.cast, age: 0, prepared: preparedPoint(f).source !== 'hand', selfShot: null, orders: 0, shot: false };
@@ -83,7 +83,14 @@ function armMine(h: PhantomMine) {
 function mineOrder(f: Fighter, type?: MineFunction, chain = false, reverse = false) {
   const q = state(f), list = q.mines.filter(h => !h.contacted && ['ready', 'active'].includes(h.phase) && h.activations < 2);
   if (reverse) list.reverse();
-  if (!list.length) return false;
+  if (!list.length) {
+    const legacy=f.johnny!.powers.holes.filter(h=>(h.ready||h.armed)&&!h.contacts?.length&&(h.turns??0)<2);
+    if(reverse)legacy.reverse();
+    const h=legacy[0];if(!h)return false;
+    h.turns=(h.turns??0)+1;
+    h.ready=false;h.armed=true;h.mode=type==='pursuit'?'advance':'park';h.landing=type==='vertical';
+    h.warning=12;h.age=Math.max(12,h.age);return true;
+  }
   const chosen = chain ? list : list.slice(0, 1);
   chosen.forEach((h, i) => { if (type) h.type = type; h.phase = 'ready';
     if (!i) armMine(h); else q.chain.push({ id: h.id, at: f.match!.combatFrame + 22 * i }); });
@@ -97,10 +104,10 @@ function pickExit(f: Fighter, b: string, i: InputFrame) {
 }
 function queueRemote(f: Fighter, move: RemoteAction['move'], exit: number, feint = false) {
   const q = state(f), e = f.johnny!.field.exits.find(e => e.id === exit && e.life > 25);
-  if (!e || q.remotes.some(r => !r.fired && !r.feint) || !feint && f.johnny!.nails < 1) return false;
+  if (!e || q.remotes.some(r => !(r.resolved??r.fired) && !r.feint) || !feint && f.johnny!.nails < 1) return false;
   e.signal = 'warning'; e.signalTick = 0;
   q.remotes.push({ id: ++q.serial, exit, x: e.x, y: e.y, direction: e.direction,
-    aim: e.role === 'sky' ? 1 : 0, age: 0, fired: false, feint, part: e.role === 'reverse' ? 'torso' : 'hand', cast: f.johnny!.cast, move });
+    aim: e.role === 'sky' ? 1 : 0, age: 0, fired: false, resolved:false, feint, part: e.role === 'reverse' ? 'torso' : 'hand', cast: f.johnny!.cast, move });
   return true;
 }
 /** Manual contextual inputs precede legacy assist controls; complete special motions retain priority. */
@@ -109,6 +116,9 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
   const q = state(f), s = f.johnny!, b = i.pressed.find(b => ['light', 'medium', 'heavy'].includes(b));
   if (b && ['idle', 'walk', 'crouch', 'landing'].includes(f.state) && johnnyCommand(f.buffer, b)) return false;
   const p = q.minePlan;
+  if(p&&p.mounted&&p.done&&casting(f,'johnnyTrackingHole',p.cast)&&p.age>=18&&p.age<=28&&p.laid<2&&b==='light'&&s.nails>0&&q.mines.length<3){
+    emitMine(f,p);consume(f,i);return true;
+  }
   if (p && casting(f, 'johnnyTrackingHole', p.cast) && p.age <= 10) {
     if (i.up) p.type = 'vertical'; else if (i.down) p.type = 'ambush';
     if (i.direction) p.targetX = clamp(f.x + f.facing * (i.direction === -f.facing ? 110 : 520));
@@ -136,7 +146,7 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
     if (!o.first && o.age < 16) { consume(f, i); return true; }
     if (o.orders < 3 && o.age - o.lastOrder >= 16) {
       const e = s.field.exits.find(e => e.id === o.exits[o.selected]);
-      if (e && i.down) {
+      if (e && (i.down || i.direction===-f.facing)) {
         const mortar = s.arsenal.mortars.find(a => a.phase === 'waiting' && Math.abs(a.x - e.x) < 120);
         const mine = q.mines.find(h => h.phase === 'ready' && Math.abs(h.x - e.x) < 120);
         if (mortar || mine) {
@@ -178,11 +188,12 @@ function formOmni(f: Fighter) {
   o.formed = true;
 }
 function emitMine(f: Fighter, p: NonNullable<JohnnySpatialArsenal['minePlan']>) {
-  const q = state(f), s = f.johnny!, x = p.targetX;
-  if (q.mines.length >= 3 || !hasMainFloor(f.match!.arena, x) || johnnySolid(f.match!, { x: x - 15, y: floor(f, x) - 20, w: 30, h: 20 })) return;
+  const q = state(f), s = f.johnny!, x = p.mounted?clamp(f.x+f.facing*60):p.targetX;
+  if (q.mines.length+s.powers.holes.length >= 3 || !hasMainFloor(f.match!.arena, x) || johnnySolid(f.match!, { x: x - 15, y: floor(f, x) - 20, w: 30, h: 20 })) return;
   const origin = { x: f.x + 36 * f.facing, y: f.y - (johnnyMounted(f) ? 145 : 51) };
   if (!emitJohnnyNail(f, { move: 'johnnyTrackingHole', cast: p.cast, kind: 'holeSeed', ...origin, previousX: origin.x, previousY: origin.y, vx: 0, vy: 0, direction: f.facing, life: 420 })) return;
   const seed = s.shots.pop()!;
+  p.laid++;
   q.mines.push({ id: ++q.serial, seed, type: p.type, ...origin, targetX: x, origin: x, direction: f.facing,
     phase: 'flight', age: 0, life: 420, activations: 0, contacted: false, infused: false, relayUses: 0, travel: 0 });
 }
@@ -194,15 +205,20 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
   const p = q.minePlan;
   if (p) {
     if (!casting(f, 'johnnyTrackingHole', p.cast)) q.minePlan = null;
-    else if (++p.age >= 12 && !p.done) { p.done = true;
+    else {p.age++;
+      if(!p.done&&p.age<=12){p.reuse=(q.mines.some(h=>!h.contacted&&h.phase!=='spent')||s.powers.holes.some(h=>!h.contacts?.length))&&
+        !(f.input.nailHeld&&s.nails>0&&q.mines.length+s.powers.holes.length<3);}
+      if(p.age>=12&&!p.done){p.done = true;
       if (p.reuse) mineOrder(f, p.type, false, f.input.direction === -f.facing); else emitMine(f, p); }
+    }
   }
   const shell = q.shell;
   if (shell) {
     if (!casting(f, 'johnnyWormhole', shell.cast)) { q.shell = null; s.shots = s.shots.filter(p => p.id !== shell.selfShot); }
+    else if(s.horse.fall>0){f.stateFrame=0;}
     else {
       shell.age++;
-      if (shell.age === 5 && !shell.prepared) {
+      if (shell.age === 6 && !shell.prepared) {
         const x = f.x + 18 * f.facing, y = f.y - 48;
         shell.shot = emitJohnnyNail(f, { move: 'johnnyWormhole', cast: shell.cast, kind: 'self', x, y, previousX: x, previousY: y, vx: -6 * f.facing, vy: 0, direction: -f.facing, life: 8 });
         shell.selfShot = shell.shot ? s.ammo.serial : null;
@@ -237,13 +253,14 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
   q.remotes = q.remotes.filter(r => {
     if (locked(f) && !r.fired) return false;
     r.age++;
-    if (!r.feint && !r.fired && r.age >= 12) {
-      r.fired = true;
+    r.resolved??=r.fired;
+    if (!r.feint && !r.resolved && r.age >= 12) {
+      r.resolved = true;
       const e = s.field.exits.find(e => e.id === r.exit && e.life > 0);
       if (e) { const v = johnnyAimVector(r.direction, 24, r.aim), x=r.x+(r.part==='torso'?65:55)*r.direction;
-        emitJohnnyNail(f, { move: r.move, cast: r.cast, kind: 'wormhole', x, y: r.y,
+        r.fired=emitJohnnyNail(f, { move: r.move, cast: r.cast, kind: 'wormhole', x, y: r.y,
           previousX: x, previousY: r.y, ...v, direction: r.direction, low: e.role === 'low', life: 48 });
-        e.signal = 'firing'; e.signalTick = 0; }
+        e.signal = r.fired?'firing':'idle'; e.signalTick = 0; }
     }
     return r.age < (r.feint ? 16 : 24);
   });

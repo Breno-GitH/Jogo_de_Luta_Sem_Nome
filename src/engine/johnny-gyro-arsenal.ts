@@ -9,6 +9,7 @@ import {mainFloorHeight} from './arena-terrain';
 import {hasMainFloor} from './arena-layouts';
 import {johnnyCommand} from './johnny-specials';
 import {absorbJohnnyProjectile} from './johnny-tactics';
+import {johnnyMounted} from './johnny-horse';
 
 type OrderKind='reversal'|'puppeteer'|'deception'|'interception'|'shelter'|'screen'|'skin'|'return';
 type Deception='direct'|'delay'|'fake'|'rebound'|'reverse'|'repulse';
@@ -66,6 +67,7 @@ export function beginJohnnyGyroArsenal(f:Fighter,id:string){
  const purpose=id==='johnnyTea'?'haven':'gambit';
  q.visit={cast:s.assist.cast,purpose,age:0,orders:0,lastOrder:-30,order:null,pose:'interception',poseTick:0};
  s.assist.context='other';
+ s.assist.riding=johnnyMounted(f);
  if(purpose==='haven'){
   // The tea remains useful if no ball is available: this is earned cover, not a mandatory gate.
   const choice=f.input.up?'skin':f.input.direction===f.facing?'screen':'shelter';
@@ -84,7 +86,7 @@ export function inputJohnnyGyroArsenal(f:Fighter,i:InputFrame){
   if(b){o.variant=b==='light'?'repulse':b==='medium'?'rebound':'delay';consume(f,i);return true;}
  }
  if(i.down&&i.pressed.includes('dash')&&order(f,'interception')){consume(f,i);return true;}
- if(!b||!initial&&!i.down&&f.johnny!.reload.phase==='off')return false;
+ if(!b||!initial&&!i.down&&!i.up&&f.johnny!.reload.phase==='off')return false;
  const kind=v.purpose==='haven'&&f.johnny!.reload.phase!=='off'
   ?b==='light'?'screen':b==='medium'?'shelter':i.direction===-f.facing?'return':'skin'
   :b==='light'?'reversal':b==='medium'?'puppeteer':'deception';
@@ -145,7 +147,7 @@ export function stepJohnnyGyroVisit(f:Fighter,m:Match){
    if(o.kind==='deception'&&o.variant==='fake'&&o.age>=10&&!o.done){releaseReserved(f,o.slot);o.done=true;q.fakes++;}
    if(o.age>=at&&!o.launched&&!o.done){
     if(o.kind==='reversal'||o.kind==='deception'&&o.variant==='repulse'){
-     releaseReserved(f,o.slot);const box={x:g.x+(a.facing>0?15:-115),y:g.y-103,w:100,h:88};
+     releaseReserved(f,o.slot);const box={x:g.x+(a.facing>0?15:-115),y:g.y-(a.riding?135:103),w:100,h:a.riding?120:88};
      // A short physical active window, not an inevitable response to proximity.
      if(o.age<at+5&&!johnnySolid(m,box)&&m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:44,stun:19,blockstun:11,push:25,launch:-2,rank:2,level:'mid',box,cancels:[],hitstop:5,kind:'johnnyNail'},`johnnyReversal:${v.cast}:${v.orders}`,box,a.facing))o.launched=true;
      if(o.age>=at+5)o.done=true;
@@ -186,7 +188,7 @@ export function stepJohnnyArsenalBall(f:Fighter,m:Match,b:SteelBall){
   if(other){p.banked=true;other.arsenal=undefined;other.phase='flight';other.vx=20*p.facing;other.vy=-5;
    f.johnny!.field.banks++;f.johnny!.impacts.push({x:b.x,y:b.y,kind:'ricochet',life:14});b.phase='return';b.age=0;b.arsenal=undefined;}
  }
- if(['bank','hold','shelter'].includes(p.mode)){
+ if(['bank','shelter'].includes(p.mode)){
   const n=f.johnny!.shots.find(n=>!p.infused.includes(n.id)&&!n.pierced&&!['self','infinite','holeSeed','mortarSeed'].includes(n.kind??'')&&(n.spinInteractions??0)<4&&
     overlaps(volume,{x:Math.min(n.previousX,n.x)-8,y:Math.min(n.previousY??n.y,n.y)-8,w:Math.abs(n.x-n.previousX)+16,h:Math.abs(n.y-(n.previousY??n.y))+16}));
   if(n&&p.infused.length<1){p.infused.push(n.id);n.spinInteractions=(n.spinInteractions??0)+1;n.redirected=true;n.curve={remaining:14,bend:-.055};

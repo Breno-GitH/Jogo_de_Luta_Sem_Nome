@@ -19,4 +19,4 @@ A simulação controla vida, custos, trajetórias, avisos, impactos e encerramen
 
 ## Estado
 
-Etapa 1 registrada em `8d4a13f`. Etapa 2 validada com 13 testes de simulação, TypeScript, build e execução gravada dos três especiais no navegador. As etapas 3–8 continuam em desenvolvimento; esta lista não é comprovação de entrega integral.
+Etapa 1 registrada em `8d4a13f`; disparos em `9c95d3d`, terreno/ACT3 em `7facea2` e Gyro em `84864e9`, publicados na branch do PR #25. Os nove especiais, versões montadas e resposta física estão implementados e descritos nas fichas por etapa. A validação específica atual tem 79 testes, vídeos das nove versões montadas e dez cenários com dois clientes LAN reais. BOT, comparação final, migração dos contratos antigos, auditoria completa e publicação XAMPP permanecem em desenvolvimento. Não é comprovação de entrega integral.

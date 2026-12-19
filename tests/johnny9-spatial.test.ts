@@ -6,6 +6,7 @@ import {snapshot,restore,hashState} from '../src/engine/state';
 import {johnnyShellMask,transportArsenalNail,phantomMineBox} from '../src/engine/johnny-spatial-arsenal';
 import {johnnySpatialBodyHurtboxes} from '../src/engine/johnny-network';
 import {emitJohnnyNail} from '../src/engine/johnny-ammo';
+import {spawnTrackingHole} from '../src/engine/johnny-powers';
 function setup(side=1){
  const m=new Match(characters.johnny,{training:true,arenaId:'dojo',arenaMode:'classico'},characters.goku);m.phase='fight';
  const [a,b]=m.fighters;a.x=side===1?230:1050;b.x=a.x+side*620;a.facing=side;b.facing=-side;a.meter=100;
@@ -16,7 +17,7 @@ function setup(side=1){
 function mine(q:ReturnType<typeof setup>,type:'pursuit'|'ambush'|'vertical'|'relay'='ambush',distance=300){
  q.a.setState('idle');q.a.input={...neutral(),down:type==='ambush',up:type==='vertical',nailHeld:true};
  expect(q.a.attack('johnnyTrackingHole')).toBe(true);q.q.minePlan!.targetX=q.a.x+q.a.facing*distance;q.q.minePlan!.type=type;
- q.ticks(65);return q.q.mines.at(-1)!;
+ q.ticks(13,{nailHeld:true});q.ticks(52);return q.q.mines.at(-1)!;
 }
 describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>{
  it.each([1,-1])('physical mine seed pays one nail, travels before formation and survives another attack, side %s',side=>{
@@ -94,6 +95,20 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
  it('a prepared terrain order remains usable with no nails, without granting a new seed',()=>{
   const q=setup(),h=mine(q);q.s.nails=0;q.a.input=neutral();expect(q.a.attack('johnnyTrackingHole')).toBe(true);q.ticks(13);
   expect(h.phase).toBe('warning');expect(q.q.mines).toHaveLength(1);expect(q.s.ammo.spent).toBe(1);
+ });
+ it('a Cannon residual can be armed without ammunition and shares the three-mine terrain cap',()=>{
+  const q=setup();spawnTrackingHole(q.a,420,undefined,true);q.s.nails=0;q.a.attack('johnnyTrackingHole');q.ticks(13);
+  expect(q.s.powers.holes[0].armed).toBe(true);expect(q.s.powers.holes[0].warning).toBeGreaterThan(0);expect(q.s.ammo.spent).toBe(0);
+  q.a.setState('idle');q.s.nails=5;mine(q,'ambush',320);mine(q,'ambush',450);expect(q.q.mines.length+q.s.powers.holes.length).toBe(3);
+  spawnTrackingHole(q.a,600,undefined,true);expect(q.q.mines.length+q.s.powers.holes.length).toBe(3);
+ });
+ it('the Glide follow-up enters current Shell safely, without accessing the retired Body Transfer state',()=>{
+  const q=setup();spawnTrackingHole(q.a,420,undefined,true);q.step({down:true,pressed:['dash']});q.ticks(8);expect(q.s.tactics.glide.active).toBe(true);
+  expect(()=>q.step({pressed:['medium']})).not.toThrow();expect(q.a.moveId).toBe('johnnyWormhole');expect(q.q.shell).not.toBeNull();expect(q.s.tactics.glide.active).toBe(false);expect(q.s.field.network.self).toBeNull();
+ });
+ it('a short real J tap reorders terrain, while holding through release buys another seed',()=>{
+  const q=setup();mine(q);const before=q.s.ammo.spent;q.a.input={...neutral(),nailHeld:true};q.a.attack('johnnyTrackingHole');q.step({nailHeld:true});q.ticks(14);expect(q.s.ammo.spent).toBe(before);
+  q.a.setState('idle');q.a.input={...neutral(),nailHeld:true};q.a.attack('johnnyTrackingHole');q.ticks(14,{nailHeld:true});expect(q.s.ammo.spent).toBe(before+1);expect(q.q.mines).toHaveLength(2);
  });
  it.each([1,-1])('corner exits obey the map and never guarantee a remote hit, side %s',side=>{
   const q=setup(side);q.a.x=side===1?1160:120;q.b.x=side===1?700:580;q.a.attack('johnnyCrossfire');q.ticks(80);

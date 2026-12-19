@@ -62,7 +62,7 @@ export function inputJohnnyArsenal(f:Fighter,i:InputFrame){
    }
   }
  }
- if(i.up&&b==='medium'&&q.mortars.some(m=>m.phase==='waiting')){
+ if(i.up&&b==='medium'&&(!q.spatial.omni||i.direction===-f.facing)&&q.mortars.some(m=>m.phase==='waiting')){
   const list=q.mortars.filter(m=>m.phase==='waiting'),m=i.direction===-f.facing?list.at(-1)!:list[0];
   m.phase='warning';m.age=0;consume(f,'medium');return true;
  }
@@ -96,8 +96,10 @@ export function stepJohnnyArsenal(f:Fighter,m:Match){
     const at=p.charged?34:18;
     if(p.charged&&p.age<at)f.stateFrame=Math.min(f.stateFrame,17);
     if(!p.fired&&p.age>=at){
-     emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'drill',...o,previousX:o.x,previousY:o.y,vx:(p.charged?27:30)*f.facing,vy:0,direction:f.facing,life:p.charged?75:65,
-       arsenal:{type:'cannon',budget:p.charged?10:6,power:p.charged?128:110,radius:p.charged?30:23,contest:p.charged?34:24,lastPulse:'',holdVx:0}});
+     const gallop=p.mounted&&johnnyMounted(f)&&(s.horse.spin??0)>=60;
+     const emitted=emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'drill',...o,previousX:o.x,previousY:o.y,vx:(p.charged?27:30)*f.facing,vy:0,direction:f.facing,life:p.charged?75:65,
+       arsenal:{type:'cannon',budget:(p.charged?10:6)+(gallop?2:0),power:(p.charged?128:110)+(gallop?10:0),radius:p.charged?30:23,contest:p.charged?34:24,lastPulse:'',holdVx:0}});
+     if(emitted&&gallop)s.horse.spin!-=60;
      p.fired=1;f.stateFrame=18;
     }
    }

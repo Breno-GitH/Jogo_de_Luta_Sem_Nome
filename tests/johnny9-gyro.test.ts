@@ -79,7 +79,7 @@ describe('9.0 independent tactical Gyro and earned tea cover',()=>{
   expect(q.s.powers.balls.some(b=>b.phase==='flight')).toBe(false);expect(q.q.visit).toBeNull();expect(q.b.health).toBe(q.b.data.health);
  });
  it('Spin infusion needs actual nail-ball contact and changes trajectory without buying another nail',()=>{
-  const q=setup();q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['medium']});q.ticks(28);const b=q.s.powers.balls.find(b=>b.arsenal)!;
+  const q=setup();q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({up:true,pressed:['medium']});q.ticks(28);const b=q.s.powers.balls.find(b=>b.arsenal)!;
   emitJohnnyNail(q.a,{move:'johnnyNailBullet',kind:'nail',cast:q.s.cast,x:b.x-8,y:b.y,previousX:b.x-16,previousY:b.y,vx:20,vy:0,direction:1,life:40});const id=q.s.shots[0].id,spent=q.s.ammo.spent;q.step();
   expect(q.q.infusions).toBe(1);expect(q.s.shots.find(n=>n.id===id)?.curve).toBeDefined();expect(q.s.ammo.spent).toBe(spent);
  });

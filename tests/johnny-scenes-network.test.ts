@@ -19,6 +19,9 @@ describe("Johnny through two actual LAN clients", () => {
     "glide",
     "whirl",
     "resonance",
+    "mortar",
+    "cannon",
+    "arsenal",
   ] as const)(
     "replicates %s physical assistance or ACT4 beatdown, impacts and cleanup over two sockets",
     async (mode) => {
@@ -54,7 +57,7 @@ describe("Johnny through two actual LAN clients", () => {
         ).toBe(true);
         for (const [s, character] of [
           [host, "johnny"],
-          [guest, "samurai"],
+          [guest, mode==='cannon'?"goku":"samurai"],
         ] as const) {
           expect(
             (await s.timeout(1500).emitWithAck("room:select", { character }))
@@ -79,7 +82,7 @@ describe("Johnny through two actual LAN clients", () => {
         m.rules = { ...m.rules, arenaMode: "classico" };
         m.fighters.forEach((f) => f.setState("idle"));
         a.x = 400;
-        m.fighters[1].x =
+        m.fighters[1].x = mode==='cannon'?900:
           mode === "assist"
             ? 800
             : mode === "wormhole"
@@ -114,15 +117,25 @@ describe("Johnny through two actual LAN clients", () => {
           if(mode==="resonance"&&tick===1){frame.up=true;frame.pressed=["heavy"];}
           if (mode === "super" && tick === 1) frame.pressed = ["ultimate"];
           if (mode === "assist" && tick === 1) frame.down = true;
-          if (mode === "assist" && tick === 2) {
-            frame.down = true;
-            frame.direction = 1;
-          }
+          if (mode === "assist" && tick === 2) frame.down = false;
           if (mode === "assist" && tick === 3) {
-            frame.direction = 1;
-            frame.pressed = ["medium"];
+            frame.down=true;
+            frame.pressed = ["heavy"];
           }
           if (mode === "assist" && tick === 8) frame.pressed = ["medium"];
+          if(mode==='mortar'||mode==='cannon'||mode==='arsenal'){
+            if(tick===1)frame.down=true;
+            if(tick===2){frame.down=true;frame.direction=mode==='arsenal'?-1:1;}
+            if(tick===3){frame.direction=mode==='arsenal'?-1:1;frame.pressed=[mode==='mortar'?'medium':'heavy'];}
+            if(mode==='mortar'&&tick===8)frame.pressed=['medium'];
+            if(mode==='mortar'&&tick===70){frame.up=true;frame.pressed=['medium'];}
+            if(mode==='arsenal'&&tick===38){frame.up=true;frame.pressed=['medium'];}
+            if(mode==='cannon'){
+              if(tick===1)opponentFrame.down=true;
+              if(tick===2){opponentFrame.down=true;opponentFrame.direction=1;}
+              if(tick===3){opponentFrame.direction=1;opponentFrame.pressed=['heavy'];}
+            }
+          }
           if (mode === "glide" && tick === 1) {
             frame.down = true;
             frame.direction = -1;
@@ -152,15 +165,19 @@ describe("Johnny through two actual LAN clients", () => {
               frame.pressed = [mode === "spatial" ? "medium" : "light"];
             }
           }
+          if(mode==='spatial'&&tick===20)frame.pressed=['heavy'];
           tactical ||=
+            mode==='mortar'?a.johnny!.arsenal.mortars.length>0:
+            mode==='cannon'?a.johnny!.arsenal.contests>0:
+            mode==='arsenal'?!!a.johnny!.arsenal.spatial.omni?.exits.length:
             mode === "resonance" ? !!a.johnny!.powers.resonance : mode === "glide"
               ? a.johnny!.tactics.glide.active
               : mode === "wormhole"
-                ? a.johnny!.powers.holes.length > 0
+                ? a.johnny!.arsenal.spatial.mines.length > 0
                 : mode === "spatial"
-                  ? !!a.johnny!.field.remote
+                  ? a.johnny!.arsenal.spatial.remotes.length>0
                   : mode === "whirl"
-                    ? a.johnny!.powers.balls.some((b) => b.phase === "orbit")
+                    ? a.johnny!.powers.balls.some((b) => !!b.arsenal)
                     : false;
           if (scene) began = true;
           if (mode === "assist" && a.johnny!.assist.phase === "action")
@@ -219,7 +236,7 @@ describe("Johnny through two actual LAN clients", () => {
           expect(impacts.size).toBe(10);
         } else expect(a.johnny!.assist.phase).toBe("absent");
         if (mode === "glide") expect(a.x).toBeLessThan(initialX);
-        if (mode === "wormhole") expect(a.johnny!.nails).toBe(3);
+        if (mode === "wormhole") expect(a.johnny!.nails).toBe(2);
         expect(m.fighters[1].state).not.toBe("grabbed");
         copies.forEach((c) => expect(c.fighters[0].johnny).toEqual(a.johnny));
       } finally {

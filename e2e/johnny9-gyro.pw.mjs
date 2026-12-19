@@ -20,7 +20,7 @@ test('9.0 Gyro uses one physical body, independent finite cover, feints and real
      if(t===100){i.down=true;i.pressed=['light'];}
      if(t>45&&Math.abs(b.x-a.x)>180)j.direction=-1;else if(t>45&&['idle','walk'].includes(b.state))b.attack('stand_medium');
     }else if(scenario==='puppeteer'){
-     if(t===2)i.pressed=['medium'];if(t===40&&a.state==='idle')a.attack('johnnyNailBullet');
+     if(t===2){i.up=true;i.pressed=['medium'];}if(t===40&&a.state==='idle')a.attack('johnnyNailBullet');
      if(t===63){i.down=true;i.direction=-1;i.pressed=['medium'];}
      if(t>90&&['idle','walk'].includes(b.state))b.attack('ki_light');
     }else{
