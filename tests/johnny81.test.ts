@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe,it,expect } from 'vitest';
 import { Match } from '../src/engine/combat';
 import { characters } from '../src/engine/characters';
@@ -7,7 +8,9 @@ export function setup(side=1){const m=new Match(characters.johnny,{training:true
 describe('Johnny 8.1 shooting contracts',()=>{
  it.each([1,-1])('first shot is emitted by frame eight despite held J, side %s',side=>{const q=setup(side);expect(q.a.attack('johnnyNailBullet')).toBe(true);q.ticks(8,{nailHeld:true});expect(q.s.ammo.spent).toBe(1);expect(q.s.shots).toHaveLength(1);expect(Math.sign(q.s.shots[0].vx)).toBe(side);q.ticks(15,{nailHeld:true});expect(q.s.ammo.spent).toBe(1)});
  it('a fresh manual second shot buys exactly one independent upward trajectory',()=>{const q=setup();q.a.attack('johnnyNailBullet');q.ticks(11);q.step({pressed:['light'],up:true});q.ticks(5);expect(q.s.ammo.spent).toBe(2);expect(q.s.shots.some(p=>p.vy<0)).toBe(true);q.ticks(40);expect(q.s.ammo.spent).toBe(2)});
- it('default ambush costs two nails and zero redundant Spin, false barrage costs one',()=>{for(const short of [false,true]){const q=setup();q.a.meter=0;expect(q.a.attack('johnnyNailBarrage')).toBe(true);q.ticks(5);if(short)q.step({pressed:['light']});q.ticks(30);expect(q.s.ammo.spent).toBe(short?1:2);expect(q.a.meter).toBe(0);expect(q.s.assist.phase).not.toBe('absent')}});
+ it("basic Mortar costs one seed; Cross Mortar pays the second and never auto-calls Gyro",()=>{
+R.mortarPattern("ground");R.mortarPattern("cross");
+});
  it('a confirmed drill causes damage without manufacturing a second-chance credit',()=>{const q=setup();q.b.x=550;q.a.attack('johnnyGoldenDrill');q.ticks(45);expect(q.b.health).toBeLessThan(q.b.data.health);expect(q.s.field.residual).toBeNull();expect(q.s.powers.holes).toHaveLength(0)});
  it('a missed drill reaches a real boundary then leaves one manually armed credit',()=>{const q=setup();q.b.x=80;q.a.attack('johnnyGoldenDrill');q.ticks(43);q.b.x=80;q.b.setState('idle');q.ticks(20);expect(q.s.field.residual).not.toBeNull();expect(q.s.powers.holes).toHaveLength(1);expect(q.s.powers.holes[0].armed).toBe(false);q.step({down:true,pressed:['heavy']});expect(q.s.field.residual).toBeNull();expect(q.s.powers.holes[0].armed).toBe(true);expect(q.s.ammo.spent).toBe(1)});
  it('shot debit and trajectory survive snapshot replay exactly',()=>{const q=setup();q.a.attack('johnnyNailBullet');q.ticks(11);const saved=snapshot(q.m);q.step({up:true,pressed:['light']});q.ticks(18);const hash=hashState(snapshot(q.m));restore(saved,q.m);q.step({up:true,pressed:['light']});q.ticks(18);expect(hashState(snapshot(q.m))).toBe(hash)});
@@ -15,11 +18,21 @@ describe('Johnny 8.1 shooting contracts',()=>{
 
 import { spawnTrackingHole } from '../src/engine/johnny-powers';
 describe('Johnny 8.1 spatial contracts',()=>{
- it('ACT3 basic self-shot reuses its paid nail, has no automatic QCB-back teleport',()=>{const q=setup();q.a.input={...neutral(),direction:-1};expect(q.a.attack('johnnyWormhole')).toBe(true);q.ticks(17,{direction:-1});expect(q.s.ammo.spent).toBe(1);expect(q.s.field.network.self?.fired).toBe(true);expect(q.s.shots.filter(p=>p.kind==='wormhole')).toHaveLength(1);expect(q.s.shots[0].id).toBe(1);expect(q.a.x).toBe(220)});
- it('Remote Combat needs a fresh press for each of at most three paid shots',()=>{const q=setup();q.a.attack('johnnyWormhole');q.ticks(18);q.step({pressed:['medium']});q.ticks(8);q.step({up:true,pressed:['light']});q.ticks(9);expect(q.s.ammo.spent).toBe(3);q.step({pressed:['heavy']});q.ticks(40);expect(q.s.ammo.spent).toBe(3);expect(q.a.johnny!.field.remote).toBeNull()});
- it('Landing Trap is manually placed and cannot auto-follow a jumping opponent',()=>{const q=setup();spawnTrackingHole(q.a,480,undefined,true);q.a.attack('johnnyTrackingHole');q.ticks(5);q.step({pressed:['heavy']});const h=q.s.powers.holes[0];expect(h.landing).toBe(true);q.b.x=600;q.step({}, {pressed:['jump'],up:true});q.ticks(50);expect(h.x).toBe(480);expect(h.contacts).toHaveLength(0);expect(h.armed).toBe(false)});
- it('Chain Hunt activates separate surface threats 20 frames apart while Johnny can act',()=>{const q=setup();spawnTrackingHole(q.a,450,undefined,true);spawnTrackingHole(q.a,600,undefined,true);q.a.attack('johnnyTrackingHole');q.ticks(5);q.step({pressed:['medium']});q.ticks(12);expect(q.s.powers.holes[0].armed).toBe(true);expect(q.s.powers.holes[1].armed).toBe(false);q.ticks(20);expect(q.s.powers.holes[1].armed).toBe(true);expect(q.s.ammo.spent).toBe(0)});
- it('Impossible Labyrinth releases Johnny by frame 27 and survives a new shooting action',()=>{const q=setup();q.a.attack('johnnyCrossfire');q.ticks(27);expect(q.a.state).not.toBe('attack');expect(q.s.field.exits).toHaveLength(4);expect(q.s.field.network.maze).not.toBeNull();expect(q.a.attack('johnnyNailBullet')).toBe(true);q.ticks(10);expect(q.s.field.network.maze).not.toBeNull();expect(q.s.ammo.spent).toBe(2)});
+ it("ACT3 pays its entry shot, keeps position and requires a manual offensive order",()=>{
+R.shellContract();
+});
+ it("Shell needs a fresh press and separate nail for its manual retaliation",()=>{
+R.shellContract(1,false,"medium");
+});
+ it("a placed Ambush stays fixed and cannot automatically follow an airborne enemy",()=>{
+R.mineContract(1,"ambush");
+});
+ it("manual Minefield chain activates separate threats at least 20 ticks apart",()=>{
+R.mineChain();
+});
+ it("Omnidirectional Execution returns control and survives a normal attack",()=>{
+R.omniContract();
+});
  it('spatial state survives restore and interruption cannot leave exposed remote flesh',()=>{const q=setup();q.a.attack('johnnyWormhole');q.ticks(12);const snap=snapshot(q.m);q.ticks(25);const expected=hashState(snapshot(q.m));restore(snap,q.m);q.ticks(25);expect(hashState(snapshot(q.m))).toBe(expected);q.a.setState('hitstun');q.a.stun=30;q.ticks(2);expect(q.a.johnny!.field.remote).toBeNull()});
 });
 describe('Johnny 8.1 reload, cavalry and independent orders',()=>{

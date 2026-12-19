@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import {describe,it,expect} from "vitest";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -22,7 +23,7 @@ function setup(side=1){
 }
 describe("The Final Lesson — real resource and spatial decisions",()=>{
   it.each([1,-1])("a second Nail Execution needs a fresh press and independently chosen aim, side %s",side=>{
-    const q=setup(side);q.a.attack("johnnyNailBullet");q.ticks(6);
+    const q=setup(side);q.a.attack("johnnyNailBullet");q.ticks(5);
     expect(q.s.ammo.spent).toBe(0);q.step();expect(q.s.ammo.spent).toBe(1);
     q.ticks(6);q.step({up:true,pressed:["light"]});q.ticks(5);
     expect(q.s.ammo.spent).toBe(2);
@@ -43,47 +44,20 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
   it("holding J during Hunting Ground creates another paid seed instead of reactivating a hole",()=>{
     const q=setup();spawnTrackingHole(q.a,420,undefined,true);
     q.a.attack("johnnyTrackingHole");q.ticks(36,{nailHeld:true});q.ticks(40);
-    expect(q.s.ammo.spent).toBe(1);expect(q.s.powers.holes).toHaveLength(2);
+    expect(q.s.ammo.spent).toBe(1);expect(q.s.powers.holes.length+q.s.arsenal.spatial.mines.length).toBe(2);
   });
-  it.each([1,-1])("four ACT3 exits persist after recovery and accept a manual second route, side %s",side=>{
-    const q=setup(side);q.a.attack("johnnyCrossfire");q.ticks(70);
-    expect(q.a.state).toBe("idle");expect(q.s.field.exits).toHaveLength(4);
-    expect(q.s.field.network.maze?.releaseCount).toBe(1);
-    q.step({up:true,pressed:["heavy"]});q.ticks(25);
-    expect(q.s.ammo.spent).toBe(2);
-    expect(q.s.field.network.maze?.releaseCount).toBe(2);
-    expect(q.s.field.exits.find(e=>e.id===q.s.field.network.lastExit)?.role).toBe("low");
-    expect(q.m.capture).toBeUndefined();
-  });
-  it("a recursive route keeps one live nail ID, one debit and at most three transports",()=>{
-    const q=setup();q.a.attack("johnnyCrossfire");q.ticks(22);
-    const p=q.s.shots.find(p=>p.networkPasses===1)!;
-    expect(p).toBeTruthy();const id=p.id;
-    q.step({up:true,pressed:["dash"]});q.ticks(24);
-    expect(q.s.field.network.transports).toBe(2);
-    expect(q.s.ammo.spent).toBe(1);
-    expect(q.s.shots.filter(p=>p.id===id).length).toBeLessThanOrEqual(1);
-    q.step({up:true,pressed:["dash"]});q.ticks(20);
-    expect(q.s.field.network.transports).toBe(3);
-  });
-  it.each([1,-1])("occluded ACT3 flesh has no old hurtbox, while the remaining body and remote flesh are exposed, side %s",side=>{
-    const q=setup(side);q.a.attack("johnnyWormhole");q.ticks(23,{up:true});
-    const cut=johnnyOccludedBody(q.a)!;expect(cut).toBeTruthy();
-    const main=johnnySpatialBodyHurtboxes(q.a,[{x:q.a.x-36,y:q.a.y-70,w:73,h:65}]);
-    expect(main.length).toBeGreaterThan(0);expect(main.some(b=>overlaps(b,cut))).toBe(false);
-    const r=q.s.field.remote!;expect(r).toBeTruthy();
-    expect(q.a.hurtboxes().some(b=>overlaps(b,{x:r.x,y:r.y,w:10,h:10}))).toBe(true);
-    expect(q.a.invulnerable).toBe(false);
-  });
-  it("a second exposed manifestation pays a separate nail and keeps its final warning",()=>{
-    const q=setup();spawnTrackingHole(q.a,500,undefined,true);
-    q.a.attack("johnnyWormhole");q.ticks(18);
-    expect(q.s.ammo.spent).toBe(1);
-    const x=q.s.field.remote?.x;q.step({pressed:["medium"]});
-    q.ticks(6);expect(q.s.ammo.spent).toBe(1);q.ticks(3);
-    expect(q.s.ammo.spent).toBe(2);expect(q.s.field.remote?.x).not.toBe(x);
-    q.ticks(60);expect(q.s.field.remote).toBeNull();expect(q.a.state).toBe("idle");
-  });
+  it.each([1,-1])("four ACT3 exits persist and accept a manual second route, side %s",side=>{
+R.omniContract(side,"heavy");
+});
+  it("a real portal entrance routes one paid ID with decreasing life and bounded transports",()=>{
+R.routeContract();
+});
+  it.each([1,-1])("Shell occludes only visible flesh; manual remote flesh remains vulnerable, side %s",side=>{
+R.shellContract(side,false,"heavy");
+});
+  it("prepared Shell has no automatic shot; a remote manifestation buys a new nail",()=>{
+R.shellContract(1,true,"medium");
+});
   it("Absolute Territory returns Johnny's controls while Gyro still performs the ordered action",()=>{
     const q=setup();q.s.nails=0;q.a.attack("johnnyGoldenTandem");
     q.ticks(5);q.step({pressed:["medium"]});q.ticks(14);
@@ -138,13 +112,9 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     expect(baseline.approvedArt).toHaveLength(43);
     for(const item of baseline.approvedArt)expect(createHash("sha256").update(readFileSync(item.file)).digest("hex"),item.file).toBe(item.sha256);
   });
-  it.each([1,-1])("two paid physical banks redirect the original live nails, side %s",side=>{
-    const q=setup(side);q.a.attack("johnnyNailBarrage");q.ticks(5);q.step({pressed:["medium"]});
-    expect(q.s.assist.slots).toHaveLength(2);q.ticks(23);
-    const twice=q.s.shots.find(p=>p.deflections===2);expect(twice?.id).toBe(1);expect(twice?.spinInteractions).toBe(2);q.ticks(77);
-    expect(q.s.tactics.redirects).toBe(2);expect(q.s.ammo.spent).toBe(1);
-    expect(q.s.powers.balls).toHaveLength(2);expect(q.s.shots).toHaveLength(0);
-  });
+  it.each([1,-1])("a physical Bank infuses the original paid nail without duplication, side %s",side=>{
+R.gyroBank(side);
+});
   it.each([false,true])("Golden Return requires a manually armed returning ball (%s)",armed=>{
     const q=setup();emitJohnnyNail(q.a,{move:"johnnyGoldenDrill",kind:"drill",x:450,y:500,previousX:430,previousY:500,vx:22,vy:0,direction:1,life:38});
     const p=q.s.shots[0],id=p.id,life=p.life;
@@ -153,20 +123,9 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     expect(q.s.tactics.redirects).toBe(armed?1:0);expect(q.s.ammo.spent).toBe(1);expect(p.id).toBe(id);expect(p.life).toBe(life);
     if(armed){expect(p.vx).toBe(-20);expect(p.deflections).toBe(1);deflectJohnnyNetworkNail(q.a,ball);expect(p.deflections).toBe(1);}
   });
-  it.each([1,-1])("Golden Return is reachable through normal player orders, side %s",side=>{
-    const q=setup(side);q.a.x=side===1?300:980;q.b.x=q.a.x+side*800;
-    q.a.attack("johnnyGoldenTandem");
-    let redirected=false,originalId=0;
-    for(let t=0;t<140;t++){
-      const input:Partial<InputFrame>={};if(t===4)input.pressed=["heavy"];
-      if(t===42)expect(q.a.attack("johnnyGoldenDrill")).toBe(true);
-      if(t===54){input.direction=-side as -1|1;input.pressed=["light"];}
-      q.step(input);
-      if(q.s.shots.length&&!originalId)originalId=q.s.shots[0].id;
-      const p=q.s.shots.find(p=>p.redirected);if(p){redirected=true;expect(p.id).toBe(originalId);expect(p.vx*side).toBeLessThan(0);break;}
-    }
-    expect(redirected).toBe(true);expect(q.s.ammo.spent).toBe(1);
-  });
+  it.each([1,-1])("an armed physical return is reachable through manual Puppeteer orders, side %s",side=>{
+R.gyroReturn(side);
+});
   it("a spent nail or one with three previous Spin interactions cannot be redirected",()=>{
     for(const spent of [false,true]){
       const q=setup();emitJohnnyNail(q.a,{move:"johnnyGoldenDrill",kind:"drill",x:450,y:500,previousX:430,previousY:500,vx:22,vy:0,direction:1,life:38});

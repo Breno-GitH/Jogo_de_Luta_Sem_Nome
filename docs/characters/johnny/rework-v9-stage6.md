@@ -1,0 +1,11 @@
+# Etapa 6 — controles, novas poses e regressão
+
+O controlador de Johnny agora usa as mesmas observações públicas atrasadas do BOT existente para escolher região do Mortar, ativar terreno, chamar uma saída remota, ordenar Gyro, administrar o chá e usar Spin montado. Não consulta comandos privados do adversário. A comparação isolada entre o controlador 8.1 e o atual, no motor atual, reproduziu as mesmas entradas e estados finais de nove outros personagens em três dificuldades, 900 ticks por caso.
+
+Dois problemas reais foram corrigidos durante a migração dos testes: a trajetória horizontal elevada do tiro montado passava acima de humanos em pé, e os contatos das novas bolas de Gyro não abriam a janela de cancelamento. Dead Eye e Cannon montados agora usam uma inclinação rasa fixa, sem ler a posição do alvo. Contatos confirmados das bolas, Reversal, Mortar e minas passam pelo mesmo limite de uma continuação por oportunidade e pelas regras globais de combo. O Cannon conserva a trajetória ao encerrar uma disputa de beam; sua arte acompanha a direção física e registra a ponta de cada quadro.
+
+Os testes antigos continuam presentes. Expectativas sobre rajada automática, crédito gratuito de Self-Shot, labirinto e transferência de propriedades foram atualizadas para os sistemas que os substituíram. [Mapa das definições migradas](evidence/rework-v9/test-contract-migration.json). As verificações compartilhadas executam a simulação real, incluindo seed paga, aviso, golpe, interrupção, colisão de faca na mão remota, defesa, retorno físico, snapshot e expiração. Nenhum teste foi marcado como ignorado ou excluído para publicar.
+
+Os três novos atlases são complementares aos 49 PNGs aprovados: poses de disparo de Johnny, estados de Spin e novas ações de Gyro. Os arquivos anteriores e as cinco fontes protegidas da Super/áudio não foram alterados. [Procedência e registro de produção](evidence/rework-v9/asset-production.json).
+
+Verificação intermediária: 141 testes passaram em seis arquivos, incluindo os novos trajetos montados contra um humano em pé. A revisão completa, gravações finais, comparação de partidas e publicação são registradas no relatório final; esta ficha não declara aprovação dessas etapas antecipadamente.

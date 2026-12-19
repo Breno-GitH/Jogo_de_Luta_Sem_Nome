@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -45,26 +46,12 @@ describe("7.0 preservation and presentation/contact invariants", () => {
   it.each([1, -1])(
     "the exposed torso follows horizontal mirroring, side %s",
     (side) => {
-      const q = setup(side);
-      q.a.attack("johnnyWormhole");
-      q.ticks(27, { up: true });
-      const r = q.s.field.remote!;
-      expect(r.part).toBe("torso");
-      const [box] = johnnyNetworkHurtboxes(q.a);
-      expect(box.x).toBe(r.x - (r.direction > 0 ? 35 : 75));
-      expect(q.a.invulnerable).toBe(false);
-    },
+R.exposedTorso(side);
+},
   );
-  it("reselecting the unlaunched Crossing Fire order never charges another visit", () => {
-    const q = setup();
-    q.a.attack("johnnyNailBarrage");
-    expect(q.a.meter).toBe(100);
-    q.ticks(5);
-    q.step({ pressed: ["medium"] });
-    expect(q.a.meter).toBe(100);
-    expect(q.s.assist.actions).toBe(1);
-    expect(q.s.assist.kind).toBe("ricochet");
-  });
+  it("reselecting an unlaunched Gambit order never charges another visit", () => {
+R.gyroOrder("heavy");
+});
   it("stabilized Afterspin extends a real residual without increasing its damage or hit budget", () => {
     const q = setup();
     residualJohnnySpin(q.a, 500, 580, "stabilize");

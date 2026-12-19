@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import {requestJohnnyAssist} from "../src/engine/johnny-assist";
 import { describe, expect, it } from "vitest";
 import { Match } from "../src/engine/combat";
@@ -87,19 +88,9 @@ describe("Johnny ACT1–3: physical special attacks", () => {
       }
     },
   );
-  it("debits three nails only as three distinct barrage shots are emitted", () => {
-    const { a, step } = setup(1, 750),
-      seen = new Set<number>();
-    expect(a.attack("johnnyNailBarrage")).toBe(true);
-    expect(a.johnny!.nails).toBe(10);
-    for (let t = 0; t < 90; t++) {
-      step();
-      for (const s of a.johnny!.shots) seen.add(s.id);
-      expect(a.johnny!.powers.balls).toHaveLength(2);
-    }
-    expect(seen.size).toBe(2);
-    expect(a.johnny!.nails).toBe(8);
-  });
+  it("Cross Mortar debits two seeds only at their actual separate launches", () => {
+R.mortarPattern("cross");
+});
   it("cannot start a special without its ammunition or cancel an interrupted charge into free shots", () => {
     const { a, step } = setup();
     a.johnny!.nails = 0;
@@ -117,55 +108,15 @@ describe("Johnny ACT1–3: physical special attacks", () => {
   it.each([1, -1])(
     "fires a physical ball from Gyro’s authored release hand, facing %s",
     (side) => {
-      const { a, p, step } = setup(side);
-      a.attack("johnnyNailBarrage");
-      expect(a.johnny!.assist.phase).toBe("enter");
-      a.johnny!.assist.kind="ambush";a.johnny!.powers.balls[0].style="ambush";
-      let fired = false;
-      for (let t = 0; t < 100; t++) {
-        step();
-        const ball = p.balls.find((b) => b.phase === "flight");
-        if (ball) {
-          const hand = gyroReleaseHand(a);
-          expect(Math.abs(ball.previousX - hand.x)).toBeLessThan(1);
-          expect(Math.abs(ball.previousY - hand.y)).toBeLessThan(1);
-          fired = true;
-          break;
-        }
-      }
-      expect(fired).toBe(true);
-      expect(p.balls.filter((b) => b.phase === "available")).toHaveLength(1);
-    },
+R.gyroLaunch(side);
+},
   );
-  it("returns the same two balls to their holsters; a returning ball causes no contacts", () => {
-    const { a, p, step, m } = setup();
-    const all: typeof m.hits = [];
-    a.attack("johnnyNailBarrage");
-      expect(a.johnny!.assist.phase).toBe("enter");
-    for (let t = 0; t < 180; t++) {
-      step();
-      all.push(...m.hits);
-    }
-    expect(p.balls.map((b) => b.phase)).toEqual(["available", "available"]);
-    for (const ball of p.balls) {
-      const home = ballHome(a, ball.slot);
-      expect(ball.x).toBeCloseTo(home.x, 1);
-      expect(ball.y).toBeCloseTo(home.y, 1);
-    }
-    const hits = all.filter((h) => h.move.startsWith("johnnySteelBall"));
-    expect(hits.length).toBeLessThanOrEqual(1);
-  });
+  it("returns the same two balls to their holsters without duplicate contacts", () => {
+R.gyroLaunch();
+});
   it("cancels a reserved windup safely when Johnny is interrupted", () => {
-    const { a, p, step } = setup();
-    a.attack("johnnyNailBarrage");
-      expect(a.johnny!.assist.phase).toBe("enter");
-    for (let t = 0; t < 8; t++) step();
-    expect(p.balls.some((b) => b.phase === "windup")).toBe(true);
-    a.setState("hitstun");
-    a.stun = 20;
-    for (let t = 0; t < 100; t++) step();
-    expect(p.balls.every((b) => b.phase === "available")).toBe(true);
-  });
+R.gyroLaunch(1,true);
+});
   it("creates Tracking Hole only on a valid floor, limits three, telegraphs then expires", () => {
     const { a, p, step } = setup(1, 700);
     spawnTrackingHole(a, -20);
@@ -184,15 +135,9 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     for(let t=0;t<300;t++)step();
     expect(p.holes).toHaveLength(0);
   });
-  it("requires the ACT2 seed to touch the floor before opening a hole", () => {
-    const { a, p, step } = setup(1, 700);
-    a.attack("johnnyTrackingHole");
-    for (let t = 0; t < 23; t++) step();
-    expect(p.holes).toHaveLength(0);
-    for (let t = 0; t < 12; t++) step();
-    expect(p.holes).toHaveLength(1);
-    expect(p.holes[0].y).toBe(580);
-  });
+  it("requires the physical ACT2 seed to reach its valid floor before arming", () => {
+R.mineContract();
+});
   it.each([1, -1])(
     "limits ACT3 travel at arena edges and before another body, facing %s",
     (side) => {
@@ -222,6 +167,8 @@ describe("Johnny ACT1–3: physical special attacks", () => {
     expect(580 - high).toBeLessThan(55);
     expect(a.y).toBe(580);
     expect(p.portal).toBeNull();
+    expect(a.canStartSpecial("johnnyWormhole")).toBe(false);
+    for(let t=0;t<20;t++)step();
     expect(a.canStartSpecial("johnnyWormhole")).toBe(true);
   });
   it("stops ACT3 before a solid obstacle without altering the obstacle during path prediction", () => {

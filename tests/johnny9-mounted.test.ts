@@ -16,11 +16,22 @@ function setup(side=1,mounted=true){
 describe('9.0 mounted arsenal and physical fallback',()=>{
  it.each([1,-1])('Galloping Dead Eye fires a paid precise nail while the horse advances, side %s',side=>{
   const q=setup(side),x=q.a.x;q.a.attack('johnnyNailBullet');q.ticks(10,{direction:side as 1|-1});
-  expect(q.s.ammo.spent).toBe(1);expect((q.a.x-x)*side).toBeGreaterThan(0);expect(q.s.shots[0].y).toBe(q.a.y-145);expect(q.s.shots[0].arsenal?.type).toBe('deadEye');
+  expect(q.s.ammo.spent).toBe(1);expect((q.a.x-x)*side).toBeGreaterThan(0);expect(q.s.shots[0].previousY).toBeGreaterThanOrEqual(q.a.y-145);expect(q.s.shots[0].vy).toBeGreaterThan(0);expect(q.s.shots[0].arsenal?.type).toBe('deadEye');
  });
  it('Cavalry Mortar plants artillery independently while Slow Dancer moves',()=>{
   const q=setup(),x=q.a.x;q.a.input={...neutral(),direction:1};q.a.attack('johnnyNailBarrage');q.ticks(20,{direction:1});
   expect(q.a.x).toBeGreaterThan(x);expect(q.s.arsenal.mortars).toHaveLength(1);expect(q.s.ammo.spent).toBe(1);expect(q.s.arsenal.mortars[0].targetX).toBeGreaterThan(q.a.x+300);
+ });
+ it.each(['johnnyNailBullet','johnnyGoldenDrill'])('the raised %s reaches a standing human through a fixed shallow trajectory',move=>{
+  const q=setup();q.b.data=characters.samurai;q.b.x=q.a.x+280;const hp=q.b.health;
+  expect(q.a.attack(move)).toBe(true);let initial:undefined|{vx:number;vy:number},contact=false;
+  for(let t=0;t<100;t++){
+   q.step();const p=q.s.shots.find(p=>p.move===move);
+   if(p&&!initial){initial={vx:p.vx,vy:p.vy};expect(p.vy).toBeGreaterThan(0);}
+   if(p&&initial){expect(p.vx).toBe(initial.vx);expect(p.vy).toBe(initial.vy);}
+   contact ||=q.m.hits.some(h=>h.attacker===0&&!h.blocked);
+  }
+  expect(contact).toBe(true);expect(q.b.health).toBeLessThan(hp);expect(q.s.ammo.spent).toBe(1);
  });
  it('Golden Gallop Cannon spends measured horse Spin once and keeps a finite ordinary projectile',()=>{
   const q=setup();q.s.horse.spin=120;q.a.attack('johnnyGoldenDrill');q.ticks(18);const p=q.s.shots[0];

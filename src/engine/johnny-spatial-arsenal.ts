@@ -121,7 +121,7 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
   }
   if (p && casting(f, 'johnnyTrackingHole', p.cast) && p.age <= 10) {
     if (i.up) p.type = 'vertical'; else if (i.down) p.type = 'ambush';
-    if (i.direction) p.targetX = clamp(f.x + f.facing * (i.direction === -f.facing ? 110 : 520));
+    p.targetX = clamp(f.x + f.facing * (i.direction === -f.facing ? 110 : i.direction===f.facing?520:300));
     if (b) {
       p.type = b === 'light' ? 'pursuit' : b === 'medium' ? 'ambush' : 'relay';
       if (p.reuse && b === 'medium') { p.done = mineOrder(f, undefined, true, i.direction === -f.facing); }

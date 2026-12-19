@@ -1,0 +1,221 @@
+{
+  "policy": "Frozen 8.1 controller and updated controller, both on current mechanics, same seeds, public opponent inputs and starting snapshot. Compares every input and final state; no Johnny in these isolation cases.",
+  "results": [
+    {
+      "character": "goku",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "goku",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "goku",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "asta",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "asta",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "asta",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "yuta",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "yuta",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "yuta",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "luffy",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "luffy",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "luffy",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "dio",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "dio",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "dio",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "sasuke",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "sasuke",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "sasuke",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "samurai",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "samurai",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "samurai",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "xebec",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "xebec",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "xebec",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "ben",
+      "difficulty": "easy",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "ben",
+      "difficulty": "normal",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    },
+    {
+      "character": "ben",
+      "difficulty": "hard",
+      "ticks": 900,
+      "identical": true,
+      "sameState": true,
+      "firstDifference": -1
+    }
+  ]
+}

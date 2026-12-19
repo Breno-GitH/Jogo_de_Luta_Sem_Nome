@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe, it, expect } from "vitest";
 import { Match } from "../src/engine/combat";
 import { characters } from "../src/engine/characters";
@@ -46,13 +47,13 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     (aim) => {
       const q = setup();
       q.a.attack("johnnyNailBullet");
-      q.ticks(12, aim < 0 ? { up: true } : aim > 0 ? { down: true } : {});
+      q.ticks(6, aim < 0 ? { up: true } : aim > 0 ? { down: true } : {});
       expect(q.s.shots).toHaveLength(1);
       expect(Math.sign(q.s.shots[0].vy)).toBe(aim);
       expect(q.s.ammo.spent).toBe(1);
     },
   );
-  it("held J fires by frame seven and never repeats without a fresh press", () => {const q=setup();q.a.attack("johnnyNailBullet");q.ticks(6,{nailHeld:true});expect(q.s.ammo.spent).toBe(0);q.step({nailHeld:true});expect(q.s.ammo.spent).toBe(1);q.ticks(40,{nailHeld:true});expect(q.s.ammo.spent).toBe(1);});
+  it("held J fires by frame seven and never repeats without a fresh press", () => {const q=setup();q.a.attack("johnnyNailBullet");q.ticks(5,{nailHeld:true});expect(q.s.ammo.spent).toBe(0);q.step({nailHeld:true});expect(q.s.ammo.spent).toBe(1);q.ticks(40,{nailHeld:true});expect(q.s.ammo.spent).toBe(1);});
   it("releasing J launches promptly and interruption before launch costs zero", () => {
     for (const interrupt of [false, true]) {
       const q = setup();
@@ -68,71 +69,21 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     }
   });
   it.each(["focus", "spread", "stagger"])(
-    "Barrage %s has a distinct real timing/trajectory pattern",
+    "Mortar %s selects immediate, sky or delayed artillery",
     (mode) => {
-      const q = setup(),
-        emissions: { at: number; vy: number }[] = [];
-      q.a.attack("johnnyNailBarrage");
-      let spent = 0;
-      for (let t = 0; t < 67; t++) {
-        q.step(
-          mode === "spread"
-            ? { up: t < 10 }
-            : mode === "stagger" && t < 10
-              ? { direction: -1 }
-              : {},
-        );
-        if (q.s.ammo.spent !== spent) {
-          spent = q.s.ammo.spent;
-          emissions.push({ at: t + 1, vy: q.s.shots.at(-1)!.vy });
-        }
-      }
-      expect(emissions).toHaveLength(2);
-      expect(q.s.field.plan!.mode).toBe(mode);
-      expect(emissions.map((x) => x.at)).toEqual(
-        mode === "stagger"
-          ? [9, 21]
-          : mode === "spread"
-            ? [9, 21]
-            : [9, 21],
-      );
-      if (mode === "spread")
-        expect(emissions.map((x) => Math.sign(x.vy))).toEqual([-1, 0]);
-    },
+R.mortarPattern(mode==="focus"?"ground":mode==="spread"?"sky":"delayed");
+},
   );
   it("a confirmed Golden Rectangle cannot create an additional residual damage credit", () => {const q=setup();q.b.x=q.a.x+340;q.a.attack("johnnyGoldenDrill");q.ticks(55);expect(q.b.health).toBeLessThan(q.b.data.health);expect(q.s.powers.holes).toHaveLength(0);expect(q.s.field.residual).toBeNull();});
   it.each([1, -1])(
-    "Moving Wormhole travels visibly, and reactivation is free, side %s",
+    "Phantom pursuit travels only after an explicit activation, side %s",
     (side) => {
-      const q = setup(side);
-      q.a.attack("johnnyTrackingHole");
-      q.ticks(57);
-      expect(q.s.powers.holes).toHaveLength(1);
-      const h = q.s.powers.holes[0],
-        x = h.x;
-      q.ticks(15);
-      expect((h.x - x) * side).toBeGreaterThan(0);
-      q.s.nails = 0;
-      expect(q.a.attack("johnnyTrackingHole")).toBe(true);
-      q.ticks(10, { down: true });
-      expect(h.mode).toBe("park");
-      expect(q.s.ammo.spent).toBe(1);
-      expect(q.s.nails).toBe(0);
-    },
+R.mineContract(side);
+},
   );
-  it("a prepared hole becomes a telegraphed ACT3 exit without inventing ammunition", () => {
-    const q = setup();
-    spawnTrackingHole(q.a, 520, undefined, true);
-    q.a.attack("johnnyWormhole");
-    q.ticks(20);
-    expect(q.s.field.remote?.x).toBe(520);
-    expect(q.s.field.exits[0].source).toBe("hole");
-    expect(q.s.ammo.spent).toBe(1);
-    q.ticks(5);
-    expect(q.s.ammo.spent).toBe(1);
-    expect(q.s.shots[0].x).toBeGreaterThan(520);
-    expect(q.a.x).toBe(220);
-  });
+  it("a prepared hole permits Shell without another self-shot; retaliation is separately paid", () => {
+R.shellContract(1,true);
+});
   it.each([1, -1])(
     "cold ACT3 direction does not request automatic body transfer, side %s",
     (side) => {
@@ -162,7 +113,7 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
         spent = q.s.ammo.spent;
       }
     }
-    expect(at).toEqual([10]);
+    expect(at).toEqual([27]);
     expect(q.s.ammo.spent).toBe(1);
     expect(q.m.cinematicActive).toBe(false);
   });
@@ -171,19 +122,10 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     ["medium", "spiral"],
     ["heavy", "double"],
   ] as const)(
-    "Territory order %s selects %s without an automatic launcher",
+    "Gambit order %s selects a distinct manual action (legacy %s)",
     (button, kind) => {
-      const q = setup();
-      q.a.attack("johnnyGoldenTandem");
-      q.ticks(4);
-      q.step({ pressed: [button] });
-      expect(q.s.assist.kind).toBe(kind);
-      q.ticks(65);
-      if(kind !== "recoil") expect(q.s.powers.balls.some((b) => b.style === kind)).toBe(true);
-      else expect(q.s.powers.balls.every(b=>b.phase==="available")).toBe(true);
-      expect(q.s.ammo.spent).toBe(0);
-      expect(q.s.powers.balls.some((b) => b.style === "launcher")).toBe(false);
-    },
+R.gyroOrder(button);
+},
   );
   it("real quarter-circle inputs still fire Johnny while Gyro covers the field", () => {
     const q = setup();
@@ -211,27 +153,12 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     q.ticks(65);
     expect(q.s.nails).toBeGreaterThan(2);
   });
-  it("feint cancels only unlaunched balls, keeps recovery and does not refund Spin", () => {
-    const q = setup();
-    q.a.attack("johnnyGoldenTandem");
-    q.ticks(4);
-    const meter = q.a.meter;
-    q.step({ pressed: ["dash"] });
-    expect(q.s.assist.phase).toBe("recover");
-    expect(q.a.meter).toBe(meter);
-    expect(q.s.powers.balls.every((b) => b.phase === "available")).toBe(true);
-    expect(q.s.assist.cooldown).toBeGreaterThan(0);
-  });
+  it("Deception cancels an unlaunched ball without a resource refund", () => {
+R.gyroFake();
+});
   it("two selected Steel Balls really collide once without creating a third ball", () => {
-    const q = setup();
-    q.a.attack("johnnyGoldenTandem");
-    q.ticks(4);
-    q.step({ up: true, pressed: ["heavy"] });
-    q.ticks(75);
-    expect(q.s.field.banks).toBe(1);
-    expect(q.s.powers.balls).toHaveLength(2);
-    expect(q.s.ammo.spent).toBe(0);
-  });
+R.gyroDoubleBank();
+});
   it.each([1, -1])(
     "ranged Super confirms only its nail at long distance, side %s",
     (side) => {
@@ -283,13 +210,14 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
     const q = setup();
     q.a.attack("johnnyGoldenTandem");
     q.ticks(4);q.step({pressed:["medium"]});
-    q.ticks(75);
+    q.ticks(25);
     q.a.meter = 100;
     const balls = q.s.powers.balls.map((b) => b.phase);
     expect(balls.some((p) => p !== "available")).toBe(true);
     expect(q.a.attack("johnnyInfiniteRotation")).toBe(true);
     expect(q.s.powers.balls.map((b) => b.phase)).toEqual(balls);
-    expect(q.s.assist.kind).toBe("spiral");
+    expect(q.s.powers.balls.map(b=>b.phase)).toEqual(balls);
+    expect(q.s.powers.balls).toHaveLength(2);
   });
   it.each(["classico", "interativo"] as const)(
     "field/choices/holds restore and replay identically in %s",

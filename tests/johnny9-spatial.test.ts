@@ -17,9 +17,13 @@ function setup(side=1){
 function mine(q:ReturnType<typeof setup>,type:'pursuit'|'ambush'|'vertical'|'relay'='ambush',distance=300){
  q.a.setState('idle');q.a.input={...neutral(),down:type==='ambush',up:type==='vertical',nailHeld:true};
  expect(q.a.attack('johnnyTrackingHole')).toBe(true);q.q.minePlan!.targetX=q.a.x+q.a.facing*distance;q.q.minePlan!.type=type;
- q.ticks(13,{nailHeld:true});q.ticks(52);return q.q.mines.at(-1)!;
+ q.ticks(13,{nailHeld:true,direction:(distance<250?-q.a.facing:distance>400?q.a.facing:0) as 1|-1|0});q.ticks(52);return q.q.mines.at(-1)!;
 }
 describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>{
+ it.each([-1,0,1] as const)('Minefield accepts the actual preparation direction %s after a back motion',direction=>{
+  const q=setup();q.a.input={...neutral(),direction:-1};q.a.attack('johnnyTrackingHole');q.ticks(13,{direction});
+  expect(q.q.mines[0].targetX).toBe(q.a.x+(direction===-1?110:direction===1?520:300));
+ });
  it.each([1,-1])('physical mine seed pays one nail, travels before formation and survives another attack, side %s',side=>{
   const q=setup(side);q.a.attack('johnnyTrackingHole');q.ticks(13);expect(q.s.ammo.spent).toBe(1);expect(q.q.mines[0].phase).toBe('flight');expect(q.b.health).toBe(q.b.data.health);
   q.ticks(30);q.a.attack('johnnyNailBullet');q.ticks(15);expect(q.q.mines).toHaveLength(1);expect(q.s.ammo.spent).toBe(2);
@@ -79,6 +83,13 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
  });
  it('a manually cancelled Phantom Hand feints, never hits and never consumes a nail',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(17);q.step({pressed:['dash']});expect(q.q.feints).toBe(1);q.ticks(25);expect(q.s.ammo.spent).toBe(0);expect(q.b.health).toBe(q.b.data.health);
+ });
+ it('an active network cannot be refreshed for free to reset its three orders',()=>{
+  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(35);expect(q.a.canStartSpecial('johnnyCrossfire')).toBe(false);q.ticks(220);expect(q.a.canStartSpecial('johnnyCrossfire')).toBe(true);
+ });
+ it('losing the last nail before a remote release resolves dry and never retries after a later reload',()=>{
+  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(18);q.s.nails=0;q.ticks(13);const r=q.q.remotes[0];expect(r.resolved).toBe(true);expect(r.fired).toBe(false);expect(q.s.ammo.spent).toBe(0);
+  q.s.nails=3;q.ticks(8);expect(q.s.ammo.spent).toBe(0);expect(q.s.shots).toHaveLength(0);
  });
  it('remote preparation is visible before its origin produces a shot, and orders cap at three',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(30);

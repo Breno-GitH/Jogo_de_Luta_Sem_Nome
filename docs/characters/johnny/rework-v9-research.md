@@ -46,7 +46,25 @@ As linhas abaixo são princípios de design, não autorização para copiar asse
 | [Rachel, manual de BlazBlue](https://epix.xbox.com/shaXam/0201/d3/70/d370b24e-8bfd-4f57-8812-b18aba4f315d.PDF?v=1) | Silpheed/Tiny Lobelia orientam a ideia de manipular uma ameaça existente. Gyro deve alterar o estado físico de sua bola, sem um vento automático que lê o rival. |
 | [Zato, estratégia](https://mail.dustloop.com/w/GGST/Zato-1/Strategy) | Cobrir a recuperação de uma entidade com a outra. Ordens explícitas independentes; não importar negative edge obrigatório ou parceiro permanente. |
 
-As páginas Dustloop/JoJoWiki que falharam na abertura direta foram consultadas apenas pelo conteúdo indexado retornado pela busca; esse limite não é tratado como leitura integral de cada frame table. A pesquisa complementar de Bridget, I-No, Carl/Nirvana, assistências e outros zoners continua registrada como pendência, sem fingir que vídeos não observados foram assistidos.
+As páginas Dustloop/JoJoWiki que falharam na abertura direta foram consultadas apenas pelo conteúdo indexado retornado pela busca; esse limite não é tratado como leitura integral de cada frame table. Vídeo localizado não significa vídeo assistido.
+
+### Pesquisa complementar e limites de aplicação
+
+| Fonte | Estudo e decisão |
+|---|---|
+| [Carl/Nirvana, BBCF](https://blazblue.wiki/wiki/Carl_Clover/Gameplay/BBCF), conteúdo indexado; abertura direta indisponível | Cobertura entre duas entidades e recuperação independente. Gyro recebe ordens durante o ataque de Johnny; não se copia o parceiro permanente ou a IA de outro jogo. |
+| [Bridget, comandos publicados em 2022](https://primagames.com/tips/guilty-gear-strive-bridget-command-list-buttons) | Ida/retorno e preparação do yo-yo como referências de timing. Retorno de Steel Ball exige ordem, conserva a bola e tem aviso; não se importam valores do patch antigo. |
+| [I-No, notas oficiais 1.10](https://www.guiltygear.com/ggst/jp/pdf/en_110.pdf) e [guia](https://dashfight.com/ggst/characters/i-no-1512/guides) | Variação de trajetória e timing. Aplicar à preparação semelhante de Deception e ao lançamento retardado, sem dar hover dash a Johnny. |
+| [Guile, apresentação oficial de 2022](https://news.capcomusa.com/2022/06/09/guile-returns-in-street-fighter-6-along-with-his-sonic-swagger/) | Sonic Blade e Sonic Boom mostram como uma preparação modifica um ataque posterior; antiaéreo complementa disparos. Aplicação: Bank/Relay e mina vertical. É fonte histórica de design, não frame data atual. |
+| [Axl, guia](https://mail.dustloop.com/w/GGST/Axl_Low/Starter), conteúdo indexado, e [descrição do guia oficial](https://www.siliconera.com/guilty-gear-strive-starter-guide-videos-show-how-to-play-may-and-axl-low/) | Cobertura terrestre e aérea têm ângulos diferentes; respostas próximas continuam necessárias. Johnny mantém rastejamento e salto curto; não ganha as correntes ou mobilidade de Axl. O vídeo foi localizado, sem alegação de revisão integral. |
+| [Testament, comandos](https://guiltygear.wiki.gg/wiki/Testament/Commands), conteúdo indexado | Ponto preparado e ameaça vertical como referência de função. Não importar teleporte ilimitado nem tratar essa adaptação como poder canônico de Tusk. |
+| [Snake, manual oficial de Brawl](https://www.smashbros.com/wii/en_us/characters/snake.html) | Controle remoto tem vulnerabilidade própria e pode ser encerrado. Aplicação: preparação, aviso e punição da mão remota; nenhum míssil ou explosivo foi copiado. |
+| [Zatanna, análise do trailer de 2013](https://www.gameskinny.com/news/injustice-analysis-zatanna/), [descrição de habilidades](https://www.gamepressure.com/injusticegodsamongus/zatanna/z0d62d) e [trailer oficial localizado](https://www.youtube.com/watch?v=WtzcEVQ-Exg) | Mudanças de origem e um conjunto de ferramentas remotas. Aplicar ângulos e fintas; Johnny não herda mobilidade de teleporte. Análises textuais lidas; trailer apenas localizado. |
+| [Rosalina/Luma, página oficial](https://www.smashbros.com/en_US/fighter/48.html) | Identidade visual de parceiro distinta do dono; referência de apresentação, sem atribuir regras técnicas não descritas nessa página. |
+| [Ice Climbers, manual oficial de Brawl](https://www.smashbros.com/wii/en_us/characters/iceclimbers.html) | Disponibilidade do parceiro muda ataques e proteção. Usar como contraste: Gyro sai da arena, não segue automaticamente, não ataca para quebrar um combo e não cria duplicatas. |
+| [DBFZ, ofensiva e assistências](https://mail.dustloop.com/w/DBFZ/Offense), conteúdo indexado; [UMVC3, manual de Strange](https://static.capcom.com/umvc3/manuals/04A_Doctor_Strange.pdf) | Cobertura de recuperação continua sendo decisão com custo/disponibilidade. Safe Haven persiste após o chá, mas intercepta apenas contatos elegíveis e finitos; nenhuma assistência nova é iniciada durante hitstun. |
+
+Essas fontes complementam os guias de Asuka, Venom, Rachel e Peacock já consultados. Os controles, custos, tempos e limites finais vêm dos testes do M.S.F.D.; não se alega equivalência de balanceamento entre jogos.
 
 ## Fidelidade e procedência
 

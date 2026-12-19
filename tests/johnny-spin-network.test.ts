@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe, it, expect } from "vitest";
 import { Match } from "../src/engine/combat";
 import { characters } from "../src/engine/characters";
@@ -34,92 +35,38 @@ function setup(side = 1, mode: "classico" | "interativo" = "classico") {
 }
 describe("Masters of Spin — spatial decisions are authoritative, physical and bounded", () => {
   it.each([1, -1])(
-    "cold Self-Shot reuses one paid nail in exposed Remote Combat, side %s",
-    (side) => {const q=setup(side);q.a.attack("johnnyWormhole");q.ticks(5);expect(q.s.ammo.spent).toBe(0);q.step();expect(q.s.shots[0].kind).toBe("self");const id=q.s.shots[0].id;q.ticks(10);expect(q.s.shots.some(p=>p.kind==="wormhole"&&p.id===id)).toBe(true);expect(q.s.ammo.spent).toBe(1);expect(q.s.field.remote).toBeTruthy();expect(q.a.invulnerable).toBe(false);expect(q.m.capture).toBeUndefined();},
-  );
-  it("a prepared opening reuses a single paid nail at the selected destination", () => {const q=setup();spawnTrackingHole(q.a,520,undefined,true);q.a.attack("johnnyWormhole");q.ticks(5);expect(q.s.ammo.spent).toBe(0);q.ticks(11);expect(q.s.ammo.spent).toBe(1);expect(q.s.field.remote?.x).toBe(520);});
-  it.each([1, -1])(
-    "body transfer uses a prepared destination without an automatic contact, side %s",
+    "cold Self-Shot pays only for entry; each manual remote attack pays separately, side %s",
     (side) => {
-      const q = setup(side),
-        dest = q.a.x + 230 * side;
-      spawnTrackingHole(q.a, dest, undefined, true);
-      const from = q.a.x;
-      q.a.attack("johnnyWormhole");
-      q.ticks(10);q.step({direction:side as 1|-1,pressed:["dash"]});q.ticks(19);
-      expect(q.a.x).toBe(dest);
-      expect((q.a.x - from) * side).toBe(230);
-      expect(q.s.ammo.spent).toBe(1);
-      expect(q.n.bodyTransfers).toBe(1);
-      expect(q.b.health).toBe(1000);
-      expect(q.a.invulnerable).toBe(false);
-    },
+R.shellContract(side);
+},
   );
-  it("spatial feint keeps position and cannot refund the legitimately emitted self-shot", () => {
-    const q = setup(),
-      x = q.a.x;
-    q.a.attack("johnnyWormhole");
-    q.ticks(10);
-    q.step({ pressed: ["dash"] });
-    expect(q.n.self?.mode).toBe("feint");
-    q.ticks(70);
-    expect(q.a.x).toBe(x);
-    expect(q.s.ammo.spent).toBe(1);
-    expect(q.s.field.remote).toBeNull();
-    expect(q.a.state).toBe("idle");
-  });
-  it("a real knife can punish the exposed hand and cancels unfinished remote work", () => {
-    const q = setup();
-    q.a.attack("johnnyWormhole");
-    q.ticks(22);
-    const r = q.s.field.remote!;
-    expect(r).toBeTruthy();
-    q.m.projectiles.push({
-      id: 999,
-      owner: 1,
-      move: Object.keys(q.b.data.specialMoves!).find(
-        (id) => q.b.data.specialMoves![id].special === "knives",
-      )!,
-      x: r.x + 45,
-      y: r.y,
-      previousX: r.x + 45,
-      previousY: r.y,
-      vx: -9,
-      vy: 0,
-      facing: -1,
-      age: 0,
-      life: 30,
-      sprite: 0,
-      damage: 20,
-      stun: 14,
-      blockstun: 10,
-    });
-    q.ticks(5);
-    expect(q.a.health).toBeLessThan(980);
-    expect(q.s.field.remote).toBeNull();
-    expect(q.s.ammo.spent).toBe(1);
-  });
+  it("a prepared opening uses its location without creating free offensive ammo", () => {
+R.shellContract(1,true);
+});
+  it.each([1, -1])(
+    "prepared Shell keeps Johnny grounded without automatic body transfer, side %s",
+    (side) => {
+R.shellContract(side,true);
+},
+  );
+  it("Phantom Hand can feint without displacement, contact or refunded ammo", () => {
+R.phantomFeint();
+});
+  it("a real knife punishes the exposed hand and cancels unfinished remote work", () => {
+R.shellInterruption();
+});
   it.each(["light", "medium", "heavy"] as const)(
-    "Maze %s selects a real exit, preserving the entering nail ID",
-    (button) => {const q=setup();q.a.attack("johnnyCrossfire");q.ticks(12);expect(q.s.field.exits).toHaveLength(4);q.step({pressed:[button]});const id=q.s.ammo.serial;q.ticks(2);expect(q.n.maze?.stored?.id).toBe(id);q.ticks(9);const p=q.s.shots.find(p=>p.id===id);expect(p?.networkPasses).toBe(1);expect(q.n.transports).toBe(1);expect(q.s.ammo.spent).toBe(1);const role=q.s.field.exits.find(e=>e.id===q.n.lastExit)?.role;expect(role).toBe(button==="light"?"front":button==="medium"?"sky":"reverse");},
+    "Omni %s selects a real exit; physical routing preserves the entering nail ID",
+    (button) => {
+R.routeContract(button);
+},
   );
-  it("changing a portal choice gives the real route a fresh final warning", () => {const q=setup();q.a.attack("johnnyCrossfire");q.ticks(14);q.step({pressed:["heavy"]});expect(q.n.maze?.warningAt).toBe(14);q.ticks(6);expect(q.n.transports).toBe(0);q.ticks(3);expect(q.n.transports).toBe(1);expect(q.n.feints).toBe(1);});
-  it("a second route needs a fresh command and another nail with a defensible gap", () => {
-    const q = setup();
-    q.a.attack("johnnyCrossfire");
-    q.ticks(70);
-    expect(q.n.maze?.releaseCount).toBe(1);
-    const first = q.n.maze!.lastRelease;
-    q.step({ up:true, pressed: ["medium"] });
-    q.ticks(24);
-    expect(q.n.maze?.releaseCount).toBe(2);
-    expect(q.n.maze!.lastRelease - first).toBeGreaterThanOrEqual(20);
-    expect(q.s.ammo.spent).toBe(2);
-    expect(q.a.meter).toBe(100);
-    q.step({ pressed: ["heavy"] });
-    q.ticks(20);
-    expect(q.s.ammo.spent).toBe(2);
-  });
+  it("a fresh remote choice produces a distinct final warning before emission", () => {
+R.omniContract(1,"heavy");
+});
+  it("a second remote route needs fresh input, another nail and a defensible gap", () => {
+R.omniContract();
+});
   it("zero ammo may prepare a Maze but never produces invisible or free contacts", () => {
     const q = setup();
     q.s.nails = 0;
@@ -131,19 +78,10 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
     expect(q.a.state).toBe("idle");
   });
   it.each([1, 2, 3])(
-    "Crossing Fire choices use one, two, or one double-bank nail, option %s",
+    "Mortar choices pay one, two or one delayed seed, option %s",
     (count) => {
-      const q = setup();
-      q.a.attack("johnnyNailBarrage");
-      q.ticks(6);
-      q.step({
-        pressed: [count === 1 ? "light" : count === 2 ? "heavy" : "medium"],
-      });
-      q.ticks(65);
-      expect(q.s.ammo.spent).toBe(count===3?1:count);
-      expect(q.s.powers.balls).toHaveLength(2);
-      expect(q.s.assist.phase).not.toBe("absent");
-    },
+R.mortarPattern(count===2?"cross":count===3?"delayed":"ground");
+},
   );
   it("moving Spin Ricochet changes an existing nail only after a swept contact", () => {
     const q = setup(),
@@ -179,38 +117,14 @@ describe("Masters of Spin — spatial decisions are authoritative, physical and 
     deflectJohnnyNetworkNail(q.a, ball);
     expect(q.s.tactics.redirects).toBe(1);
   });
-  it("Tea requests independent physical coverage without a redundant Spin fee", () => {
-    const q = setup();
-    q.s.nails = 1;
-    q.a.attack("johnnyTea");
-    q.ticks(5);
-    q.step({ pressed: ["medium"] });
-    expect(q.s.assist.kind).toBe("spiral");
-    expect(q.a.meter).toBe(100);
-    q.ticks(44);
-    expect(q.s.nails).toBeGreaterThan(1);
-    expect(q.a.invulnerable).toBe(false);
-    expect(q.s.powers.balls).toHaveLength(2);
-  });
+  it("Tea requests independent physical cover that persists after voluntary cancellation", () => {
+R.safeHaven();
+});
   it.each(["classico", "interativo"] as const)(
-    "captured physical nail, exit decision and warnings restore identically in %s",
+    "captured physical nail, exit decisions and warnings restore identically in %s",
     (mode) => {
-      const q = setup(1, mode);
-      q.a.attack("johnnyCrossfire");
-      q.ticks(12);
-      expect(q.n.maze?.stored).toBeTruthy();
-      const copy = restore(snapshot(q.m));
-      for (let t = 0; t < 110; t++) {
-        const input = {
-          ...neutral(),
-          pressed:
-            t === 2 ? ["medium" as const] : t === 40 ? ["heavy" as const] : [],
-        };
-        q.m.step([input, neutral()]);
-        copy.step([input, neutral()]);
-        expect(hashState(snapshot(copy))).toBe(hashState(snapshot(q.m)));
-      }
-    },
+R.routeContract("medium",mode);
+},
   );
   it.each(["ko", "roundEnd", "interruption"])(
     "%s never strands a body or a stored nail",

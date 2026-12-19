@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe, it, expect } from "vitest";
 import { Match } from "../src/engine/combat";
 import { characters } from "../src/engine/characters";
@@ -129,7 +130,7 @@ describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
         for (let t = 0; t < 145; t++) {
           q.step({ direction: t < 35 ? (side as 1 | -1) : 0 });
           participating ||= q.s.assist.riding && q.s.assist.phase === "action";
-          projectile ||= q.s.shots.length > 0;
+          projectile ||= q.s.shots.length > 0 || q.s.arsenal.mortars.length > 0 || q.s.arsenal.spatial.mines.length > 0 || q.s.arsenal.spatial.remotes.length > 0;
           clip ||= !!johnnyMountedPose(q.a);
         }
         expect(q.a.state, id).not.toBe("attack");
@@ -146,8 +147,8 @@ describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
           ].includes(id)
         )
           expect(projectile, id).toBe(true);
-        else expect(q.s.ammo.spent, id).toBe(0);
-        if (["johnnyCrossfire", "johnnyGoldenTandem"].includes(id))
+        else expect(q.s.ammo.spent, id).toBe(id === "johnnyWormhole" ? 1 : 0);
+        if (["johnnyGoldenTandem"].includes(id))
           expect(participating, id).toBe(true);
         if (["johnnyTea", "johnnySlowDancer"].includes(id))
           expect(q.s.horse.phase).toBe("absent");
@@ -183,25 +184,9 @@ describe("Johnny 5.0: physical combat and bounded cooperative visits", () => {
     expect(q.s.powers.balls).toHaveLength(2);
     expect(q.s.powers.balls.every((b) => b.phase === "available")).toBe(true);
   });
-  it("Muscle Control requires an actual unblocked Steel Ball hit and ends with ordinary hitstun", () => {
-    for (const blocked of [false, true]) {
-      const q = setup(false, 1, 190);
-      q.a.attack("johnnyGoldenTandem");
-      let seen = false;
-      for (let t = 0; t < 100; t++) {
-        q.step(
-          t === 5 ? { down: true, pressed: ["light"] } : {},
-          blocked ? { direction: 1 } : {},
-        );
-        seen ||= !!q.s.tactics.muscle;
-        expect(q.b.state).not.toBe("grabbed");
-      }
-      expect(seen).toBe(!blocked);
-      expect(q.s.tactics.muscle).toBeNull();
-      expect(q.b.state).not.toBe("hitstun");
-      expect(q.s.nails).toBe(10);
-    }
-  });
+  it("Muscle Control requires an actual unblocked physical ball hit and ends with hitstun", () => {
+R.muscleControl();
+});
   it("Glide fires a paid nail during its planned cancel and keeps a finite recovery", () => {
     const q = setup(false, 1, 450),
       start = q.a.x;

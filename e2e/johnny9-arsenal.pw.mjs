@@ -8,7 +8,7 @@ test('9.0 artillery and projectile contest use real poses, warnings and opposed 
    const l=window.arenaLab;l.reset('dojo','johnny','goku');l.pause();const m=l.match,[a,b]=m.fighters;a.x=250;b.x=870;a.facing=1;b.facing=-1;a.meter=100;m.arena.mode='classico';
    a.input={direction:1,down:false,pressed:[]};const accepted=a.attack(move),n=()=>({direction:0,down:false,pressed:[]}),canvas=document.querySelector('canvas'),stream=canvas.captureStream(60),chunks=[],photos=[],states=[],hits=[],rec=new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:1800000});rec.ondataavailable=e=>chunks.push(e.data);rec.start();let mortarActive=false,contest=false;
    for(let t=0;t<180;t++){
-    const i=n(),j=n();if(move==='johnnyNailBullet'){if(t===0||t===50)j.pressed=['jump'];if(t<90)j.direction=-1;if(t===11){i.up=true;i.pressed=['light'];}}
+    const i=n(),j=n();if(move==='johnnyNailBarrage'&&t<10)i.direction=1;if(move==='johnnyNailBullet'){if(t===0||t===50)j.pressed=['jump'];if(t<90)j.direction=-1;if(t===11){i.up=true;i.pressed=['light'];}}
     else if(['idle','crouch','walk','landing'].includes(b.state))b.attack(t<90?'kamehameha_heavy':'ki_medium');
     if(move==='johnnyNailBarrage'&&t===38)a.attack('johnnyNailBullet');
     await new Promise(requestAnimationFrame);m.step([i,j]);l.renderer.tick(m);l.renderer.draw(m);

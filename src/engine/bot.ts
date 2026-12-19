@@ -1,3 +1,4 @@
+import {johnnyBotTactic} from './johnny-bot';
 import {johnnyScene} from './johnny-scenes';
 import profiles from "../data/bot-profiles.json";
 import { astaTechniques, type AstaSpecialId } from "./asta-specials";
@@ -152,36 +153,6 @@ export class Bot {
     if (self !== this.actor) this.reset(self);
     if (match.temporal.isFrozen(self.id)) return neutral();
     if(johnnyScene(match))return neutral();
-    if(self.johnny){
-      const s=self.johnny,t=s.tactics,age=self.stateFrame,ready=(s.assist.phase==='absent'&&!s.assist.cooldown||s.assist.phase==='enter'&&!s.assist.launched);
-      if(ready&&self.state==='attack'&&age>=5&&age<=7){
-        if(self.moveId==='johnnyNailBarrage')return {...neutral(),up:!!self.opponent?.airborne,pressed:['medium']};
-        if(self.moveId==='johnnyGoldenDrill')return {...neutral(),down:true,pressed:['light']};
-        if(self.moveId==='johnnyTrackingHole')return {...neutral(),pressed:['medium']};
-        if(self.moveId==='johnnyCrossfire')return {...neutral(),pressed:[s.powers.balls.every(b=>b.phase==='available'||b.phase==='windup'&&s.assist.slots.includes(b.slot))?'heavy':'medium']};
-      }
-
-      if(s.horse.phase==='mounted' && (s.horse.spin??0)>=120 && self.meter>=25 && !s.powers.resonanceCooldown &&
-          s.powers.balls.some(b=>b.phase==='available') && !s.powers.resonance && !self.move?.super)
-        return {...neutral(),up:true,pressed:['heavy']};
-      if(self.state==='attack'&&self.moveId==='johnnyGoldenTandem'&&age===5)return {...neutral(),up:!!self.opponent?.airborne,pressed:[Math.abs(self.opponent!.x-self.x)<125?'light':'medium']};
-      if(self.state==='attack'&&self.moveId==='johnnyNailBullet'&&age<=12)return {...neutral(),up:!!self.opponent?.airborne,nailHeld:false};
-      if(self.state==='attack'&&self.moveId==='johnnyNailBullet'&&age===15&&s.nails>=3)return {...neutral(),up:!!self.opponent?.airborne,pressed:['light']};
-      if(self.state==='attack'&&self.moveId==='johnnyTrackingHole'&&age<10&&s.nails>=4&&s.powers.holes.length<3)return {...neutral(),nailHeld:true};
-      const network=s.field.network,maze=network.maze;
-      if(self.state==='attack'&&self.moveId==='johnnyCrossfire'&&maze){
-        if(maze.age===14)return {...neutral(),pressed:[self.opponent?.airborne?'medium':(Math.floor(match.combatFrame/120)%2?'heavy':'light')]};
-      }
-      if(maze&&maze.releaseCount===1&&maze.nextAt===20&&maze.age-maze.lastRelease>=24&&maze.age<110&&s.nails>0&&self.meter>=8&&(['idle','walk','crouch'].includes(self.state)||self.state==='attack'&&self.moveId==='johnnyCrossfire'))return {...neutral(),up:true,pressed:[self.opponent?.airborne?'medium':'heavy']};
-      if(self.state==='attack'&&self.moveId==='johnnyWormhole'&&network.self?.age===10&&this.perceived&&Math.abs(this.perceived.x-self.x)<180&&network.self.prepared)return {...neutral(),direction:-self.facing as 1|-1,pressed:['dash']};
-      if(self.state==='attack'&&self.moveId==='johnnyWormhole'&&network.self && network.self.age<8&&Math.abs(self.opponent!.x-self.x)<180)return {...neutral(),direction:-self.facing as 1|-1};
-      if(s.reload.phase==='off'&&s.assist.context==='tandem'&&s.assist.phase==='recover'&&s.assist.actions<2&&s.assist.tick===3&&self.meter>=8)return {...neutral(),down:true,pressed:[Math.abs(self.opponent!.x-self.x)<125?'light':s.powers.balls.some(b=>b.phase==='available')?'medium':'light']};
-      if(s.tactics.glide.active)return s.tactics.glide.age===11&&s.powers.holes.some(h=>h.ready)?{...neutral(),pressed:['medium']}:neutral();
-      if(['idle','walk','crouch'].includes(self.state)&&!self.airborne&&!t.glide.cooldown&&self.meter>=6&&s.nails<3&&Math.abs(self.x-self.opponent!.x)<130)return {...neutral(),direction:-self.facing as 1|-1,down:true,pressed:['dash']};
-    }
-
-    if(self.johnny?.reload.phase!=='off'&&self.johnny?.reload){const safe=this.perceived&&Math.abs(this.perceived.x-self.x)>360;return {...neutral(),nailHeld:self.johnny.reload.loaded<(safe?4:2)};}
-
     if (
       match.phase !== "fight" ||
       match.capture ||
@@ -259,6 +230,10 @@ export class Bot {
       this.plan = neutral();
       this.airRoute = false;
       return neutral();
+    }
+    if(self.johnny&&!this.queue.length){
+      const tactic=johnnyBotTactic(match,self,this.perceived,this.profile);
+      if(tactic){this.lastDecision=tactic.label;return tactic.input;}
     }
     if (openStage(match.arena) && self.state !== "attack" && (self.x < 285 || self.x > 995)) {
       this.queue = [];
@@ -422,9 +397,17 @@ export class Bot {
     const remaining = enemy.remaining - (now - enemy.frame);
     if (self.johnny) {
       const team = self.johnny;
-      const prepared = team.powers.holes.some(h => h.ready) || !!team.tactics.mark;
+      const terrain=team.arsenal.spatial.mines;
+      const prepared = terrain.some(h=>h.phase==='ready') || team.powers.holes.some(h => h.ready) || !!team.tactics.mark;
       // Plans use the same delayed public observation as the rest of the BOT.
       // Resource checks concern its own team; no opponent input is inspected.
+      const beamVisible=match.beams.some(b=>b.owner!==self.id&&b.state==='active'&&b.age>=this.profile.reaction);
+      if(beamVisible){
+        if(prepared&&distance<520&&self.canStartSpecial('johnnyWormhole')){
+          this.lastDecision='usar Shell preparado contra beam percebido';return this.command([2,4],'medium',self);
+        }
+        return this.choose({direction:away,down:false,pressed:[]},'defender beam enquanto busca janela legítima');
+      }
       if((distance<165||enemy.airborne&&distance<360)&&team.assist.phase==='absent'&&self.canStartSpecial("johnnyGoldenTandem")){
         this.lastDecision="ordenar cobertura de Gyro contra aproximação";
         return this.command([2,5,2],"heavy",self);
@@ -433,22 +416,25 @@ export class Bot {
           ((enemy.phase === "recovery" && remaining > 20) ||
            prepared && ["hitstun", "blockstun"].includes(enemy.state)))
         return this.choose({...neutral(), pressed:["ultimate"]}, "confirmar Infinite Rotation");
+      if(enemy.state==='attack'&&enemy.phase==='recovery'&&remaining>20&&distance>180&&self.canStartSpecial('johnnyNailBullet')&&this.chance(this.profile.punish)){
+        this.lastDecision='punir recuperação percebida com Dead Eye';return this.command([2,6],'light',self);
+      }
       if (team.nails <= 2 && distance > 230 && self.canStartSpecial("johnnyTea")) {
         this.lastDecision = "recarregar parcialmente atrás da rede";
         return this.command([2,5,2], "light", self);
       }
       if (distance < 155 && prepared && self.canStartSpecial("johnnyWormhole")) {
-        this.lastDecision = "recuar pelo buraco preparado";
+        this.lastDecision = "ocultar corpo e preparar retaliação manual";
         return this.command([2,4], "medium", self);
       }
       if (distance >= 180 && this.chance(this.profile.special * 1.8)) {
         const choice = this.random();
         let id = "johnnyNailBullet", pattern = [2,6], button: Button = "light";
-        if (team.nails && !team.powers.holes.length && choice < .25) {
+        if (team.nails && terrain.length+team.powers.holes.length<3 && choice < .25) {
           id = "johnnyTrackingHole"; pattern = [2,4];
-        } else if (team.nails && prepared && choice < .45) {
+        } else if (team.nails && prepared && !team.arsenal.spatial.omni && choice < .45) {
           id = "johnnyCrossfire"; pattern = [2,4]; button = "heavy";
-        } else if (team.nails && choice < .65) {
+        } else if (team.nails && team.arsenal.mortars.length<2 && choice < .65) {
           id = "johnnyNailBarrage"; button = "medium";
         } else if (team.nails && choice < .8) {
           id = "johnnyGoldenDrill"; button = "heavy";
@@ -458,9 +444,10 @@ export class Bot {
           id = "johnnyGoldenTandem"; pattern = [2,5,2]; button = "heavy";
         }
         if (self.canStartSpecial(id)) {
-          this.lastDecision = `Spin Network · ${id}`;
+          this.lastDecision = `Spin Arsenal · ${id}`;
           return this.command(pattern, button, self);
         }
+        if(self.canStartSpecial('johnnyNailBullet'))return this.command([2,6],'light',self);
       }
       if (distance > 240)
         return this.choose({direction:distance > 670 ? toward : 0, down:false, pressed:[]}, "manter distância de zoneamento");

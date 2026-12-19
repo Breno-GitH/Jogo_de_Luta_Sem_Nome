@@ -69,7 +69,7 @@ import {
 } from "./johnny-powers";
 
 export interface JohnnyShot {
-  arsenal?:{type:'deadEye'|'cannon';budget:number;power:number;radius:number;contest:number;lastPulse:string;holdVx:number;emergency?:boolean};
+  arsenal?:{type:'deadEye'|'cannon';budget:number;power:number;radius:number;contest:number;lastPulse:string;holdVx:number;holdVy?:number;emergency?:boolean};
   curve?: { remaining: number; bend: number };
   clashes?: number;
   spinInteractions?: number;
@@ -190,6 +190,8 @@ export function canStartJohnny(f: Fighter, id: string) {
   )
     return false;
   const p = s.powers;
+  if(id==='johnnyNailBarrage'&&s.arsenal.mortars.length>=2)return false;
+  if(id==='johnnyCrossfire'&&s.arsenal.spatial.omni&&s.arsenal.spatial.omni.life>30)return false;
   if (s.horse.fall > 0) return false;
   if (id === "johnnyWormhole" && p.wormholeCooldown > 0) return false;
 

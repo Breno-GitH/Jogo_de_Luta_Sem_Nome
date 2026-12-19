@@ -12,6 +12,10 @@ function setup(side=1){
  return{m,a,b,s:a.johnny!,step,ticks};
 }
 describe('9.0 distinct projectile and artillery functions',()=>{
+ it.each([-1,0,1] as const)('releasing the motion and choosing relative direction %s selects a real Mortar region',direction=>{
+  const q=setup();q.a.input={...neutral(),direction:1};q.a.attack('johnnyNailBarrage');q.ticks(13,{direction});
+  expect(q.s.arsenal.mortars[0].targetX).toBe(q.a.x+(direction===-1?180:direction===1?620:430));expect(q.s.ammo.spent).toBe(1);
+ });
  it.each([1,-1])('Dead Eye emits quickly, with a manual second independent aim, side %s',side=>{
   const q=setup(side);expect(q.a.attack('johnnyNailBullet')).toBe(true);q.ticks(6,{nailHeld:true});expect(q.s.ammo.spent).toBe(1);
   expect(Math.abs(q.s.shots[0].vx)).toBe(34);q.ticks(5);q.step({up:true,pressed:['light']});q.ticks(3);
@@ -21,20 +25,21 @@ describe('9.0 distinct projectile and artillery functions',()=>{
   const q=setup();q.b.x=q.a.x+115;q.a.attack('johnnyNailBullet');q.ticks(6);const shot=q.s.shots[0];expect(shot.arsenal?.emergency).toBe(true);expect(shot.life).toBeLessThan(12);expect(shot.arsenal?.power).toBe(34);
  });
  it('Mortar has a paid physical seed, formation, warning and one contact matching the drawn column',()=>{
-  const q=setup();q.a.input={...neutral(),direction:1};q.a.attack('johnnyNailBarrage');q.ticks(13);
+  const q=setup();q.a.input={...neutral(),direction:1};q.a.attack('johnnyNailBarrage');q.ticks(13,{direction:1});
   expect(q.s.ammo.spent).toBe(1);expect(q.s.arsenal.mortars).toHaveLength(1);expect(q.s.shots).toHaveLength(0);
   expect(q.s.arsenal.mortars[0].phase).toBe('flight');const hits=new Set<number>();let warning=false,active=false;
   for(let t=0;t<100;t++){q.step();warning ||=q.s.arsenal.mortars.some(a=>a.phase==='warning');active ||=q.s.arsenal.mortars.some(a=>a.phase==='active');for(const h of q.m.hits)if(h.move.startsWith('johnnyMortar:'))hits.add(h.serial);}
   expect(warning&&active).toBe(true);expect(hits.size).toBe(1);expect(q.s.ammo.spent).toBe(1);
  });
  it('a delayed Mortar waits for the manual order while Johnny can do other attacks',()=>{
-  const q=setup();q.a.input={...neutral(),direction:1};q.a.attack('johnnyNailBarrage');q.ticks(6);q.step({pressed:['medium']});q.ticks(65);
+  const q=setup();q.a.input={...neutral(),direction:1};q.a.attack('johnnyNailBarrage');q.ticks(6,{direction:1});q.step({direction:1,pressed:['medium']});q.ticks(5,{direction:1});q.ticks(60);
   expect(q.s.arsenal.mortars[0].phase).toBe('waiting');expect(q.b.health).toBe(q.b.data.health);
   q.a.attack('stand_light');q.step({up:true,pressed:['medium']});expect(q.s.arsenal.mortars[0].phase).toBe('warning');q.ticks(30);expect(q.b.health).toBeLessThan(q.b.data.health);
  });
  it('Cross Mortar pays for the second seed, caps two and never manufactures a third',()=>{
   const q=setup();q.a.attack('johnnyNailBarrage');q.ticks(17);q.step({pressed:['medium']});q.ticks(2);q.step({pressed:['medium']});
   expect(q.s.arsenal.mortars).toHaveLength(2);expect(q.s.ammo.spent).toBe(2);
+  q.a.setState('idle');expect(q.a.canStartSpecial('johnnyNailBarrage')).toBe(false);
  });
  it('Sky Mortar needs an existing valid elevated exit; otherwise the basic command remains a ground Mortar',()=>{
   const q=setup();q.a.input={...neutral(),up:true};q.a.attack('johnnyNailBarrage');q.ticks(14);expect(q.s.arsenal.mortars[0].sky).toBe(false);

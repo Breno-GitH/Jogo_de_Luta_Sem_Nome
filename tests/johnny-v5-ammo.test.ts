@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe, it, expect } from "vitest";
 import { Match } from "../src/engine/combat";
 import { characters } from "../src/engine/characters";
@@ -59,21 +60,10 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
     expect(q.s.shots).toHaveLength(0);
   });
   it.each([1, 2, 3])(
-    "Barrage with %s nails launches only the actual available amount",
+    "Cross Mortar with %s nails emits only physically affordable seeds",
     (ammo) => {
-      const q = setup(),
-        ids = new Set<number>();
-      q.s.nails = ammo;
-      expect(q.a.attack("johnnyNailBarrage")).toBe(true);
-      for (let t = 0; t < 85; t++) {
-        q.step();
-        q.s.shots.forEach((p) => ids.add(p.id));
-      }
-      expect(ids.size).toBe(Math.min(2,ammo));
-      expect(q.s.nails).toBe(Math.max(0,ammo-2));
-      expect(q.s.ammo.spent).toBe(Math.min(2,ammo));
-      expect(q.a.state).not.toBe("attack");
-    },
+R.mortarPattern("cross",ammo);
+},
   );
   it("a voluntary Barrage cancel after the first shot spends exactly one", () => {
     const q = setup();
@@ -85,7 +75,7 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
   it("Golden Rectangle costs one nail at the release frame", () => {
     const q = setup();
     q.a.attack("johnnyGoldenDrill");
-    q.ticks(16);
+    q.ticks(17);
     expect(q.s.nails).toBe(10);
     q.step();
     expect(q.s.nails).toBe(9);
@@ -116,14 +106,14 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
     },
   );
   it.each([1, -1])(
-    "front kick, charge, low hoof, stomp and evasion require no nails, side %s",
+    "front kick, charge, low hoof, stomp and controlled dismount require no nails, side %s",
     (side) => {
       for (const id of [
         "stand_medium",
         "stand_heavy",
         "crouch_medium",
         "crouch_heavy",
-        "johnnyWormhole",
+        "johnnySlowDancer",
       ]) {
         const q = setup(true, side);
         q.s.nails = 0;
@@ -145,7 +135,9 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
     expect(q.s.shots[0].vy).toBeGreaterThan(0);
     expect(q.s.shots[0].y).toBeLessThan(470);
   });
-  it("redirecting a charged nail preserves its ID and does not debit twice", () => {const q=setup();q.b.x=1150;q.a.attack("johnnyNailBullet");q.ticks(28);const id=q.s.shots[0].id;q.s.nails=0;expect(q.a.attack("johnnyTrackingHole")).toBe(true);q.ticks(17);expect(q.s.shots.some(p=>p.id===id)).toBe(true);expect(q.s.ammo.spent).toBe(1);q.ticks(100);expect(q.s.shots).toHaveLength(0);});
+  it("routing a paid nail preserves its ID and does not debit twice", () => {
+R.routeContract();
+});
   it.each(["classico", "interativo"] as const)(
     "snapshot restore includes emitted ammo and mounted states in %s",
     (mode) => {
@@ -162,8 +154,8 @@ describe("Johnny 5.0: charge ammunition only at physical launch", () => {
         expect(hashState(snapshot(copy))).toBe(hashState(snapshot(q.m)));
         if (t === 35) copy = restore(snapshot(copy));
       }
-      expect(q.s.ammo.spent).toBe(2);
-      expect(q.s.nails).toBe(8);
+      expect(q.s.ammo.spent).toBe(1);
+      expect(q.s.nails).toBe(9);
     },
   );
 });

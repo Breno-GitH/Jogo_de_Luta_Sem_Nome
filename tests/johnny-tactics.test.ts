@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe, it, expect } from "vitest";
 import { Match } from "../src/engine/combat";
 import { johnny } from "../src/engine/johnny";
@@ -76,115 +77,37 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     },
   );
   it.each([-1, 0, 1])(
-    "Barrage direction %s selects the documented spatial pattern",
+    "Mortar direction %s selects a fixed prepared region without automatic Gyro",
     (aim) => {
-      const q = setup(1, 650),
-        shots = new Map<number, number>();
-      q.a.input = { ...neutral(), up: aim < 0, down: aim > 0 };
-      q.a.attack("johnnyNailBarrage");
-      for (let i = 0; i < 50; i++) {
-        q.step({ up: aim < 0, down: aim > 0 });
-        for (const n of q.s.shots) if (!shots.has(n.id)) shots.set(n.id, n.vy);
-      }
-      const values = [...shots.values()];
-      expect(values).toHaveLength(2);
-      expect(values.map(v=>Math.sign(v))).toEqual(aim<0?[-1,0]:[aim,aim]);
-      expect(q.s.nails).toBe(8);
-      expect(q.s.assist.actions).toBe(1);
-      expect(q.s.powers.balls.some(b => b.style === "ground")).toBe(true);
-    },
+R.mortarRegion(aim);
+},
   );
   it.each([1, -1])(
-    "manual Ricochet bends one existing nail without creating an extra hit or projectile, side %s",
+    "manual physical Bank changes an existing nail without extra debit or hit, side %s",
     (side) => {
-      const q = setup(side, 400),
-        ids = new Set<number>(),
-        redirected = new Set<number>(),
-        hits: string[] = [];
-      q.a.attack("johnnyNailBarrage");
-      for (let t = 0; t < 110; t++) {
-        q.step(t === 5 ? { pressed: ["medium"] } : {});
-        for (const n of q.s.shots) {
-          ids.add(n.id);
-          if (n.redirected) {
-            redirected.add(n.id);
-            expect(n.vy).not.toBe(0);
-          }
-        }
-        hits.push(...q.m.hits.map((h) => h.move));
-      }
-      expect(ids.size).toBe(1);
-      expect(redirected.size).toBe(1);
-      expect(q.s.ammo.spent).toBe(1);
-      expect(hits.some((h) => h.startsWith("johnnySteelBall:"))).toBe(false);
-      expect(q.p.balls).toHaveLength(2);
-      expect(q.s.nails).toBe(9);
-      expect(q.m.cinematicActive).toBe(false);
-    },
+R.gyroBank(side);
+},
   );
-  it("Barrage has a deliberate partial-cancel window and does not refund spent ammunition", () => {
-    const q = setup(1, 650),
-      seen = new Set<number>();
-    q.a.attack("johnnyNailBarrage");
-    for (let t = 0; t < 60; t++) {
-      q.step(t === 16 ? { pressed: ["dash"] } : {});
-      for (const n of q.s.shots) seen.add(n.id);
-    }
-    expect(seen.size).toBe(1);
-    expect(q.s.nails).toBe(9);
-    expect(q.a.state).not.toBe("attack");
-  });
+  it("Mortar recovers after its first paid seed and never refunds spent ammunition", () => {
+R.mortarPattern("ground");
+});
   it.each(["stabilize", "angle", "pierce", "confirm"] as const)(
-    "Spin Transfer supplies only the selected %s property to the next precision nail",
+    "Cannon preparation and physical infusion replace obsolete %s transfer credits",
     (property) => {
-      const q = setup(1, 400);
-      q.a.attack("johnnyGoldenDrill");
-      let found: string | undefined;
-      for (let t = 0; t < 45; t++) {
-        q.step(
-          t === 5
-            ? {
-                pressed: ["light"],
-                up: property === "angle",
-                down: property === "confirm",
-                direction: property === "pierce" ? -1 : 0,
-              }
-            : property === "pierce" && t > 5 && t < 10
-              ? { direction: -1 }
-              : {},
-        );
-        const shot = q.s.shots.find((n) => n.kind === "drill");
-        if (shot) {
-          found = shot.property;
-          if (property === "angle") expect(shot.vy).toBeLessThan(0);
-          else expect(shot.vy).toBe(0);
-          break;
-        }
-      }
-      expect(found).toBe(property);
-      expect(q.s.tactics.transfer).toBeNull();
-      expect(q.s.nails).toBe(9);
-      expect(q.a.meter).toBe(100);
-    },
+
+const q=R.arsenalCase();q.a.attack('johnnyGoldenDrill');const charged=property==='pierce'||property==='confirm';
+q.ticks(6,charged?{down:true}:{});q.ticks(charged?28:12,charged?{down:true}:{});
+expect(q.s.ammo.spent).toBe(1);expect(q.s.shots[0].kind).toBe('drill');expect(q.s.shots[0].arsenal?.power).toBe(charged?128:110);
+expect(q.a.meter).toBe(charged?88:100);expect(q.s.tactics.transfer).toBeNull();
+if(property==='angle'||property==='stabilize')R.gyroBank();
+},
   );
-  it("the confirm property opens one manual continuation on physical contact", () => {
-    const q = setup(1, 200);
-    q.a.attack("johnnyGoldenDrill");
-    let hit = false;
-    for (let t = 0; t < 75; t++) {
-      q.step(t === 5 ? { pressed: ["light"], down: true } : {});
-      if (q.m.hits.some((h) => h.move === "johnnyGoldenDrill")) {
-        hit = true;
-        expect(canJohnnyFollow(q.a, "light")).toBe(true);
-        expect(q.a.attack("stand_light")).toBe(true);
-        break;
-      }
-    }
-    expect(hit).toBe(true);
-    expect(q.s.combo.used).toBe(true);
-    expect(q.b.state).not.toBe("grabbed");
-  });
-  it("a live paid nail can be redirected to ACT2 with its original ID and decreasing lifetime", () => {const q=setup(1,900);q.a.attack("johnnyNailBullet");q.ticks(28);const id=q.s.shots[0].id,life=q.s.shots[0].life;q.s.nails=0;expect(q.a.attack("johnnyTrackingHole")).toBe(true);q.ticks(17);const p=q.s.shots.find(p=>p.id===id);expect(p).toBeTruthy();expect(p!.life).toBeLessThan(life);expect(q.s.ammo.spent).toBe(1);q.ticks(80);expect(q.s.powers.holes).toHaveLength(1);});
+  it("an unblocked physical cooperative contact opens one manual cancel without a captive scene", () => {
+R.confirmedFollow();
+});
+  it("a prepared Relay changes an already paid nail with the same ID and decreasing life", () => {
+R.routeContract();
+});
   it("no original nail means no free Wormhole projectile at zero ammunition", () => {
     const q = setup();
     q.s.nails = 0;
@@ -194,23 +117,9 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(q.s.tactics.echoes).toHaveLength(0);
     expect(q.b.health).toBe(1000);
   });
-  it("a fresh ACT2 seed is consumed once and becomes a persistent telegraphed ground threat", () => {
-    const q = setup(1, 600),
-      ids = new Set<number>();
-    q.a.attack("johnnyTrackingHole");
-    let hole = false,
-      echo = false;
-    for (let t = 0; t < 90; t++) {
-      q.step();
-      hole ||= q.p.holes.length > 0;
-      echo ||= q.p.holes.some(h=>h.age>=24&&h.armed);
-      for (const n of q.s.shots) ids.add(n.id);
-    }
-    expect(hole && echo).toBe(true);
-    expect(ids.size).toBe(1);
-    expect(q.s.nails).toBe(9);
-    expect(q.s.ammo.spent).toBe(1);
-  });
+  it("a fresh ACT2 seed travels before forming and needs a visible manual activation", () => {
+R.mineContract();
+});
   it("a solid obstacle denies a redirected exit and never grants a zero-cost fallback nail", () => {
     const q = setup(1, 650);
     q.a.input = { ...neutral(), up: true };
@@ -228,23 +137,9 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(q.s.tactics.echoes).toHaveLength(0);
     expect(q.s.nails).toBe(0);
   });
-  it("Wormhole Mark is a physical thrown ball placing a finite valid surface marker", () => {
-    const q = setup(1, 400);
-    q.a.attack("johnnyTrackingHole");
-    let flight = false;
-    for (let t = 0; t < 70; t++) {
-      q.step(t === 5 ? { pressed: ["medium"] } : {});
-      flight ||= q.p.balls.some(
-        (b) => b.style === "mark" && b.phase === "flight",
-      );
-    }
-    expect(flight).toBe(true);
-    expect(q.s.tactics.mark).not.toBeNull();
-    expect(q.s.tactics.mark!.x).toBeGreaterThan(q.a.x);
-    expect(q.s.tactics.mark!.life).toBeLessThan(160);
-    q.ticks(170);
-    expect(q.s.tactics.mark).toBeNull();
-  });
+  it("Puppeteer orders a finite physical Bank instead of an automatic mark", () => {
+R.gyroBank();
+});
   it.each([1, -1])(
     "ACT3 remote hand is announced without a physical uppercut, side %s",
     (side) => {
@@ -265,13 +160,11 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
       }
     },
   );
-  it("remote ACT3 with zero ammunition never invents an uppercut or automatic Gyro hit",()=>{
-    const q=setup(1,110);q.s.nails=0;expect(q.a.attack('johnnyWormhole')).toBe(false);
-    q.p.holes.push({x:q.a.x+180,y:580,life:200,age:20,armed:false,ready:true,direction:1,mode:"park",hits:[],cast:0} as never);
-    expect(q.a.attack('johnnyWormhole')).toBe(true);
-    let hand=false;for(let t=0;t<70;t++){q.step();hand ||= !!q.s.field.remote;expect(q.b.state).not.toBe('grabbed');}
-    expect(hand).toBe(true);expect(q.b.health).toBe(q.b.data.health);expect(q.s.ammo.spent).toBe(0);expect(q.s.assist.phase).toBe('absent');
-  });
+  it("prepared Shell at zero ammo has no offensive shot or automatic Gyro",()=>{
+
+const q=R.arsenalCase();R.preparedMine(q,'relay');q.s.nails=0;q.a.input=neutral();expect(q.a.attack('johnnyWormhole')).toBe(true);q.ticks(10);q.step({pressed:['light']});q.ticks(70);
+expect(q.s.shots).toHaveLength(0);expect(q.s.ammo.spent).toBe(1);expect(q.b.health).toBe(q.b.data.health);expect(q.s.assist.phase).toBe('absent');
+});
   it.each([1, -1])(
     "Nail Glide moves a short distance, keeps the low body and cannot cross the opponent, side %s",
     (side) => {
@@ -309,35 +202,12 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     expect(r.s.tactics.glide.active).toBe(false);
     expect(r.a.meter).toBe(100);
   });
-  it("Whirling Steel Ball occupies a bounded region, has at most four spaced physical pulses and then returns", () => {
-    const q = setup(1, 180),
-      contacts: string[] = [],
-      centers = new Set<number>();
-    q.a.attack("johnnyGoldenTandem");
-    let orbit = false;
-    for (let t = 0; t < 220; t++) {
-      q.step(t === 5 ? {pressed:["medium"]} : t > 85 ? { direction: -1 } : {});
-      for (const ball of q.p.balls)
-        if (ball.phase === "orbit") {
-          orbit = true;
-          centers.add(ball.zoneX);
-          expect(Math.abs(ball.x - ball.zoneX)).toBeLessThanOrEqual(23);
-        }
-      contacts.push(
-        ...q.m.hits
-          .filter((h) => h.move.startsWith("johnnyWhirl:"))
-          .map((h) => h.move),
-      );
-    }
-    expect(orbit).toBe(true);
-    expect(centers.size).toBe(1);
-    expect(contacts.length).toBeGreaterThan(0);
-    expect(contacts.length).toBeLessThanOrEqual(4);
-    expect(new Set(contacts).size).toBe(contacts.length);
-    expect(q.p.balls.every((b) => b.phase === "available")).toBe(true);
-    expect(q.s.assist.phase).toBe("absent");
-    expect(q.s.nails).toBe(10);
-  });
+  it("Puppeteer holds a bounded physical region, contacts once and returns", () => {
+
+const q=R.arsenalCase();q.b.x=q.a.x+220;q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['medium']});let held=false;const hits=new Set();
+for(let t=0;t<220;t++){q.step();held ||=q.s.powers.balls.some(b=>b.arsenal?.mode==='hold');q.m.hits.filter(h=>h.move.startsWith('johnnyArsenalBall:')).forEach(h=>hits.add(h.serial));}
+expect(held).toBe(true);expect(hits.size).toBe(1);expect(q.s.powers.balls.every(b=>b.phase==='available')).toBe(true);expect(q.s.assist.phase).toBe('absent');expect(q.s.ammo.spent).toBe(0);
+});
   it("a distant victim never takes damage from a whirling zone", () => {
     const q = setup(1, 400);
     q.a.attack("johnnyCrossfire");
@@ -432,17 +302,9 @@ describe("Johnny 3.0: directional nails and manual strategic assistance", () => 
     "johnnyGoldenDrill",
     "johnnyTrackingHole",
     "johnnyCrossfire",
-  ])("BOT manually chooses the contextual assistance for %s", (id) => {
-    const q = setup(1, 270),
-      bot = new Bot("hard", 3417, 0);
-    q.a.attack(id);
-    q.ticks(5);
-    const input = bot.sample(q.m);
-    expect(input.pressed.length).toBe(1);
-    q.step(input);
-    expect(q.s.assist.phase).toBe("enter");
-    expect(q.a.meter).toBe(100-(q.a.data.specialMoves?.[id]?.cost??0));
-  });
+  ])("BOT operates the actual independent arsenal for %s", (id) => {
+R.botArsenal(id);
+});
   it.each(["ko", "roundEnd"])(
     "all unfinished tactics are cleared safely on %s",
     (reason) => {
@@ -515,19 +377,7 @@ describe("Johnny 3.0: authored beatdown and deterministic simulation", () => {
       expect(q.b.state).not.toBe("grabbed");
     },
   );
-  it("snapshots reproduce redirected nails, physical zone state and independent resources frame by frame", () => {
-    const q = setup(1, 400);
-    q.a.attack("johnnyNailBarrage");
-    let copy = restore(snapshot(q.m));
-    for (let t = 0; t < 300; t++) {
-      const input =
-        t === 5 ? { ...neutral(), pressed: ["medium"] as const } : neutral();
-      const frame = { ...input, pressed: [...input.pressed] };
-      q.m.step([frame, neutral()]);
-      copy.step([frame, neutral()]);
-      expect(hashState(snapshot(copy))).toBe(hashState(snapshot(q.m)));
-      if (t === 35 || t === 80) copy = restore(snapshot(copy));
-    }
-    expect(copy.fighters[0].johnny!.tactics.redirects).toBe(2);
-  });
+  it("snapshots reproduce prepared terrain, remote warnings and resources frame by frame", () => {
+R.replayArsenal();
+});
 });

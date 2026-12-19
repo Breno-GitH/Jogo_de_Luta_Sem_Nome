@@ -1,3 +1,4 @@
+import * as R from './helpers/johnny9-regression';
 import { describe, it, expect } from "vitest";
 import { Match } from "../src/engine/combat";
 import { characters } from "../src/engine/characters";
@@ -216,7 +217,8 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
       expect(s.a.attack(johnnyMixups[name].starter)).toBe(true);
       let hits = 0;
       for (let t = 0; t < 150; t++) {
-        s.step(t === 4 && name === "spiral" ? {pressed:["medium"]} : t > 90 ? { direction: -1 } : {});
+        if(t===44&&name==='horseback')expect(s.a.attack('johnnyGoldenDrill')).toBe(true);
+        s.step(t<10&&name==='ricochet'?{direction:-1}:t===40&&name==='ambush'?{up:true,pressed:['heavy']}:t === 4 && name === "spiral" ? {pressed:["medium"]} : t > 90 ? { direction: -1 } : {});
         hits += s.m.hits.length;
         expect(johnnyScene(s.m)).toBeFalsy();
         expect(s.b.state).not.toBe("grabbed");
@@ -345,23 +347,9 @@ describe("Johnny 2.0: manual zoner resources, physical assists, no relay capture
     expect(s.a.johnny!.nails).toBe(10);
     expect(s.a.y).toBe(580);
   });
-  it("confirmed assistance can open one normal cancel, without refreshing stun by a scene", () => {
-    const s = setup(1, 200);
-    s.a.attack("johnnyGoldenTandem");
-    s.ticks(4);s.step({pressed:["medium"]});
-    let available = false;
-    for (let t = 0; t < 130; t++) {
-      s.step();
-      if (canJohnnyFollow(s.a, "special")) {
-        available = true;
-        expect(s.a.attack("johnnyGoldenDrill")).toBe(true);
-        break;
-      }
-    }
-    expect(available).toBe(true);
-    expect(s.a.johnny!.combo.used).toBe(true);
-    expect(s.a.johnny!.combo.window).toBe(0);
-  });
+  it("confirmed assistance opens one normal cancel without refreshing stun by a scene", () => {
+R.confirmedFollow();
+});
   it.each([1, -1])(
     "Super has a short blocked/whiffable starter and a finite, scaled ACT4 sequence, side %s",
     (side) => {

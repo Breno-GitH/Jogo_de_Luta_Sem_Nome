@@ -113,7 +113,7 @@ describe("Johnny base combat and deterministic resources", () => {
   });
   it("clears outgoing shots when the round stops or the owner is KOed", () => {
     for (const ending of ["intro", "ko"]) {
-      const { a, m, step } = setup();
+      const { a, m, step } = setup(1,650);
       a.attack("johnnyNailBullet");
       for (let i = 0; i < 13; i++) step();
       expect(a.johnny!.shots.length).toBeGreaterThan(0);
@@ -130,14 +130,14 @@ describe("Johnny base combat and deterministic resources", () => {
       const hp = b.health;
       expect(a.attack("johnnyNailBullet")).toBe(true);
       expect(a.johnny!.nails).toBe(10);
-      for (let n = 0; n < 11; n++) step();
+      for (let n = 0; n < 5; n++) step();
       expect(b.health).toBe(hp);
       const hits = [];
       for (let n = 0; n < 90; n++) {
         step();
         hits.push(...m.hits.filter((h) => h.attacker === 0));
       }
-      expect(b.health).toBe(hp - 43);
+      expect(b.health).toBe(hp - 46);
       expect(hits).toHaveLength(1);
       expect(a.johnny!.shots).toHaveLength(0);
       expect(a.johnny!.nails).toBe(9);

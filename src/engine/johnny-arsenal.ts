@@ -55,7 +55,7 @@ export function inputJohnnyArsenal(f:Fighter,i:InputFrame){
   }
   if(p.move==='johnnyGoldenDrill'&&i.down&&!p.charged&&p.age>=4&&p.age<=12&&f.meter>=12){p.charged=true;f.meter-=12;}
   if(p.move==='johnnyNailBarrage'){
-   if(p.age<10){if(i.up)p.mode='sky';if(i.down)p.mode='delayed';if(i.direction)p.targetX=region(f,i);}
+   if(p.age<10){if(i.up)p.mode='sky';if(i.down)p.mode='delayed';p.targetX=region(f,i);}
    if(b==='medium'&&p.age>=4&&p.age<=11){p.mode='delayed';consume(f,'medium');return true;}
    if(b==='medium'&&p.fired===1&&p.age>=16&&p.age<=26&&s.nails>0&&q.mortars.length<2){
     launchMortar(f,p,p.targetX-f.facing*170);p.fired++;consume(f,'medium');return true;
@@ -87,7 +87,7 @@ export function stepJohnnyArsenal(f:Fighter,m:Match){
    p.age++;const o=point(f);
    if(p.move==='johnnyNailBullet'&&(!p.fired&&p.age>=6||p.followAt&&p.age>=p.followAt&&p.fired===1)){
     if(emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'nail',...o,previousX:o.x,previousY:o.y,
-      ...johnnyAimVector(f.facing,p.emergency?26:34,p.aim),direction:f.facing,life:p.emergency?11:45,
+      ...deadEyeVector(f.facing,p.emergency?26:34,p.aim,p.mounted),direction:f.facing,life:p.emergency?11:45,
       arsenal:{type:'deadEye',budget:1,power:p.emergency?34:46,radius:p.emergency?10:6,contest:0,lastPulse:'',holdVx:0,emergency:p.emergency}}))p.fired++;
     p.followAt=0;if(p.fired===2)f.stateFrame=7;
    }
@@ -97,7 +97,8 @@ export function stepJohnnyArsenal(f:Fighter,m:Match){
     if(p.charged&&p.age<at)f.stateFrame=Math.min(f.stateFrame,17);
     if(!p.fired&&p.age>=at){
      const gallop=p.mounted&&johnnyMounted(f)&&(s.horse.spin??0)>=60;
-     const emitted=emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'drill',...o,previousX:o.x,previousY:o.y,vx:(p.charged?27:30)*f.facing,vy:0,direction:f.facing,life:p.charged?75:65,
+     const emitted=emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'drill',...o,previousX:o.x,previousY:o.y,
+       ...(p.mounted?deadEyeVector(f.facing,p.charged?27:30,0,true):{vx:(p.charged?27:30)*f.facing,vy:0}),direction:f.facing,life:p.charged?75:65,
        arsenal:{type:'cannon',budget:(p.charged?10:6)+(gallop?2:0),power:(p.charged?128:110)+(gallop?10:0),radius:p.charged?30:23,contest:p.charged?34:24,lastPulse:'',holdVx:0}});
      if(emitted&&gallop)s.horse.spin!-=60;
      p.fired=1;f.stateFrame=18;
@@ -127,6 +128,11 @@ export function stepJohnnyArsenal(f:Fighter,m:Match){
   return true;
  });
 }
+/** A fixed shallow downward mounted shot reaches standing bodies from the raised hand.
+ * Explicit aim overrides it. Neither release nor flight reads the target position. */
+export function deadEyeVector(facing:number,speed:number,aim:number,mounted:boolean){
+ return mounted&&aim===0?{vx:Math.round(speed*.98*facing*256)/256,vy:Math.round(speed*.19*256)/256}:johnnyAimVector(facing,speed,aim);
+}
 export function mortarBox(a:SpinArtillery):Rect{
  const height=a.age<2?137:174;
  return a.sky?{x:a.x-24+a.seed.direction*a.age*3,y:a.y+a.age*10,w:48,h:90}:{x:a.x-42,y:a.y-height,w:84,h:height+2};
@@ -145,7 +151,7 @@ export function johnnyCannonBeamScreen(m:Match,b:KiBeam):number|undefined{
  if(!p)return;const a=p.arsenal!,pulse=`${b.id}:${Math.floor(b.age/move.beam.interval)}`;
  if(a.contest<=0||a.budget<0){p.life=0;return;}
  if(a.lastPulse!==pulse){a.budget-=2;a.lastPulse=pulse;if(a.budget<0){p.life=0;return;}s.arsenal.contests++;}
- if(!a.holdVx)a.holdVx=p.vx;p.vx=0;p.vy=0;
+ if(!a.holdVx){a.holdVx=p.vx;a.holdVy=p.vy;}p.vx=0;p.vy=0;
  s.impacts.push({x:p.x,y:p.y,kind:'drill',life:4});
  return Math.max(0,Math.abs(p.x-b.x)-a.radius);
 }
@@ -154,5 +160,5 @@ export function stepJohnnyCannon(p:JohnnyShot,m:Match){
  const a=p.arsenal;if(a?.type!=='cannon'||!a.holdVx)return;
  const live=m.beams.some(b=>b.state==='active'&&b.owner!==m.fighters.find(f=>f.johnny?.shots.includes(p))?.id&&Math.abs(p.y-b.y)<b.radius+a.radius&&(p.x-b.x)*b.facing>0);
  if(live){if(--a.contest<=0)p.life=0;}
- else{p.vx=a.holdVx;a.holdVx=0;}
+ else{p.vx=a.holdVx;p.vy=a.holdVy??0;a.holdVx=0;a.holdVy=0;}
 }

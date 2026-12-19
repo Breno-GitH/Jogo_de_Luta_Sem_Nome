@@ -1,0 +1,265 @@
+{
+  "policy": "No skipped or deleted tests. Updates replaced mechanics in-place, retains parameterized cases and unchanged passing contracts, and exercises real simulation contacts/resources instead of retired internal fields.",
+  "changes": [
+    {
+      "file": "tests/johnny-field.test.ts",
+      "previous": "Barrage %s has a distinct real timing/trajectory pattern",
+      "current": "Mortar %s selects immediate, sky or delayed artillery"
+    },
+    {
+      "file": "tests/johnny-field.test.ts",
+      "previous": "Moving Wormhole travels visibly, and reactivation is free, side %s",
+      "current": "Phantom pursuit travels only after an explicit activation, side %s"
+    },
+    {
+      "file": "tests/johnny-field.test.ts",
+      "previous": "a prepared hole becomes a telegraphed ACT3 exit without inventing ammunition",
+      "current": "a prepared hole permits Shell without another self-shot; retaliation is separately paid"
+    },
+    {
+      "file": "tests/johnny-field.test.ts",
+      "previous": "Territory order %s selects %s without an automatic launcher",
+      "current": "Gambit order %s selects a distinct manual action (legacy %s)"
+    },
+    {
+      "file": "tests/johnny-field.test.ts",
+      "previous": "feint cancels only unlaunched balls, keeps recovery and does not refund Spin",
+      "current": "Deception cancels an unlaunched ball without a resource refund"
+    },
+    {
+      "file": "tests/johnny-field.test.ts",
+      "previous": "two selected Steel Balls really collide once without creating a third ball",
+      "current": "two selected Steel Balls really collide once without creating a third ball"
+    },
+    {
+      "file": "tests/johnny-final-lesson.test.ts",
+      "previous": "four ACT3 exits persist after recovery and accept a manual second route, side %s",
+      "current": "four ACT3 exits persist and accept a manual second route, side %s"
+    },
+    {
+      "file": "tests/johnny-final-lesson.test.ts",
+      "previous": "a recursive route keeps one live nail ID, one debit and at most three transports",
+      "current": "a real portal entrance routes one paid ID with decreasing life and bounded transports"
+    },
+    {
+      "file": "tests/johnny-final-lesson.test.ts",
+      "previous": "occluded ACT3 flesh has no old hurtbox, while the remaining body and remote flesh are exposed, side %s",
+      "current": "Shell occludes only visible flesh; manual remote flesh remains vulnerable, side %s"
+    },
+    {
+      "file": "tests/johnny-final-lesson.test.ts",
+      "previous": "a second exposed manifestation pays a separate nail and keeps its final warning",
+      "current": "prepared Shell has no automatic shot; a remote manifestation buys a new nail"
+    },
+    {
+      "file": "tests/johnny-final-lesson.test.ts",
+      "previous": "two paid physical banks redirect the original live nails, side %s",
+      "current": "a physical Bank infuses the original paid nail without duplication, side %s"
+    },
+    {
+      "file": "tests/johnny-final-lesson.test.ts",
+      "previous": "Golden Return is reachable through normal player orders, side %s",
+      "current": "an armed physical return is reachable through manual Puppeteer orders, side %s"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "cold Self-Shot reuses one paid nail in exposed Remote Combat, side %s",
+      "current": "cold Self-Shot pays only for entry; each manual remote attack pays separately, side %s"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "a prepared opening reuses a single paid nail at the selected destination",
+      "current": "a prepared opening uses its location without creating free offensive ammo"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "body transfer uses a prepared destination without an automatic contact, side %s",
+      "current": "prepared Shell keeps Johnny grounded without automatic body transfer, side %s"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "spatial feint keeps position and cannot refund the legitimately emitted self-shot",
+      "current": "Phantom Hand can feint without displacement, contact or refunded ammo"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "a real knife can punish the exposed hand and cancels unfinished remote work",
+      "current": "a real knife punishes the exposed hand and cancels unfinished remote work"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "Maze %s selects a real exit, preserving the entering nail ID",
+      "current": "Omni %s selects a real exit; physical routing preserves the entering nail ID"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "changing a portal choice gives the real route a fresh final warning",
+      "current": "a fresh remote choice produces a distinct final warning before emission"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "a second route needs a fresh command and another nail with a defensible gap",
+      "current": "a second remote route needs fresh input, another nail and a defensible gap"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "Crossing Fire choices use one, two, or one double-bank nail, option %s",
+      "current": "Mortar choices pay one, two or one delayed seed, option %s"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "Tea requests independent physical coverage without a redundant Spin fee",
+      "current": "Tea requests independent physical cover that persists after voluntary cancellation"
+    },
+    {
+      "file": "tests/johnny-spin-network.test.ts",
+      "previous": "captured physical nail, exit decision and warnings restore identically in %s",
+      "current": "captured physical nail, exit decisions and warnings restore identically in %s"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "Barrage direction %s selects the documented spatial pattern",
+      "current": "Mortar direction %s selects a fixed prepared region without automatic Gyro"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "manual Ricochet bends one existing nail without creating an extra hit or projectile, side %s",
+      "current": "manual physical Bank changes an existing nail without extra debit or hit, side %s"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "Barrage has a deliberate partial-cancel window and does not refund spent ammunition",
+      "current": "Mortar recovers after its first paid seed and never refunds spent ammunition"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "Spin Transfer supplies only the selected %s property to the next precision nail",
+      "current": "Cannon preparation and physical infusion replace obsolete %s transfer credits"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "the confirm property opens one manual continuation on physical contact",
+      "current": "an unblocked physical cooperative contact opens one manual cancel without a captive scene"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "a live paid nail can be redirected to ACT2 with its original ID and decreasing lifetime",
+      "current": "a prepared Relay changes an already paid nail with the same ID and decreasing life"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "a fresh ACT2 seed is consumed once and becomes a persistent telegraphed ground threat",
+      "current": "a fresh ACT2 seed travels before forming and needs a visible manual activation"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "Wormhole Mark is a physical thrown ball placing a finite valid surface marker",
+      "current": "Puppeteer orders a finite physical Bank instead of an automatic mark"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "remote ACT3 with zero ammunition never invents an uppercut or automatic Gyro hit",
+      "current": "prepared Shell at zero ammo has no offensive shot or automatic Gyro"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "Whirling Steel Ball occupies a bounded region, has at most four spaced physical pulses and then returns",
+      "current": "Puppeteer holds a bounded physical region, contacts once and returns"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "BOT manually chooses the contextual assistance for %s",
+      "current": "BOT operates the actual independent arsenal for %s"
+    },
+    {
+      "file": "tests/johnny-tactics.test.ts",
+      "previous": "snapshots reproduce redirected nails, physical zone state and independent resources frame by frame",
+      "current": "snapshots reproduce prepared terrain, remote warnings and resources frame by frame"
+    },
+    {
+      "file": "tests/johnny-v5-ammo.test.ts",
+      "previous": "Barrage with %s nails launches only the actual available amount",
+      "current": "Cross Mortar with %s nails emits only physically affordable seeds"
+    },
+    {
+      "file": "tests/johnny-v5-ammo.test.ts",
+      "previous": "redirecting a charged nail preserves its ID and does not debit twice",
+      "current": "routing a paid nail preserves its ID and does not debit twice"
+    },
+    {
+      "file": "tests/johnny-v7-validation.test.ts",
+      "previous": "the exposed torso follows horizontal mirroring, side %s",
+      "current": "the exposed torso follows horizontal mirroring, side %s"
+    },
+    {
+      "file": "tests/johnny-v7-validation.test.ts",
+      "previous": "reselecting the unlaunched Crossing Fire order never charges another visit",
+      "current": "reselecting an unlaunched Gambit order never charges another visit"
+    },
+    {
+      "file": "tests/johnny81.test.ts",
+      "previous": "default ambush costs two nails and zero redundant Spin, false barrage costs one",
+      "current": "basic Mortar costs one seed; Cross Mortar pays the second and never auto-calls Gyro"
+    },
+    {
+      "file": "tests/johnny81.test.ts",
+      "previous": "ACT3 basic self-shot reuses its paid nail, has no automatic QCB-back teleport",
+      "current": "ACT3 pays its entry shot, keeps position and requires a manual offensive order"
+    },
+    {
+      "file": "tests/johnny81.test.ts",
+      "previous": "Remote Combat needs a fresh press for each of at most three paid shots",
+      "current": "Shell needs a fresh press and separate nail for its manual retaliation"
+    },
+    {
+      "file": "tests/johnny81.test.ts",
+      "previous": "Landing Trap is manually placed and cannot auto-follow a jumping opponent",
+      "current": "a placed Ambush stays fixed and cannot automatically follow an airborne enemy"
+    },
+    {
+      "file": "tests/johnny81.test.ts",
+      "previous": "Chain Hunt activates separate surface threats 20 frames apart while Johnny can act",
+      "current": "manual Minefield chain activates separate threats at least 20 ticks apart"
+    },
+    {
+      "file": "tests/johnny81.test.ts",
+      "previous": "Impossible Labyrinth releases Johnny by frame 27 and survives a new shooting action",
+      "current": "Omnidirectional Execution returns control and survives a normal attack"
+    },
+    {
+      "file": "tests/johnny-powers.test.ts",
+      "previous": "debits three nails only as three distinct barrage shots are emitted",
+      "current": "Cross Mortar debits two seeds only at their actual separate launches"
+    },
+    {
+      "file": "tests/johnny-powers.test.ts",
+      "previous": "fires a physical ball from Gyro’s authored release hand, facing %s",
+      "current": "fires a physical ball from Gyro’s authored release hand, facing %s"
+    },
+    {
+      "file": "tests/johnny-powers.test.ts",
+      "previous": "returns the same two balls to their holsters; a returning ball causes no contacts",
+      "current": "returns the same two balls to their holsters without duplicate contacts"
+    },
+    {
+      "file": "tests/johnny-powers.test.ts",
+      "previous": "cancels a reserved windup safely when Johnny is interrupted",
+      "current": "cancels a reserved windup safely when Johnny is interrupted"
+    },
+    {
+      "file": "tests/johnny-powers.test.ts",
+      "previous": "requires the ACT2 seed to touch the floor before opening a hole",
+      "current": "requires the physical ACT2 seed to reach its valid floor before arming"
+    },
+    {
+      "file": "tests/johnny-scenes.test.ts",
+      "previous": "confirmed assistance can open one normal cancel, without refreshing stun by a scene",
+      "current": "confirmed assistance opens one normal cancel without refreshing stun by a scene"
+    },
+    {
+      "file": "tests/johnny-v5-cooperation.test.ts",
+      "previous": "Muscle Control requires an actual unblocked Steel Ball hit and ends with ordinary hitstun",
+      "current": "Muscle Control requires an actual unblocked physical ball hit and ends with hitstun"
+    }
+  ]
+}
