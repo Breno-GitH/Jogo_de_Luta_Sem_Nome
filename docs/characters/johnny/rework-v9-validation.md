@@ -53,4 +53,10 @@ As quatro partidas gravadas tiveram desenho p95 de aproximadamente 3,8–4,7 ms 
 
 [Galeria: 28 vídeos, capturas e dados](evidence/rework-v9/gallery.md) · [Pesquisa consultada](rework-v9-research.md) · [Procedência dos novos assets](evidence/rework-v9/asset-production.json).
 
-A publicação final no XAMPP e a verificação HTTP/LAN do pacote servido são registradas em `evidence/rework-v9/publication-summary.json` após a execução. Nenhuma integração à main é autorizada nesta entrega.
+A publicação final no XAMPP foi concluída a partir de `40543169f291a47832ca188ac07077483d7cd5b5`, motor `5bd54885a30f287f27a5136f`. Foram conferidos 296 arquivos gerais por endereço e os 52 PNGs de Johnny, idênticos entre fonte, pacote e HTTP, tanto na URL do projeto quanto no alias M.S.F.D. Os três endereços publicados responderam com a mesma fonte e versão do backend.
+
+Dois clientes reais conectados pelo proxy Apache reproduziram **937 estados iguais**, sem divergências, incluindo chá, Mortar, mina, Shell, arsenal de quatro saídas e ordens de Gyro. No Training publicado, os nove especiais passaram novamente nos dois esquemas: teclado e controle padrão simulado. A atualização também repetiu 252 testes de compatibilidade em treze arquivos, todos aprovados.
+
+A primeira publicação parou porque o Apache estava desligado; sua configuração existente passou na verificação de sintaxe e o serviço foi iniciado, sem alterações de configuração. A primeira tentativa do roteiro LAN liberava ↓ por um tick, enquanto Johnny exige dois entre os toques; corrigiu-se o roteiro, preservando a regra do motor. Os registros de ambas as tentativas estão incluídos.
+
+[Resumo da publicação](evidence/rework-v9/publication-summary.json) · [Manifesto dos arquivos de prova](evidence/rework-v9/published/manifest.json) · [Estados LAN](evidence/rework-v9/published/lan.json). Os commits seguintes contêm evidências e ajustes do roteiro de teste; o código jogável servido corresponde à fonte identificada acima. Nenhuma integração à main foi realizada.

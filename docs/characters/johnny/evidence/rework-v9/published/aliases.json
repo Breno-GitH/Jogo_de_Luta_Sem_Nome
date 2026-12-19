@@ -1,0 +1,65 @@
+[
+  {
+    "url": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+    "status": 200,
+    "build": {
+      "version": "5bd54885a30f287f27a5136f",
+      "commit": "40543169f291a47832ca188ac07077483d7cd5b5",
+      "builtAt": "2026-12-19T22:24:01.197Z",
+      "base": "relative",
+      "aliases": [
+        "/2025/M.S.F.D/",
+        "/jogo-luta/",
+        "/2025/Jogo_de_Luta_Sem_Nome/"
+      ]
+    },
+    "health": {
+      "ok": true,
+      "service": "jogo-luta-lan",
+      "protocol": 6,
+      "version": "5bd54885a30f287f27a5136f"
+    }
+  },
+  {
+    "url": "http://localhost/2025/M.S.F.D/",
+    "status": 200,
+    "build": {
+      "version": "5bd54885a30f287f27a5136f",
+      "commit": "40543169f291a47832ca188ac07077483d7cd5b5",
+      "builtAt": "2026-12-19T22:24:01.197Z",
+      "base": "relative",
+      "aliases": [
+        "/2025/M.S.F.D/",
+        "/jogo-luta/",
+        "/2025/Jogo_de_Luta_Sem_Nome/"
+      ]
+    },
+    "health": {
+      "ok": true,
+      "service": "jogo-luta-lan",
+      "protocol": 6,
+      "version": "5bd54885a30f287f27a5136f"
+    }
+  },
+  {
+    "url": "http://localhost/jogo-luta/",
+    "status": 200,
+    "build": {
+      "version": "5bd54885a30f287f27a5136f",
+      "commit": "40543169f291a47832ca188ac07077483d7cd5b5",
+      "builtAt": "2026-12-19T22:24:01.197Z",
+      "base": "relative",
+      "aliases": [
+        "/2025/M.S.F.D/",
+        "/jogo-luta/",
+        "/2025/Jogo_de_Luta_Sem_Nome/"
+      ]
+    },
+    "health": {
+      "ok": true,
+      "service": "jogo-luta-lan",
+      "protocol": 6,
+      "version": "5bd54885a30f287f27a5136f"
+    }
+  }
+]

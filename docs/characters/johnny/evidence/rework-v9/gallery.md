@@ -54,3 +54,7 @@ Nos dois cenários a primeira resposta confirmada ocorreu no tick 7, com afastam
 Os novos atlases complementam a biblioteca aprovada: [Johnny](../../../../../public/sprites/johnny/arsenal-shooting-v9.png), [Spin/portais](../../../../../public/sprites/johnny/arsenal-fx-v9.png), [Gyro](../../../../../public/sprites/johnny/gyro-arsenal-v9.png). São assets originais em uso no jogo; a prova de execução está nos vídeos, não nessas sheets isoladas.
 
 [Auditoria dos 54 cels novos](packed-art-audit.json) · [49 PNGs e cinco fontes protegidas, todos intactos](protected-final.json) · [Manifesto e hashes das 28 gravações](final/manifest.json) · [Comparação 8.1/9.0](../../rework-v9-comparison.md).
+
+## Verificação no XAMPP
+
+[Publicação e arquivos servidos](publication-summary.json) · [937 estados LAN iguais pelo Apache](published/lan.json) · [Teclado na versão publicada](published/controls/keyboard.json) · [Mapeador USB simulado na versão publicada](published/controls/simulated-standard-usb.json).

@@ -1,0 +1,10 @@
+C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\scripts\check-johnny9-lan.ts:48
+ for(const id of ['johnnyNailBullet','johnnyTea','johnnyNailBarrage','johnnyTrackingHole','johnnyWormhole','johnnyCrossfire','johnnyGoldenTandem'])if(!seen.has(id))throw Error('Missing published command '+id);
+                                                                                                                                                                          ^
+
+
+Error: Missing published command johnnyTea
+    at <anonymous> (C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\scripts\check-johnny9-lan.ts:48:171)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.14.0

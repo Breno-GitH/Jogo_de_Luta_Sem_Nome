@@ -1,0 +1,12 @@
+Already up to date.
+Publicando codex/johnny-gyro-dupla-v1 em 40543169f291a47832ca188ac07077483d7cd5b5.
+
+ RUN  v5.0.5 C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome
+
+
+ Test Files  13 passed (13)
+      Tests  252 passed (252)
+   Start at  19:19:51
+   Duration  69.18s (tests 86%, import 11%, transform 2%)
+
+Atualizacao do M.S.F.D. interrompida. Apache nao respondeu em http://localhost/2025/Jogo_de_Luta_Sem_Nome/. Inicie-o no XAMPP e confira o alias M.S.F.D. com configurar-xampp.bat.

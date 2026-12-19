@@ -23,4 +23,4 @@ Etapa 1 registrada em `8d4a13f`; disparos em `9c95d3d`, terreno/ACT3 em `7facea2
 
 A validação geral executou 2.548 testes em 114 arquivos; a regressão específica repetida passou 488 testes em 22 arquivos. A cadeia de arte passou 140 testes e os 54 arquivos protegidos permaneceram intactos. Foram registradas 288 partidas comparativas e 28 gravações reais, com limites e resultados desfavoráveis também documentados. [Relatório](rework-v9-validation.md) e [galeria](evidence/rework-v9/gallery.md).
 
-A etapa 8 aguarda apenas a publicação final no XAMPP e a conferência HTTP/LAN do pacote servido. O ajuste competitivo humano permanece dependente de partidas reais; as vitórias dos BOTs não o comprovam. Não haverá merge na main nesta entrega.
+A etapa 8 foi publicada no XAMPP a partir de `4054316`, motor `5bd54885a30f287f27a5136f`: 296 arquivos gerais e 52 PNGs de Johnny conferidos por endereço, 937 estados LAN iguais e nove comandos nos dois esquemas de controle. [Registro da publicação](evidence/rework-v9/publication-summary.json). O ajuste competitivo humano permanece dependente de partidas reais; as vitórias dos BOTs não o comprovam. Não foi realizado merge na main.
