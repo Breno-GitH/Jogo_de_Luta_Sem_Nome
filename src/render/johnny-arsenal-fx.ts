@@ -40,6 +40,6 @@ export function drawJohnnyArsenal(c:CanvasRenderingContext2D,f:Fighter,s:Sheets)
   const scale=p.arsenal.radius/23,frame=(f.match!.combatFrame+p.id)%6;
   // Opaque tip offsets measured from the six packed cels; no second crop/resize.
   const tip=[39,55,65,74,78,73][frame]*scale,vx=p.arsenal.holdVx||p.vx||p.direction,vy=p.arsenal.holdVx?(p.arsenal.holdVy??0):p.vy,length=Math.hypot(vx,vy);
-  cel(c,s,1,frame,p.x-vx/length*tip,p.y-vy/length*tip,p.direction,Math.atan2(vy*p.direction,Math.abs(vx)),scale);
+  cel(c,s,1,frame,p.x+vx/length*(p.arsenal.radius-tip),p.y+vy/length*(p.arsenal.radius-tip),p.direction,Math.atan2(vy*p.direction,Math.abs(vx)),scale);
  }
 }

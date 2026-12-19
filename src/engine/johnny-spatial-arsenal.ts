@@ -28,7 +28,7 @@ export interface JohnnySpatialArsenal {
   serial: number;
   minePlan: null | { cast: number; age: number; type: MineFunction; targetX: number; reuse: boolean; done: boolean; mounted:boolean; laid:number };
   mines: PhantomMine[];
-  chain: { id: number; at: number }[];
+  chain: { id: number; at: number; remaining?:number }[];
   shell: null | { cast: number; age: number; prepared: boolean; selfShot: number | null; orders: number; shot: boolean };
   omni: null | { age: number; life: number; cast: number; exits: number[]; selected: number; orders: number;
     lastOrder: number; entryX: number; entryY: number; stored: JohnnyShot | null; releaseAt: number;
@@ -93,7 +93,7 @@ function mineOrder(f: Fighter, type?: MineFunction, chain = false, reverse = fal
   }
   const chosen = chain ? list : list.slice(0, 1);
   chosen.forEach((h, i) => { if (type) h.type = type; h.phase = 'ready';
-    if (!i) armMine(h); else q.chain.push({ id: h.id, at: f.match!.combatFrame + 22 * i }); });
+    if (!i) armMine(h); else q.chain.push({ id: h.id, at: f.match!.combatFrame + 22 * i,remaining:22*i+1 }); });
   return true;
 }
 function pickExit(f: Fighter, b: string, i: InputFrame) {
@@ -265,7 +265,10 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
     return r.age < (r.feint ? 16 : 24);
   });
   q.chain = q.chain.filter(pending => {
-    if (m.combatFrame < pending.at) return true;
+    // Owner-local active ticks: Time Stop and hitstop must not consume the gap.
+    // Read older snapshots with their original absolute deadline once.
+    pending.remaining??=Math.max(1,pending.at-m.combatFrame);
+    if (--pending.remaining>0) return true;
     const h = q.mines.find(h => h.id === pending.id); if (h) armMine(h); return false;
   });
   q.mines = q.mines.filter(h => {

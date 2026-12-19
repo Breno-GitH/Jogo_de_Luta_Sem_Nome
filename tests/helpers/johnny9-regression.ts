@@ -115,6 +115,15 @@ export function routeContract(button:Button='light',mode:'classico'|'interativo'
  const routed=q.s.shots.find(n=>n.id===id)!;expect(routed).toBeDefined();expect(routed.life).toBeLessThan(48);expect(routed.networkPasses).toBe(1);expect(q.s.ammo.spent).toBe(spent);
  q.ticks(100);expect(q.s.shots.filter(n=>n.id===id)).toHaveLength(0);expect(q.sp.transports).toBeLessThanOrEqual(3);
 }
+export function relayContract(){
+ const q=arsenalCase(),h=preparedMine(q,'relay');
+ emitJohnnyNail(q.a,{move:'johnnyNailBullet',kind:'nail',cast:q.s.cast,x:h.x-10,y:h.y-51,previousX:h.x-20,previousY:h.y-51,vx:20,vy:0,direction:1,life:40});
+ const p=q.s.shots[0],id=p.id,spent=q.s.ammo.spent;
+ // Relay bends the existing object in place; false means it was not stored/removed.
+ expect(transportArsenalNail(q.a,p,{x:h.x-20,y:h.y-56,w:30,h:10})).toBe(false);
+ expect(p.id).toBe(id);expect(p.vy).toBeLessThan(0);expect(p.life).toBe(40);expect(q.s.ammo.spent).toBe(spent);
+ q.step();expect(q.s.shots.find(p=>p.id===id)?.life).toBeLessThan(40);q.ticks(100);expect(q.s.shots).toHaveLength(0);expect(h.relayUses).toBeLessThanOrEqual(2);
+}
 export function phantomFeint(){
  const q=arsenalCase();q.a.attack('johnnyCrossfire');q.ticks(17);q.step({pressed:['dash']});q.ticks(20);
  expect(q.sp.feints).toBe(1);expect(q.s.ammo.spent).toBe(0);expect(q.b.health).toBe(q.b.data.health);expect(q.a.x).toBe(220);

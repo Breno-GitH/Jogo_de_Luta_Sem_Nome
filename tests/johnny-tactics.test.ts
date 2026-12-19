@@ -106,7 +106,7 @@ if(property==='angle'||property==='stabilize')R.gyroBank();
 R.confirmedFollow();
 });
   it("a prepared Relay changes an already paid nail with the same ID and decreasing life", () => {
-R.routeContract();
+R.relayContract();
 });
   it("no original nail means no free Wormhole projectile at zero ammunition", () => {
     const q = setup();
