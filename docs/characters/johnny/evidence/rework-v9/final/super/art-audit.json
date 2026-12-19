@@ -1,0 +1,515 @@
+{
+  "audit": [
+    {
+      "name": "valentine-story",
+      "frames": [
+        {
+          "i": 0,
+          "top": 89,
+          "bottom": 223,
+          "left": 92,
+          "right": 162,
+          "opaque": 5474,
+          "semitransparent": 0
+        },
+        {
+          "i": 1,
+          "top": 87,
+          "bottom": 223,
+          "left": 87,
+          "right": 161,
+          "opaque": 6005,
+          "semitransparent": 0
+        },
+        {
+          "i": 2,
+          "top": 92,
+          "bottom": 223,
+          "left": 78,
+          "right": 176,
+          "opaque": 5283,
+          "semitransparent": 0
+        },
+        {
+          "i": 3,
+          "top": 93,
+          "bottom": 223,
+          "left": 75,
+          "right": 181,
+          "opaque": 6921,
+          "semitransparent": 0
+        },
+        {
+          "i": 4,
+          "top": 95,
+          "bottom": 223,
+          "left": 70,
+          "right": 199,
+          "opaque": 6723,
+          "semitransparent": 0
+        },
+        {
+          "i": 5,
+          "top": 94,
+          "bottom": 223,
+          "left": 67,
+          "right": 200,
+          "opaque": 7640,
+          "semitransparent": 0
+        },
+        {
+          "i": 6,
+          "top": 93,
+          "bottom": 223,
+          "left": 84,
+          "right": 178,
+          "opaque": 6465,
+          "semitransparent": 0
+        },
+        {
+          "i": 7,
+          "top": 113,
+          "bottom": 223,
+          "left": 83,
+          "right": 183,
+          "opaque": 6039,
+          "semitransparent": 0
+        },
+        {
+          "i": 8,
+          "top": 97,
+          "bottom": 223,
+          "left": 68,
+          "right": 175,
+          "opaque": 6783,
+          "semitransparent": 0
+        },
+        {
+          "i": 9,
+          "top": 102,
+          "bottom": 223,
+          "left": 74,
+          "right": 184,
+          "opaque": 7494,
+          "semitransparent": 0
+        },
+        {
+          "i": 10,
+          "top": 86,
+          "bottom": 223,
+          "left": 72,
+          "right": 183,
+          "opaque": 8188,
+          "semitransparent": 0
+        },
+        {
+          "i": 11,
+          "top": 126,
+          "bottom": 223,
+          "left": 65,
+          "right": 185,
+          "opaque": 7122,
+          "semitransparent": 0
+        }
+      ]
+    },
+    {
+      "name": "d4c-story",
+      "frames": [
+        {
+          "i": 0,
+          "top": 44,
+          "bottom": 223,
+          "left": 99,
+          "right": 162,
+          "opaque": 5498,
+          "semitransparent": 0
+        },
+        {
+          "i": 1,
+          "top": 45,
+          "bottom": 223,
+          "left": 88,
+          "right": 172,
+          "opaque": 5286,
+          "semitransparent": 0
+        },
+        {
+          "i": 2,
+          "top": 47,
+          "bottom": 223,
+          "left": 87,
+          "right": 189,
+          "opaque": 5688,
+          "semitransparent": 0
+        },
+        {
+          "i": 3,
+          "top": 51,
+          "bottom": 223,
+          "left": 85,
+          "right": 176,
+          "opaque": 5629,
+          "semitransparent": 0
+        },
+        {
+          "i": 4,
+          "top": 51,
+          "bottom": 223,
+          "left": 83,
+          "right": 176,
+          "opaque": 5523,
+          "semitransparent": 0
+        },
+        {
+          "i": 5,
+          "top": 52,
+          "bottom": 223,
+          "left": 80,
+          "right": 197,
+          "opaque": 5555,
+          "semitransparent": 0
+        },
+        {
+          "i": 6,
+          "top": 53,
+          "bottom": 223,
+          "left": 84,
+          "right": 175,
+          "opaque": 5098,
+          "semitransparent": 0
+        },
+        {
+          "i": 7,
+          "top": 53,
+          "bottom": 223,
+          "left": 85,
+          "right": 202,
+          "opaque": 5612,
+          "semitransparent": 0
+        },
+        {
+          "i": 8,
+          "top": 51,
+          "bottom": 223,
+          "left": 92,
+          "right": 166,
+          "opaque": 5714,
+          "semitransparent": 0
+        },
+        {
+          "i": 9,
+          "top": 72,
+          "bottom": 223,
+          "left": 64,
+          "right": 172,
+          "opaque": 5778,
+          "semitransparent": 0
+        },
+        {
+          "i": 10,
+          "top": 52,
+          "bottom": 223,
+          "left": 85,
+          "right": 175,
+          "opaque": 5565,
+          "semitransparent": 0
+        },
+        {
+          "i": 11,
+          "top": 54,
+          "bottom": 223,
+          "left": 85,
+          "right": 175,
+          "opaque": 5308,
+          "semitransparent": 0
+        }
+      ]
+    },
+    {
+      "name": "ball-breaker-story",
+      "frames": [
+        {
+          "i": 0,
+          "top": 132,
+          "bottom": 223,
+          "left": 89,
+          "right": 185,
+          "opaque": 4221,
+          "semitransparent": 0
+        },
+        {
+          "i": 1,
+          "top": 118,
+          "bottom": 223,
+          "left": 96,
+          "right": 195,
+          "opaque": 4241,
+          "semitransparent": 0
+        },
+        {
+          "i": 2,
+          "top": 109,
+          "bottom": 223,
+          "left": 98,
+          "right": 204,
+          "opaque": 4115,
+          "semitransparent": 0
+        },
+        {
+          "i": 3,
+          "top": 107,
+          "bottom": 223,
+          "left": 96,
+          "right": 208,
+          "opaque": 4246,
+          "semitransparent": 0
+        },
+        {
+          "i": 4,
+          "top": 105,
+          "bottom": 223,
+          "left": 93,
+          "right": 209,
+          "opaque": 3935,
+          "semitransparent": 0
+        },
+        {
+          "i": 5,
+          "top": 106,
+          "bottom": 223,
+          "left": 91,
+          "right": 218,
+          "opaque": 4046,
+          "semitransparent": 0
+        },
+        {
+          "i": 6,
+          "top": 105,
+          "bottom": 223,
+          "left": 94,
+          "right": 195,
+          "opaque": 4191,
+          "semitransparent": 0
+        },
+        {
+          "i": 7,
+          "top": 103,
+          "bottom": 223,
+          "left": 96,
+          "right": 206,
+          "opaque": 4413,
+          "semitransparent": 0
+        },
+        {
+          "i": 8,
+          "top": 130,
+          "bottom": 223,
+          "left": 102,
+          "right": 235,
+          "opaque": 4046,
+          "semitransparent": 0
+        },
+        {
+          "i": 9,
+          "top": 108,
+          "bottom": 223,
+          "left": 88,
+          "right": 209,
+          "opaque": 4176,
+          "semitransparent": 0
+        },
+        {
+          "i": 10,
+          "top": 114,
+          "bottom": 223,
+          "left": 100,
+          "right": 201,
+          "opaque": 4225,
+          "semitransparent": 0
+        },
+        {
+          "i": 11,
+          "top": 120,
+          "bottom": 223,
+          "left": 107,
+          "right": 193,
+          "opaque": 4031,
+          "semitransparent": 0
+        }
+      ]
+    },
+    {
+      "name": "final-lesson-acting",
+      "frames": [
+        {
+          "i": 0,
+          "top": 141,
+          "bottom": 223,
+          "left": 81,
+          "right": 173,
+          "opaque": 3605,
+          "semitransparent": 0
+        },
+        {
+          "i": 1,
+          "top": 154,
+          "bottom": 223,
+          "left": 92,
+          "right": 177,
+          "opaque": 3200,
+          "semitransparent": 0
+        },
+        {
+          "i": 2,
+          "top": 160,
+          "bottom": 223,
+          "left": 93,
+          "right": 197,
+          "opaque": 3014,
+          "semitransparent": 0
+        },
+        {
+          "i": 3,
+          "top": 145,
+          "bottom": 223,
+          "left": 81,
+          "right": 172,
+          "opaque": 3602,
+          "semitransparent": 0
+        },
+        {
+          "i": 4,
+          "top": 157,
+          "bottom": 223,
+          "left": 88,
+          "right": 173,
+          "opaque": 3177,
+          "semitransparent": 0
+        },
+        {
+          "i": 5,
+          "top": 145,
+          "bottom": 223,
+          "left": 83,
+          "right": 173,
+          "opaque": 3668,
+          "semitransparent": 0
+        },
+        {
+          "i": 6,
+          "top": 90,
+          "bottom": 222,
+          "left": 63,
+          "right": 203,
+          "opaque": 9176,
+          "semitransparent": 0
+        },
+        {
+          "i": 7,
+          "top": 92,
+          "bottom": 222,
+          "left": 69,
+          "right": 213,
+          "opaque": 8507,
+          "semitransparent": 0
+        },
+        {
+          "i": 8,
+          "top": 91,
+          "bottom": 222,
+          "left": 68,
+          "right": 190,
+          "opaque": 9044,
+          "semitransparent": 0
+        },
+        {
+          "i": 9,
+          "top": 119,
+          "bottom": 222,
+          "left": 67,
+          "right": 201,
+          "opaque": 8211,
+          "semitransparent": 0
+        },
+        {
+          "i": 10,
+          "top": 137,
+          "bottom": 222,
+          "left": 67,
+          "right": 212,
+          "opaque": 7660,
+          "semitransparent": 0
+        },
+        {
+          "i": 11,
+          "top": 174,
+          "bottom": 222,
+          "left": 54,
+          "right": 212,
+          "opaque": 5952,
+          "semitransparent": 0
+        }
+      ]
+    },
+    {
+      "name": "slow-dancer-lesson",
+      "frames": [
+        {
+          "i": 0,
+          "top": 73,
+          "bottom": 222,
+          "left": 111,
+          "right": 277,
+          "opaque": 11165,
+          "semitransparent": 0
+        },
+        {
+          "i": 1,
+          "top": 98,
+          "bottom": 222,
+          "left": 99,
+          "right": 277,
+          "opaque": 11124,
+          "semitransparent": 0
+        },
+        {
+          "i": 2,
+          "top": 101,
+          "bottom": 222,
+          "left": 82,
+          "right": 254,
+          "opaque": 10222,
+          "semitransparent": 0
+        },
+        {
+          "i": 3,
+          "top": 79,
+          "bottom": 222,
+          "left": 54,
+          "right": 237,
+          "opaque": 10019,
+          "semitransparent": 0
+        },
+        {
+          "i": 4,
+          "top": 98,
+          "bottom": 222,
+          "left": 83,
+          "right": 266,
+          "opaque": 10313,
+          "semitransparent": 0
+        },
+        {
+          "i": 5,
+          "top": 77,
+          "bottom": 222,
+          "left": 109,
+          "right": 283,
+          "opaque": 11069,
+          "semitransparent": 0
+        }
+      ]
+    }
+  ]
+}

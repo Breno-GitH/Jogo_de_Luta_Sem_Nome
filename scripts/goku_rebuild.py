@@ -50,6 +50,8 @@ def protect():
  if menu.exists():revisions.update(read(menu)['files'])
  johnny=ROOT/'deployment/audit/johnny81-shared-engine-revisions.json'
  if johnny.exists():revisions.update(read(johnny)['files'])
+ johnny9=ROOT/'deployment/audit/johnny9-shared-engine-revisions.json'
+ if johnny9.exists():revisions.update(read(johnny9)['files'])
  allowed={'src/engine/bot.ts','src/engine/characters.ts','src/engine/combat.ts','src/engine/types.ts','src/engine/input.ts','src/engine/state.ts'}
  allowed.update({'src/engine/geometry.ts','src/engine/temporal.ts'})
  allowed.update({'src/engine/moves.ts','src/engine/stand-combat.ts','src/engine/lifecycle.ts','src/render/dio-motion.ts'})

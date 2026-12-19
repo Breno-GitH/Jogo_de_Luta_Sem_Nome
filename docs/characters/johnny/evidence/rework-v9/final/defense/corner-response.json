@@ -1,0 +1,183 @@
+{
+  "empty": false,
+  "seed": 1731,
+  "started": true,
+  "emptyActions": 0,
+  "firstResponse": 7,
+  "firstFreeAfterBlock": -1,
+  "reloaded": false,
+  "maxGap": 307.79327544076773,
+  "opponentAttackFrames": 101,
+  "hits": [
+    {
+      "t": 7,
+      "move": "johnnyReversal:1:1",
+      "attacker": 0,
+      "damage": 44,
+      "blocked": false
+    },
+    {
+      "t": 84,
+      "move": "johnnyNailBullet",
+      "attacker": 0,
+      "damage": 46,
+      "blocked": false
+    },
+    {
+      "t": 102,
+      "move": "johnnySteelBall:0:2",
+      "attacker": 0,
+      "damage": 22,
+      "blocked": false
+    },
+    {
+      "t": 348,
+      "move": "johnnyReversal:3:1",
+      "attacker": 0,
+      "damage": 44,
+      "blocked": false
+    }
+  ],
+  "commands": [
+    {
+      "t": 32,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "pressed": [
+        "light"
+      ],
+      "nails": 4
+    },
+    {
+      "t": 45,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "pressed": [
+        "heavy"
+      ],
+      "nails": 3
+    },
+    {
+      "t": 49,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "pressed": [
+        "dash"
+      ],
+      "nails": 3
+    },
+    {
+      "t": 65,
+      "state": "idle",
+      "move": "",
+      "pressed": [
+        "heavy"
+      ],
+      "nails": 3
+    },
+    {
+      "t": 77,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "pressed": [
+        "light"
+      ],
+      "nails": 3
+    },
+    {
+      "t": 113,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "pressed": [
+        "light"
+      ],
+      "nails": 2
+    },
+    {
+      "t": 148,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "pressed": [
+        "light"
+      ],
+      "nails": 2
+    },
+    {
+      "t": 181,
+      "state": "attack",
+      "move": "johnnyNailGlide",
+      "pressed": [
+        "dash"
+      ],
+      "nails": 2
+    },
+    {
+      "t": 213,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "pressed": [
+        "light"
+      ],
+      "nails": 2
+    },
+    {
+      "t": 255,
+      "state": "attack",
+      "move": "johnnyGoldenDrill",
+      "pressed": [
+        "heavy"
+      ],
+      "nails": 2
+    },
+    {
+      "t": 295,
+      "state": "attack",
+      "move": "johnnyNailGlide",
+      "pressed": [
+        "dash"
+      ],
+      "nails": 1
+    },
+    {
+      "t": 306,
+      "state": "attack",
+      "move": "johnnyNailGlide",
+      "pressed": [
+        "medium"
+      ],
+      "nails": 1
+    },
+    {
+      "t": 329,
+      "state": "idle",
+      "move": "",
+      "pressed": [
+        "heavy"
+      ],
+      "nails": 1
+    },
+    {
+      "t": 338,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "pressed": [
+        "heavy"
+      ],
+      "nails": 1
+    },
+    {
+      "t": 344,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "pressed": [
+        "light"
+      ],
+      "nails": 1
+    }
+  ],
+  "finalHealth": [
+    980,
+    844
+  ],
+  "policy": "Controlled corner/ammo starting condition; real Johnny inputs after a manual Reversal request, public-observation Goku BOT, actual collision/damage. No winner or damage is imposed."
+}

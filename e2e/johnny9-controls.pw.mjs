@@ -7,8 +7,10 @@ for(const scheme of ['keyboard','simulated-standard-usb'])test(`9.0 production T
  if(scheme!=='keyboard')await page.addInitScript(()=>{
   window.j9Pad={held:[],connected:true};Object.defineProperty(navigator,'getGamepads',{value:()=>window.j9Pad.connected?[{id:'Simulated Standard USB',index:0,mapping:'standard',connected:true,axes:[0,0],buttons:Array.from({length:17},(_,i)=>({pressed:window.j9Pad.held.includes(i),value:window.j9Pad.held.includes(i)?1:0}))}]:[]});
  });
+ await page.goto('./',{waitUntil:'domcontentloaded'});await page.locator('#training').click();await page.getByRole('radio',{name:/Selecionar Johnny/}).check();await page.locator('#confirm-character').click();await page.getByRole('radio',{name:'Selecionar Samurai',exact:true}).check();await page.locator('#confirm-character').click();await page.locator('#fight').click();
  for(let index=0;index<moves.length;index++){
-  await page.goto('./',{waitUntil:'domcontentloaded'});await page.locator('#training').click();await page.getByRole('radio',{name:/Selecionar Johnny/}).check();await page.locator('#confirm-character').click();await page.getByRole('radio',{name:'Selecionar Samurai',exact:true}).check();await page.locator('#confirm-character').click();await page.locator('#fight').click();
+  // The real Training reset starts a fresh match and retains the loaded atlases.
+  if(index>0)await page.locator('#restart').click();
   const c=page.locator('canvas');await expect(c).toHaveAttribute('data-match-phase','fight',{timeout:60000});await c.focus();
   await page.evaluate(()=>{window.j9Seen=[];const until=performance.now()+2500;function watch(){const d=document.querySelector('canvas').dataset;if(d.physicsState==='attack'&&!window.j9Seen.includes(d.move))window.j9Seen.push(d.move);if(performance.now()<until)requestAnimationFrame(watch)}watch()});
   const family=Math.floor(index/3),button=index%3;

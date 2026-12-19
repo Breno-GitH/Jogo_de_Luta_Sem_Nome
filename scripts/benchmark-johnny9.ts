@@ -34,7 +34,7 @@ for(const grid of grids)for(const mode of ["classico","interativo"])for(const se
       if(/^johnny(FieldHole|Trap|Residual|Hunt|PhantomMine|Mortar)/.test(id)){category="traps";const h=s.powers.holes.find((h:any)=>id.split(":").includes(String(h.id)));sourceCast=h?.sourceCast??h?.nail?.cast??s.arsenal?.mortars.find((h:any)=>id.split(":").includes(String(h.id)))?.cast;}
       else if(/^johnny(Resonance|BallBreaker)/.test(id)){category="resonance";sourceCast=s.powers.resonance?.sourceCast;}
       else if(/^johnny(Horse|Cavalry)/.test(id)){category="horses";sourceCast=s.cast;}
-      else if(/^johnny(SteelBall|Whirl|SpinRecoil|Gyro|Assist)/.test(id)){category="gyro";const ball=s.powers.balls.find((b:any)=>id.includes(`:${b.slot}:${b.cast}`));sourceCast=ball?.sourceCast??s.assist.originCast??visits.get(`${m.round}:${s.assist.cast}`);}
+      else if(/^johnny(SteelBall|Whirl|SpinRecoil|Gyro|Assist|ArsenalBall|Reversal)/.test(id)){category="gyro";const ball=s.powers.balls.find((b:any)=>id.includes(`:${b.slot}:${b.cast}`));sourceCast=ball?.sourceCast??s.assist.originCast??visits.get(`${m.round}:${s.assist.cast}`);}
       else if(move.kind==="johnnyNail"||specialIds.slice(0,6).includes(id)||id.startsWith("johnnyNail:")){category="directNails";const p=id.startsWith("johnnyNail:")?s.shots.find((p:any)=>p.id===Number(id.split(":")[1])):null;sourceCast=p?.cast??s.cast;}
       else if(s.horse.phase==="mounted"&&/^(stand|crouch|air)_/.test(id)&&id!=="crouch_light")category="horses";
       else category="normals";

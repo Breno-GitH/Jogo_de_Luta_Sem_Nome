@@ -32,7 +32,7 @@ test('all nine mounted 9.0 specials use a real mount, finite resources and their
    await new Promise(r=>{rec.onstop=r;rec.stop()});stream.getTracks().forEach(t=>t.stop());const video=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(new Blob(chunks,{type:'video/webm'}))});
    return{move,mountAccepted,accepted,wasMounted,gyroRiding,artillery,remote,mine,shell,hits,states,spent:a.johnny.ammo.spent,video,photos};
   },move);
-  writeFileSync(`${out}/${move}.webm`,Buffer.from(r.video.split(',')[1],'base64'));for(const p of r.photos)writeFileSync(`${out}/${move}-f${p.t}.png`,Buffer.from(p.png.split(',')[1],'base64'));const{video,photos,...report}=r;writeFileSync(`${out}/${move}.json`,JSON.stringify(report,null,2));
+  writeFileSync(`${out}/mounted-${move}.webm`,Buffer.from(r.video.split(',')[1],'base64'));for(const p of r.photos)writeFileSync(`${out}/mounted-${move}-f${p.t}.png`,Buffer.from(p.png.split(',')[1],'base64'));const{video,photos,...report}=r;writeFileSync(`${out}/mounted-${move}.json`,JSON.stringify(report,null,2));
   expect(r.mountAccepted&&r.wasMounted&&r.accepted).toBe(true);if(move==='johnnyNailBarrage')expect(r.artillery).toBe(true);if(move==='johnnyTrackingHole')expect(r.mine).toBe(true);if(move==='johnnyCrossfire')expect(r.remote).toBe(true);if(move==='johnnyWormhole')expect(r.shell).toBe(true);if(move==='johnnyGoldenTandem')expect(r.gyroRiding).toBe(true);
  }
 });

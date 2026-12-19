@@ -1,0 +1,46 @@
+{
+  "other": "goku",
+  "seat": 0,
+  "mode": "classico",
+  "seed": 731,
+  "simulationSpeed": 12,
+  "frames": 6301,
+  "phase": "finished",
+  "wins": [
+    2,
+    0
+  ],
+  "positions": [
+    40,
+    88
+  ],
+  "moves": {
+    "johnnyNailBarrage": 233,
+    "johnnyTrackingHole": 201,
+    "johnnyGoldenTandem": 425,
+    "throw": 9,
+    "stand_light": 21,
+    "johnnyGoldenDrill": 179,
+    "air_light": 23,
+    "johnnyNailGlide": 387,
+    "johnnyWormhole": 258,
+    "johnnyTea": 382,
+    "johnnyCrossfire": 56,
+    "johnnyInfiniteRotation": 57,
+    "johnnyNailBullet": 86,
+    "stand_medium": 45,
+    "stand_heavy": 61,
+    "crouch_light": 21
+  },
+  "metric": {
+    "active": 4178,
+    "actionable": 1141,
+    "hitstun": 583,
+    "blockstun": 38,
+    "emptyAmmo": 1203,
+    "gyroAvailable": 1270,
+    "damageDealt": 2000,
+    "damageTaken": 1419
+  },
+  "renderP95Ms": 4.100000000093132
+}

@@ -1,0 +1,562 @@
+{
+  "move": "johnnyNailBullet",
+  "accepted": true,
+  "mortarActive": false,
+  "contest": false,
+  "spent": 2,
+  "hits": [
+    {
+      "t": 25,
+      "move": "johnnyNailBullet",
+      "damage": 46,
+      "blocked": false,
+      "attacker": 0
+    }
+  ],
+  "states": [
+    {
+      "t": 5,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "age": 6,
+          "fired": 1,
+          "aim": 0,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [
+        {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "kind": "nail",
+          "x": 320,
+          "y": 529,
+          "previousX": 286,
+          "previousY": 529,
+          "vx": 34,
+          "vy": 0,
+          "direction": 1,
+          "life": 44,
+          "arsenal": {
+            "type": "deadEye",
+            "budget": 1,
+            "power": 46,
+            "radius": 6,
+            "contest": 0,
+            "lastPulse": "",
+            "holdVx": 0,
+            "emergency": false
+          },
+          "id": 1,
+          "charged": true
+        }
+      ],
+      "beams": []
+    },
+    {
+      "t": 12,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "age": 13,
+          "fired": 2,
+          "aim": -1,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [
+        {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "kind": "nail",
+          "x": 558,
+          "y": 529,
+          "previousX": 524,
+          "previousY": 529,
+          "vx": 34,
+          "vy": 0,
+          "direction": 1,
+          "life": 37,
+          "arsenal": {
+            "type": "deadEye",
+            "budget": 1,
+            "power": 46,
+            "radius": 6,
+            "contest": 0,
+            "lastPulse": "",
+            "holdVx": 0,
+            "emergency": false
+          },
+          "id": 1,
+          "charged": true
+        },
+        {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "kind": "nail",
+          "x": 313.0668491506679,
+          "y": 508.4236622049747,
+          "previousX": 286,
+          "previousY": 529,
+          "vx": 27.0668491506679,
+          "vy": -20.576337795025346,
+          "direction": 1,
+          "life": 44,
+          "arsenal": {
+            "type": "deadEye",
+            "budget": 1,
+            "power": 46,
+            "radius": 6,
+            "contest": 0,
+            "lastPulse": "",
+            "holdVx": 0,
+            "emergency": false
+          },
+          "id": 2,
+          "charged": true
+        }
+      ],
+      "beams": []
+    },
+    {
+      "t": 24,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "age": 25,
+          "fired": 2,
+          "aim": -1,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [
+        {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "kind": "nail",
+          "x": 966,
+          "y": 529,
+          "previousX": 932,
+          "previousY": 529,
+          "vx": 34,
+          "vy": 0,
+          "direction": 1,
+          "life": 25,
+          "arsenal": {
+            "type": "deadEye",
+            "budget": 1,
+            "power": 46,
+            "radius": 6,
+            "contest": 0,
+            "lastPulse": "",
+            "holdVx": 0,
+            "emergency": false
+          },
+          "id": 1,
+          "charged": true
+        },
+        {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "kind": "nail",
+          "x": 637.8690389586825,
+          "y": 261.5076086646708,
+          "previousX": 610.8021898080146,
+          "previousY": 282.0839464596961,
+          "vx": 27.0668491506679,
+          "vy": -20.576337795025346,
+          "direction": 1,
+          "life": 32,
+          "arsenal": {
+            "type": "deadEye",
+            "budget": 1,
+            "power": 46,
+            "radius": 6,
+            "contest": 0,
+            "lastPulse": "",
+            "holdVx": 0,
+            "emergency": false
+          },
+          "id": 2,
+          "charged": true
+        }
+      ],
+      "beams": []
+    },
+    {
+      "t": 32,
+      "state": "attack",
+      "health": [
+        980,
+        954
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "age": 29,
+          "fired": 2,
+          "aim": -1,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [
+        {
+          "move": "johnnyNailBullet",
+          "cast": 1,
+          "kind": "nail",
+          "x": 1102,
+          "y": 529,
+          "previousX": 1068,
+          "previousY": 529,
+          "vx": 34,
+          "vy": 0,
+          "direction": 1,
+          "life": 21,
+          "arsenal": {
+            "type": "deadEye",
+            "budget": 1,
+            "power": 46,
+            "radius": 6,
+            "contest": 0,
+            "lastPulse": "",
+            "holdVx": 0,
+            "emergency": false
+          },
+          "id": 1,
+          "charged": true
+        }
+      ],
+      "beams": []
+    },
+    {
+      "t": 42,
+      "state": "idle",
+      "health": [
+        980,
+        954
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 53,
+      "state": "idle",
+      "health": [
+        980,
+        954
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 70,
+      "state": "idle",
+      "health": [
+        980,
+        954
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 120,
+      "state": "idle",
+      "health": [
+        980,
+        954
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 179,
+      "state": "idle",
+      "health": [
+        980,
+        954
+      ],
+      "nails": 8,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": null,
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    }
+  ],
+  "art": [
+    {
+      "name": "arsenal-shooting-v9",
+      "width": 1536,
+      "height": 512,
+      "partial": 0,
+      "opaque": 38044,
+      "red": 0
+    },
+    {
+      "name": "arsenal-fx-v9",
+      "width": 1536,
+      "height": 1024,
+      "partial": 0,
+      "opaque": 70976,
+      "red": 0
+    }
+  ]
+}

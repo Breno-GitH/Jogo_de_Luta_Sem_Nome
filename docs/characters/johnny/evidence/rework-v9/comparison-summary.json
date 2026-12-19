@@ -1,0 +1,774 @@
+{
+  "cohorts": [
+    {
+      "matches": 96,
+      "wins": 73,
+      "active": 351908,
+      "actionable": 78424,
+      "hitstun": 49957,
+      "blockstun": 1623,
+      "empty": 85540,
+      "recovery": 86086,
+      "gyroReady": 84424,
+      "coverage": 173324,
+      "nails": 3826,
+      "direct": 106683,
+      "terrain": 9462,
+      "gyro": 51364,
+      "damage": 186478,
+      "taken": 128709,
+      "space": 70,
+      "antiAir": 308,
+      "directPerNail": 27.883690538421327,
+      "territorialPerNail": 30.356769472033456
+    },
+    {
+      "matches": 96,
+      "wins": 48,
+      "active": 390144,
+      "actionable": 87033,
+      "hitstun": 60684,
+      "blockstun": 1256,
+      "empty": 44720,
+      "recovery": 104828,
+      "gyroReady": 136689,
+      "coverage": 152116,
+      "nails": 3147,
+      "direct": 59880,
+      "terrain": 13557,
+      "gyro": 48153,
+      "damage": 157260,
+      "taken": 158356,
+      "space": 121,
+      "antiAir": 291,
+      "directPerNail": 19.027645376549096,
+      "territorialPerNail": 23.335557673975213
+    },
+    {
+      "matches": 96,
+      "wins": 79,
+      "active": 314973,
+      "actionable": 69726,
+      "hitstun": 43981,
+      "blockstun": 1320,
+      "empty": 66173,
+      "recovery": 80945,
+      "gyroReady": 110985,
+      "coverage": 135793,
+      "nails": 3519,
+      "direct": 63426,
+      "terrain": 44638,
+      "gyro": 55633,
+      "damage": 176813,
+      "taken": 112886,
+      "space": 171,
+      "antiAir": 482,
+      "directPerNail": 18.02387041773231,
+      "territorialPerNail": 30.70872406933788
+    }
+  ],
+  "conditions": {
+    "opponents": [
+      "goku",
+      "asta",
+      "xebec",
+      "yuta",
+      "dio",
+      "ben",
+      "sasuke",
+      "luffy"
+    ],
+    "grids": [
+      {
+        "seed": 731,
+        "arena": "dojo"
+      },
+      {
+        "seed": 1731,
+        "arena": "budokai"
+      },
+      {
+        "seed": 2731,
+        "arena": "cairo"
+      }
+    ],
+    "modes": [
+      "classico",
+      "interativo"
+    ],
+    "seats": [
+      0,
+      1
+    ],
+    "difficulty": "hard",
+    "normalRounds": true,
+    "modifiedHealth": false,
+    "forcedWinner": false
+  },
+  "pressure": [
+    [
+      {
+        "name": "ki-pressure",
+        "requests": 72,
+        "accepted": 48,
+        "taken": 0,
+        "dealt": 2312,
+        "frames": {
+          "actionable": 2836,
+          "hitstun": 0,
+          "blockstun": 0,
+          "recovery": 1364,
+          "empty": 0,
+          "gyroReady": 4296
+        },
+        "rejectedByState": {
+          "crouch": 24
+        }
+      },
+      {
+        "name": "beam-light",
+        "requests": 72,
+        "accepted": 36,
+        "taken": 1112,
+        "dealt": 1028,
+        "frames": {
+          "actionable": 2742,
+          "hitstun": 720,
+          "blockstun": 464,
+          "recovery": 756,
+          "empty": 0,
+          "gyroReady": 4228
+        },
+        "rejectedByState": {
+          "hitstun": 8,
+          "blockstun": 14,
+          "crouch": 14
+        }
+      },
+      {
+        "name": "beam-medium",
+        "requests": 72,
+        "accepted": 40,
+        "taken": 2510,
+        "dealt": 1458,
+        "frames": {
+          "actionable": 1204,
+          "hitstun": 1544,
+          "blockstun": 1016,
+          "recovery": 760,
+          "empty": 0,
+          "gyroReady": 4450
+        },
+        "rejectedByState": {
+          "hitstun": 6,
+          "blockstun": 4,
+          "crouch": 22
+        }
+      },
+      {
+        "name": "beam-heavy",
+        "requests": 72,
+        "accepted": 24,
+        "taken": 3780,
+        "dealt": 308,
+        "frames": {
+          "actionable": 1444,
+          "hitstun": 2194,
+          "blockstun": 1152,
+          "recovery": 180,
+          "empty": 0,
+          "gyroReady": 4146
+        },
+        "rejectedByState": {
+          "hitstun": 28,
+          "blockstun": 2,
+          "crouch": 18
+        }
+      },
+      {
+        "name": "beam-corner",
+        "requests": 72,
+        "accepted": 32,
+        "taken": 3554,
+        "dealt": 794,
+        "frames": {
+          "actionable": 1502,
+          "hitstun": 2138,
+          "blockstun": 924,
+          "recovery": 262,
+          "empty": 0,
+          "gyroReady": 4114
+        },
+        "rejectedByState": {
+          "hitstun": 22,
+          "crouch": 18
+        }
+      },
+      {
+        "name": "teleport-melee",
+        "requests": 72,
+        "accepted": 14,
+        "taken": 2468,
+        "dealt": 1360,
+        "frames": {
+          "actionable": 1659,
+          "hitstun": 1265,
+          "blockstun": 444,
+          "recovery": 995,
+          "empty": 0,
+          "gyroReady": 4036
+        },
+        "rejectedByState": {
+          "walk": 20,
+          "hitstun": 11,
+          "blockstun": 3,
+          "crouch": 24
+        }
+      },
+      {
+        "name": "air-pressure",
+        "requests": 72,
+        "accepted": 48,
+        "taken": 0,
+        "dealt": 1918,
+        "frames": {
+          "actionable": 2844,
+          "hitstun": 0,
+          "blockstun": 0,
+          "recovery": 1356,
+          "empty": 0,
+          "gyroReady": 4296
+        },
+        "rejectedByState": {
+          "crouch": 24
+        }
+      },
+      {
+        "name": "empty-ammo",
+        "requests": 72,
+        "accepted": 4,
+        "taken": 498,
+        "dealt": 392,
+        "frames": {
+          "actionable": 3452,
+          "hitstun": 212,
+          "blockstun": 720,
+          "recovery": 544,
+          "empty": 5400,
+          "gyroReady": 4642
+        },
+        "rejectedByState": {
+          "walk": 42,
+          "idle": 2,
+          "crouch": 22,
+          "blockstun": 2
+        }
+      }
+    ],
+    [
+      {
+        "name": "ki-pressure",
+        "requests": 72,
+        "accepted": 38,
+        "taken": 0,
+        "dealt": 1364,
+        "frames": {
+          "actionable": 3424,
+          "hitstun": 0,
+          "blockstun": 0,
+          "recovery": 1134,
+          "empty": 0,
+          "gyroReady": 4688
+        },
+        "rejectedByState": {
+          "walk": 10,
+          "crouch": 24
+        }
+      },
+      {
+        "name": "beam-light",
+        "requests": 72,
+        "accepted": 32,
+        "taken": 1060,
+        "dealt": 624,
+        "frames": {
+          "actionable": 3042,
+          "hitstun": 680,
+          "blockstun": 432,
+          "recovery": 680,
+          "empty": 0,
+          "gyroReady": 4628
+        },
+        "rejectedByState": {
+          "hitstun": 8,
+          "blockstun": 12,
+          "walk": 4,
+          "crouch": 16
+        }
+      },
+      {
+        "name": "beam-medium",
+        "requests": 72,
+        "accepted": 30,
+        "taken": 1852,
+        "dealt": 704,
+        "frames": {
+          "actionable": 1664,
+          "hitstun": 1072,
+          "blockstun": 1392,
+          "recovery": 666,
+          "empty": 0,
+          "gyroReady": 4652
+        },
+        "rejectedByState": {
+          "hitstun": 6,
+          "blockstun": 10,
+          "idle": 2,
+          "walk": 4,
+          "crouch": 20
+        }
+      },
+      {
+        "name": "beam-heavy",
+        "requests": 72,
+        "accepted": 26,
+        "taken": 3146,
+        "dealt": 484,
+        "frames": {
+          "actionable": 1606,
+          "hitstun": 1880,
+          "blockstun": 1290,
+          "recovery": 180,
+          "empty": 0,
+          "gyroReady": 4556
+        },
+        "rejectedByState": {
+          "hitstun": 22,
+          "blockstun": 4,
+          "walk": 2,
+          "crouch": 18
+        }
+      },
+      {
+        "name": "beam-corner",
+        "requests": 72,
+        "accepted": 20,
+        "taken": 2760,
+        "dealt": 404,
+        "frames": {
+          "actionable": 1672,
+          "hitstun": 1628,
+          "blockstun": 1492,
+          "recovery": 194,
+          "empty": 0,
+          "gyroReady": 4556
+        },
+        "rejectedByState": {
+          "hitstun": 24,
+          "blockstun": 8,
+          "walk": 2,
+          "crouch": 18
+        }
+      },
+      {
+        "name": "teleport-melee",
+        "requests": 72,
+        "accepted": 16,
+        "taken": 3644,
+        "dealt": 642,
+        "frames": {
+          "actionable": 1550,
+          "hitstun": 1799,
+          "blockstun": 540,
+          "recovery": 767,
+          "empty": 0,
+          "gyroReady": 4796
+        },
+        "rejectedByState": {
+          "walk": 22,
+          "hitstun": 15,
+          "crouch": 14,
+          "blockstun": 3,
+          "idle": 2
+        }
+      },
+      {
+        "name": "air-pressure",
+        "requests": 72,
+        "accepted": 38,
+        "taken": 0,
+        "dealt": 1272,
+        "frames": {
+          "actionable": 3432,
+          "hitstun": 0,
+          "blockstun": 0,
+          "recovery": 1126,
+          "empty": 0,
+          "gyroReady": 4688
+        },
+        "rejectedByState": {
+          "walk": 10,
+          "crouch": 24
+        }
+      },
+      {
+        "name": "empty-ammo",
+        "requests": 72,
+        "accepted": 2,
+        "taken": 498,
+        "dealt": 474,
+        "frames": {
+          "actionable": 3550,
+          "hitstun": 212,
+          "blockstun": 756,
+          "recovery": 458,
+          "empty": 5400,
+          "gyroReady": 4640
+        },
+        "rejectedByState": {
+          "walk": 46,
+          "crouch": 20,
+          "blockstun": 2,
+          "idle": 2
+        }
+      }
+    ]
+  ],
+  "protected": {
+    "files": 54,
+    "unchanged": true,
+    "checks": [
+      {
+        "file": "src/engine/johnny-final-lesson.ts",
+        "sha256": "45e1b4979673e3a3f543590f2c85fe253d1a8cdcdef2d5a4f557f99b4f863dbb",
+        "current": "45e1b4979673e3a3f543590f2c85fe253d1a8cdcdef2d5a4f557f99b4f863dbb",
+        "unchanged": true
+      },
+      {
+        "file": "src/engine/johnny-scenes.ts",
+        "sha256": "707220c37d9b001611c7036e66b419890a437b98171110922662914d0e3ec569",
+        "current": "707220c37d9b001611c7036e66b419890a437b98171110922662914d0e3ec569",
+        "unchanged": true
+      },
+      {
+        "file": "src/engine/johnny-scene-data.ts",
+        "sha256": "15f05693ea9507dac4429087fbde1e1581b4c58fd8f6af008f68f76a481f3c32",
+        "current": "15f05693ea9507dac4429087fbde1e1581b4c58fd8f6af008f68f76a481f3c32",
+        "unchanged": true
+      },
+      {
+        "file": "src/render/johnny-scene-fx.ts",
+        "sha256": "c133a893cb03c195de62a14dbee324acb0d13aedb6a5b38d6a02e6fc4d535755",
+        "current": "c133a893cb03c195de62a14dbee324acb0d13aedb6a5b38d6a02e6fc4d535755",
+        "unchanged": true
+      },
+      {
+        "file": "src/audio/sound.ts",
+        "sha256": "de5418248d436d6d2f8214b5aeb2578a3830075ab3235076dd16e7f594ca4e59",
+        "current": "de5418248d436d6d2f8214b5aeb2578a3830075ab3235076dd16e7f594ca4e59",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act3-uppercut-v3.png",
+        "sha256": "01d3eb1dca291aef4d27fecaa30cb7f8801de7ffb7380ace385f792e6f2843b2",
+        "current": "01d3eb1dca291aef4d27fecaa30cb7f8801de7ffb7380ace385f792e6f2843b2",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act4-heavy-v3.png",
+        "sha256": "1fc4e02d3600e81483d75cbfa02553c15b657057a9494210f9392bb11a057e66",
+        "current": "1fc4e02d3600e81483d75cbfa02553c15b657057a9494210f9392bb11a057e66",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act4-impact-v2.png",
+        "sha256": "fb788c1c4fb78a89bdd6639e5433cf73ab1a106b3579c373ebf2d98537823fb3",
+        "current": "fb788c1c4fb78a89bdd6639e5433cf73ab1a106b3579c373ebf2d98537823fb3",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act4-pursuit-v3.png",
+        "sha256": "bc27ab31b8b449992f937472796d569a1acbe8e11befef39156036adf64a568e",
+        "current": "bc27ab31b8b449992f937472796d569a1acbe8e11befef39156036adf64a568e",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act4-rupture-v7.png",
+        "sha256": "9a78dfaff3a8c07ea8251af7a30ff040319bb4c68089eb9a37c95590ae30b689",
+        "current": "9a78dfaff3a8c07ea8251af7a30ff040319bb4c68089eb9a37c95590ae30b689",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act4-rush-a-v3.png",
+        "sha256": "9549cb34974fbf2323a0df9d2ee20b15e68cf8ebbcfeb54dc9165a6be4cdca2b",
+        "current": "9549cb34974fbf2323a0df9d2ee20b15e68cf8ebbcfeb54dc9165a6be4cdca2b",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act4-rush-b-v3.png",
+        "sha256": "a58c0d38c28cebb0eb9981bffb5105b14ee3c9335e4142cfcb9a4f9c95d22ab7",
+        "current": "a58c0d38c28cebb0eb9981bffb5105b14ee3c9335e4142cfcb9a4f9c95d22ab7",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/act4-super-v1.png",
+        "sha256": "2a98bd72d1d01753f44771d06aebc07747cfce8a2dab63558c24263ab785f3cb",
+        "current": "2a98bd72d1d01753f44771d06aebc07747cfce8a2dab63558c24263ab785f3cb",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/air-v1.png",
+        "sha256": "cc87def93544aed512cea4ab6416cc8ff37da81c034f10d92d2a23e2f6f856d5",
+        "current": "cc87def93544aed512cea4ab6416cc8ff37da81c034f10d92d2a23e2f6f856d5",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/ball-breaker-story-v8.png",
+        "sha256": "d9bf07ea3c428c9921e68fc54b7b68f9f90cfd1be3f3265df25391aecb104dce",
+        "current": "d9bf07ea3c428c9921e68fc54b7b68f9f90cfd1be3f3265df25391aecb104dce",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/base.png",
+        "sha256": "ef7c1060b7878bfb7e276b560b57d6fbe89b10f4d827e3c9086d29fd2f010ee8",
+        "current": "ef7c1060b7878bfb7e276b560b57d6fbe89b10f4d827e3c9086d29fd2f010ee8",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/combat-v1.png",
+        "sha256": "41259e7d39e57a7df1d46bedcac13b0ae31c381b02286cb61f3adbe3e35a969f",
+        "current": "41259e7d39e57a7df1d46bedcac13b0ae31c381b02286cb61f3adbe3e35a969f",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/crossfire-v2.png",
+        "sha256": "837317a36ab48ef89b849173e65475d66f023b3901a9e218dea1216b2172d11f",
+        "current": "837317a36ab48ef89b849173e65475d66f023b3901a9e218dea1216b2172d11f",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/d4c-story-v8.png",
+        "sha256": "e062a3b150887833582b58ebdc47b1f09b8a4a28443d5f34c78c128bf0a7d583",
+        "current": "e062a3b150887833582b58ebdc47b1f09b8a4a28443d5f34c78c128bf0a7d583",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/entrance-v5.png",
+        "sha256": "c7fb9460b7bc78ff2fc1327238ee9ce211532186dd8546c5adebbd0f5de861bd",
+        "current": "c7fb9460b7bc78ff2fc1327238ee9ce211532186dd8546c5adebbd0f5de861bd",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/final-lesson-acting-v8.png",
+        "sha256": "145eedc4ece7ed8e5a9faf8167ebbe471c533a09703422763e52ed90715d205b",
+        "current": "145eedc4ece7ed8e5a9faf8167ebbe471c533a09703422763e52ed90715d205b",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/final-lesson-landscape-v8.png",
+        "sha256": "fc2cd7f5529ed7d224dd1ed7e522fd39f2c77c44f8bca8ef02b0703bf45187e8",
+        "current": "fc2cd7f5529ed7d224dd1ed7e522fd39f2c77c44f8bca8ef02b0703bf45187e8",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/gyro-cooperation-v5.png",
+        "sha256": "e3fa5316c642b1f07ab020f5b18d3665d9dfab5d2958da54f5ec31755b2fcb2e",
+        "current": "e3fa5316c642b1f07ab020f5b18d3665d9dfab5d2958da54f5ec31755b2fcb2e",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/gyro-relay-v1.png",
+        "sha256": "e66e250d340334264ec69f3e051c579ccd3538fb9dc0ed1de3c059ecd3516260",
+        "current": "e66e250d340334264ec69f3e051c579ccd3538fb9dc0ed1de3c059ecd3516260",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/gyro-tactics-v3.png",
+        "sha256": "92232d2df85d88d5ec75f10bb2cf02c1d6ed05038cf12a383532e45d9e8ead3a",
+        "current": "92232d2df85d88d5ec75f10bb2cf02c1d6ed05038cf12a383532e45d9e8ead3a",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/gyro-v1.png",
+        "sha256": "33effc84c820d470e45cbe8db9b701eedbc5cb85830b204c5915278240fe436d",
+        "current": "33effc84c820d470e45cbe8db9b701eedbc5cb85830b204c5915278240fe436d",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/gyro-v2.png",
+        "sha256": "5f49502215d2aed605dad38fe35d5f56c6df02ea457ee28f541be6cbb8699ce7",
+        "current": "5f49502215d2aed605dad38fe35d5f56c6df02ea457ee28f541be6cbb8699ce7",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/johnny-physical-v5.png",
+        "sha256": "40e0d0818ed07c77827b216c68f7df3a9c715063494fed7e98f6f4244d2fad9d",
+        "current": "40e0d0818ed07c77827b216c68f7df3a9c715063494fed7e98f6f4244d2fad9d",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/johnny-relay-v1.png",
+        "sha256": "80df2a3a22c4ba463ac09f30f524441c059b117b7dc546b86b10856acc9411ad",
+        "current": "80df2a3a22c4ba463ac09f30f524441c059b117b7dc546b86b10856acc9411ad",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/johnny-techniques-v3.png",
+        "sha256": "6e44dbbe15ddd887054ab282ed5f8cd4fb5defb349f18f7fbc7d3a4caf379cc4",
+        "current": "6e44dbbe15ddd887054ab282ed5f8cd4fb5defb349f18f7fbc7d3a4caf379cc4",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/mount-transitions-v2.png",
+        "sha256": "f1c1cbd5aadbbb2887ed408bd84436965e690dd34b32544fdcde6dac25560469",
+        "current": "f1c1cbd5aadbbb2887ed408bd84436965e690dd34b32544fdcde6dac25560469",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/mounted-motion-v5.png",
+        "sha256": "4a726cb64cc676684fc91dea81d8424b33c27636685fef855bdff23afda74b86",
+        "current": "4a726cb64cc676684fc91dea81d8424b33c27636685fef855bdff23afda74b86",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/mounted-reactions-v1.png",
+        "sha256": "de1a462e32a2e388f908b509321871a8f4097efd5ab7ee9d399c401e5c423c63",
+        "current": "de1a462e32a2e388f908b509321871a8f4097efd5ab7ee9d399c401e5c423c63",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/mounted-rider-v5.png",
+        "sha256": "649e066fe1df037e92c37a2ddfe6baee239b9e62a0b329ded0707058a3ea5557",
+        "current": "649e066fe1df037e92c37a2ddfe6baee239b9e62a0b329ded0707058a3ea5557",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/mounted-strikes-v5.png",
+        "sha256": "ddb957c7ad797d7561cbf0380c06ebacc0c16274b2ebad04798b4fa8fd47ee6c",
+        "current": "ddb957c7ad797d7561cbf0380c06ebacc0c16274b2ebad04798b4fa8fd47ee6c",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/mounted-v1.png",
+        "sha256": "4755138f84de193043a5a67e015fc7501b7625d3ac6d885a456501f24bfdef2e",
+        "current": "4755138f84de193043a5a67e015fc7501b7625d3ac6d885a456501f24bfdef2e",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/movement-v1.png",
+        "sha256": "eb0cca9f573bd9b401eeed76f78af8b97192303358616a0b86856ef2fc1d2c0a",
+        "current": "eb0cca9f573bd9b401eeed76f78af8b97192303358616a0b86856ef2fc1d2c0a",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/portals-v2.png",
+        "sha256": "c357c6cf98aba8056c6be7986a2f97f471d55e9b8d5cb66d992c6776751a7697",
+        "current": "c357c6cf98aba8056c6be7986a2f97f471d55e9b8d5cb66d992c6776751a7697",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/reactions-v1.png",
+        "sha256": "05fd3c39d5a390b06a704dfad1c9b969932ff48719de15016769e629b2872c00",
+        "current": "05fd3c39d5a390b06a704dfad1c9b969932ff48719de15016769e629b2872c00",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/self-shot-v7.png",
+        "sha256": "b2fe9d20462876a0b5731db6a2f926e956ff827abd60e1f87dc05ddeac9b60d5",
+        "current": "b2fe9d20462876a0b5731db6a2f926e956ff827abd60e1f87dc05ddeac9b60d5",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/slow-dancer-lesson-v8.png",
+        "sha256": "773fa700f991b2c9677085a18ad68ea11ba6eb0add13346841ab69243df857fc",
+        "current": "773fa700f991b2c9677085a18ad68ea11ba6eb0add13346841ab69243df857fc",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/slow-dancer-v1.png",
+        "sha256": "55af167b6a96408d34b41fe1546020bd78f354d6b7d22b7504b027e515f4f490",
+        "current": "55af167b6a96408d34b41fe1546020bd78f354d6b7d22b7504b027e515f4f490",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/specials-v2.png",
+        "sha256": "7c3b58d1c1f950d3d003cb44ed7c3e2a7fb7bbbfa6e608de5c1d9770b1b74fda",
+        "current": "7c3b58d1c1f950d3d003cb44ed7c3e2a7fb7bbbfa6e608de5c1d9770b1b74fda",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/spin-fx-v5.png",
+        "sha256": "c333310f3004575de7acd9368379d334466a2f2b4f1e89478ec49da5a529598d",
+        "current": "c333310f3004575de7acd9368379d334466a2f2b4f1e89478ec49da5a529598d",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/tea-v1.png",
+        "sha256": "a80010805421b509fc5b973b81f20bae04f3a24f46fd695218c181e7eb8949ea",
+        "current": "a80010805421b509fc5b973b81f20bae04f3a24f46fd695218c181e7eb8949ea",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/tea-v2.png",
+        "sha256": "e36e605c057d3cf7aa10de1f32fd3d0dee0a473afce11af3fedc05d6f48d9788",
+        "current": "e36e605c057d3cf7aa10de1f32fd3d0dee0a473afce11af3fedc05d6f48d9788",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/tusk-act1-v2.png",
+        "sha256": "01d0ce278f4e50f2775ee6203fc722b11164eefd4b04c66cb6cc9f5ce4d3bea9",
+        "current": "01d0ce278f4e50f2775ee6203fc722b11164eefd4b04c66cb6cc9f5ce4d3bea9",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/tusk-act2-v2.png",
+        "sha256": "3714abf617adb320f448c9e60ae6c5d7e0e4753f089937cb0f7b8bac9c0c9e1f",
+        "current": "3714abf617adb320f448c9e60ae6c5d7e0e4753f089937cb0f7b8bac9c0c9e1f",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/tusk-act3-v2.png",
+        "sha256": "218f33b732bf098489698ff53654026d9f5d92d1d25bf894b35a522180ceaa75",
+        "current": "218f33b732bf098489698ff53654026d9f5d92d1d25bf894b35a522180ceaa75",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/tusk-act4-v2.png",
+        "sha256": "9131f3fecd308c5f6a0be600e0d742358ff447aea08f92faac5cfef391206111",
+        "current": "9131f3fecd308c5f6a0be600e0d742358ff447aea08f92faac5cfef391206111",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/tusk-physical-v5.png",
+        "sha256": "3e110712160f0bd142c99064463c3bc5a0be450144cce3865cd7d87ceeb04a5a",
+        "current": "3e110712160f0bd142c99064463c3bc5a0be450144cce3865cd7d87ceeb04a5a",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/valentine-story-v8.png",
+        "sha256": "02d21cb7c740bf5aa95576acc7daf76b29bd5dae6c34511f95371e786e54ebb0",
+        "current": "02d21cb7c740bf5aa95576acc7daf76b29bd5dae6c34511f95371e786e54ebb0",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/valkyrie-actions-v5.png",
+        "sha256": "7b6e7177961c1da4a772b362f593520ba0537d5987b7ac01d02b8069d1ce9191",
+        "current": "7b6e7177961c1da4a772b362f593520ba0537d5987b7ac01d02b8069d1ce9191",
+        "unchanged": true
+      },
+      {
+        "file": "public/sprites/johnny/valkyrie-v1.png",
+        "sha256": "72a46d8accc8974717fd16fd9cfc98a159aa860f639e1ee32043c7d584d46af7",
+        "current": "72a46d8accc8974717fd16fd9cfc98a159aa860f639e1ee32043c7d584d46af7",
+        "unchanged": true
+      }
+    ]
+  },
+  "limitations": [
+    "BOT results do not establish human competitive balance or satisfaction.",
+    "The frozen 8.1 Johnny policy retains obsolete commands; mechanics-only is deliberately separated from a controller adapted to the new manual arsenal.",
+    "Actionable means idle/walk/crouch/air/landing/dash outside hitstop/capture/cinematic/temporal freeze, not every possible attack cancel.",
+    "Space recovery is a geometric episode, not causal proof of an escape.",
+    "Delayed contact attribution to a particular cast is diagnostic; total recorded contact damage is exact."
+  ]
+}
