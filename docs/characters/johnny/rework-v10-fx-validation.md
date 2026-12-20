@@ -29,4 +29,15 @@ As artes foram produzidas pela geração integrada. Os PNGs finais e os prompts 
 
 Esta é a revisão de unhas/portais e do contato associado; não declara concluída a reconstrução inteira dos nove especiais do prompt 10.0. As tarefas restantes estão no [plano](rework-v10-workplan.md). A fidelidade foi comparada visualmente às referências, sem alegar equivalência artística de 100% ou aprovação subjetiva do jogador.
 
-O diagnóstico 9.0 usa entradas válidas de ↓↓ e permanece como base: [resumo](evidence/rework-v10/pressure-baseline.json), [dados completos comprimidos](evidence/rework-v10/pressure-baseline.json.gz). Não se apresenta comparação de equilíbrio 9.0/10.0 antes de completar o restante do rework. A checagem geral e a publicação final são registradas no complemento desta revisão quando efetivamente concluídas.
+O diagnóstico 9.0 usa entradas válidas de ↓↓ e permanece como base: [resumo](evidence/rework-v10/pressure-baseline.json), [dados completos comprimidos](evidence/rework-v10/pressure-baseline.json.gz). Não se apresenta comparação de equilíbrio 9.0/10.0 antes de completar o restante do rework.
+
+## Publicação efetivamente conferida
+
+- **Suíte geral: 2.572 testes em 117 arquivos, zero falhas.** A rodada específica de 498 testes se sobrepõe a essa suíte.
+- XAMPP atualizado pelo fluxo existente, com build de cliente/servidor e verificação de compatibilidade. Fonte publicada: `365ef2e582a62fc3c80698ffb8267be1552449c1`; motor `1c80fdd2c1f90119b2c4220a`.
+- Os **54 PNGs de Johnny** são idênticos entre fonte, dist e HTTP. O verificador geral também conferiu 296 arquivos, backend e Socket.IO.
+- A verificação visual foi repetida **na versão publicada**: 12 situações nos dois lados, sem erros de página; alpha parcial e resíduo de cor continuam em zero.
+- **Dois clientes Socket.IO reais**, pelo proxy Apache no mesmo computador: **937 estados correspondentes, zero divergências**. O roteiro confirmou a unha compacta e o buraco de superfície, além de chá, ACT3, Gyro e munição.
+- Branch do PR #25 publicada sem força; nenhuma integração à main. O aviso existente de chunks acima de 500 kB permanece, sem falha de build.
+
+[Resumo e manifesto](evidence/rework-v10/publication-summary.json) · [Capturas finais](evidence/rework-v10/published/registered-sprites.png) · [LAN](evidence/rework-v10/published/lan.json) · [Sprites publicados](evidence/rework-v10/published/sprites.json). Os logs e resultados originais estão na mesma pasta. Commits posteriores exclusivamente de evidências não alteram o gameplay servido.

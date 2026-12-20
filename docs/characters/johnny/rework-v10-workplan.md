@@ -23,6 +23,7 @@ Atendida a prioridade mais recente do usuário: descartar os primeiros rascunhos
 - O antigo ataque de coluna foi convertido em unha física e buraco de superfície acelerado, com espera, retomada, aceleração e até duas inversões manuais. Uma unha e seu buraco dividem um contato; a trajetória pode errar e o alvo aéreo não recebe dano por estar acima do corte.
 - Golden Rectangle utiliza núcleo compacto e área de contato de raio 8/10, com competição de beam ainda limitada. Snapshots antigos não conservam o raio da esfera de energia.
 - 498 testes de Johnny passaram, além de TypeScript e uma build de revisão. O teste visual reproduziu seis ações nos dois lados com o motor real. Os 57 arquivos protegidos continuam idênticos. Ver relatório específico para os resultados finais de publicação.
+- Publicação concluída neste checkpoint: 2.572 testes gerais, cliente/servidor compilados, 54 PNGs conferidos no HTTP, 12 situações visuais na build publicada e 937 estados LAN correspondentes. [Relatório](rework-v10-fx-validation.md).
 
 Esta etapa não declara concluído todo o prompt 10.0. Ainda restam Spinning Claw, a reconstrução integral dos três comandos ACT3, as novas ordens canônicas de Gyro/Golden Skin por contato, poses e cooperação de cavalaria e a comparação de desempenho 9.0/10.0. Os rascunhos corporais não aprovados não foram integrados; continuam arquivados na pasta de trabalho ignorada.
 
