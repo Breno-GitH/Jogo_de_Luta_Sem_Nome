@@ -63,123 +63,147 @@
   "files": [
     {
       "file": "published/browser.log",
-      "bytes": 525,
-      "sha256": "e1d3c15be73f30678a566a3e9022cc2330a2fdebbbd9f110619879664b7e1c17"
+      "bytes": 515,
+      "normalization": "lf",
+      "sha256": "8b070606d38145f226f56923209fca64e2d9e350ffc6e2733ede0f647541430e"
     },
     {
       "file": "published/contact--1.png",
       "bytes": 1257609,
+      "normalization": "binary",
       "sha256": "db0d6d9ebd2a52870489391935a64d103b2a8e8b8244255e321439f2ae95e860"
     },
     {
       "file": "published/contact-1.png",
       "bytes": 1257330,
+      "normalization": "binary",
       "sha256": "9414ce9f72363b165a706f5ea04b01d1f7b321468fc3d05df86ec9c8126ba0d4"
     },
     {
       "file": "published/general-tests.json",
       "bytes": 942655,
+      "normalization": "lf",
       "sha256": "07107a3f02425622bf62906f79adb74f47a3bdb20242baec21f1716245c75677"
     },
     {
       "file": "published/general-tests.log",
-      "bytes": 111,
-      "sha256": "0d8e55aac48c7fb8a232525ac7db75904dbf15750ae971130c213bdcd668c6ca"
+      "bytes": 110,
+      "normalization": "lf",
+      "sha256": "bfd332d9fa1f2b92d39eb7362c61742e8a0d1bc446620983848c4a9290e7134e"
     },
     {
       "file": "published/gold--1.png",
       "bytes": 1259189,
+      "normalization": "binary",
       "sha256": "7610b0d91563c9c1af4bee1d59dfd895670be08e9c6636d1ea1f2b2d6d2c0578"
     },
     {
       "file": "published/gold-1.png",
       "bytes": 1259478,
+      "normalization": "binary",
       "sha256": "0e687e21ee01a09138be466120c5dc2fc050e7b5cc6edd7481e8ef2588e8c502"
     },
     {
       "file": "published/hole--1.png",
       "bytes": 1254856,
+      "normalization": "binary",
       "sha256": "1f25f0b5986cc5338551bacb6cdd9c538eea59b9b4917f82d007284fbf27c425"
     },
     {
       "file": "published/hole-1.png",
       "bytes": 1255570,
+      "normalization": "binary",
       "sha256": "c3effa2722566c47b761cf488209b65f296a04f5552e94eade84d35a94f92907"
     },
     {
       "file": "published/johnny-tests.json",
       "bytes": 210376,
+      "normalization": "lf",
       "sha256": "c31390a9c841727bfe83df06298b810ea6b01e4775afcdd2a4eb0d673a0a0cc5"
     },
     {
       "file": "published/lan.json",
       "bytes": 14585,
+      "normalization": "lf",
       "sha256": "d597aa68a4aadd3b712d59b4857500848297cbd1b59c4f7df253aff1b74e3138"
     },
     {
       "file": "published/nail--1.png",
       "bytes": 1257392,
+      "normalization": "binary",
       "sha256": "e368efad2d9a42d97ef4540e701a8a765c1a3794e9e8ec2e2119fefe244c81d8"
     },
     {
       "file": "published/nail-1.png",
       "bytes": 1257212,
+      "normalization": "binary",
       "sha256": "3a6f8c01f1c2f6a07ed05ad3c6e82ecbb110b7dfa5b7374dc6706aa795a9e5ee"
     },
     {
       "file": "published/omni--1.png",
       "bytes": 1257699,
+      "normalization": "binary",
       "sha256": "3b68f415809b4390ad4933835af6b325cff818aa9293919e12daae8f87636d75"
     },
     {
       "file": "published/omni-1.png",
       "bytes": 1259071,
+      "normalization": "binary",
       "sha256": "e77cc756d044b063139dc3f5b0576439f963cd59ba7a2ce170958ca64f4e4a5a"
     },
     {
       "file": "published/preview-browser.log",
-      "bytes": 523,
-      "sha256": "3ed46de849053e248828763fe55ad5eac9bff7ce389c13407da7bdd13f5dc06c"
+      "bytes": 513,
+      "normalization": "lf",
+      "sha256": "de6506520879c63fc158fa9ca5da5c6156bd4fb537330a4df795d6e12510a270"
     },
     {
       "file": "published/preview-build.log",
-      "bytes": 5048,
-      "sha256": "35e080e3172ce3a866289db810085475d1cd77ed4f4be4e57b824341a33b32ac"
+      "bytes": 4984,
+      "normalization": "lf",
+      "sha256": "28366328da8c0d17a0ec1d710634146c0d6998cc3d8b558de8e598eb880f7859"
     },
     {
       "file": "published/registered-sprites.png",
       "bytes": 19476,
+      "normalization": "binary",
       "sha256": "493ddb794fe29905981be1a4ad12a1ef9915183f3dfb763f50a2b0f961d019f3"
     },
     {
       "file": "published/report.json",
       "bytes": 75026,
+      "normalization": "lf",
       "sha256": "1185e7f190331ca70635fe6e6f9b8e2ca6bc6ff0a9b0c33b65e1e373a4ccf7b1"
     },
     {
       "file": "published/shell--1.png",
       "bytes": 1251845,
+      "normalization": "binary",
       "sha256": "751b166aeb3a1d5c10304491ce97b3b4142363666e10f99a07b6c0a7fbb25fd9"
     },
     {
       "file": "published/shell-1.png",
       "bytes": 1251826,
+      "normalization": "binary",
       "sha256": "a3e8f736fb0f05dd90581d5d0cd32f1c3ab25df185a52eb37994d5408b7ba8e3"
     },
     {
       "file": "published/sprites.json",
       "bytes": 8154,
+      "normalization": "lf",
       "sha256": "a783e9f8600002be639ae5cb6106337aa36231e22ad2b1f912f58d7f10084a4a"
     },
     {
       "file": "published/typescript.log",
       "bytes": 0,
+      "normalization": "lf",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "file": "published/xampp-update.log",
-      "bytes": 7152,
-      "sha256": "836c3f83446b94b493d2f2b664a6b36e02a9ea0be6cf3ed28c448fadadcaf22c"
+      "bytes": 7064,
+      "normalization": "lf",
+      "sha256": "d472c4bfbc05adb2cb9c3adcdd540c436d38c1f9a5e35fd52cdfa0ce0df4f73f"
     }
   ]
 }
