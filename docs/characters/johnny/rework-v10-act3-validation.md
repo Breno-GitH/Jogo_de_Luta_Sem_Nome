@@ -27,6 +27,22 @@ O atlas preparado no navegador contém 60.111 pixels opacos, zero pixels semitra
 - `e2e/johnny10-act3.pw.mjs`: oito situações (quatro ações × dois lados), 88 capturas, zero erros de página. O teste encontrou uma falha de legenda da HUD, corrigida antes desta execução aprovada.
 - `e2e/johnny9-spatial.pw.mjs`: três situações com oposição ativa aprovadas. Goku caminha, ataca e utiliza projéteis/Kamehameha; contato do ACT2 e contra-ataque manual do ACT3 foram observados no motor real. Gravações são capturas reais do canvas, sem arte conceitual ou imposição de dano.
 - Suíte geral: **2.611/2.611 testes** aprovados antes das últimas guardas de origem e continuidade anatômica. Após essas mudanças delimitadas: **542/542 testes de Johnny, em 26 arquivos**, aprovados, incluindo 27 casos específicos de ACT3. Relatórios integrais comprimidos em `evidence/rework-v10/act3/general-before-final-guards.json.gz` e `johnny-release.json.gz`.
-- Fonte final desta revisão: motor `66333086f71b1a686865685d`. A repetição visual e a verificação LAN na publicação Apache serão registradas após a atualização, antes de encerrar o checkpoint.
+- Fonte publicada no Apache: `a01874d251efdaa875ba42f8f854845ea9ba2e49`, motor `66333086f71b1a686865685d`. O publicador repetiu **252 testes de compatibilidade**, compilou cliente/servidor e conferiu **296 arquivos**. Os **55 PNGs** de Johnny coincidem entre fonte, dist e HTTP.
+- Os dois testes visuais foram repetidos na publicação: **88 capturas e três situações com oposição ativa**, sem erro de página. Os novos retornos de fragmentos estão nessa execução final, não somente na build de revisão.
+- **937 estados correspondentes, zero divergências** entre dois clientes Socket.IO reais, através do proxy Apache no mesmo computador. O roteiro observou braço e torso disparando, corpo totalmente oculto, origens móveis, ACT2, unha compacta, Gyro e duas bolas físicas. Limite máximo observado de três saídas. Não se trata de dois computadores físicos ou de comprovação de equilíbrio competitivo humano.
+
+## Evidências da versão publicada
+
+![Braço e corpo parcialmente absorvido](evidence/rework-v10/act3/upper-1-f17.png)
+
+![Torso traseiro e contato confirmado](evidence/rework-v10/act3/upperRear-1-f22.png)
+
+![Evasão com corpo oculto](evidence/rework-v10/act3/evade-1-f17.png)
+
+![Origem móvel e torso na escala do personagem](evidence/rework-v10/act3/omni-1-f62.png)
+
+[ACT2 contra aproximação](evidence/rework-v10/act3/opposition-mine.webm) · [ACT3 contra Kamehameha](evidence/rework-v10/act3/opposition-shell.webm) · [Origens móveis contra oposição](evidence/rework-v10/act3/opposition-omni.webm).
+
+Relatórios, logs e hashes estão em `evidence/rework-v10/act3/`. A gravação completa do teste de oito situações permanece local em `test-results`, com aproximadamente 20MB; os vídeos de canvas acima acompanham o repositório. O checkpoint foi publicado sem mesclar na main.
 
 Os fixtures controlam situação inicial e entradas; não representam uso de um controle USB físico. Os testes antigos de minas continuam exercitando leitura de estado legado com sementes efetivamente pagas pelo ACT2 atual. O comando público de Minefield não foi reativado.
