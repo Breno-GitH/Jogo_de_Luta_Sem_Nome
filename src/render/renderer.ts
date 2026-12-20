@@ -245,7 +245,7 @@ export class Renderer {
     void this.loading.catch(() => {});
   }
   arenaSheet(name: string) { return this.sprites.get(`arenas/events/${name}.png`); }
-  johnnyEffectSheet(name:'nails-canon-v10'|'holes-canon-v10') { return this.yutaSheets.get('johnny/'+name+'.png'); }
+  johnnyEffectSheet(name:'nails-canon-v10'|'holes-canon-v10'|'spatial-body-v10') { return this.yutaSheets.get('johnny/'+name+'.png'); }
   async preparePalette(palette: "cyan" | AlternatePalette) {
     const generation = ++this.preparation;
     await this.loading;

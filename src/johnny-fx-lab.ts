@@ -10,12 +10,13 @@ function render(){renderer.tick(m);renderer.draw(m);const a=m.fighters[0],s=a.jo
 function reset(){
  running=false;document.querySelector('#play')!.textContent='Reproduzir';
  m=new Match(characters.johnny,{training:true,arenaId:'dojo',arenaMode:'classico'},characters.goku);m.phase='fight';m.message='';
- const [a,b]=m.fighters,d=+side.value;a.x=d===1?220:1060;b.x=a.x+d*(scenario.value==='contact'?480:850);b.x=Math.max(60,Math.min(1220,b.x));a.facing=d;b.facing=-d;a.meter=100;
- tick=0;contacts=0;const move={nail:'johnnyNailBullet',gold:'johnnyGoldenDrill',hole:'johnnyNailBarrage',contact:'johnnyNailBarrage',shell:'johnnyWormhole',omni:'johnnyCrossfire'}[scenario.value]!;
- a.input=neutral();accepted=a.attack(move);renderer.resetAnimations();render();
+ const [a,b]=m.fighters,d=+side.value,claw=scenario.value.startsWith('claw');a.x=d===1?220:1060;b.x=a.x+d*(claw?scenario.value==='claw'?95:320:scenario.value==='contact'?480:850);b.x=Math.max(60,Math.min(1220,b.x));a.facing=d;b.facing=-d;a.meter=100;
+ tick=0;contacts=0;const move={nail:'johnnyNailBullet',claw:'johnnyNailBullet',clawWhiff:'johnnyNailBullet',gold:'johnnyGoldenDrill',hole:'johnnyNailBarrage',contact:'johnnyNailBarrage',shell:'johnnyWormhole',omni:'johnnyCrossfire'}[scenario.value]!;
+ a.input={...neutral(),nailHeld:claw};if(claw)a.johnny!.nails=0;accepted=a.attack(move);renderer.resetAnimations();render();
 }
 function step(){
  const i:InputFrame=neutral(),s=scenario.value,d=+side.value as 1|-1;
+ if(s.startsWith('claw'))i.nailHeld=true;
  if(['hole','contact'].includes(s)&&tick<10)i.direction=-d as 1|-1;
  if(s==='gold'&&tick>=4&&tick<=12)i.down=true;
  if(s==='nail'&&tick===11){i.up=true;i.pressed=['light'];}
@@ -33,9 +34,14 @@ function gallery(){
   const gap=name==='nails-canon-v10'?60:140,half=name==='nails-canon-v10'?40:75;
   for(let row=0;row<2;row++)for(let col=0;col<6;col++){c.save();c.beginPath();c.rect(col*210,y-half+row*gap,210,half*2);c.clip();c.translate(col*210+100,y+row*gap);c.drawImage(im,col*256,row*256,256,256,-128*k,-128*k,256*k,256*k);c.restore();}
  }
+ const body=renderer.johnnyEffectSheet('spatial-body-v10');
+ if(body){const p=body.getContext('2d')!.getImageData(0,0,body.width,body.height).data;let partial=0,matte=0,opaque=0;
+  for(let i=0;i<p.length;i+=4){if(p[i+3]&&p[i+3]!==255)partial++;if(p[i+3]===255){opaque++;if(p[i]>210&&p[i+1]<65&&p[i+2]<75)matte++;}}
+  c.canvas.dataset.body=JSON.stringify({partial,matte,opaque,width:body.width,height:body.height});
+ }
 }
 document.querySelector('#reset')!.addEventListener('click',reset);scenario.onchange=side.onchange=reset;
 for(const [id,n]of [['one',1],['five',5]] as const)document.querySelector('#'+id)!.addEventListener('click',()=>{running=false;document.querySelector('#play')!.textContent='Reproduzir';for(let t=0;t<n;t++)step();});
 document.querySelector('#play')!.addEventListener('click',e=>{running=!running;(e.target as HTMLElement).textContent=running?'Pausar':'Reproduzir';});
-renderer.preparePalette('cyan').then(()=>{reset();gallery();canvas.dataset.ready='true';}).catch(error=>{status.textContent='Falha ao carregar os recursos: '+String(error);});
+renderer.preparePalette('cyan').then(()=>{reset();gallery();canvas.dataset.ready='true';document.querySelector('#controls')!.removeAttribute('inert');}).catch(error=>{status.textContent='Falha ao carregar os recursos: '+String(error);});
 function animate(t:number){if(running&&t-last>=1000/60){step();last=t;}requestAnimationFrame(animate);}requestAnimationFrame(animate);

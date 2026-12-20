@@ -1,0 +1,21 @@
+{
+  "method": "Original native image generation, with the existing approved Johnny sprites as visual references. Source pixels retained; the existing load-time sprite pipeline registers the body at 74px scale.",
+  "sourceGeneration": "exec-b63a7ead-0141-478c-a4c2-1983898023fb.png",
+  "file": "public/sprites/johnny/spatial-body-v10.png",
+  "grid": [
+    6,
+    4
+  ],
+  "rows": [
+    "Spinning Claw anticipation, cut and recovery",
+    "Self-Shot absorption studies",
+    "Independent remote arm studies",
+    "Independent remote upper-body studies"
+  ],
+  "integratedRows": [
+    0
+  ],
+  "preserved": "No received character or Stand PNG is overwritten. Remote/absorption rows remain unused until their mechanics and presentation are validated.",
+  "prompt": "Use case: identity-preserve. Asset type: new animation sprite atlas for an existing MUGEN-style 2D fighting game. Reference image is the APPROVED Johnny Joestar model; preserve his exact pale blue star-covered hood and clothes, lilac sleeve cuffs, golden horseshoe, brown feather, blond hair, blue eyes, seated paraplegic proportions and lean anatomy. Do not replace his face or outfit. Draw 24 NEW distinct animation poses in six columns and four rows on a transparent 1536x1024 PNG, 256x256 invisible cells, facing RIGHT. Crisp genuine limited-palette pixel art and hard edges, no gradient background, no soft glow, no shadows outside body. Consistent character size and root registration, no labels, text or grid. Row 1 SIX full seated Johnny poses: raise OPEN bare right hand showing small spinning ivory fingernails; coil shoulder and wrist; short diagonal claw slash leaning forward while seated with left hand planted; full extension with fingers straight and correct elbow; retract arm; return to seated guard. No ammunition or projected energy, no guns, no blade weapons. Row 2 SIX full-body ACT3 Self-Shot/absorption drawings: right index finger points toward his own left forearm, turns inward to his chest, shoulders bend toward ground; upper body curls into a SMALL dark opening; body is partly swallowed with a naturally foreshortened arm and bent torso; final pose leaves folded legs and a supporting hand visible. Draw genuine anatomical poses, not geometric crops of the same sprite. No blood, detached torn limbs, wounds, or extra arms. Row 3 SIX separate RIGHT HAND AND FOREARM manifestations for ACT3: a blue-star sleeve and lilac cuff root emerging from unseen aperture at left, wrist emerging, index aims horizontally, recoil curl, index aims diagonally upward, forearm retracts. They are magical spatial manifestations, clean sleeve ends, not injury. Correct five fingers, one wrist, one elbow at most. About 85-pixel total length, clearly smaller than a full body. Row 4 SIX UPPER TORSO manifestations, same Johnny from waist up, with hood, shoulders and BOTH anatomically correct arms: bent emerging pose, unfolds and aims right, fully points finger right, recoil, diagonal aiming pose, folds back toward aperture. These must be a real upper body performance with varying shoulder/wrist articulation, not FACE CLOSEUPS. No full legs in this last row. Make all cels isolated, fully within their cell, with real transparent empty pixels, no semi-transparent colored fog. Keep head size consistent across rows 1,2,4. Draw in the same style as the reference, with coherent elbows and hands. No extra fingers or dislocated arms.",
+  "sha256": "c0959af7c6d4a3ca66758394875e4b0d717ebbe77c9cd99f431c247475de35c8"
+}

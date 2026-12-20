@@ -17,6 +17,7 @@ const layouts: Record<
     rowTargets?: number[];
   }
 > = {
+  "johnny/spatial-body-v10.png": {rows:4,usedRows:1,columns:6,reference:0,target:74},
   // Separate original cels for physical nails and surface/body openings.
   "johnny/nails-canon-v10.png": {rows:2,columns:6,reference:0,target:10,rowTargets:[10,14],effect:true},
   "johnny/holes-canon-v10.png": {rows:2,columns:6,reference:0,target:12,rowTargets:[12,68],effect:true},
@@ -201,7 +202,7 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
   rows.forEach((row, y) =>
     row.forEach((cel, x) => {
       if(y >= (layout.usedRows ?? layout.rows)) return;
-      if(name.endsWith("-v8.png")||name.endsWith('-v9.png')||name.endsWith('-canon-v10.png')){
+      if(name.endsWith("-v8.png")||name.endsWith('-v9.png')||name.endsWith('-v10.png')){
         // New source cels may contain invisible RGB matte residue. The registered,
         // game-used atlas has hard alpha, with no translucent colored contour.
         const gc=cel.image.getContext("2d")!,rgba=gc.getImageData(0,0,cel.width,cel.height);

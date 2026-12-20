@@ -3,7 +3,7 @@ import type { CommandBuffer } from "./input";
 
 export const johnnyTechniques = {
   johnnyNailBullet: {
-    name: "Tusk ACT1: Dead Eye",
+    name: "My Nails Are Spinning!",
     family: 0,
     button: "light",
     nails: 1,

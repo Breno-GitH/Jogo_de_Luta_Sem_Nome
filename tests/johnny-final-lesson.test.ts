@@ -31,9 +31,9 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     q.ticks(35,{nailHeld:true});expect(q.s.ammo.spent).toBe(2);
     expect(q.a.state).toBe("idle");
   });
-  it("holding the initial shot is finite and never authorizes a second shot",()=>{
+  it("holding the initial command chooses one finite physical action without emitting ammunition",()=>{
     const q=setup();q.a.attack("johnnyNailBullet");q.ticks(60,{nailHeld:true});
-    expect(q.s.ammo.spent).toBe(1);expect(q.a.state).toBe("idle");
+    expect(q.s.ammo.spent).toBe(0);expect(q.s.shots).toHaveLength(0);expect(q.a.state).toBe("idle");
   });
   it("ACT2 supports three unique finite holes and refuses a fourth",()=>{
     const q=setup();[380,480,580,680].forEach(x=>spawnTrackingHole(q.a,x));

@@ -12,6 +12,7 @@ import { johnnySolid } from './johnny-powers';
 import { johnnyCommand } from './johnny-specials';
 import {newJohnnySpatialArsenal,type JohnnySpatialArsenal} from './johnny-spatial-arsenal';
 import {newJohnnyGyroArsenal,type JohnnyGyroArsenal} from './johnny-gyro-arsenal';
+import {johnnySpinningClawBox} from './johnny-act1';
 
 export interface SpinArtillery {
   id:number; cast:number; seed:JohnnyShot; x:number; y:number; targetX:number; targetY:number;
@@ -24,7 +25,8 @@ export interface JohnnyArsenal {
   spatial:JohnnySpatialArsenal;
   serial:number;
   plan:null|{move:string;cast:number;age:number;fired:number;aim:number;charged:boolean;
-    followAt:number;targetX:number;mode:'ground'|'sky'|'delayed';emergency:boolean;mounted:boolean};
+    followAt:number;targetX:number;mode:'ground'|'sky'|'delayed';emergency:boolean;mounted:boolean;
+    holding?:boolean;claw?:boolean;clawContact?:boolean;clawCut?:boolean};
   mortars:SpinArtillery[];
   contests:number;
 }
@@ -51,7 +53,7 @@ export function inputJohnnyArsenal(f:Fighter,i:InputFrame){
  const p=q.plan;
  if(p&&f.state==='attack'&&f.moveId===p.move&&p.cast===s.cast){
   if(p.age<6&&(i.up||i.down))p.aim=aim(f,i);
-  if(p.move==='johnnyNailBullet'&&b==='light'&&p.fired===1&&!p.followAt&&p.age>=9&&p.age<=22&&s.nails>0){
+   if(p.move==='johnnyNailBullet'&&!p.claw&&b==='light'&&p.fired===1&&!p.followAt&&p.age>=9&&p.age<=22&&s.nails>0){
    p.aim=aim(f,i);s.aim=p.aim;p.followAt=p.age+2;f.stateFrame=7;consume(f,'light');return true;
   }
   if(p.move==='johnnyGoldenDrill'&&i.down&&!p.charged&&p.age>=4&&p.age<=12&&f.meter>=12){p.charged=true;f.meter-=12;}
@@ -89,7 +91,18 @@ export function stepJohnnyArsenal(f:Fighter,m:Match){
   if(locked(f)||f.state!=='attack'||f.moveId!==p.move||p.cast!==s.cast)q.plan=null;
   else{
    p.age++;const o=point(f);
-   if(p.move==='johnnyNailBullet'&&(!p.fired&&p.age>=6||p.followAt&&p.age>=p.followAt&&p.fired===1)){
+   if(p.move==='johnnyNailBullet'&&!p.fired&&!p.mounted){
+    p.holding=!!f.input.nailHeld;
+    if(p.age===6&&p.holding)p.claw=true;
+   }
+   if(p.claw){
+    // Expose the correct preparation/contact/recovery phase to the shared clock,
+    // while this physical variant owns its longer active window.
+    f.stateFrame=p.age<8?Math.min(f.stateFrame,5):p.age<13?6:p.age-6;
+    const box=johnnySpinningClawBox(f);
+    if(box&&!p.clawContact&&m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:38,stun:19,blockstun:12,push:16,launch:0,rank:2,level:'mid',box,cancels:[],hitstop:4,kind:'johnnyNail'},`johnnySpinningClaw:${p.cast}`,box,f.facing))p.clawContact=true;
+   }
+   if(p.move==='johnnyNailBullet'&&!p.claw&&(!p.fired&&p.age>=6||p.followAt&&p.age>=p.followAt&&p.fired===1)){
     if(emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'nail',...o,previousX:o.x,previousY:o.y,
       ...deadEyeVector(f.facing,p.emergency?26:34,p.aim,p.mounted),direction:f.facing,life:p.emergency?11:45,
       arsenal:{type:'deadEye',budget:1,power:p.emergency?34:46,radius:p.emergency?10:6,contest:0,lastPulse:'',holdVx:0,emergency:p.emergency}}))p.fired++;

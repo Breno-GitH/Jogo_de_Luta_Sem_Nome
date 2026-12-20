@@ -17,7 +17,7 @@ describe('9.0 distinct projectile and artillery functions',()=>{
   expect(q.s.arsenal.mortars[0].targetX).toBe(q.a.x+(direction===-1?180:direction===1?620:430));expect(q.s.ammo.spent).toBe(1);
  });
  it.each([1,-1])('Dead Eye emits quickly, with a manual second independent aim, side %s',side=>{
-  const q=setup(side);expect(q.a.attack('johnnyNailBullet')).toBe(true);q.ticks(6,{nailHeld:true});expect(q.s.ammo.spent).toBe(1);
+  const q=setup(side);expect(q.a.attack('johnnyNailBullet')).toBe(true);q.ticks(6);expect(q.s.ammo.spent).toBe(1);
   expect(Math.abs(q.s.shots[0].vx)).toBe(34);q.ticks(5);q.step({up:true,pressed:['light']});q.ticks(3);
   expect(q.s.ammo.spent).toBe(2);expect(q.s.shots.some(s=>s.vy<0)).toBe(true);q.ticks(60,{nailHeld:true});expect(q.s.ammo.spent).toBe(2);
  });

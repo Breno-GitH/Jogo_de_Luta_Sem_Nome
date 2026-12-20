@@ -82,7 +82,7 @@ describe("Johnny with the real standard USB gamepad mapper", () => {
     }
     expect(q.a.moveId).toBe(id);
   });
-  it("holding gamepad light emits one fast precision shot without repeated inputs", () => {
+  it("holding gamepad light selects the physical cut without consuming a nail or repeating inputs", () => {
     const q = controller();
     q.step([13]);
     q.step([13, 15]);
@@ -92,9 +92,10 @@ describe("Johnny with the real standard USB gamepad mapper", () => {
       expect(i.pressed).not.toContain("light");
       expect(i.nailHeld).toBe(true);
     }
-    expect(q.a.johnny!.ammo.spent).toBe(1);
+    expect(q.a.johnny!.arsenal.plan?.claw).toBe(true);
+    expect(q.a.johnny!.ammo.spent).toBe(0);
     for (let t = 0; t < 3; t++) q.step();
-    expect(q.a.johnny!.ammo.spent).toBe(1);
+    expect(q.a.johnny!.ammo.spent).toBe(0);
     expect(q.disconnect().nailHeld).not.toBe(true);
   });
   it("down + dash executes grounded Glide and holding the button never repeats it", () => {

@@ -147,6 +147,7 @@ export const johnnyAnimations: AnimationData = {
     entrance: movement(1),
     johnnyNailBullet: attack("combat", 0, 7, 1, 14),
     arsenalDeadEye:cel('arsenal-shooting',[0,1,2,4,5],[3,3,2,6,11],false,9),
+    spinningClaw:cel('spatial-body',seq(0),[2,3,3,3,3,16],false,10),
     arsenalDeadEyeUp:cel('arsenal-shooting',[0,3,2,4,5],[3,3,2,6,11],false,9),
     arsenalMortar:cel('arsenal-shooting',[0,3,4,5],[6,6,6,12],false,9),
     arsenalCannon:cel('arsenal-shooting',seq(6),[9,9,2,7,7,11],false,9),
@@ -333,6 +334,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
   }
   const arsenal=f.johnny?.arsenal.plan;
   if(arsenal && f.state==='attack' && arsenal.cast===f.johnny!.cast && !f.johnny!.horse.castMounted){
+    if(arsenal.claw||arsenal.holding&&!arsenal.fired){a.update('spinningClaw');a.seekTick(arsenal.age);return;}
     const clip=arsenal.move==='johnnyNailBullet'?(arsenal.aim<0?'arsenalDeadEyeUp':'arsenalDeadEye'):arsenal.move==='johnnyNailBarrage'?'arsenalMortar':'arsenalCannon';
     a.update(clip);a.seekTick(arsenal.charged&&arsenal.age<34?Math.min(17,arsenal.age):f.stateFrame);return;
   }

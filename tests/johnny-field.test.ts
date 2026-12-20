@@ -53,7 +53,7 @@ describe("Johnny 6.0 — deterministic Spin Field and real ranged contact", () =
       expect(q.s.ammo.spent).toBe(1);
     },
   );
-  it("held J fires by frame seven and never repeats without a fresh press", () => {const q=setup();q.a.attack("johnnyNailBullet");q.ticks(5,{nailHeld:true});expect(q.s.ammo.spent).toBe(0);q.step({nailHeld:true});expect(q.s.ammo.spent).toBe(1);q.ticks(40,{nailHeld:true});expect(q.s.ammo.spent).toBe(1);});
+  it("held J chooses the physical Spinning Claw and never emits a nail", () => {const q=setup();q.a.attack("johnnyNailBullet");q.ticks(5,{nailHeld:true});expect(q.s.ammo.spent).toBe(0);q.step({nailHeld:true});expect(q.s.arsenal.plan?.claw).toBe(true);q.ticks(40,{nailHeld:true});expect(q.s.ammo.spent).toBe(0);expect(q.s.shots).toHaveLength(0);});
   it("releasing J launches promptly and interruption before launch costs zero", () => {
     for (const interrupt of [false, true]) {
       const q = setup();

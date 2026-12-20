@@ -1,5 +1,6 @@
 import { inputJohnnyResonance } from "./johnny-resonance";
 import { inputJohnnyArsenal } from './johnny-arsenal';
+import {johnnySpinningClawBox} from './johnny-act1';
 import {inputJohnnySpatialArsenal} from './johnny-spatial-arsenal';
 import {inputJohnnyGyroArsenal,johnnyArsenalSkin} from './johnny-gyro-arsenal';
 import { johnnyCommand } from "./johnny-specials";
@@ -400,7 +401,7 @@ export function driveJohnnyGlide(f: Fighter) {
   f.vy = 0;
 }
 /** Explicit allow-list. No beams, supers, grabs or giant waves can be cancelled by Golden Guard. */
-export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect, power = 40) {
+export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect, power = 40, lightOnly=false) {
   const knife = m.projectiles.find(
     (p) =>
       p.owner !== f.id &&
@@ -443,6 +444,7 @@ export function absorbJohnnyProjectile(m: Match, f: Fighter, volume: Rect, power
     const nail = enemy.johnny.shots.find(
       (p) =>
         eligible(p) && p.kind !== "infinite" &&
+        (!lightOnly||!['drill','mortarSeed','holeSeed'].includes(p.kind??'')&&(p.arsenal?.power??enemy.data.specialMoves?.[p.move]?.damage??enemy.data.moves[p.move]?.damage??Infinity)<=power) &&
         overlaps(volume, {
           x: Math.min(p.x, p.x + p.vx) - 5,
           y: p.y - 5,
@@ -463,6 +465,10 @@ export function interceptJohnnyProjectiles(m: Match) {
     if (!s) continue;
     const a = s.assist,
       g = s.gyro;
+    const claw=johnnySpinningClawBox(f),plan=s.arsenal.plan;
+    if(claw&&plan&&!plan.clawCut&&absorbJohnnyProjectile(m,f,claw,40,true)){
+      plan.clawCut=true;s.impacts.push({x:claw.x+claw.w/2,y:claw.y+claw.h/2,kind:"ricochet",life:8});
+    }
     if (
       !s.arsenal.gyro.visit && a.kind === "guard" &&
       !johnnyInterrupted(f) &&

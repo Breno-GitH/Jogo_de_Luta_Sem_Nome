@@ -5,6 +5,7 @@ import type { JohnnyShot } from "./johnny-team";
 /** Entry checks one usable nail, not a reservation for every possible follow-up. */
 export function johnnyEntryNails(f: Fighter, id: string, _reuse = false) {
   if (id === "johnnyInfiniteRotation") return 0;
+  if (id === "johnnyNailBullet" && f.input.nailHeld && f.johnny?.horse.phase!=="mounted") return 0;
   if (id === "johnnyTrackingHole" && (f.johnny?.powers.holes.some(h=>!h.contacts?.length) || f.johnny?.arsenal.spatial?.mines.some(h=>!h.contacted&&h.phase!=='spent')))
     return 0;
   if (id === "johnnyCrossfire") return 0;

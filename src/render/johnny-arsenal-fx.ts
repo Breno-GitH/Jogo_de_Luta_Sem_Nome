@@ -1,11 +1,16 @@
 import type {Fighter} from '../engine/combat';
 import {drawJohnnyHole,drawJohnnyNail} from './johnny-canon-fx';
 import {mortarBox} from '../engine/johnny-arsenal';
+import {johnnySpinningClawBox} from '../engine/johnny-act1';
 type Sheets=Map<string,HTMLImageElement|HTMLCanvasElement>;
 
 /** All origins and clocks come from the serialized simulation, never render-side hit events. */
 export function drawJohnnyArsenal(c:CanvasRenderingContext2D,f:Fighter,s:Sheets){
  const q=f.johnny?.arsenal;if(!q)return;
+ const claw=johnnySpinningClawBox(f);
+ if(claw){const age=q.plan!.age,x=f.x+f.facing*(age<10?43:64),y=f.y-52;
+  c.save();c.strokeStyle='#badde6';c.globalAlpha=.8;c.lineWidth=1;c.beginPath();c.ellipse(x,y,7,9,age*.25,0,Math.PI*1.5);c.stroke();c.restore();
+ }
  for(const h of q.spatial.mines){
   if(h.phase==='flight'){
    drawJohnnyNail(c,s,{...h.seed,x:h.x,y:h.y,vx:h.targetX-h.x,vy:0},h.age);continue;

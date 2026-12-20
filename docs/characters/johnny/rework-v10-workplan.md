@@ -25,6 +25,14 @@ Atendida a prioridade mais recente do usuário: descartar os primeiros rascunhos
 - 498 testes de Johnny passaram, além de TypeScript e uma build de revisão. O teste visual reproduziu seis ações nos dois lados com o motor real. Os 57 arquivos protegidos continuam idênticos. Ver relatório específico para os resultados finais de publicação.
 - Publicação concluída neste checkpoint: 2.572 testes gerais, cliente/servidor compilados, 54 PNGs conferidos no HTTP, 12 situações visuais na build publicada e 937 estados LAN correspondentes. [Relatório](rework-v10-fx-validation.md).
 
-Esta etapa não declara concluído todo o prompt 10.0. Ainda restam Spinning Claw, a reconstrução integral dos três comandos ACT3, as novas ordens canônicas de Gyro/Golden Skin por contato, poses e cooperação de cavalaria e a comparação de desempenho 9.0/10.0. Os rascunhos corporais não aprovados não foram integrados; continuam arquivados na pasta de trabalho ignorada.
+Esta etapa não declara concluído todo o prompt 10.0. Ainda restam a reconstrução integral dos três comandos ACT3, as novas ordens canônicas de Gyro/Golden Skin por contato, poses e cooperação de cavalaria e a comparação de desempenho 9.0/10.0.
+
+## Checkpoint — ACT1 / Spinning Claw
+
+Segurar J antes da emissão de My Nails Are Spinning seleciona um corte físico curto. O golpe funciona com zero unhas, não emite projétil, pode ser defendido e pode errar por distância. A janela física coincide com o relógio de contato e o corte pode interceptar apenas um projétil leve elegível; não anula beams ou Supers. O tiro de toque e a variante montada paga continuam disponíveis.
+
+A primeira linha de `spatial-body-v10.png` está integrada: seis poses próprias de antecipação, corte e recuperação, registradas na escala anatômica de 74px, sem substituir PNGs recebidos. As outras três linhas ficam reservadas ao ACT3 e ainda não são usadas. O atlas é original e sua procedência/prompt constam em `art/johnny10/body-provenance.json`.
+
+Validação desta fonte: 514 testes de Johnny aprovados; TypeScript aprovado; build de revisão aprovada; navegador real com corte e tentativa fora de alcance nos dois lados, 20 capturas e nenhuma exceção. A folha preparada tem alpha binário, sem matte colorido detectado. Evidências em [act1-validation.md](rework-v10-act1-validation.md). Isso não substitui a validação LAN final das etapas ainda pendentes.
 
 Os IDs existentes continuam como identificadores de protocolo. Isso não autoriza apenas renomear as mecânicas restantes. A mudança deverá ocorrer nas ações, trajetórias, corpos expostos, sprites e interações reais.

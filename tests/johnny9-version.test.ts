@@ -11,7 +11,7 @@ function version(changed='',crlf=false){
  return output.match(/ENGINE_VERSION = "([^"]+)"/)![1];
 }
 describe('Johnny 9.0 LAN compatibility fingerprint',()=>{
- it.each(['src/engine/johnny-arsenal.ts','src/engine/johnny-spatial-arsenal.ts','src/engine/johnny-gyro-arsenal.ts'])(
+ it.each(['src/engine/johnny-arsenal.ts','src/engine/johnny-act1.ts','src/engine/johnny-spatial-arsenal.ts','src/engine/johnny-gyro-arsenal.ts'])(
   'a gameplay change in %s changes the advertised engine version',file=>{
    const before=version();expect(version(file)).not.toBe(before);expect(before).toHaveLength(24);
   });
