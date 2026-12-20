@@ -15,7 +15,7 @@ describe('9.0 independent clocks and safe lifecycle boundaries',()=>{
   });
  it('a scheduled mine chain keeps its remaining delay across Time Stop, not the global wall clock',()=>{
   const q=arsenalCase(),first=preparedMine(q,'ambush',-1),second=preparedMine(q,'ambush',1);
-  q.a.attack('johnnyTrackingHole');q.ticks(5);q.step({direction:1,pressed:['medium']});q.ticks(3);
+  q.step({up:true,direction:1,pressed:['light']});q.ticks(3);
   expect(first.phase).toBe('warning');expect(second.phase).toBe('ready');expect(q.sp.chain).toHaveLength(1);
   q.m.temporal.activate(1);const saved=JSON.stringify(q.sp.chain);q.ticks(35);expect(JSON.stringify(q.sp.chain)).toBe(saved);
   q.m.temporal.finish();q.step();expect(second.phase).toBe('ready');q.ticks(24);expect(second.phase).not.toBe('ready');
@@ -27,6 +27,7 @@ describe('9.0 independent clocks and safe lifecycle boundaries',()=>{
  });
  it('two fresh recursive orders preserve one paid ID, consume Spin and refuse a fourth transport',()=>{
   const q=arsenalCase();q.a.attack('johnnyCrossfire');q.ticks(35);q.s.shots=[];const o=q.sp.omni!;
+  o.selected=o.exits.findIndex(id=>q.s.field.exits.find(e=>e.id===id)?.role==='reverse');expect(o.selected).toBeGreaterThanOrEqual(0);
   emitJohnnyNail(q.a,{move:'johnnyNailBullet',kind:'nail',cast:q.s.cast,x:o.entryX-12,y:o.entryY,previousX:o.entryX-30,previousY:o.entryY,vx:20,vy:0,direction:1,life:90});
   const original=q.s.shots.pop()!,id=original.id,spent=q.s.ammo.spent;
   expect(transportArsenalNail(q.a,original,{x:o.entryX-20,y:o.entryY-5,w:30,h:10})).toBe(true);q.ticks(10);

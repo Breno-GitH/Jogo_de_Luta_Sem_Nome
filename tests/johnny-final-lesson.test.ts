@@ -41,12 +41,12 @@ describe("The Final Lesson — real resource and spatial decisions",()=>{
     expect(new Set(q.s.powers.holes.map(h=>h.id)).size).toBe(3);
     q.ticks(440);expect(q.s.powers.holes).toHaveLength(0);
   });
-  it("holding J during Hunting Ground creates another paid seed instead of reactivating a hole",()=>{
+  it("holding J in prepared Upper Half cannot manufacture extra terrain or ammunition",()=>{
     const q=setup();spawnTrackingHole(q.a,420,undefined,true);
     q.a.attack("johnnyTrackingHole");q.ticks(36,{nailHeld:true});q.ticks(40);
-    expect(q.s.ammo.spent).toBe(1);expect(q.s.powers.holes.length+q.s.arsenal.spatial.mines.length).toBe(2);
+    expect(q.s.ammo.spent).toBe(0);expect(q.s.powers.holes.length+q.s.arsenal.spatial.mines.length).toBe(1);
   });
-  it.each([1,-1])("four ACT3 exits persist and accept a manual second route, side %s",side=>{
+  it.each([1,-1])("three moving ACT3 origins persist and accept a manual second route, side %s",side=>{
 R.omniContract(side,"heavy");
 });
   it("a real portal entrance routes one paid ID with decreasing life and bounded transports",()=>{

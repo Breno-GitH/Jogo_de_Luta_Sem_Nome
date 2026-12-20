@@ -1,6 +1,7 @@
 import { inputJohnnyResonance } from "./johnny-resonance";
 import { inputJohnnyArsenal } from './johnny-arsenal';
 import {johnnySpinningClawBox} from './johnny-act1';
+import {johnnyBodyCast} from './johnny-act3';
 import {inputJohnnySpatialArsenal} from './johnny-spatial-arsenal';
 import {inputJohnnyGyroArsenal,johnnyArsenalSkin} from './johnny-gyro-arsenal';
 import { johnnyCommand } from "./johnny-specials";
@@ -101,12 +102,12 @@ export function rememberJohnnyMiss(f: Fighter, p: JohnnyShot) {
   t.recent.push({ nail: { ...p }, life: 70 });
   if (t.recent.length > 3) t.recent.shift();
 }
-export function validJohnnyPortal(f: Fighter, x: number, y: number) {
+export function validJohnnyPortal(f: Fighter, x: number, y: number, range=520) {
   const m = f.match!;
   if (
     x < 45 ||
     x > 1235 ||
-    Math.abs(x - f.x) > 520 ||
+    Math.abs(x - f.x) > range ||
     !hasMainFloor(m.arena, x)
   )
     return false;
@@ -466,6 +467,11 @@ export function interceptJohnnyProjectiles(m: Match) {
     const a = s.assist,
       g = s.gyro;
     const claw=johnnySpinningClawBox(f),plan=s.arsenal.plan;
+    const body=johnnyBodyCast(f);
+    if(body&&f.moveId==='johnnyWormhole'&&body.age>=6&&body.age<20&&!body.cut&&!m.temporal.isFrozen(f.id)&&
+      absorbJohnnyProjectile(m,f,{x:f.x-22,y:f.y-55,w:44,h:55},60,true)){
+      body.cut=true;s.impacts.push({x:f.x,y:f.y-25,kind:'ricochet',life:10});
+    }
     if(claw&&plan&&!plan.clawCut&&absorbJohnnyProjectile(m,f,claw,40,true)){
       plan.clawCut=true;s.impacts.push({x:claw.x+claw.w/2,y:claw.y+claw.h/2,kind:"ricochet",life:8});
     }

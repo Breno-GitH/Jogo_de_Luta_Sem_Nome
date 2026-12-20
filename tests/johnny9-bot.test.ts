@@ -29,9 +29,9 @@ describe('9.0 Johnny-only BOT observes and orders the actual arsenal',()=>{
   const q=setup();q.b.x=1100;q.a.attack('johnnyNailBarrage');q.ticks(6,{direction:1});q.step({direction:1,pressed:['medium']});q.ticks(5,{direction:1});q.ticks(50);q.b.x=q.s.arsenal.mortars[0].x;q.s.nails=0;
   const i=q.tactic()!;expect(i.input.up).toBe(true);expect(i.input.pressed).toEqual(['medium']);q.step(i.input);expect(q.s.arsenal.mortars[0].phase).toBe('warning');
  });
- it('mine activation follows the delayed public position, not the opponent current private decision',()=>{
-  const q=setup();q.a.input={...neutral(),down:true};q.a.attack('johnnyTrackingHole');q.ticks(65);const h=q.s.arsenal.spatial.mines[0];q.b.x=h.x;
-  expect(q.tactic(q.view(1100))).toBeUndefined();const i=q.tactic(q.view(h.x))!;expect(i.input.pressed).toEqual(['light']);expect(i.input.up).toBe(true);
+ it('surface activation follows the delayed public position, not the opponent private decision',()=>{
+  const q=setup();q.a.attack('johnnyNailBarrage');q.ticks(8);q.step({pressed:['medium']});q.ticks(50);const h=q.s.arsenal.mortars[0];q.b.x=h.x;
+  expect(h.phase).toBe('waiting');expect(q.tactic(q.view(1100))).toBeUndefined();const i=q.tactic(q.view(h.x))!;expect(i.input.pressed).toEqual(['medium']);expect(i.input.up).toBe(true);
  });
  it('Shell retaliation selects an actual independent origin and pays another nail on emission',()=>{
   const q=setup();q.b.x=610;q.a.attack('johnnyWormhole');q.ticks(10);const i=q.tactic()!;expect(i.input.pressed).toEqual(['heavy']);q.step(i.input);q.ticks(15);

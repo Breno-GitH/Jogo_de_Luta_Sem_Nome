@@ -17,7 +17,7 @@ const layouts: Record<
     rowTargets?: number[];
   }
 > = {
-  "johnny/spatial-body-v10.png": {rows:4,usedRows:1,columns:6,reference:0,target:74},
+  "johnny/spatial-body-v10.png": {rows:4,columns:6,reference:0,target:74},
   // Separate original cels for physical nails and surface/body openings.
   "johnny/nails-canon-v10.png": {rows:2,columns:6,reference:0,target:10,rowTargets:[10,14],effect:true},
   "johnny/holes-canon-v10.png": {rows:2,columns:6,reference:0,target:12,rowTargets:[12,68],effect:true},
@@ -224,6 +224,12 @@ export function prepareJohnnySheet(name: string, image: HTMLImageElement) {
       c.beginPath();
       c.rect(x * width, y * height, width, height);
       c.clip();
+      if(name==='johnny/spatial-body-v10.png'&&y>=2){
+        // Authored fragments have their own roots: sleeve at left; torso at waist.
+        const w=Math.round(cel.width*scale),h=Math.round(cel.height*scale);
+        c.drawImage(cel.image,x*width+128-(y===3?35:0),y*height+(y===2?128-Math.floor(h/2):pivotY-h),w,h);
+        c.restore();return;
+      }
       c.drawImage(
         cel.image,
         x * width + width / 2 - Math.round((layout.effect?cel.width/2:cel.pivot) * scale),

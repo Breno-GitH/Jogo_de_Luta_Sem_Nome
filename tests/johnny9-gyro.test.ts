@@ -51,7 +51,7 @@ describe('9.0 independent tactical Gyro and earned tea cover',()=>{
  it('safe haven cover survives voluntarily ending tea and can support another special',()=>{
   const q=setup();q.s.nails=3;q.a.attack('johnnyTea');q.ticks(20,{nailHeld:true});const ball=q.s.powers.balls.find(b=>b.arsenal?.mode==='shelter')!;expect(ball).toBeDefined();const life=ball.arsenal!.life;
   q.step({direction:-1});q.ticks(9);expect(q.s.reload.phase).toBe('off');expect(ball.arsenal).toBeDefined();expect(q.a.attack('johnnyTrackingHole')).toBe(true);q.ticks(14);
-  expect(ball.arsenal!.life).toBeLessThan(life);expect(q.s.arsenal.spatial.mines).toHaveLength(1);expect(q.s.nails).toBeLessThanOrEqual(10);
+  expect(ball.arsenal!.life).toBeLessThan(life);expect(q.s.arsenal.spatial.upper).not.toBeNull();expect(q.s.arsenal.spatial.mines).toHaveLength(0);expect(q.s.nails).toBeLessThanOrEqual(10);
  });
  it('short tea recovers only completed intervals; full held tea preserves capped healing',()=>{
   const q=setup();q.s.nails=0;q.a.health-=200;q.a.attack('johnnyTea');q.ticks(13,{nailHeld:true});expect(q.s.nails).toBe(0);q.ticks(1,{nailHeld:true});expect(q.s.nails).toBe(1);q.step({direction:-1});q.ticks(10);expect(q.s.nails).toBe(1);expect(q.a.health).toBe(q.a.data.health-200);

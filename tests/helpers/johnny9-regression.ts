@@ -9,6 +9,7 @@ import {johnnySpatialBodyHurtboxes,johnnyNetworkHurtboxes} from '../../src/engin
 import {gyroReleaseHand,ballHome} from '../../src/engine/johnny-powers';
 import {canJohnnyFollow} from '../../src/engine/johnny-combos';
 import {Bot} from '../../src/engine/bot';
+import {legacyTerrain} from './johnny-legacy-terrain';
 
 /** Shared engine harness for migrated 3.0–8.1 contracts. These are real simulation
  * steps, not renderer events. Each old case retains its own resource/geometry checks. */
@@ -23,10 +24,8 @@ export function arsenalCase(side=1,mounted=false,mode:'classico'|'interativo'='c
 }
 type Case=ReturnType<typeof arsenalCase>;
 export function preparedMine(q:Case,type:'ambush'|'pursuit'|'relay'|'vertical'='ambush',direction:1|-1|0=0){
- q.a.setState('idle');q.a.input={...neutral(),down:type==='ambush',up:type==='vertical',nailHeld:true};
- expect(q.a.attack('johnnyTrackingHole')).toBe(true);
- if(type==='relay')q.step({direction,pressed:['heavy'],nailHeld:true});
- q.ticks(type==='relay'?12:13,{direction,down:type==='ambush',up:type==='vertical',nailHeld:true});q.ticks(45);
+ q.a.setState('idle');q.a.input=neutral();expect(q.a.attack('johnnyNailBarrage')).toBe(true);q.ticks(13);
+ const a=q.s.arsenal.mortars.pop()!;expect(a).toBeDefined();legacyTerrain(q.a,a.seed,type,q.a.x+q.a.facing*(direction<0?110:direction>0?520:300));q.ticks(45);
  const h=q.sp.mines.at(-1)!;expect(h).toBeDefined();expect(h.phase).toBe(type==='pursuit'?'active':'ready');return h;
 }
 export function mortarRegion(direction:number){
@@ -64,15 +63,15 @@ export function mineContract(side=1,type:'ambush'|'pursuit'|'relay'|'vertical'='
 }
 export function mineChain(){
  const q=arsenalCase(),one=preparedMine(q,'ambush',-1),two=preparedMine(q,'ambush',1);
- q.a.attack('johnnyTrackingHole');q.ticks(5);q.step({direction:1,pressed:['medium']});
+ q.step({up:true,direction:1,pressed:['light']});
  const starts:number[]=[];for(let t=0;t<80;t++){q.step();if(one.phase==='warning'&&!starts.length)starts.push(t);if(two.phase==='warning'&&starts.length===1)starts.push(t);}
  expect(starts).toHaveLength(2);expect(starts[1]-starts[0]).toBeGreaterThanOrEqual(20);
  expect(q.s.ammo.spent).toBe(2);expect(q.m.cinematicActive).toBe(false);expect(q.b.state).not.toBe('grabbed');
 }
 export function shellContract(side=1,prepared=false,button:Button='light'){
  const q=arsenalCase(side);const h=prepared?preparedMine(q,'relay'):undefined;
- const before=q.s.ammo.spent;q.a.input=neutral();expect(q.a.attack('johnnyWormhole')).toBe(true);q.ticks(5);
- expect(q.s.ammo.spent).toBe(before);q.ticks(5);expect(q.s.ammo.spent).toBe(before+(prepared?0:1));
+ const before=q.s.ammo.spent;q.a.input=neutral();expect(q.a.attack('johnnyWormhole')).toBe(true);q.ticks(3);
+ expect(q.s.ammo.spent).toBe(before);q.ticks(7);expect(q.s.ammo.spent).toBe(before+(prepared?0:1));
  const cut=johnnyShellMask(q.a)!;expect(cut).toBeDefined();expect(q.a.invulnerable).toBe(false);
  const remaining=johnnySpatialBodyHurtboxes(q.a,[{x:q.a.x-36,y:q.a.y-70,w:73,h:65}]);
  expect(remaining.length).toBeGreaterThan(0);expect(remaining.some(b=>overlaps(b,cut))).toBe(false);
@@ -97,12 +96,12 @@ export function shellInterruption(){
  q.ticks(7);expect(q.a.health).toBeLessThan(q.a.data.health);expect(q.sp.remotes).toHaveLength(0);expect(q.s.ammo.spent).toBe(1);
 }
 export function omniContract(side=1,button:Button='medium'){
- const q=arsenalCase(side);q.a.attack('johnnyCrossfire');q.ticks(9);expect(q.sp.omni!.exits).toHaveLength(4);
- expect(q.s.ammo.spent).toBe(0);q.ticks(9);expect(q.sp.remotes[0].fired).toBe(false);q.ticks(17);
- expect(q.s.ammo.spent).toBe(1);expect(q.a.state).toBe('idle');const o=q.sp.omni!,life=o.life;
- expect(q.a.attack('stand_light')).toBe(true);q.step({up:true,pressed:[button]});expect(q.a.moveId).toBe('stand_light');
+ const q=arsenalCase(side);q.a.attack('johnnyCrossfire');q.ticks(9);expect(q.sp.omni!.exits).toHaveLength(3);
+ expect(q.s.ammo.spent).toBe(1);q.step({pressed:['light']});expect(q.sp.remotes[0].fired).toBe(false);q.ticks(25);
+ expect(q.s.ammo.spent).toBe(2);expect(q.a.state).toBe('idle');const o=q.sp.omni!,life=o.life;
+ expect(q.a.attack('stand_light')).toBe(true);q.ticks(25);q.step({up:true,pressed:[button]});expect(q.a.state).toBe('idle');
  const r=q.sp.remotes.at(-1)!;expect(r.fired).toBe(false);expect(o.orders).toBe(2);expect(o.life).toBeLessThan(life);
- for(let t=0;t<45&&!r.resolved;t++)q.step();expect(q.s.ammo.spent).toBe(2);expect(r.fired).toBe(true);expect(q.m.capture).toBeUndefined();
+ for(let t=0;t<45&&!r.resolved;t++)q.step();expect(q.s.ammo.spent).toBe(3);expect(r.fired).toBe(true);expect(q.m.capture).toBeUndefined();
  q.ticks(260);expect(q.sp.omni).toBeNull();expect(q.s.field.exits).toHaveLength(0);
 }
 export function routeContract(button:Button='light',mode:'classico'|'interativo'='classico'){
@@ -126,8 +125,8 @@ export function relayContract(){
  q.step();expect(q.s.shots.find(p=>p.id===id)?.life).toBeLessThan(40);q.ticks(100);expect(q.s.shots).toHaveLength(0);expect(h.relayUses).toBeLessThanOrEqual(2);
 }
 export function phantomFeint(){
- const q=arsenalCase();q.a.attack('johnnyCrossfire');q.ticks(17);q.step({pressed:['dash']});q.ticks(20);
- expect(q.sp.feints).toBe(1);expect(q.s.ammo.spent).toBe(0);expect(q.b.health).toBe(q.b.data.health);expect(q.a.x).toBe(220);
+ const q=arsenalCase();q.a.attack('johnnyCrossfire');q.ticks(9);q.step({pressed:['light']});q.ticks(3);q.step({pressed:['dash']});q.ticks(20);
+ expect(q.sp.feints).toBe(1);expect(q.s.ammo.spent).toBe(1);expect(q.b.health).toBe(q.b.data.health);expect(q.a.x).toBe(220);
  q.ticks(260);expect(q.sp.omni).toBeNull();expect(q.sp.remotes).toHaveLength(0);
 }
 export function gyroOrder(button:Button='medium',side=1){

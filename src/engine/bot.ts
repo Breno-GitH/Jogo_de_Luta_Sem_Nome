@@ -398,12 +398,12 @@ export class Bot {
     if (self.johnny) {
       const team = self.johnny;
       const terrain=team.arsenal.spatial.mines;
-      const prepared = terrain.some(h=>h.phase==='ready') || team.powers.holes.some(h => h.ready) || !!team.tactics.mark;
+      const prepared = terrain.some(h=>h.phase==='ready') || team.arsenal.mortars.some(h=>h.surface&&!h.hit&&h.life>25) || team.powers.holes.some(h => h.ready) || !!team.tactics.mark;
       // Plans use the same delayed public observation as the rest of the BOT.
       // Resource checks concern its own team; no opponent input is inspected.
       const beamVisible=match.beams.some(b=>b.owner!==self.id&&b.state==='active'&&b.age>=this.profile.reaction);
       if(beamVisible){
-        if(prepared&&distance<520&&self.canStartSpecial('johnnyWormhole')){
+        if((prepared||team.nails>0)&&self.canStartSpecial('johnnyWormhole')){
           this.lastDecision='usar Shell preparado contra beam percebido';return this.command([2,4],'medium',self);
         }
         return this.choose({direction:away,down:false,pressed:[]},'defender beam enquanto busca janela legítima');
@@ -430,7 +430,7 @@ export class Bot {
       if (distance >= 180 && this.chance(this.profile.special * 1.8)) {
         const choice = this.random();
         let id = "johnnyNailBullet", pattern = [2,6], button: Button = "light";
-        if (team.nails && terrain.length+team.powers.holes.length<3 && choice < .25) {
+        if (team.nails && choice < .25) {
           id = "johnnyTrackingHole"; pattern = [2,4];
         } else if (team.nails && prepared && !team.arsenal.spatial.omni && choice < .45) {
           id = "johnnyCrossfire"; pattern = [2,4]; button = "heavy";

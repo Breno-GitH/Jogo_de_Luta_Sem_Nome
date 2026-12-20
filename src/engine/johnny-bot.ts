@@ -38,6 +38,9 @@ export function johnnyBotTactic(m:Match,f:Fighter,e:Observation|undefined,profil
   const direction=(d<210?-f.facing:d>470?f.facing:0) as 1|-1|0;
   return frame({direction,up:e.airborne,nailHeld:s.nails>=4&&sp.mines.length+s.powers.holes.length<3},'preparar terreno sem criar crédito de unha');
  }
+ if(sp.upper&&sp.upper.age>=9+sp.upper.orders*13&&sp.upper.age<sp.upper.returnAt&&sp.upper.orders<3&&s.nails>0){
+  return frame({down:!e.airborne&&e.state==='crouch',pressed:[d>260?'heavy':'light']},'escolher manifestação ACT3 com unha paga');
+ }
  if(sp.shell&&sp.shell.age>=10&&sp.shell.age<=20&&sp.shell.orders===0&&s.nails>0){
   const button=e.airborne?'medium':d<480&&d>260?'heavy':'light';
   return frame({pressed:[button]},'solicitar resposta manual de Shell por outra origem');
@@ -47,7 +50,8 @@ export function johnnyBotTactic(m:Match,f:Fighter,e:Observation|undefined,profil
  const mine=sp.mines.find(h=>h.phase==='ready'&&h.type!=='relay'&&Math.abs(h.x-e.x)<(h.type==='vertical'?90:65));
  if(mine&&!sp.omni)return frame({up:true,pressed:['light']},'ativar mina após aproximação visível');
  const o=sp.omni;
- if(o?.formed&&o.orders<3&&o.age-o.lastOrder>=18&&s.nails>0&&!sp.remotes.some(r=>!(r.resolved??r.fired)&&!r.feint)){
+ if(o?.formed&&o.orders<3&&o.age-o.lastOrder>=18&&s.nails>0&&
+  (!o.moving||f.state!=='attack'||f.moveId==='johnnyCrossfire')&&!sp.remotes.some(r=>!(r.resolved??r.fired)&&!r.feint)){
   const button=e.airborne?'medium':d<470&&d>260?'heavy':'light';
   return frame({up:true,pressed:[button]},'escolher uma saída independente do arsenal');
  }

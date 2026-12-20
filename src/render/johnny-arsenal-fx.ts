@@ -22,8 +22,16 @@ export function drawJohnnyArsenal(c:CanvasRenderingContext2D,f:Fighter,s:Sheets)
   if(h.type==='vertical'&&h.phase==='active')drawJohnnyHole(c,s,h.x,h.y-55,h.age+8,false,life,1.15);
  }
  const shell=q.spatial.shell;
- if(shell&&shell.age>=5&&shell.age<30)drawJohnnyHole(c,s,f.x,f.y-48,shell.age-5,false,30-shell.age,1.1);
+ const body=q.spatial.upper??shell;
+ if(body&&body.age>=3){const end=body.returnAt??27;
+  drawJohnnyHole(c,s,f.x,f.y-24,body.age-3,false,Math.max(0,end+11-body.age),.7);
+  if(body.escape&&!body.escaped)drawJohnnyHole(c,s,body.escape.x,body.escape.y-24,body.age,false,30,.7);
+ }
  const omni=q.spatial.omni;
+ if(omni?.moving){const r=q.spatial.remotes.find(r=>!r.feint&&r.move==='johnnyCrossfire');
+  if(r)drawJohnnyHole(c,s,f.x,f.y-24,r.age,false,Math.max(0,25-r.age),.7);
+  else if(omni.bodyReturn)drawJohnnyHole(c,s,f.x,f.y-24,20,false,13-omni.bodyReturn,.7);
+ }
  if(omni?.formed)drawJohnnyHole(c,s,omni.entryX,omni.entryY,omni.age,false,omni.life,.85);
  for(const a of q.mortars){
   if(a.phase==='flight'){

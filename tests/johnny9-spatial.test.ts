@@ -7,6 +7,7 @@ import {johnnyShellMask,transportArsenalNail,phantomMineBox} from '../src/engine
 import {johnnySpatialBodyHurtboxes} from '../src/engine/johnny-network';
 import {emitJohnnyNail} from '../src/engine/johnny-ammo';
 import {spawnTrackingHole} from '../src/engine/johnny-powers';
+import {legacyTerrain} from './helpers/johnny-legacy-terrain';
 function setup(side=1){
  const m=new Match(characters.johnny,{training:true,arenaId:'dojo',arenaMode:'classico'},characters.goku);m.phase='fight';
  const [a,b]=m.fighters;a.x=side===1?230:1050;b.x=a.x+side*620;a.facing=side;b.facing=-side;a.meter=100;
@@ -15,18 +16,17 @@ function setup(side=1){
  return{m,a,b,s:a.johnny!,q:a.johnny!.arsenal.spatial,step,ticks};
 }
 function mine(q:ReturnType<typeof setup>,type:'pursuit'|'ambush'|'vertical'|'relay'='ambush',distance=300){
- q.a.setState('idle');q.a.input={...neutral(),down:type==='ambush',up:type==='vertical',nailHeld:true};
- expect(q.a.attack('johnnyTrackingHole')).toBe(true);q.q.minePlan!.targetX=q.a.x+q.a.facing*distance;q.q.minePlan!.type=type;
- q.ticks(13,{nailHeld:true,direction:(distance<250?-q.a.facing:distance>400?q.a.facing:0) as 1|-1|0});q.ticks(52);return q.q.mines.at(-1)!;
+ q.a.setState('idle');q.a.input=neutral();expect(q.a.attack('johnnyNailBarrage')).toBe(true);q.ticks(13);
+ const a=q.s.arsenal.mortars.pop()!;legacyTerrain(q.a,a.seed,type,q.a.x+q.a.facing*distance);q.ticks(52);return q.q.mines.at(-1)!;
 }
 describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>{
- it.each([-1,0,1] as const)('Minefield accepts the actual preparation direction %s after a back motion',direction=>{
-  const q=setup();q.a.input={...neutral(),direction:-1};q.a.attack('johnnyTrackingHole');q.ticks(13,{direction});
-  expect(q.q.mines[0].targetX).toBe(q.a.x+(direction===-1?110:direction===1?520:300));
+ it.each([-1,0,1] as const)('ACT2 accepts the actual preparation direction %s after a back motion',direction=>{
+  const q=setup();q.a.input={...neutral(),direction:-1};q.a.attack('johnnyNailBarrage');q.ticks(13,{direction});
+  expect(q.s.arsenal.mortars[0].targetX).toBe(q.a.x+(direction===-1?180:direction===1?620:430));
  });
  it.each([1,-1])('physical mine seed pays one nail, travels before formation and survives another attack, side %s',side=>{
-  const q=setup(side);q.a.attack('johnnyTrackingHole');q.ticks(13);expect(q.s.ammo.spent).toBe(1);expect(q.q.mines[0].phase).toBe('flight');expect(q.b.health).toBe(q.b.data.health);
-  q.ticks(30);q.a.attack('johnnyNailBullet');q.ticks(15);expect(q.q.mines).toHaveLength(1);expect(q.s.ammo.spent).toBe(2);
+  const q=setup(side);q.a.attack('johnnyNailBarrage');q.ticks(13);expect(q.s.ammo.spent).toBe(1);expect(q.s.arsenal.mortars[0].phase).toBe('flight');expect(q.b.health).toBe(q.b.data.health);
+  q.ticks(30);q.a.attack('johnnyNailBullet');q.ticks(15);expect(q.s.arsenal.mortars).toHaveLength(1);expect(q.s.ammo.spent).toBe(2);
  });
  it('Ambush waits for a manual order, warns, contacts once and never gives ammunition',()=>{
   const q=setup(),h=mine(q);expect(h.phase).toBe('ready');const life=h.life;q.b.x=h.x;q.b.y=q.b.groundY;
@@ -42,7 +42,7 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
  it('manual chain keeps the chosen reverse order, spaces warnings and preserves lifetime/contact limits',()=>{
   const q=setup(),first=mine(q,'ambush',200),second=mine(q,'ambush',450);const firstLife=first.life;
   q.step({up:true,direction:-1,pressed:['light']});expect(second.phase).toBe('warning');expect(first.phase).toBe('ready');
-  q.ticks(35);q.a.input={...neutral()};q.a.attack('johnnyTrackingHole');q.ticks(6);q.step({pressed:['medium'],direction:-1});
+  q.ticks(35);q.step({up:true,pressed:['light'],direction:1});
   expect(q.q.chain.length).toBeGreaterThan(0);expect(first.life).toBeLessThan(firstLife);q.ticks(100);expect(first.activations).toBeLessThanOrEqual(2);expect(second.activations).toBeLessThanOrEqual(2);
  });
  it('physical Steel Ball contact infuses a waiting trap once; an absent ball cannot do so',()=>{
@@ -57,7 +57,7 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
  it.each([1,-1])('Shell removes only the visible upper body and expires, side %s',side=>{
   const q=setup(side);q.a.attack('johnnyWormhole');q.ticks(8);const mask=johnnyShellMask(q.a)!;expect(mask).toBeDefined();expect(q.s.ammo.spent).toBe(1);
   const boxes=johnnySpatialBodyHurtboxes(q.a,[{x:q.a.x-36,y:q.a.y-70,w:73,h:65}]);
-  expect(boxes).toEqual([{x:q.a.x-36,y:q.a.y-25,w:73,h:20}]);expect(q.a.invulnerable).toBe(false);expect(q.q.remotes).toHaveLength(0);
+  expect(boxes).toEqual([{x:q.a.x-36,y:q.a.y-32,w:73,h:27}]);expect(q.a.invulnerable).toBe(false);expect(q.q.remotes).toHaveLength(0);
   q.ticks(28);expect(johnnyShellMask(q.a)).toBeUndefined();expect(q.a.state).not.toBe('grabbed');
  });
  it('prepared Shell needs no extra self shot; manual retaliation still buys a distinct nail',()=>{
@@ -76,25 +76,25 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
   const q=setup();q.a.setState('hitstun');q.a.stun=20;expect(q.a.attack('johnnyWormhole')).toBe(false);q.ticks(30);q.a.attack('johnnyWormhole');q.ticks(10);q.step({pressed:['medium']});expect(q.q.remotes).toHaveLength(1);
   const spent=q.s.ammo.spent;q.a.setState('hitstun');q.a.stun=30;q.ticks(25);expect(q.q.remotes).toHaveLength(0);expect(q.s.ammo.spent).toBe(spent);expect(johnnyShellMask(q.a)).toBeUndefined();
  });
- it('Omnidirectional Execution leaves four finite fixed exits and a paid warned shot after Johnny recovers',()=>{
-  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(9);expect(q.q.omni!.exits).toHaveLength(4);expect(q.s.ammo.spent).toBe(0);q.ticks(9);expect(q.q.remotes).toHaveLength(1);expect(q.s.ammo.spent).toBe(0);
-  q.ticks(14);expect(q.s.ammo.spent).toBe(1);expect(q.a.state).toBe('idle');expect(q.q.omni).not.toBeNull();q.a.attack('stand_light');q.step({up:true,pressed:['medium']});expect(q.q.remotes.some(r=>r.aim===1)).toBe(true);
+ it('three finite moving origins wait for a manual warned shot and survive a normal attack',()=>{
+  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(9);expect(q.q.omni!.exits).toHaveLength(3);expect(q.s.ammo.spent).toBe(1);q.ticks(9);expect(q.q.remotes).toHaveLength(0);
+  q.ticks(14);expect(q.a.state).toBe('idle');expect(q.q.omni).not.toBeNull();q.a.attack('stand_light');q.ticks(25);q.step({up:true,pressed:['medium']});expect(q.q.remotes.some(r=>r.part==='hand')).toBe(true);q.ticks(14);expect(q.s.ammo.spent).toBe(2);
   q.ticks(260);expect(q.q.omni).toBeNull();expect(q.s.field.exits).toHaveLength(0);
  });
  it('a manually cancelled Phantom Hand feints, never hits and never consumes a nail',()=>{
-  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(17);q.step({pressed:['dash']});expect(q.q.feints).toBe(1);q.ticks(25);expect(q.s.ammo.spent).toBe(0);expect(q.b.health).toBe(q.b.data.health);
+  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(9);q.step({pressed:['light']});q.ticks(3);q.step({pressed:['dash']});expect(q.q.feints).toBe(1);q.ticks(25);expect(q.s.ammo.spent).toBe(1);expect(q.b.health).toBe(q.b.data.health);
  });
  it('an active network cannot be refreshed for free to reset its three orders',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(35);expect(q.a.canStartSpecial('johnnyCrossfire')).toBe(false);q.ticks(220);expect(q.a.canStartSpecial('johnnyCrossfire')).toBe(true);
  });
  it('losing the last nail before a remote release resolves dry and never retries after a later reload',()=>{
-  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(18);q.s.nails=0;q.ticks(13);const r=q.q.remotes[0];expect(r.resolved).toBe(true);expect(r.fired).toBe(false);expect(q.s.ammo.spent).toBe(0);
-  q.s.nails=3;q.ticks(8);expect(q.s.ammo.spent).toBe(0);expect(q.s.shots).toHaveLength(0);
+  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(9);q.step({pressed:['light']});q.s.nails=0;q.ticks(11);const r=q.q.remotes[0];expect(r.resolved).toBe(true);expect(r.fired).toBe(false);expect(q.s.ammo.spent).toBe(1);
+  q.s.nails=3;q.ticks(8);expect(q.s.ammo.spent).toBe(1);expect(q.s.shots).toHaveLength(0);
  });
  it('remote preparation is visible before its origin produces a shot, and orders cap at three',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(30);
   for(let t=0;t<90;t++){q.step(t%18===0?{up:true,pressed:['heavy']}:{});}
-  expect(q.q.omni!.orders).toBe(3);expect(q.s.ammo.spent).toBe(3);expect(q.q.remotes.length).toBeLessThanOrEqual(2);
+  expect(q.q.omni!.orders).toBe(3);expect(q.s.ammo.spent).toBe(4);expect(q.q.remotes.length).toBeLessThanOrEqual(2);
  });
  it('recursive routing preserves a physical nail ID, life and debit and requires actual entrance contact',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(35);q.s.shots=[];const o=q.q.omni!;
@@ -104,11 +104,11 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
   const routed=q.s.shots.find(n=>n.id===p.id)!;expect(routed).toBeDefined();expect(routed.life).toBeLessThan(p.life);expect(routed.networkPasses).toBe(1);expect(q.s.ammo.spent).toBe(spent);
  });
  it('a prepared terrain order remains usable with no nails, without granting a new seed',()=>{
-  const q=setup(),h=mine(q);q.s.nails=0;q.a.input=neutral();expect(q.a.attack('johnnyTrackingHole')).toBe(true);q.ticks(13);
+  const q=setup(),h=mine(q);q.s.nails=0;q.step({up:true,pressed:['light']});
   expect(h.phase).toBe('warning');expect(q.q.mines).toHaveLength(1);expect(q.s.ammo.spent).toBe(1);
  });
  it('a Cannon residual can be armed without ammunition and shares the three-mine terrain cap',()=>{
-  const q=setup();spawnTrackingHole(q.a,420,undefined,true);q.s.nails=0;q.a.attack('johnnyTrackingHole');q.ticks(13);
+  const q=setup();spawnTrackingHole(q.a,420,undefined,true);q.s.nails=0;q.step({up:true,pressed:['light']});
   expect(q.s.powers.holes[0].armed).toBe(true);expect(q.s.powers.holes[0].warning).toBeGreaterThan(0);expect(q.s.ammo.spent).toBe(0);
   q.a.setState('idle');q.s.nails=5;mine(q,'ambush',320);mine(q,'ambush',450);expect(q.q.mines.length+q.s.powers.holes.length).toBe(3);
   spawnTrackingHole(q.a,600,undefined,true);expect(q.q.mines.length+q.s.powers.holes.length).toBe(3);
@@ -117,9 +117,9 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
   const q=setup();spawnTrackingHole(q.a,420,undefined,true);q.step({down:true,pressed:['dash']});q.ticks(8);expect(q.s.tactics.glide.active).toBe(true);
   expect(()=>q.step({pressed:['medium']})).not.toThrow();expect(q.a.moveId).toBe('johnnyWormhole');expect(q.q.shell).not.toBeNull();expect(q.s.tactics.glide.active).toBe(false);expect(q.s.field.network.self).toBeNull();
  });
- it('a short real J tap reorders terrain, while holding through release buys another seed',()=>{
+ it('ACT3 reuses prepared terrain without adding mines even when J is held',()=>{
   const q=setup();mine(q);const before=q.s.ammo.spent;q.a.input={...neutral(),nailHeld:true};q.a.attack('johnnyTrackingHole');q.step({nailHeld:true});q.ticks(14);expect(q.s.ammo.spent).toBe(before);
-  q.a.setState('idle');q.a.input={...neutral(),nailHeld:true};q.a.attack('johnnyTrackingHole');q.ticks(14,{nailHeld:true});expect(q.s.ammo.spent).toBe(before+1);expect(q.q.mines).toHaveLength(2);
+  q.a.setState('idle');q.a.input={...neutral(),nailHeld:true};q.a.attack('johnnyTrackingHole');q.ticks(14,{nailHeld:true});expect(q.s.ammo.spent).toBe(before);expect(q.q.mines).toHaveLength(1);expect(q.q.upper?.prepared).toBe(true);
  });
  it.each([1,-1])('corner exits obey the map and never guarantee a remote hit, side %s',side=>{
   const q=setup(side);q.a.x=side===1?1160:120;q.b.x=side===1?700:580;q.a.attack('johnnyCrossfire');q.ticks(80);
@@ -131,9 +131,9 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
   expect(hit).toBeDefined();expect(q.a.health).toBe(q.a.data.health-20);expect(johnnyShellMask(q.a)).toBeUndefined();
  });
  it('remote flesh can be punished before emission, without making its owner invulnerable',()=>{
-  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(23);const r=q.q.remotes[0];expect(r.fired).toBe(false);
+  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(9);q.step({pressed:['light']});q.ticks(6);const r=q.q.remotes[0];expect(r.fired).toBe(false);
   const box={x:r.x,y:r.y-18,w:55,h:35};const hit=q.m.applyCompanionContact(q.b,{startup:0,active:1,recovery:0,damage:25,stun:20,blockstun:8,push:2,launch:0,rank:1,level:'mid',box,cancels:[]},'remotePunish',box,-1);
-  expect(hit?.damage).toBe(25);q.ticks(20);expect(q.s.ammo.spent).toBe(0);expect(q.q.remotes).toHaveLength(0);
+  expect(hit?.damage).toBe(25);q.ticks(20);expect(q.s.ammo.spent).toBe(1);expect(q.q.remotes).toHaveLength(0);
  });
  it('a special buffered at the end of blockstun starts on the first legal tick',()=>{
   const q=setup();q.a.setState('blockstun');q.a.stun=4;

@@ -6,6 +6,7 @@ import { Animator } from "./animator";
 import { gyroAnimations, tuskAnimations } from "./johnny-animations";
 import { ballHome } from "../engine/johnny-powers";
 import { johnnyOccludedBody } from "../engine/johnny-network";
+import {johnnyAct3BodyCel} from '../engine/johnny-act3';
 import {
   slowDancerAnimations,
   valkyrieAnimations,
@@ -382,7 +383,7 @@ export function drawJohnnyPortals(
     portal(c, sheets, maze.entryX, maze.entryY, maze.age);
   const remoteArsenal=f.johnny!.arsenal.spatial.remotes;
   for(const r of remoteArsenal){
-    c.save();c.globalAlpha=Math.min(1,r.age/6,((r.feint?16:24)-r.age)/6);
+    c.save();c.globalAlpha=Math.min(1,r.age/6,((r.feint?16:18)-r.age)/6);
     drawRemoteHand(c,sheets,r);c.restore();
   }
   for (const e of f.johnny!.field.exits) {
@@ -390,7 +391,8 @@ export function drawJohnnyPortals(
     c.globalAlpha =
       Math.min(1, e.age / 8, e.life / 12) *
       (e.signal === "feint" ? Math.max(0.2, 1 - (e.signalTick ?? 0) / 15) : 1);
-    portal(c, sheets, e.x, e.y, e.age, false);
+    if(e.motion&&!remoteArsenal.some(r=>r.exit===e.id))drawJohnnyHole(c,sheets,e.x,e.y+(e.role==='reverse'?17:32),e.age,true,e.life,1);
+    else portal(c, sheets, e.x, e.y, e.age, false);
     if(e.signal==="feint" && (e.signalTick??0)<12 && !remoteArsenal.some(r=>r.exit===e.id))drawRemoteHand(c,sheets,{exit:e.id,x:e.x,y:e.y,direction:e.direction,age:8,aim:0,fired:false});
     if (e.signal === "warning" || e.signal === "firing") {
       drawGoldenSpiral(c,e.x,e.y,e.signalTick??0,7);
@@ -489,6 +491,7 @@ export function drawJohnnyHud(
   x: number,
   light = "J",
   medium = "K",
+  heavy = "L",
 ) {
   const s = f.johnny;
   if (!s) return;
@@ -498,7 +501,7 @@ export function drawJohnnyHud(
   const artillery=s.arsenal.mortars;
   const spatial=s.arsenal.spatial;
   const gyroVisit=s.arsenal.gyro.visit;
-  const detail = spatial.shell ? `SHELL · ${spatial.shell.age<8?'PREPARA':spatial.shell.age<27?'OCULTAÇÃO PARCIAL':'RECUPERA'} · ${spatial.shell.orders}/2 RESPOSTAS` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`ARSENAL · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/4 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
+  const detail = spatial.upper?`ACT3 · ${spatial.upper.orders}/3 TIROS · ${light}/${medium} BRAÇO · ${heavy} TORSO` : spatial.shell ? `ACT3 · ${johnnyAct3BodyCel(f)===-1?'OCULTO':spatial.shell.age<8?'ENTRADA':'RETORNO'} · ${spatial.shell.orders}/1 RESPOSTA` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`BURACOS MÓVEIS · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/3 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
       ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`
@@ -579,6 +582,11 @@ export function drawJohnnyHud(
 
 /** The shared mask removes exactly the same anatomy from visual and physical contact. */
 export function clipJohnnySpatialBody(c: CanvasRenderingContext2D, f: Fighter) {
+  const body=johnnyAct3BodyCel(f);
+  if(body!==undefined){
+    // Partial absorption is drawn, not a rectangle cut out of a complete body.
+    if(body===-1){c.beginPath();c.rect(0,0,0,0);c.clip();}return;
+  }
   const mask = johnnyOccludedBody(f);
   if (!mask) return;
   c.beginPath();
@@ -594,20 +602,13 @@ function drawRemoteHand(
   r: NonNullable<Fighter["johnny"]>["field"]["remote"],
 ) {
   if (!r) return;
-  const image = sheets.get("johnny/crossfire-v2.png");
+  const image = sheets.get("johnny/spatial-body-v10.png");
   if (!image || r.age < 6) return;
   c.save();
   c.translate(Math.round(r.x), Math.round(r.y));
   c.scale(r.direction, 1);
-  // The source is the arm of the already registered full-body cel; the portal covers its shoulder seam.
-  const column = r.fired ? 4 : 0;
-  if (r.part === "torso") {
-    const atlas = sheets.get("johnny/self-shot-v7.png");
-    if (atlas)
-      c.drawImage(atlas, 256 + 90, 256 + 148, 110, 54, -35, -42, 110, 54);
-    c.restore();
-    return;
-  }
-  c.drawImage(image, column * 256 + 137, 157, 58, 35, 0, -18, 58, 35);
+  const column=r.age<8?0:r.age<10?1:r.age<12?2:r.age<16?3:r.aim<0?4:5;
+  const row=r.part==='torso'?3:2;
+  c.drawImage(image,column*256,row*256,256,256,-128,row===3?-224:-128,256,256);
   c.restore();
 }

@@ -173,7 +173,7 @@ describe("Johnny through two actual LAN clients", () => {
             mode === "resonance" ? !!a.johnny!.powers.resonance : mode === "glide"
               ? a.johnny!.tactics.glide.active
               : mode === "wormhole"
-                ? a.johnny!.arsenal.spatial.mines.length > 0
+                ? !!a.johnny!.arsenal.spatial.upper
                 : mode === "spatial"
                   ? a.johnny!.arsenal.spatial.remotes.length>0
                   : mode === "whirl"

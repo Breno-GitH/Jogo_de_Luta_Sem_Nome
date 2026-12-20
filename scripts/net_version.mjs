@@ -18,6 +18,7 @@ const files = [
   'src/engine/johnny-final-lesson.ts',
   'src/engine/johnny-arsenal.ts',
   'src/engine/johnny-act1.ts',
+  'src/engine/johnny-act3.ts',
   'src/engine/johnny-spatial-arsenal.ts',
   'src/engine/johnny-gyro-arsenal.ts',
   "src/engine/yuta.ts",

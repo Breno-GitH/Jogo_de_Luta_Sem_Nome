@@ -4,7 +4,7 @@ const out=process.env.MSFD_J10_ACT1_EVIDENCE??'deployment/msfd-work/j10-act1-bro
 test('Spinning Claw uses distinct registered poses, hits physically at zero nails and whiffs at range',async({page})=>{
  test.setTimeout(180000);mkdirSync(out,{recursive:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('./art/johnny-fx.html',{waitUntil:'domcontentloaded'});const c=page.locator('#fight');await expect(c).toHaveAttribute('data-ready','true',{timeout:120000});
- const audit=JSON.parse(await page.locator('#gallery').getAttribute('data-body'));expect(audit.partial).toBe(0);expect(audit.matte).toBe(0);expect(audit.opaque).toBeGreaterThan(300);expect(audit.height).toBe(256);
+ const audit=JSON.parse(await page.locator('#gallery').getAttribute('data-body'));expect(audit.partial).toBe(0);expect(audit.matte).toBe(0);expect(audit.opaque).toBeGreaterThan(300);expect(audit.height).toBe(1024);
  const rows=[];
  for(const side of ['1','-1'])for(const scenario of ['claw','clawWhiff']){
   await page.getByLabel('Lado',{exact:true}).selectOption(side);await page.getByLabel('Ação',{exact:true}).selectOption(scenario);await page.getByRole('button',{name:'Reiniciar',exact:true}).click();expect(await c.getAttribute('data-accepted')).toBe('true');

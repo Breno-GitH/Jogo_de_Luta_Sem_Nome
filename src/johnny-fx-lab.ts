@@ -2,16 +2,20 @@ import {Match} from './engine/combat';
 import {characters} from './engine/characters';
 import {neutral,type InputFrame} from './engine/types';
 import {Renderer} from './render/renderer';
+import {johnnyAct3BodyCel} from './engine/johnny-act3';
 
 const canvas=document.querySelector<HTMLCanvasElement>('#fight')!,renderer=new Renderer(canvas);
 const scenario=document.querySelector<HTMLSelectElement>('#scenario')!,side=document.querySelector<HTMLSelectElement>('#side')!,status=document.querySelector<HTMLElement>('#status')!;
 let m:Match,tick=0,running=false,accepted=false,contacts=0,last=0;
-function render(){renderer.tick(m);renderer.draw(m);const a=m.fighters[0],s=a.johnny!;status.textContent=`Quadro ${tick} · unhas ${s.nails}/10 · dano ${m.fighters[1].data.health-m.fighters[1].health} · contatos ${contacts} · ${a.state}`;canvas.dataset.tick=String(tick);canvas.dataset.nails=String(s.nails);canvas.dataset.accepted=String(accepted);canvas.dataset.contacts=String(contacts);canvas.dataset.damage=String(m.fighters[1].data.health-m.fighters[1].health);canvas.dataset.surface=s.arsenal.mortars[0]?.phase??'absent';}
+function render(){renderer.tick(m);renderer.draw(m);const a=m.fighters[0],s=a.johnny!;status.textContent=`Quadro ${tick} · unhas ${s.nails}/10 · dano ${m.fighters[1].data.health-m.fighters[1].health} · contatos ${contacts} · ${a.state}`;canvas.dataset.tick=String(tick);canvas.dataset.nails=String(s.nails);canvas.dataset.accepted=String(accepted);canvas.dataset.contacts=String(contacts);canvas.dataset.damage=String(m.fighters[1].data.health-m.fighters[1].health);canvas.dataset.surface=s.arsenal.mortars[0]?.phase??'absent';
+ canvas.dataset.bodyCel=String(johnnyAct3BodyCel(a)??'normal');canvas.dataset.flesh=String(a.hurtboxes().length);canvas.dataset.spent=String(s.ammo.spent);
+ canvas.dataset.remotes=JSON.stringify(s.arsenal.spatial.remotes);canvas.dataset.exits=JSON.stringify(s.field.exits);canvas.dataset.state=a.state;
+}
 function reset(){
  running=false;document.querySelector('#play')!.textContent='Reproduzir';
  m=new Match(characters.johnny,{training:true,arenaId:'dojo',arenaMode:'classico'},characters.goku);m.phase='fight';m.message='';
- const [a,b]=m.fighters,d=+side.value,claw=scenario.value.startsWith('claw');a.x=d===1?220:1060;b.x=a.x+d*(claw?scenario.value==='claw'?95:320:scenario.value==='contact'?480:850);b.x=Math.max(60,Math.min(1220,b.x));a.facing=d;b.facing=-d;a.meter=100;
- tick=0;contacts=0;const move={nail:'johnnyNailBullet',claw:'johnnyNailBullet',clawWhiff:'johnnyNailBullet',gold:'johnnyGoldenDrill',hole:'johnnyNailBarrage',contact:'johnnyNailBarrage',shell:'johnnyWormhole',omni:'johnnyCrossfire'}[scenario.value]!;
+ const [a,b]=m.fighters,d=+side.value,claw=scenario.value.startsWith('claw'),act3=['upper','upperRear','evade','shell','omni'].includes(scenario.value);a.x=d===1?220:1060;b.x=a.x+d*(claw?scenario.value==='claw'?95:320:act3?520:scenario.value==='contact'?480:850);b.x=Math.max(60,Math.min(1220,b.x));a.facing=d;b.facing=-d;a.meter=100;
+ tick=0;contacts=0;const move={nail:'johnnyNailBullet',claw:'johnnyNailBullet',clawWhiff:'johnnyNailBullet',gold:'johnnyGoldenDrill',hole:'johnnyNailBarrage',contact:'johnnyNailBarrage',upper:'johnnyTrackingHole',upperRear:'johnnyTrackingHole',evade:'johnnyWormhole',shell:'johnnyWormhole',omni:'johnnyCrossfire'}[scenario.value]!;
  a.input={...neutral(),nailHeld:claw};if(claw)a.johnny!.nails=0;accepted=a.attack(move);renderer.resetAnimations();render();
 }
 function step(){
@@ -21,6 +25,8 @@ function step(){
  if(s==='gold'&&tick>=4&&tick<=12)i.down=true;
  if(s==='nail'&&tick===11){i.up=true;i.pressed=['light'];}
  if(s==='shell'&&tick===12)i.pressed=['heavy'];
+ if(s==='upper'&&tick===9)i.pressed=['light'];
+ if(s==='upperRear'&&tick===9)i.pressed=['heavy'];
  if(s==='omni'&&(tick===32||tick===52)){i.up=true;i.pressed=[tick===32?'medium':'heavy'];}
  m.step([i,neutral()]);tick++;contacts+=m.hits.filter(h=>h.attacker===0).length;render();
 }

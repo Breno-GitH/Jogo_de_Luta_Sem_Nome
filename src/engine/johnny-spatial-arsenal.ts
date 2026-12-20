@@ -10,6 +10,7 @@ import { mainFloorHeight } from './arena-terrain';
 import { hasMainFloor } from './arena-layouts';
 import { johnnyAimVector } from './johnny-combos';
 import { johnnyMounted } from './johnny-horse';
+import {johnnyAct3Mask,johnnyRemoteBox,type JohnnyBodyCast} from './johnny-act3';
 
 export type MineFunction = 'pursuit' | 'ambush' | 'vertical' | 'relay';
 export interface PhantomMine {
@@ -22,22 +23,23 @@ export interface PhantomMine {
 export interface RemoteAction {
   id: number; exit: number; x: number; y: number; direction: number; aim: number;
   age: number; fired: boolean; resolved?:boolean; feint: boolean; part: 'hand' | 'torso'; cast: number;
-  move: 'johnnyWormhole' | 'johnnyCrossfire';
+  move: 'johnnyTrackingHole' | 'johnnyWormhole' | 'johnnyCrossfire';
 }
 export interface JohnnySpatialArsenal {
   serial: number;
   minePlan: null | { cast: number; age: number; type: MineFunction; targetX: number; reuse: boolean; done: boolean; mounted:boolean; laid:number };
   mines: PhantomMine[];
   chain: { id: number; at: number; remaining?:number }[];
-  shell: null | { cast: number; age: number; prepared: boolean; selfShot: number | null; orders: number; shot: boolean };
+  upper?:JohnnyBodyCast|null;
+  shell: null | ({ cast: number; age: number; prepared: boolean; selfShot: number | null; orders: number; shot: boolean } & Partial<JohnnyBodyCast>);
   omni: null | { age: number; life: number; cast: number; exits: number[]; selected: number; orders: number;
     lastOrder: number; entryX: number; entryY: number; stored: JohnnyShot | null; releaseAt: number;
-    recursions: number; recursiveId: number | null; formed: boolean; first: boolean };
+    recursions: number; recursiveId: number | null; formed: boolean; first: boolean; moving?:true; selfShot?:number|null; prepared?:boolean; bodyReturn?:number };
   remotes: RemoteAction[];
   transports: number; feints: number;
 }
 export const newJohnnySpatialArsenal = (): JohnnySpatialArsenal => ({
-  serial: 0, minePlan: null, mines: [], chain: [], shell: null, omni: null, remotes: [], transports: 0, feints: 0,
+  serial: 0, minePlan: null, mines: [], chain: [], upper:null, shell: null, omni: null, remotes: [], transports: 0, feints: 0,
 });
 export const spatialArsenalMoves = new Set(['johnnyTrackingHole', 'johnnyWormhole', 'johnnyCrossfire']);
 const state = (f: Fighter) => f.johnny!.arsenal.spatial;
@@ -51,19 +53,20 @@ function consume(f: Fighter, i: InputFrame) {
   f.buffer.consume('jump');
 }
 export function preparedArsenalPoint(f: Fighter) {
+  const a=f.johnny?.arsenal.mortars.find(h=>h.surface&&!h.hit&&['waiting','warning','active'].includes(h.phase)&&h.life>25&&Math.abs(h.x-f.x)<=520&&hasMainFloor(f.match!.arena,h.x));
+  if(a)return {x:a.x,y:a.y-48,source:'hole' as const};
   const h = f.johnny?.arsenal.spatial?.mines.find(h => ['ready', 'warning'].includes(h.phase) && h.life > 25 && !h.contacted && Math.abs(h.x-f.x)<=520 && hasMainFloor(f.match!.arena,h.x));
   return h ? { x: h.x, y: h.y - 48, source: 'hole' as const } : undefined;
 }
 export function beginJohnnySpatialArsenal(f: Fighter, move: string) {
   const q = state(f), s = f.johnny!;
-  q.minePlan = null; q.shell = null;
+  q.minePlan = null; q.shell = null; q.upper=null;
+  q.remotes=[];
   if (move === 'johnnyTrackingHole') {
-    q.minePlan = { cast: s.cast, age: 0, type: f.input.up ? 'vertical' : f.input.down||johnnyMounted(f) ? 'ambush' : 'pursuit',mounted:johnnyMounted(f),laid:0,
-      targetX: clamp(f.x + f.facing * (f.input.direction === -f.facing ? 110 : f.input.direction === f.facing ? 520 : 300)),
-      reuse: (q.mines.some(h => !h.contacted && h.phase !== 'spent') || s.powers.holes.some(h=>!h.contacts?.length)) && !(f.input.nailHeld && s.nails > 0 && q.mines.length+s.powers.holes.length < 3), done: false };
+    q.upper={cast:s.cast,age:0,prepared:preparedPoint(f).source!=='hand',selfShot:null,orders:0,shot:false,lastOrder:-20,returnAt:44,v10:true};
   }
   if (move === 'johnnyWormhole') {
-    q.shell = { cast: s.cast, age: 0, prepared: preparedPoint(f).source !== 'hand', selfShot: null, orders: 0, shot: false };
+    q.shell = { cast: s.cast, age: 0, prepared: preparedPoint(f).source !== 'hand', selfShot: null, orders: 0, shot: false,lastOrder:-20,returnAt:22,v10:true };
     s.powers.wormholeCooldown = 85;
     s.powers.portal = null;
   }
@@ -71,7 +74,7 @@ export function beginJohnnySpatialArsenal(f: Fighter, move: string) {
     // Recasting never extends the lifetime of a stored paid nail.
     q.omni = { age: 0, life: 240, cast: s.cast, exits: [], selected: 0, orders: 0, lastOrder: -30,
       entryX: f.x + f.facing * 65, entryY: f.y - (johnnyMounted(f) ? 145 : 51), stored: null,
-      releaseAt: 0, recursions: 0, recursiveId: null, formed: false, first: false };
+      releaseAt: 0, recursions: 0, recursiveId: null, formed: false, first: false,moving:true,prepared:preparedPoint(f).source!=='hand' };
     s.powers.crossfire = null;
   }
 }
@@ -98,7 +101,7 @@ function mineOrder(f: Fighter, type?: MineFunction, chain = false, reverse = fal
 }
 function pickExit(f: Fighter, b: string, i: InputFrame) {
   const o = state(f).omni!;
-  const role = b === 'light' ? 'front' : b === 'medium' ? 'sky' : i.down ? 'low' : 'reverse';
+  const role = b === 'light' ? 'front' : b === 'medium' ? o.moving?'low':'sky' : i.down ? 'low' : 'reverse';
   const index = o.exits.findIndex(id => f.johnny!.field.exits.find(e => e.id === id)?.role === role);
   return index < 0 ? Math.min(o.selected, o.exits.length - 1) : index;
 }
@@ -107,14 +110,46 @@ function queueRemote(f: Fighter, move: RemoteAction['move'], exit: number, feint
   if (!e || q.remotes.some(r => !(r.resolved??r.fired) && !r.feint) || !feint && f.johnny!.nails < 1) return false;
   e.signal = 'warning'; e.signalTick = 0;
   q.remotes.push({ id: ++q.serial, exit, x: e.x, y: e.y, direction: e.direction,
-    aim: e.role === 'sky' ? 1 : 0, age: 0, fired: false, resolved:false, feint, part: e.role === 'reverse' ? 'torso' : 'hand', cast: f.johnny!.cast, move });
+    aim: e.role === 'sky'&&!e.motion&&move==='johnnyWormhole'&&!q.shell?.v10 ? 1 : 0, age: 0, fired: false, resolved:false, feint, part: e.role === 'reverse' ? 'torso' : 'hand', cast: f.johnny!.cast, move });
   return true;
+}
+/** Exits are chosen once and warned before flesh/emission. They never chase the target. */
+function bodyExit(f:Fighter,b:string,i:InputFrame,move:RemoteAction['move']) {
+ const prepared=preparedArsenalPoint(f)??preparedPoint(f),rear=b==='heavy'&&!i.down;
+ let x=rear?f.opponent!.x+f.facing*100:prepared.x,role:NonNullable<import('./johnny-field').SpatialExit['role']>=rear?'reverse':i.down?'low':'front';
+ x=clamp(x);
+ let y=floor(f,x)-(i.down?24:rear?20:51);
+ if(i.up){
+  // A high manifestation is tied to an existing supported opening, never a free sky ring.
+  if(prepared.source==='hand')return false;
+  x=clamp(prepared.x);y=prepared.y-70;role='sky';
+ }
+ if(Math.abs(x-f.x)>820||!hasMainFloor(f.match!.arena,x))return false;
+ const e=addSpatialExit(f,x,y,prepared.source,rear?-f.facing:f.facing,820);
+ if(!e)return false;e.role=role;e.life=50;
+ if(queueRemote(f,move,e.id))return true;
+ f.johnny!.field.exits=f.johnny!.field.exits.filter(p=>p.id!==e.id);return false;
 }
 /** Manual contextual inputs precede legacy assist controls; complete special motions retain priority. */
 export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
   if (locked(f)) return false;
   const q = state(f), s = f.johnny!, b = i.pressed.find(b => ['light', 'medium', 'heavy'].includes(b));
   if (b && ['idle', 'walk', 'crouch', 'landing'].includes(f.state) && johnnyCommand(f.buffer, b)) return false;
+  const body=q.upper??(q.shell?.v10?q.shell as JohnnyBodyCast:null);
+  if(body&&casting(f,q.upper?'johnnyTrackingHole':'johnnyWormhole',body.cast)&&body.age>=8&&body.age<body.returnAt){
+   if(b&&body.orders<(q.upper?3:1)&&body.age-body.lastOrder>=12&&(body.prepared||body.shot)){
+    if(!q.upper&&i.down&&b==='medium'){
+     const p=preparedPoint(f);if(p.source!=='hand'&&Math.abs(p.x-f.x)>=60&&!johnnySolid(f.match!,{x:p.x-38,y:floor(f,p.x)-74,w:76,h:74})){
+      body.escape={x:p.x,y:floor(f,p.x)};body.orders++;consume(f,i);return true;
+     }
+    }else if(!q.upper&&b==='heavy'&&i.down){
+     if(!body.delay){body.delay=4;body.returnAt+=4;consume(f,i);return true;}
+    }else if(bodyExit(f,b,i,q.upper?'johnnyTrackingHole':'johnnyWormhole')){
+     body.orders++;body.lastOrder=body.age;consume(f,i);return true;
+    }
+   }
+   if(i.pressed.includes('dash')){body.returnAt=Math.min(body.returnAt,body.age+2);consume(f,i);return true;}
+  }
   const p = q.minePlan;
   if(p&&p.mounted&&p.done&&casting(f,'johnnyTrackingHole',p.cast)&&p.age>=18&&p.age<=28&&p.laid<2&&b==='light'&&s.nails>0&&q.mines.length<3){
     emitMine(f,p);consume(f,i);return true;
@@ -132,7 +167,7 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
     consume(f, i); return true;
   }
   const shell = q.shell;
-  if (shell && casting(f, 'johnnyWormhole', shell.cast) && shell.age >= 9 && shell.age <= 25 && b && shell.orders < 2) {
+  if (shell && !shell.v10 && casting(f, 'johnnyWormhole', shell.cast) && shell.age >= 9 && shell.age <= 25 && b && shell.orders < 2) {
     const prepared = preparedArsenalPoint(f) ?? preparedPoint(f, b === 'medium');
     const x = b === 'light' ? prepared.x : clamp(f.x + f.facing * (b === 'medium' ? 350 : 500));
     const y = floor(f, x) - (b === 'medium' ? 165 : 51);
@@ -141,9 +176,10 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
       if (queueRemote(f, 'johnnyWormhole', e.id)) { shell.orders++; consume(f, i); return true; } }
   }
   const o = q.omni;
-  if (o && o.formed && b && (i.up || casting(f, 'johnnyCrossfire', o.cast))) {
+  if (o && o.formed && b && (i.up || casting(f, 'johnnyCrossfire', o.cast))&&
+     (!o.moving||f.state!=='attack'||f.moveId==='johnnyCrossfire')) {
     o.selected = pickExit(f, b, i);
-    if (!o.first && o.age < 16) { consume(f, i); return true; }
+    if (!o.moving && !o.first && o.age < 16) { consume(f, i); return true; }
     if (o.orders < 3 && o.age - o.lastOrder >= 16) {
       const e = s.field.exits.find(e => e.id === o.exits[o.selected]);
       if (e && (i.down || i.direction===-f.facing)) {
@@ -164,7 +200,9 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
       consume(f, i); return true; }
     if (i.up && o && o.formed && o.recursions < 2 && !o.stored && f.meter >= 4) {
       const nail = s.shots.find(p => p.life > 20 && !p.pierced && !['infinite', 'self', 'holeSeed', 'mortarSeed'].includes(p.kind ?? '') && (p.networkPasses ?? 0) < 3);
-      if (nail) { o.entryX = nail.x + nail.vx * 3; o.entryY = nail.y + nail.vy * 3; o.recursiveId = nail.id;
+      if (nail) { const x=nail.x+nail.vx*3,y=nail.y+nail.vy*3;
+        if(x<55||x>1225||y<80||y>floor(f,x)-4||!hasMainFloor(f.match!.arena,x)||johnnySolid(f.match!,{x:x-14,y:y-22,w:28,h:44}))return false;
+        o.entryX=x;o.entryY=y;o.recursiveId = nail.id;
         o.recursions++; f.meter -= 4; consume(f, i); return true; }
     }
   }
@@ -173,6 +211,22 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
 function formOmni(f: Fighter) {
   const q = state(f), o = q.omni!, s = f.johnny!;
   const prepared = preparedArsenalPoint(f) ?? preparedPoint(f);
+  if(o.moving){
+   if(!o.prepared){
+    const x=f.x+18*f.facing,y=f.y-48;
+    if(!emitJohnnyNail(f,{move:'johnnyCrossfire',cast:o.cast,kind:'self',x,y,previousX:x,previousY:y,vx:-6*f.facing,vy:0,direction:-f.facing,life:5}))return;
+    o.selfShot=s.ammo.serial;
+   }
+   const choices=[{offset:150,role:'front' as const},{offset:320,role:'low' as const},{offset:500,role:'reverse' as const}];
+   // One finite moving formation, three supported origins, no off-screen or floating circles.
+   s.field.exits=[];
+   for(const p of choices){
+    const x=clamp(f.x+f.facing*p.offset);if(o.exits.some(id=>Math.abs(s.field.exits.find(e=>e.id===id)!.x-x)<60)||!hasMainFloor(f.match!.arena,x))continue;
+    const e=addSpatialExit(f,x,floor(f,x)-(p.role==='reverse'?20:35),'crossfire',p.role==='reverse'?-f.facing:f.facing);
+    if(e){e.role=p.role;e.life=o.life;e.motion={surface:'ground',direction:p.role==='reverse'?-f.facing:f.facing,speed:1.6,travel:0,originX:x,stopped:false};o.exits.push(e.id);}
+   }
+   o.formed=true;return;
+  }
   const choices = [
     { x: prepared.x, y: prepared.y, role: 'front' as const, direction: f.facing },
     { x: f.x + f.facing * 350, y: floor(f, clamp(f.x + f.facing * 350)) - 170, role: 'sky' as const, direction: f.facing },
@@ -202,6 +256,27 @@ export function phantomMineBox(h: PhantomMine): Rect {
 }
 export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
   const q = state(f), s = f.johnny!;
+  for(const key of ['upper','shell'] as const){
+   const body=q[key];if(!body?.v10)continue;
+   const p=body as JohnnyBodyCast,move=key==='upper'?'johnnyTrackingHole':'johnnyWormhole';
+   if(!casting(f,move,p.cast)){q[key]=null;s.shots=s.shots.filter(n=>n.id!==p.selfShot);continue;}
+   if(s.horse.fall>0){f.stateFrame=0;continue;}
+   p.age++;
+   if(p.age===4&&!p.prepared){
+    const x=f.x+18*f.facing,y=f.y-48;
+    p.shot=emitJohnnyNail(f,{move,cast:p.cast,kind:'self',x,y,previousX:x,previousY:y,vx:-6*f.facing,vy:0,direction:-f.facing,life:5});
+    p.selfShot=p.shot?s.ammo.serial:null;
+   }
+   if(p.age===6)s.shots=s.shots.filter(n=>n.id!==p.selfShot);
+   if(p.age>=p.returnAt&&!p.escaped&&p.escape){
+    // The exit was visibly prepared in advance. Revalidate terrain before committing.
+    const e=p.escape;if(hasMainFloor(m.arena,e.x)&&!johnnySolid(m,{x:e.x-38,y:e.y-74,w:76,h:74})){
+     f.x=e.x;f.y=e.y;f.vx=0;f.vy=0;
+    }p.escaped=true;
+   }
+   f.stateFrame=p.age<6?p.age:p.age<p.returnAt?6:7+p.age-p.returnAt;
+   if(p.age>=p.returnAt+13){q[key]=null;f.setState('idle');}
+  }
   const p = q.minePlan;
   if (p) {
     if (!casting(f, 'johnnyTrackingHole', p.cast)) q.minePlan = null;
@@ -213,7 +288,7 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
     }
   }
   const shell = q.shell;
-  if (shell) {
+  if (shell && !shell.v10) {
     if (!casting(f, 'johnnyWormhole', shell.cast)) { q.shell = null; s.shots = s.shots.filter(p => p.id !== shell.selfShot); }
     else if(s.horse.fall>0){f.stateFrame=0;}
     else {
@@ -227,12 +302,26 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
     }
   }
   const o = q.omni;
-  if (o) {
+  if(o&&s.horse.fall>0){f.stateFrame=0;}
+  else if (o) {
     o.age++; o.life--;
+    if(o.bodyReturn){o.bodyReturn++;if(o.bodyReturn>12)o.bodyReturn=0;}
     if (!o.formed && casting(f, 'johnnyCrossfire', o.cast) && o.age >= 8) formOmni(f);
-    if (!o.first && o.formed && o.age >= 16 && !locked(f)) {
+    if (!o.moving && !o.first && o.formed && o.age >= 16 && !locked(f)) {
       o.first = true;
       if (queueRemote(f, 'johnnyCrossfire', o.exits[o.selected])) { o.orders++; o.lastOrder = o.age; }
+    }
+    if(o.moving){
+     if(o.selfShot&&o.age>=10)s.shots=s.shots.filter(p=>p.id!==o.selfShot);
+     if(locked(f)){s.field.exits=s.field.exits.filter(e=>!o.exits.includes(e.id));o.stored=null;q.omni=null;q.remotes=[];}
+     else for(const id of o.exits){
+      const e=s.field.exits.find(e=>e.id===id),h=e?.motion;if(!e||!h||h.stopped)continue;
+      // A visible limb pins its source until retraction; movement cannot drag its hurtbox away.
+      if(q.remotes.some(r=>r.exit===id))continue;
+      const dx=h.direction*h.speed,x=e.x+dx,y=floor(f,x)-(e.role==='reverse'?20:35);
+      if(x<55||x>1225||h.travel>=240||!hasMainFloor(m.arena,x)||Math.abs(y-e.y)>12||johnnySolid(m,{x:Math.min(x,e.x)-12,y:y-10,w:Math.abs(dx)+24,h:22})){h.stopped=true;continue;}
+      e.x=x;e.y=y;h.travel+=Math.abs(dx);
+     }
     }
     if (o.stored) {
       if (--o.stored.life <= 0) o.stored = null;
@@ -250,6 +339,8 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
     }
     if (o.life <= 0 || !o.formed && !casting(f, 'johnnyCrossfire', o.cast)) q.omni = null;
   }
+  if(locked(f))q.remotes=[];
+  const hadRemote=q.remotes.length>0;
   q.remotes = q.remotes.filter(r => {
     if (locked(f) && !r.fired) return false;
     r.age++;
@@ -257,13 +348,14 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
     if (!r.feint && !r.resolved && r.age >= 12) {
       r.resolved = true;
       const e = s.field.exits.find(e => e.id === r.exit && e.life > 0);
-      if (e) { const v = johnnyAimVector(r.direction, 24, r.aim), x=r.x+(r.part==='torso'?65:55)*r.direction;
-        r.fired=emitJohnnyNail(f, { move: r.move, cast: r.cast, kind: 'wormhole', x, y: r.y,
-          previousX: x, previousY: r.y, ...v, direction: r.direction, low: e.role === 'low', life: 48 });
+      if (e) { const v = johnnyAimVector(r.direction, 24, r.aim), x=r.x+65*r.direction,y=r.y-(r.part==='torso'?36:0);
+        r.fired=emitJohnnyNail(f, { move: r.move, cast: r.cast, kind: 'wormhole', x, y,
+          previousX: x, previousY: y, ...v, direction: r.direction, low: e.role === 'low', life: 48 });
         e.signal = r.fired?'firing':'idle'; e.signalTick = 0; }
     }
-    return r.age < (r.feint ? 16 : 24);
+    return r.age < (r.feint ? 16 : 18);
   });
+  if(hadRemote&&!q.remotes.length&&q.omni?.moving)q.omni.bodyReturn=1;
   q.chain = q.chain.filter(pending => {
     // Owner-local active ticks: Time Stop and hitstop must not consume the gap.
     // Read older snapshots with their original absolute deadline once.
@@ -303,15 +395,15 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
 }
 /** The same rectangle removes rendered flesh and physical hurtboxes, leaving legs exposed. */
 export function johnnyShellMask(f: Fighter): Rect | undefined {
+  const body=johnnyAct3Mask(f);if(body)return body;
   const shell = f.johnny?.arsenal.spatial?.shell;
+  if(shell?.v10||f.johnny?.arsenal.spatial?.upper)return;
   if (!shell || !casting(f, 'johnnyWormhole', shell.cast) || shell.age < 8 || shell.age >= 27 || !shell.prepared && !shell.shot) return;
   return { x: f.x - 48, y: f.y - 82, w: 96, h: 57 };
 }
 export function johnnyArsenalRemoteHurtboxes(f: Fighter): Rect[] {
   if (!f.johnny || locked(f) || f.opponent?.move?.kind === 'grab') return [];
-  return state(f).remotes.filter(r => !r.feint && r.age >= 6 && r.age < 20).map(r => r.part === 'torso'
-    ? { x: r.x - (r.direction > 0 ? 35 : 75), y: r.y - 42, w: 110, h: 54 }
-    : { x: r.x + (r.direction > 0 ? 0 : -58), y: r.y - 18, w: 58, h: 35 });
+  return state(f).remotes.filter(r => !r.feint && r.age >= 6 && r.age < 16).map(johnnyRemoteBox);
 }
 /** Capturing an existing physical nail preserves its paid ID, life and finite interaction budget. */
 export function transportArsenalNail(f: Fighter, p: JohnnyShot, volume: Rect) {
@@ -320,6 +412,9 @@ export function transportArsenalNail(f: Fighter, p: JohnnyShot, volume: Rect) {
   if (o && o.formed && !o.stored && o.life > 20 && (p.networkPasses ?? 0) < (o.recursiveId === p.id ? 3 : 1) &&
       overlaps(volume, { x: o.entryX - 14, y: o.entryY - 22, w: 28, h: 44 })) {
     o.stored = { ...p }; o.releaseAt = o.age + 10;
+    // A recursive request authorizes exactly one crossing, not every later pass
+    // through the same entrance after the moving exit has returned the nail.
+    if(o.recursiveId===p.id)o.recursiveId=null;
     const e = f.johnny!.field.exits.find(e => e.id === o.exits[o.selected]); if (e) { e.signal = 'warning'; e.signalTick = 0; }
     return true;
   }

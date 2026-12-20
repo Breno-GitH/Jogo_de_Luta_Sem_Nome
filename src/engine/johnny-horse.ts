@@ -126,7 +126,7 @@ export function beginJohnnyHorse(f: Fighter, id: string) {
     leaveJohnnyHorse(f, false);
     return;
   }
-  if(h.castMounted&&id==='johnnyWormhole'){
+  if(h.castMounted&&['johnnyTrackingHole','johnnyWormhole','johnnyCrossfire'].includes(id)){
     leaveJohnnyHorse(f,false);
     return;
   }

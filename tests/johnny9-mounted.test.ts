@@ -40,18 +40,18 @@ describe('9.0 mounted arsenal and physical fallback',()=>{
  it('failed emission cannot consume accumulated horse Spin when another legitimate shot used the last nail',()=>{
   const q=setup();q.s.horse.spin=120;q.s.nails=1;q.a.attack('johnnyGoldenDrill');q.ticks(10);q.s.nails=0;q.ticks(10);expect(q.s.horse.spin).toBe(120);expect(q.s.ammo.spent).toBe(0);
  });
- it('Phantom Trail lays distinct paid seeds along the travelled surface, without replacing the first mine',()=>{
-  const q=setup(),x=q.a.x;q.a.attack('johnnyTrackingHole');q.ticks(19,{direction:1});q.step({direction:1,pressed:['light']});q.ticks(12,{direction:1});
-  const mines=q.s.arsenal.spatial.mines;expect(mines).toHaveLength(2);expect(q.s.ammo.spent).toBe(2);expect(mines[0].targetX).toBeLessThan(mines[1].targetX);expect(q.a.x).toBeGreaterThan(x);expect(mines.every(h=>h.type==='ambush')).toBe(true);
+ it('Upper Half descends from the horse before its paid body absorption and manual remote shot',()=>{
+  const q=setup();q.a.attack('johnnyTrackingHole');q.ticks(15);expect(q.s.horse.fall).toBeGreaterThan(0);expect(q.s.ammo.spent).toBe(0);expect(johnnyShellMask(q.a)).toBeUndefined();
+  q.ticks(20);expect(q.s.horse.fall).toBe(0);expect(q.s.arsenal.spatial.upper).not.toBeNull();q.step({pressed:['light']});q.ticks(14);expect(q.s.ammo.spent).toBe(2);expect(q.s.arsenal.spatial.mines).toHaveLength(0);
  });
  it('Dimensional Dismount shows an ordinary vulnerable descent before ground Shell can hide flesh',()=>{
   const q=setup();q.a.attack('johnnyWormhole');q.ticks(15);expect(q.s.horse.phase).not.toBe('mounted');expect(q.s.horse.fall).toBeGreaterThan(0);expect(johnnyShellMask(q.a)).toBeUndefined();expect(q.a.invulnerable).toBe(false);expect(q.s.ammo.spent).toBe(0);
   q.ticks(20);expect(q.s.horse.fall).toBe(0);expect(johnnyShellMask(q.a)).toBeDefined();expect(q.s.ammo.spent).toBe(1);
  });
- it('Cavalry Dimensional Arsenal has one rider, fixed valid exits, and independent remote orders',()=>{
-  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(33,{direction:1});expect(q.s.arsenal.spatial.omni).not.toBeNull();expect(q.s.field.exits).toHaveLength(4);q.step({up:true,pressed:['medium']});
+ it('a mounted ACT3 command descends before using supported moving exits and a manual order',()=>{
+  const q=setup();q.a.attack('johnnyCrossfire');q.ticks(33);expect(q.s.arsenal.spatial.omni).not.toBeNull();expect(q.s.field.exits).toHaveLength(3);q.step({up:true,pressed:['medium']});
   for(let t=0;t<30&&q.s.ammo.spent<2;t++)q.step(); // A real earlier hit can pause every actor during hitstop.
-  expect(q.s.ammo.spent).toBe(2);expect(q.s.horse.phase).toBe('mounted');expect(q.s.arsenal.spatial.remotes.filter(r=>r.fired).length).toBeGreaterThan(0);
+  expect(q.s.ammo.spent).toBe(2);expect(q.s.horse.phase).not.toBe('mounted');expect(q.s.arsenal.spatial.remotes.filter(r=>r.fired).length).toBeGreaterThan(0);
  });
  it('Protected Dismount & Tea waits for the physical descent, while finite Gyro cover can start',()=>{
   const q=setup();q.s.nails=1;q.a.attack('johnnyTea');q.ticks(18,{nailHeld:true});expect(q.s.nails).toBe(1);expect(q.s.horse.fall).toBeGreaterThan(0);q.ticks(25,{nailHeld:true});

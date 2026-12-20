@@ -100,20 +100,20 @@ R.shellContract(1,true);
       }
     },
   );
-  it("Dimensional Nightmare announces four exits and emits no second nail without a manual order", () => {
+  it("Moving Holes pays one self-shot and emits no offensive nail without a manual order", () => {
     const q = setup(),
       at: number[] = [];
     q.a.attack("johnnyCrossfire");
     let spent = 0;
     for (let t = 0; t < 70; t++) {
       q.step(t < 10 ? { direction: -1 } : {});
-      expect(q.s.field.exits.length).toBeLessThanOrEqual(4);
+      expect(q.s.field.exits.length).toBeLessThanOrEqual(3);
       if (q.s.ammo.spent !== spent) {
         at.push(t + 1);
         spent = q.s.ammo.spent;
       }
     }
-    expect(at).toEqual([27]);
+    expect(at).toEqual([8]);
     expect(q.s.ammo.spent).toBe(1);
     expect(q.m.cinematicActive).toBe(false);
   });

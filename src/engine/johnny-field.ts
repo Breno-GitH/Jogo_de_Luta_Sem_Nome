@@ -35,6 +35,7 @@ export interface SpatialExit {
   role?: "front" | "sky" | "reverse" | "low";
   signal?: "idle" | "feint" | "warning" | "firing";
   signalTick?: number;
+  motion?:{surface:'ground';direction:number;speed:number;travel:number;originX:number;stopped:boolean};
 }
 export interface JohnnyField {
   network: JohnnyNetwork;
@@ -143,9 +144,10 @@ export function addSpatialExit(
   y: number,
   source: SpatialExit["source"],
   direction?: number,
+  range=520,
 ) {
   const q = f.johnny!.field;
-  if (!validJohnnyPortal(f, x, y)) return;
+  if (!validJohnnyPortal(f, x, y, range)) return;
   const e: SpatialExit = {
     id: ++q.serial,
     x,

@@ -1322,7 +1322,7 @@ export class Renderer {
       }
       if (f.domination) drawDomination(c, f.domination, x, m.frame);
       if (f.asta) drawAstaSwordHud(c,f,x);
-      if (f.johnny) drawJohnnyHud(c,f,x,this.chainKeys[0],this.chainKeys[1]);
+      if (f.johnny) drawJohnnyHud(c,f,x,this.chainKeys[0],this.chainKeys[1],this.chainKeys[2]);
       if (f.yuta) {
         drawYutaCollaboration(c,f,x,this.chainKeys);
       }
