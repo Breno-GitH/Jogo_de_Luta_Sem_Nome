@@ -34,7 +34,7 @@ export function mortarRegion(direction:number){
  const h=q.s.arsenal.mortars[0];expect(h.phase).toBe('flight');
  expect(h.targetX).toBe(q.a.x+(direction<0?180:direction>0?620:430));
  expect(q.s.ammo.spent).toBe(1);expect(q.s.assist.phase).toBe('absent');
- q.ticks(100);expect(q.s.arsenal.mortars).toHaveLength(0);
+ q.ticks(230);expect(q.s.arsenal.mortars).toHaveLength(0);
 }
 export function mortarPattern(pattern:string,ammo=10){
  const q=arsenalCase();q.s.nails=ammo;
@@ -49,7 +49,8 @@ export function mortarPattern(pattern:string,ammo=10){
   q.ticks(55);expect(first.phase).toBe('waiting');const life=first.life;
   expect(q.a.attack('stand_light')).toBe(true);q.step({up:true,pressed:['medium']});expect(first.phase).toBe('warning');expect(first.life).toBeLessThan(life);
  }
- if(pattern==='sky')expect(first.sky).toBe(true);
+ // ACT2 now adheres to a real surface; a decorative elevated exit is not a ceiling.
+ if(pattern==='sky')expect(first.sky).toBe(false);
  q.ticks(120);expect(q.s.ammo.spent).toBe(pattern==='cross'&&ammo>1?2:1);
  expect(q.s.nails).toBe(ammo-q.s.ammo.spent);expect(q.s.powers.balls).toHaveLength(2);expect(q.a.state).not.toBe('attack');
 }

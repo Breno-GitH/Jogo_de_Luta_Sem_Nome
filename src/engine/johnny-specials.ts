@@ -16,7 +16,7 @@ export const johnnyTechniques = {
     air: true,
   },
   johnnyNailBarrage: {
-    name: "Tusk ACT2: Rotation Mortar",
+    name: "The Hole Will Attack You",
     family: 0,
     button: "medium",
     nails: 1,
@@ -29,7 +29,7 @@ export const johnnyTechniques = {
     air: true,
   },
   johnnyGoldenDrill: {
-    name: "Golden Rectangle: Dimensional Cannon",
+    name: "Golden Rectangle Nail",
     family: 0,
     button: "heavy",
     nails: 1,

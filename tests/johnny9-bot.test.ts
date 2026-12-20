@@ -21,12 +21,12 @@ describe('9.0 Johnny-only BOT observes and orders the actual arsenal',()=>{
   expect(johnnyBotTactic(q.m,q.a,undefined,profiles.hard)).toBeUndefined();const i=bot.sample(q.m);expect(i.up).not.toBe(true);expect(i.pressed).toHaveLength(0);
  });
  it('Mortar chooses a region and fires instead of blindly asking for the removed Barrage assistance',()=>{
-  const q=setup();q.a.attack('johnnyNailBarrage');let active=false;
-  for(let t=0;t<80;t++){const i=q.tactic()?.input??neutral();if(t<9){expect(i.pressed).not.toContain('medium');expect(i.direction).toBe(1);}q.step(i);active ||=q.s.arsenal.mortars.some(a=>a.phase==='active');}
-  expect(active).toBe(true);expect(q.s.ammo.spent).toBe(1);expect(q.s.assist.phase).toBe('absent');
+  const q=setup();q.a.attack('johnnyNailBarrage');let active=false,seedHit=false;
+  for(let t=0;t<80;t++){const i=q.tactic()?.input??neutral();if(t<9){expect(i.pressed).not.toContain('medium');expect(i.direction).toBe(1);}q.step(i);active ||=q.s.arsenal.mortars.some(a=>a.phase==='active');seedHit ||=q.m.hits.some(h=>h.move.startsWith('johnnySurfaceSeed:'));}
+  expect(active||seedHit).toBe(true);expect(q.s.ammo.spent).toBe(1);expect(q.s.assist.phase).toBe('absent');
  });
  it('prepared Mortar activation is manual and works with no remaining ammunition',()=>{
-  const q=setup();q.a.attack('johnnyNailBarrage');q.ticks(6,{direction:1});q.step({direction:1,pressed:['medium']});q.ticks(5,{direction:1});q.ticks(50);q.s.nails=0;
+  const q=setup();q.b.x=1100;q.a.attack('johnnyNailBarrage');q.ticks(6,{direction:1});q.step({direction:1,pressed:['medium']});q.ticks(5,{direction:1});q.ticks(50);q.b.x=q.s.arsenal.mortars[0].x;q.s.nails=0;
   const i=q.tactic()!;expect(i.input.up).toBe(true);expect(i.input.pressed).toEqual(['medium']);q.step(i.input);expect(q.s.arsenal.mortars[0].phase).toBe('warning');
  });
  it('mine activation follows the delayed public position, not the opponent current private decision',()=>{

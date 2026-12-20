@@ -1,4 +1,5 @@
-import { drawGoldenSpiral, drawSpinHole } from "./johnny-spin-fx";
+import { drawGoldenSpiral } from "./johnny-spin-fx";
+import {drawJohnnyNail,drawJohnnyHole} from './johnny-canon-fx';
 import {drawJohnnyArsenal} from './johnny-arsenal-fx';
 import type { Fighter } from "../engine/combat";
 import { Animator } from "./animator";
@@ -268,7 +269,7 @@ function portal(
   tick: number,
   ground = false,
 ) {
-  pixelSpin(c, sheets, 1, Math.floor(tick / 3), x, y, ground ? 0.65 : 0.8);
+  drawJohnnyHole(c,sheets,x,y,tick,ground);
 }
 /** Portals mask the intentionally occluded arm; remote cels never duplicate a visible forearm. */
 export function drawJohnnyPortals(
@@ -313,7 +314,7 @@ export function drawJohnnyPortals(
         }
       } else {
         c.save();
-        c.strokeStyle = "#e4b6e7";
+        c.strokeStyle = "#0a0b10";
         c.lineWidth = 2;
         c.beginPath();
         c.ellipse(
@@ -392,7 +393,7 @@ export function drawJohnnyPortals(
     portal(c, sheets, e.x, e.y, e.age, false);
     if(e.signal==="feint" && (e.signalTick??0)<12 && !remoteArsenal.some(r=>r.exit===e.id))drawRemoteHand(c,sheets,{exit:e.id,x:e.x,y:e.y,direction:e.direction,age:8,aim:0,fired:false});
     if (e.signal === "warning" || e.signal === "firing") {
-      pixelSpin(c, sheets, 0, e.signalTick ?? 0, e.x, e.y, 0.28, e.direction);
+      drawGoldenSpiral(c,e.x,e.y,e.signalTick??0,7);
       if (
         !remoteArsenal.some(r=>r.exit===e.id) && ((e.source === "crossfire" && (e.signalTick ?? 0) >= 6) ||
         (e.source === "crossfire" && e.signal === "firing"))
@@ -406,16 +407,6 @@ export function drawJohnnyPortals(
           aim: e.role === "sky" ? 1 : 0,
           fired: e.signal === "firing",
         });
-    }
-    if (e.role) {
-      c.font = "9px monospace";
-      c.textAlign = "center";
-      c.fillStyle = e.signal === "warning" ? "#fff1bd" : "#c5b4df";
-      c.fillText(
-        e.role === "front" ? "I" : e.role === "sky" ? "II" : e.role === "reverse" ? "III" : "IV",
-        e.x,
-        e.y - 38,
-      );
     }
     c.restore();
   }
@@ -431,7 +422,7 @@ export function drawJohnnyPortals(
     if (h.ready) {
       c.strokeStyle = "#d1e5ee";
       c.lineWidth = 1;
-      c.strokeRect(Math.round(h.x - 13), Math.round(h.y - 9), 26, 8);
+      c.beginPath();c.ellipse(Math.round(h.x),Math.round(h.y-2),23,6,0,Math.PI,Math.PI*2);c.stroke();
     }
     c.restore();
   }
@@ -487,17 +478,9 @@ export function drawJohnnyShots(
           f.match!.combatFrame + i * 7,
           18 - i * 3,
         );
-    pixelSpin(
-      c,
-      sheets,
-      0,
-      Math.floor((f.match?.combatFrame ?? 0) / 2),
-      nail.x,
-      nail.y,
-      nail.kind === "infinite" ? 1.15 : nail.kind === "drill" ? 1 : 0.65,
-      1,
-      Math.atan2(nail.vy, nail.vx),
-    );
+    // The protected Super keeps its original presentation. Common shots use actual nail cels.
+    if(nail.kind==='infinite')pixelSpin(c,sheets,0,Math.floor((f.match?.combatFrame??0)/2),nail.x,nail.y,1.15,1,Math.atan2(nail.vy,nail.vx));
+    else drawJohnnyNail(c,sheets,nail,f.match?.combatFrame??0);
   }
 }
 export function drawJohnnyHud(
@@ -515,7 +498,7 @@ export function drawJohnnyHud(
   const artillery=s.arsenal.mortars;
   const spatial=s.arsenal.spatial;
   const gyroVisit=s.arsenal.gyro.visit;
-  const detail = spatial.shell ? `SHELL · ${spatial.shell.age<8?'PREPARA':spatial.shell.age<27?'OCULTAÇÃO PARCIAL':'RECUPERA'} · ${spatial.shell.orders}/2 RESPOSTAS` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`ARTILHARIA ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`ARSENAL · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/4 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
+  const detail = spatial.shell ? `SHELL · ${spatial.shell.age<8?'PREPARA':spatial.shell.age<27?'OCULTAÇÃO PARCIAL':'RECUPERA'} · ${spatial.shell.orders}/2 RESPOSTAS` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`ARSENAL · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/4 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
       ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`

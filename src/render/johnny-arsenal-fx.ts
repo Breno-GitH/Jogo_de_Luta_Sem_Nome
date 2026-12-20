@@ -1,45 +1,36 @@
 import type {Fighter} from '../engine/combat';
+import {drawJohnnyHole,drawJohnnyNail} from './johnny-canon-fx';
 import {mortarBox} from '../engine/johnny-arsenal';
 type Sheets=Map<string,HTMLImageElement|HTMLCanvasElement>;
-function cel(c:CanvasRenderingContext2D,s:Sheets,row:number,frame:number,x:number,y:number,direction=1,angle=0,scale=1){
- const image=s.get('johnny/arsenal-fx-v9.png');if(!image)return;
- c.save();c.translate(Math.round(x),Math.round(y));c.rotate(angle);c.scale(direction*scale,scale);c.imageSmoothingEnabled=false;
- c.drawImage(image,Math.max(0,Math.min(5,frame))*256,row*256,256,256,-128,row===0||row===3?-224:-128,256,256);c.restore();
-}
-/** Every phase and origin comes from the serialized arsenal. No render-side timing decisions. */
+
+/** All origins and clocks come from the serialized simulation, never render-side hit events. */
 export function drawJohnnyArsenal(c:CanvasRenderingContext2D,f:Fighter,s:Sheets){
  const q=f.johnny?.arsenal;if(!q)return;
  for(const h of q.spatial.mines){
-  if(h.phase==='flight'){cel(c,s,1,h.age%3,h.x,h.y,h.direction,0,.2);continue;}
-  c.save();c.globalAlpha=h.phase==='spent'?Math.max(0,1-h.age/20):Math.min(1,h.age/5+.3,h.life/18);
-  const vertical=h.type==='vertical'&&h.phase==='active';
-  cel(c,s,3,vertical?3+Math.min(1,Math.floor(h.age/4)):h.phase==='warning'?2:h.phase==='ready'?1:0,h.x,h.y,h.direction,0,vertical?1.12:.5);
-  c.font='8px monospace';c.textAlign='center';c.fillStyle='#ddc6e9';
-  if(h.phase==='ready')c.fillText(h.type==='relay'?'RELAY':h.type==='vertical'?'VERTICAL':h.type==='ambush'?'AMBUSH':'PURSUIT',h.x,h.y+12);
-  c.restore();
+  if(h.phase==='flight'){
+   drawJohnnyNail(c,s,{...h.seed,x:h.x,y:h.y,vx:h.targetX-h.x,vy:0},h.age);continue;
+  }
+  const life=h.phase==='spent'?Math.max(0,20-h.age):h.life;
+  drawJohnnyHole(c,s,h.x,h.y-3,h.phase==='formation'?h.age:20,true,life,.9);
+  if(h.phase==='warning'){c.save();c.strokeStyle='#b8d5df';c.globalAlpha=.6;c.lineWidth=1;c.beginPath();c.ellipse(h.x,h.y-3,22,7,0,0,Math.PI*2);c.stroke();c.restore();}
+  // The legacy vertical mine still has a tall contact region: its opening must show it.
+  if(h.type==='vertical'&&h.phase==='active')drawJohnnyHole(c,s,h.x,h.y-55,h.age+8,false,life,1.15);
  }
  const shell=q.spatial.shell;
- if(shell&&shell.age>=5&&shell.age<30)cel(c,s,2,Math.min(5,Math.floor((shell.age-5)/4)),f.x,f.y-48,f.facing);
+ if(shell&&shell.age>=5&&shell.age<30)drawJohnnyHole(c,s,f.x,f.y-48,shell.age-5,false,30-shell.age,1.1);
  const omni=q.spatial.omni;
- if(omni?.formed)cel(c,s,2,Math.floor(omni.age/5)%6,omni.entryX,omni.entryY,1,0,.55);
+ if(omni?.formed)drawJohnnyHole(c,s,omni.entryX,omni.entryY,omni.age,false,omni.life,.85);
  for(const a of q.mortars){
-  if(a.phase==='flight')cel(c,s,1,a.age%6,a.x,a.y,1,Math.atan2(a.targetY-a.y,a.targetX-a.x),.2);
-  else if(a.phase==='active'){
-   const b=mortarBox(a);cel(c,s,0,a.age<2?3:4,a.sky?b.x+b.w/2:a.x,a.sky?b.y:a.y,1,a.sky?Math.PI:0,a.sky ? .52 : 1);
-  }else if(a.phase==='dissipate'){
-   c.save();c.globalAlpha=Math.max(0,1-a.age/10);cel(c,s,0,5,a.x,a.y,1,a.sky?Math.PI:0);c.restore();
-  }else{
-   const frame=a.phase==='formation'?Math.min(2,Math.floor(a.age/3)):a.phase==='warning'?2:1;
-   cel(c,s,0,frame,a.x,a.y,1,a.sky?Math.PI:0);
-   if(a.phase==='waiting'){
-    c.save();c.font='8px monospace';c.textAlign='center';c.fillStyle='#e2d3b4';c.fillText(a.infused?'SPIN +':'MORTAR',a.x,a.y+14);c.restore();
+  if(a.phase==='flight'){
+   drawJohnnyNail(c,s,{...a.seed,x:a.x,y:a.y,vx:a.targetX-a.x,vy:a.targetY-a.y},a.age);
+  }else if(!(a.hit&&!a.surface&&!a.travel)){
+   const box=mortarBox(a),life=a.phase==='dissipate'?Math.max(0,10-a.age):a.life;
+   drawJohnnyHole(c,s,a.x,a.y,a.phase==='formation'?a.age:20,true,life,1.4);
+   if(a.phase==='warning'||a.phase==='active'){
+    c.save();c.strokeStyle=a.infused?'#dfc58d':'#a9c5d1';c.globalAlpha=.65;c.lineWidth=1;
+    c.beginPath();c.ellipse(a.x,box.y+box.h/2,box.w/2,box.h/2,0,a.age*.2,a.age*.2+Math.PI*1.4);c.stroke();c.restore();
    }
   }
  }
- for(const p of f.johnny!.shots)if(p.arsenal?.type==='cannon'){
-  const scale=p.arsenal.radius/23,frame=(f.match!.combatFrame+p.id)%6;
-  // Opaque tip offsets measured from the six packed cels; no second crop/resize.
-  const tip=[39,55,65,74,78,73][frame]*scale,vx=p.arsenal.holdVx||p.vx||p.direction,vy=p.arsenal.holdVx?(p.arsenal.holdVy??0):p.vy,length=Math.hypot(vx,vy);
-  cel(c,s,1,frame,p.x+vx/length*(p.arsenal.radius-tip),p.y+vy/length*(p.arsenal.radius-tip),p.direction,Math.atan2(vy*p.direction,Math.abs(vx)),scale);
- }
+ for(const p of f.johnny!.shots)if(p.arsenal?.type==='cannon')drawJohnnyNail(c,s,p,f.match?.combatFrame??0);
 }

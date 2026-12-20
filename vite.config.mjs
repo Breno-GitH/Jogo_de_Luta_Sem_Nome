@@ -18,6 +18,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        johnnyFx: fileURLToPath(new URL("./art/johnny-fx.html", import.meta.url)),
         arenas: fileURLToPath(new URL("./art/arenas.html", import.meta.url)),
         ben: fileURLToPath(new URL("./art/ben.html", import.meta.url)),
         kaneki: fileURLToPath(new URL("./art/kaneki.html", import.meta.url)),

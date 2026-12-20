@@ -1,0 +1,41 @@
+import {Match} from './engine/combat';
+import {characters} from './engine/characters';
+import {neutral,type InputFrame} from './engine/types';
+import {Renderer} from './render/renderer';
+
+const canvas=document.querySelector<HTMLCanvasElement>('#fight')!,renderer=new Renderer(canvas);
+const scenario=document.querySelector<HTMLSelectElement>('#scenario')!,side=document.querySelector<HTMLSelectElement>('#side')!,status=document.querySelector<HTMLElement>('#status')!;
+let m:Match,tick=0,running=false,accepted=false,contacts=0,last=0;
+function render(){renderer.tick(m);renderer.draw(m);const a=m.fighters[0],s=a.johnny!;status.textContent=`Quadro ${tick} · unhas ${s.nails}/10 · dano ${m.fighters[1].data.health-m.fighters[1].health} · contatos ${contacts} · ${a.state}`;canvas.dataset.tick=String(tick);canvas.dataset.nails=String(s.nails);canvas.dataset.accepted=String(accepted);canvas.dataset.contacts=String(contacts);canvas.dataset.damage=String(m.fighters[1].data.health-m.fighters[1].health);canvas.dataset.surface=s.arsenal.mortars[0]?.phase??'absent';}
+function reset(){
+ running=false;document.querySelector('#play')!.textContent='Reproduzir';
+ m=new Match(characters.johnny,{training:true,arenaId:'dojo',arenaMode:'classico'},characters.goku);m.phase='fight';m.message='';
+ const [a,b]=m.fighters,d=+side.value;a.x=d===1?220:1060;b.x=a.x+d*(scenario.value==='contact'?480:850);b.x=Math.max(60,Math.min(1220,b.x));a.facing=d;b.facing=-d;a.meter=100;
+ tick=0;contacts=0;const move={nail:'johnnyNailBullet',gold:'johnnyGoldenDrill',hole:'johnnyNailBarrage',contact:'johnnyNailBarrage',shell:'johnnyWormhole',omni:'johnnyCrossfire'}[scenario.value]!;
+ a.input=neutral();accepted=a.attack(move);renderer.resetAnimations();render();
+}
+function step(){
+ const i:InputFrame=neutral(),s=scenario.value,d=+side.value as 1|-1;
+ if(['hole','contact'].includes(s)&&tick<10)i.direction=-d as 1|-1;
+ if(s==='gold'&&tick>=4&&tick<=12)i.down=true;
+ if(s==='nail'&&tick===11){i.up=true;i.pressed=['light'];}
+ if(s==='shell'&&tick===12)i.pressed=['heavy'];
+ if(s==='omni'&&(tick===32||tick===52)){i.up=true;i.pressed=[tick===32?'medium':'heavy'];}
+ m.step([i,neutral()]);tick++;contacts+=m.hits.filter(h=>h.attacker===0).length;render();
+}
+function gallery(){
+ const c=document.querySelector<HTMLCanvasElement>('#gallery')!.getContext('2d')!;c.imageSmoothingEnabled=false;c.clearRect(0,0,1280,420);
+ for(const [name,y,k]of [['nails-canon-v10',40,4],['holes-canon-v10',200,2]] as const){
+  const im=renderer.johnnyEffectSheet(name);if(!im)continue;
+  const pixels=im.getContext('2d')!.getImageData(0,0,im.width,im.height).data;let partial=0,matte=0,opaque=0;
+  for(let i=0;i<pixels.length;i+=4){if(pixels[i+3]&&pixels[i+3]!==255)partial++;if(pixels[i+3]===255){opaque++;if(pixels[i]>210&&pixels[i+1]<65&&pixels[i+2]<75)matte++;}}
+  c.canvas.dataset[name.startsWith('nails')?'nails':'holes']=JSON.stringify({partial,matte,opaque,width:im.width,height:im.height});
+  const gap=name==='nails-canon-v10'?60:140,half=name==='nails-canon-v10'?40:75;
+  for(let row=0;row<2;row++)for(let col=0;col<6;col++){c.save();c.beginPath();c.rect(col*210,y-half+row*gap,210,half*2);c.clip();c.translate(col*210+100,y+row*gap);c.drawImage(im,col*256,row*256,256,256,-128*k,-128*k,256*k,256*k);c.restore();}
+ }
+}
+document.querySelector('#reset')!.addEventListener('click',reset);scenario.onchange=side.onchange=reset;
+for(const [id,n]of [['one',1],['five',5]] as const)document.querySelector('#'+id)!.addEventListener('click',()=>{running=false;document.querySelector('#play')!.textContent='Reproduzir';for(let t=0;t<n;t++)step();});
+document.querySelector('#play')!.addEventListener('click',e=>{running=!running;(e.target as HTMLElement).textContent=running?'Pausar':'Reproduzir';});
+renderer.preparePalette('cyan').then(()=>{reset();gallery();canvas.dataset.ready='true';}).catch(error=>{status.textContent='Falha ao carregar os recursos: '+String(error);});
+function animate(t:number){if(running&&t-last>=1000/60){step();last=t;}requestAnimationFrame(animate);}requestAnimationFrame(animate);

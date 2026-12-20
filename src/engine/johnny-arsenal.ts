@@ -17,6 +17,7 @@ export interface SpinArtillery {
   id:number; cast:number; seed:JohnnyShot; x:number; y:number; targetX:number; targetY:number;
   phase:'flight'|'formation'|'waiting'|'warning'|'active'|'dissipate';
   age:number; life:number; sky:boolean; delayed:boolean; hit:boolean; infused:boolean;
+  speed?:number; travel?:number; direction?:number; turns?:number; surface?:boolean;
 }
 export interface JohnnyArsenal {
   gyro:JohnnyGyroArsenal;
@@ -62,21 +63,24 @@ export function inputJohnnyArsenal(f:Fighter,i:InputFrame){
    }
   }
  }
- if(i.up&&b==='medium'&&(!q.spatial.omni||i.direction===-f.facing)&&q.mortars.some(m=>m.phase==='waiting')){
-  const list=q.mortars.filter(m=>m.phase==='waiting'),m=i.direction===-f.facing?list.at(-1)!:list[0];
-  m.phase='warning';m.age=0;consume(f,'medium');return true;
+ if(i.up&&b==='medium'&&!q.spatial.omni&&q.mortars.some(m=>['waiting','active'].includes(m.phase))){
+  const h=q.mortars.find(m=>['waiting','active'].includes(m.phase))!;
+  if(h.phase==='waiting'){h.phase='warning';h.age=0;}
+  else if(i.direction===f.facing)h.speed=Math.min(7.2,(h.speed??1.2)+1.8);
+  else if(i.direction===-f.facing&&(h.turns??0)<2){h.direction=-(h.direction??h.seed.direction);h.turns=(h.turns??0)+1;h.speed=1.2;}
+  else {h.phase='waiting';h.age=0;}
+  consume(f,'medium');return true;
  }
  return false;
 }
 function launchMortar(f:Fighter,p:NonNullable<JohnnyArsenal['plan']>,selected=p.targetX){
  const s=f.johnny!,q=s.arsenal,m=f.match!,x=Math.max(65,Math.min(1215,selected));
  if(q.mortars.length>=2||!hasMainFloor(m.arena,x))return false;
- const origin=point(f),portal=p.mode==='sky'?s.field.exits.find(e=>e.life>30&&e.y<mainFloorHeight(m.arena,e.x)-110):undefined;
- const targetX=portal?.x??x,targetY=portal?.y??mainFloorHeight(m.arena,x)-3;
+ const origin=point(f),targetX=x,targetY=mainFloorHeight(m.arena,x)-3;
  if(johnnySolid(m,{x:targetX-14,y:targetY-22,w:28,h:20}))return false;
  if(!emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'mortarSeed',...origin,previousX:origin.x,previousY:origin.y,vx:0,vy:0,direction:f.facing,life:220}))return false;
  const seed=s.shots.pop()!;
- q.mortars.push({id:++q.serial,cast:p.cast,seed,x:origin.x,y:origin.y,targetX,targetY,phase:'flight',age:0,life:220,sky:!!portal,delayed:p.mode==='delayed',hit:false,infused:false});
+ q.mortars.push({id:++q.serial,cast:p.cast,seed,x:origin.x,y:origin.y,targetX,targetY,phase:'flight',age:0,life:220,sky:false,delayed:p.mode==='delayed',hit:false,infused:false,speed:1.2,travel:0,direction:seed.direction,turns:0});
  return true;
 }
 export function stepJohnnyArsenal(f:Fighter,m:Match){
@@ -99,7 +103,7 @@ export function stepJohnnyArsenal(f:Fighter,m:Match){
      const gallop=p.mounted&&johnnyMounted(f)&&(s.horse.spin??0)>=60;
      const emitted=emitJohnnyNail(f,{move:p.move,cast:p.cast,kind:'drill',...o,previousX:o.x,previousY:o.y,
        ...(p.mounted?deadEyeVector(f.facing,p.charged?27:30,0,true):{vx:(p.charged?27:30)*f.facing,vy:0}),direction:f.facing,life:p.charged?75:65,
-       arsenal:{type:'cannon',budget:(p.charged?10:6)+(gallop?2:0),power:(p.charged?128:110)+(gallop?10:0),radius:p.charged?30:23,contest:p.charged?34:24,lastPulse:'',holdVx:0}});
+       arsenal:{type:'cannon',budget:(p.charged?10:6)+(gallop?2:0),power:(p.charged?128:110)+(gallop?10:0),radius:p.charged?10:8,contest:p.charged?34:24,lastPulse:'',holdVx:0}});
      if(emitted&&gallop)s.horse.spin!-=60;
      p.fired=1;f.stateFrame=18;
     }
@@ -112,18 +116,27 @@ export function stepJohnnyArsenal(f:Fighter,m:Match){
    const dx=a.targetX-a.x,dy=a.targetY-a.y,d=Math.hypot(dx,dy),speed=30;
    const x=a.x+dx/Math.max(d,1)*Math.min(speed,d),y=a.y+dy/Math.max(d,1)*Math.min(speed,d);
    if(johnnySolid(m,{x:Math.min(a.x,x)-4,y:Math.min(a.y,y)-4,w:Math.abs(x-a.x)+8,h:Math.abs(y-a.y)+8}))return false;
-   a.x=x;a.y=y;if(d<=speed){a.phase='formation';a.age=0;}
+   // The physical seed and its residual opening share one contact budget.
+   const path={x:Math.min(a.x,x)-5,y:Math.min(a.y,y)-5,w:Math.abs(x-a.x)+10,h:Math.abs(y-a.y)+10};
+   a.x=x;a.y=y;
+   if(m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:48,stun:18,blockstun:11,push:8,launch:0,rank:2,level:'mid',box:path,cancels:[],hitstop:3,kind:'johnnyNail'},`johnnySurfaceSeed:${a.cast}:${a.id}`,path,a.seed.direction)){
+    a.hit=true;a.phase='dissipate';a.age=0;
+   }else if(d<=speed){a.surface=true;a.phase='formation';a.age=0;}
   }else if(a.phase==='formation'&&a.age>=8){a.phase=a.delayed?'waiting':'warning';a.age=0;}
   else if(a.phase==='warning'&&a.age>=10){a.phase='active';a.age=0;}
   else if(a.phase==='active'){
+   a.sky=false;a.speed=Math.min(7.2,(a.speed??1.2)+.14);
+   const dx=(a.direction??a.seed.direction)*a.speed,next=a.x+dx;
+   if(!hasMainFloor(m.arena,next)||johnnySolid(m,{x:next-16,y:mainFloorHeight(m.arena,next)-20,w:32,h:18})){a.phase='dissipate';a.age=0;return true;}
+   a.x=next;a.y=mainFloorHeight(m.arena,next)-3;a.travel=(a.travel??0)+Math.abs(dx);
    const box=mortarBox(a);
-   if(!a.hit&&m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:a.sky?76:72,stun:23,blockstun:14,push:10,launch:a.sky?3:-5,rank:3,level:'mid',box,cancels:[],hitstop:4,kind:'johnnyNail'},`johnnyMortar:${a.cast}:${a.id}`,box,a.seed.direction))a.hit=true;
-   if(a.age>=9){a.phase='dissipate';a.age=0;}
+   if(!a.hit&&m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:72,stun:23,blockstun:14,push:10,launch:-4,rank:3,level:'low',box,cancels:[],hitstop:4,kind:'johnnyNail'},`johnnySurfaceHole:${a.cast}:${a.id}`,box,a.direction??a.seed.direction))a.hit=true;
+   if(a.hit||a.age>=90||(a.travel??0)>=430){a.phase='dissipate';a.age=0;}
   }else if(a.phase==='dissipate'&&a.age>=10)return false;
   // A Steel Ball must physically cross the prepared concentration to infuse it.
   if(!a.infused&&['formation','waiting','warning'].includes(a.phase)){
    const ball=s.powers.balls.find(b=>['flight','return','ricochet'].includes(b.phase)&&Math.hypot(b.x-a.x,b.y-a.y)<42);
-   if(ball){a.infused=true;a.phase='warning';a.age=5;s.impacts.push({x:a.x,y:a.y,kind:'ricochet',life:12});}
+   if(ball){a.infused=true;a.speed=3;a.phase='warning';a.age=5;s.impacts.push({x:a.x,y:a.y,kind:'ricochet',life:12});}
   }
   return true;
  });
@@ -134,8 +147,7 @@ export function deadEyeVector(facing:number,speed:number,aim:number,mounted:bool
  return mounted&&aim===0?{vx:Math.round(speed*.98*facing*256)/256,vy:Math.round(speed*.19*256)/256}:johnnyAimVector(facing,speed,aim);
 }
 export function mortarBox(a:SpinArtillery):Rect{
- const height=a.age<2?137:174;
- return a.sky?{x:a.x-24+a.seed.direction*a.age*3,y:a.y+a.age*10,w:48,h:90}:{x:a.x-42,y:a.y-height,w:84,h:height+2};
+ return {x:a.x-18,y:a.y-19,w:36,h:22};
 }
 export function johnnyArsenalShotMove(p:JohnnyShot,move:Move):Move{
  return !p.arsenal?move:{...move,damage:p.arsenal.power,push:p.arsenal.emergency?23:p.arsenal.type==='cannon'?17:11,
@@ -157,7 +169,10 @@ export function johnnyCannonBeamScreen(m:Match,b:KiBeam):number|undefined{
 }
 /** The contested nail is held physically, and cannot renew its life or resistance. */
 export function stepJohnnyCannon(p:JohnnyShot,m:Match){
- const a=p.arsenal;if(a?.type!=='cannon'||!a.holdVx)return;
+ const a=p.arsenal;if(a?.type!=='cannon')return;
+ // Read compatibility for a restored 9.0 nail. Do not retain its old energy-ball radius.
+ if(a.radius===23)a.radius=8;else if(a.radius===30)a.radius=10;
+ if(!a.holdVx)return;
  const live=m.beams.some(b=>b.state==='active'&&b.owner!==m.fighters.find(f=>f.johnny?.shots.includes(p))?.id&&Math.abs(p.y-b.y)<b.radius+a.radius&&(p.x-b.x)*b.facing>0);
  if(live){if(--a.contest<=0)p.life=0;}
  else{p.vx=a.holdVx;p.vy=a.holdVy??0;a.holdVx=0;a.holdVy=0;}
