@@ -2,9 +2,10 @@
   "source": "ddf645ac730b65248db4bd5826502a6326cc690a",
   "engine": "b265af8989595d9588c02d43",
   "counts": {
-    "johnny": 625
+    "johnny": 625,
+    "general": 2699
   },
-  "generalPending": true,
+  "generalPending": false,
   "files": [
     {
       "file": "browser-published.json",
@@ -20,6 +21,11 @@
       "file": "build-info.json",
       "normalization": "lf",
       "sha256": "b9e35b7a1da498bb454bfe9cb2da83178ad600b80d7992cfd9a7cfe3ccd22e22"
+    },
+    {
+      "file": "general.json.gz",
+      "normalization": "binary",
+      "sha256": "8a4ceacfe14f8b3b26c38f06596395e5d3349c322545a3de70167ee0689dcc25"
     },
     {
       "file": "johnny.json.gz",

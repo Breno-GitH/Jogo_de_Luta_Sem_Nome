@@ -38,6 +38,7 @@ As 52 PNGs recebidas e cinco fontes protegidas da Super/áudio continuam idênti
 
 - TypeScript e builds de cliente/servidor aprovados. Permanece o aviso já existente de blocos de JavaScript acima de 500kB.
 - **625 testes de Johnny/controles em 31 arquivos** aprovados na fonte final, incluindo novas verificações de direção, origem do tiro, braços, descida, interrupção, bloqueio, disponibilidade das duas bolas e snapshots.
+- Regressão geral concluída nessa mesma fonte: **2.699/2.699 testes, 124 arquivos**, aprovados. Relatórios integrais comprimidos acompanham o manifesto de evidências.
 - Na publicação XAMPP, o atualizador executou **252 verificações de compatibilidade**, conferiu **296 arquivos** e alinhou cliente, backend e Socket.IO. **58 PNGs** coincidem entre fonte, dist e HTTP por SHA-256.
 - Revisão publicada: **20 situações nos dois lados, 140 capturas**, mais os dois painéis de poses. Alpha preparado binário, sem matte vermelho detectado, e nenhuma exceção de página.
 - **Seis situações de cavalaria com oposição ativa**, três ações em cada lado: Goku ataca com Ki e avança; o motor resolve dano e pânico. Os vídeos abaixo são gravações reais do canvas. Não são imagens conceituais ou imposição de dano.
@@ -45,4 +46,4 @@ As 52 PNGs recebidas e cinco fontes protegidas da Super/áudio continuam idênti
 
 [Cross Riders](evidence/rework-v10/mounted/opposition-crossRide.webm) · [Winds from Mexico](evidence/rework-v10/mounted/opposition-winds.webm) · [Mounted Double Spin](evidence/rework-v10/mounted/opposition-doubleSpin.webm).
 
-Relatórios, capturas selecionadas, hashes e gravações estão em `evidence/rework-v10/mounted/`. As verificações de gamepad usam o mapeador lógico existente; não houve teste com controle USB físico ou dois computadores distintos. A regressão geral está sendo concluída separadamente e não é contada como aprovada neste registro inicial. Ainda restam as sinergias finais, respostas defensivas pagas e comparação completa 9.0/10.0; este checkpoint não declara concluído todo o prompt 10.0.
+Relatórios, capturas selecionadas, hashes e gravações estão em `evidence/rework-v10/mounted/`. As verificações de gamepad usam o mapeador lógico existente; não houve teste com controle USB físico ou dois computadores distintos. Ainda restam as sinergias finais, respostas defensivas pagas e comparação completa 9.0/10.0; este checkpoint não declara concluído todo o prompt 10.0.

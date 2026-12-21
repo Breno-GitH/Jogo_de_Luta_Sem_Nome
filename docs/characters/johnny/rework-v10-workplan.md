@@ -2,7 +2,7 @@
 
 ## Etapa atual — cavalaria publicada / sinergias finais
 
-A cavalaria foi publicada em `ddf645a`, motor `b265af8989595d9588c02d43`: 42 poses complementares, disparos direcionais ligados à mão, ACT2 balístico, ACT3 montado e três ordens físicas de Valkyrie. Foram aprovados 625 testes específicos, 252 verificações do publicador, 20 situações visuais, seis situações com oposição ativa e 2.047 estados LAN correspondentes. Os 58 PNGs servidos foram conferidos. [Relatório da montaria](rework-v10-mounted-validation.md). A próxima etapa é a revisão das sinergias, defesa paga e comparação 9.0/10.0. A regressão geral permanece em execução, sem aprovação presumida.
+A cavalaria foi publicada em `ddf645a`, motor `b265af8989595d9588c02d43`: 42 poses complementares, disparos direcionais ligados à mão, ACT2 balístico, ACT3 montado e três ordens físicas de Valkyrie. Foram aprovados 2.699 testes gerais, 625 testes específicos, 252 verificações do publicador, 20 situações visuais, seis situações com oposição ativa e 2.047 estados LAN correspondentes. Os 58 PNGs servidos foram conferidos. [Relatório da montaria](rework-v10-mounted-validation.md). A próxima etapa é a revisão das sinergias, defesa paga e comparação 9.0/10.0.
 
 ## Checkpoint anterior — Gyro / ordens físicas
 
