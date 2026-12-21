@@ -7,6 +7,7 @@ import { gyroAnimations, tuskAnimations } from "./johnny-animations";
 import { ballHome } from "../engine/johnny-powers";
 import { johnnyOccludedBody } from "../engine/johnny-network";
 import {johnnyAct3BodyCel} from '../engine/johnny-act3';
+import {johnnyGyroSpinPose} from '../engine/johnny-spin-poses';
 import {
   slowDancerAnimations,
   valkyrieAnimations,
@@ -17,6 +18,23 @@ const horseAnim = new Animator(slowDancerAnimations);
 const valkyrieAnim = new Animator(valkyrieAnimations);
 const tuskAnim = tuskAnimations.map((data) => new Animator(data));
 type Sheets = Map<string, HTMLImageElement | HTMLCanvasElement>;
+const bodySpinMasks=new WeakMap<Fighter,HTMLCanvasElement>();
+/** Spin is painted inside the current body silhouette, never as a defensive bubble. */
+export function drawJohnnyBodySpin(c:CanvasRenderingContext2D,f:Fighter,image:HTMLImageElement|HTMLCanvasElement,sprite:ReturnType<Animator['sprite']>,shift=0,depth=0){
+ if(f.match?.cinematicActive)return;
+ const skin=f.johnny?.arsenal.gyro.skin;
+ const muscle=f.match?.fighters.some(a=>a.johnny?.tactics.muscle?.victim===f.id);
+ if(!(skin?.bodyContact&&!skin.used&&skin.life>0)&&!muscle)return;
+ let mask=bodySpinMasks.get(f);if(!mask){mask=document.createElement('canvas');bodySpinMasks.set(f,mask);}
+ if(mask.width!==sprite.width)mask.width=sprite.width;if(mask.height!==sprite.height)mask.height=sprite.height;
+ const m=mask.getContext('2d')!;m.globalCompositeOperation='source-over';m.clearRect(0,0,mask.width,mask.height);m.imageSmoothingEnabled=false;
+ m.drawImage(image,sprite.x,sprite.y,sprite.width,sprite.height,0,0,sprite.width,sprite.height);
+ m.globalCompositeOperation='source-in';m.fillStyle=muscle?'#d7b86b45':'#eee0b62b';m.fillRect(0,0,mask.width,mask.height);
+ m.globalCompositeOperation='source-atop';m.strokeStyle=muscle?'#e1c46cb0':'#f6e8b9c0';m.lineWidth=1;
+ const tick=f.match?.combatFrame??0;
+ for(let y=0;y<mask.height;y+=9){m.beginPath();for(let x=0;x<mask.width;x+=2){const py=Math.round(y+Math.sin(x*.19-tick*.35)*2);x?m.lineTo(x,py):m.moveTo(x,py);}m.stroke();}
+ m.globalCompositeOperation='source-over';c.drawImage(mask,-sprite.pivot.x+shift,-sprite.pivot.y+depth);
+}
 function body(
   c: CanvasRenderingContext2D,
   sheets: Sheets,
@@ -161,7 +179,8 @@ export function drawJohnnyPartner(
               : "cover";
     const animator = a.riding ? valkyrieAnim : gyroAnim;
     const visit=s.arsenal.gyro.visit,order=visit?.order;
-    const arsenalClip=visit&&a.phase==='action'&&!a.riding
+    const spinPose=johnnyGyroSpinPose(f);
+    const arsenalClip=spinPose&&a.phase==='action'?spinPose.clip:visit&&a.phase==='action'&&!a.riding
       ?visit.pose==='deception'?(order?.variant==='fake'?'arsenalFake':'arsenalDeception'):visit.pose==='puppeteer'?'arsenalPuppeteer':'arsenalInterception':null;
     animator.update(
       a.riding
@@ -176,7 +195,7 @@ export function drawJohnnyPartner(
     );
     const poseTick=order?.kind==='deception'&&order.variant==='delay'
       ?order.age<30?Math.min(10,order.age):12+order.age-30:visit?.poseTick??a.tick;
-    animator.seekTick(arsenalClip?poseTick:a.tick);
+    animator.seekTick(spinPose&&a.phase==='action'?spinPose.tick:arsenalClip?poseTick:a.tick);
     body(c, sheets, animator, g.x, g.y, g.facing);
   }
   for (const ball of p.balls) {
@@ -492,6 +511,7 @@ export function drawJohnnyHud(
   light = "J",
   medium = "K",
   heavy = "L",
+  partner = "T",
 ) {
   const s = f.johnny;
   if (!s) return;
@@ -501,7 +521,8 @@ export function drawJohnnyHud(
   const artillery=s.arsenal.mortars;
   const spatial=s.arsenal.spatial;
   const gyroVisit=s.arsenal.gyro.visit;
-  const detail = spatial.upper?`ACT3 · ${spatial.upper.orders}/3 TIROS · ${light}/${medium} BRAÇO · ${heavy} TORSO` : spatial.shell ? `ACT3 · ${johnnyAct3BodyCel(f)===-1?'OCULTO':spatial.shell.age<8?'ENTRADA':'RETORNO'} · ${spatial.shell.orders}/1 RESPOSTA` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`BURACOS MÓVEIS · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/3 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
+  const skin=s.arsenal.gyro.skin;
+  const detail = skin?.bodyContact&&!skin.used?`GOLDEN SKIN · 1 CONTATO · ${(skin.life/60).toFixed(1)}s`:spatial.upper?`ACT3 · ${spatial.upper.orders}/3 TIROS · ${light}/${medium} BRAÇO · ${heavy} TORSO` : spatial.shell ? `ACT3 · ${johnnyAct3BodyCel(f)===-1?'OCULTO':spatial.shell.age<8?'ENTRADA':'RETORNO'} · ${spatial.shell.orders}/1 RESPOSTA` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`BURACOS MÓVEIS · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/3 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
       ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`
@@ -547,7 +568,7 @@ export function drawJohnnyHud(
     s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
   c.fillText(
     s.assist.phase !== "absent"
-      ? gyroVisit ? `GYRO ${gyroVisit.orders}/3 ${gyroVisit.order?{reversal:'RECUO',puppeteer:'SPIN',deception:'FINTA',interception:'DEFESA',shelter:'ABRIGO',screen:'COBRE',skin:'SKIN',return:'VOLTA'}[gyroVisit.order.kind]:s.assist.phase==='exit'?'SAI':'ESPERA'}`
+      ? gyroVisit ? `GYRO ${gyroVisit.orders}/3 ${gyroVisit.order?{spin:'SPIN',rolling:'RAAAUGH',scan:'SCAN',punch:'PUNHO',reversal:'RECUO',puppeteer:'SPIN',deception:'FINTA',interception:'DEFESA',shelter:'ABRIGO',screen:'COBRE',skin:'SKIN',return:'VOLTA'}[gyroVisit.order.kind]:s.assist.phase==='exit'?'SAI':'ESPERA'}`
       : `GYRO ${s.assist.phase === "action" ? { ground: "SOLO", spinRicochet: "RICOCHETE ATIVO", ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO", tea: "CHÁ", mount: "MONTARIA", muscle: "CONTROLE", cavalry: "CAVALARIA" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
       : s.assist.cooldown
         ? `GYRO ${Math.ceil(s.assist.cooldown / 60)}s`
@@ -573,9 +594,9 @@ export function drawJohnnyHud(
       x + 5,
       691,
     );
-  } else if (detail && s.reload.phase === "off") {
+  } else if ((detail||gyroVisit) && s.reload.phase === "off") {
     c.fillStyle = "#ddcba4";
-    c.fillText(detail, x + 5, 691);
+    c.fillText(detail||`${partner} + ${light} SPIN · ${medium} RAAAUGH · ${heavy} SCAN`, x + 5, 691,310);
   }
   c.restore();
 }

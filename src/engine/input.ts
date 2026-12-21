@@ -11,6 +11,7 @@ export class KeyboardInput {
   private actionContext?: { direction: -1 | 0 | 1; down: boolean };
   private pad = new GamepadInput();
   activeChainKeys?: readonly string[];
+  activePartnerKey?: string;
   constructor(private options: { dashOnDirection?: boolean; bindings?: Bindings; active?: () => boolean; gamepad?: boolean; omnitrix?: () => boolean; johnny?:()=>boolean; introduction?:()=>boolean } = {}) {
     window.addEventListener("keydown", e => {
       if (this.options.active && !this.options.active()) return;
@@ -51,16 +52,27 @@ export class KeyboardInput {
     if(this.held.has(this.bindings.jump))i.up=true;
     i.pressed = this.queued.splice(0);
     if(this.options.johnny?.())i.nailHeld=this.held.has(this.bindings.light);
+    if(this.options.johnny?.()&&this.held.has(this.bindings.taunt))i.tauntHeld=true;
     if (i.pressed.length && this.actionContext) { i.direction = this.actionContext.direction; i.down = this.actionContext.down; }
     this.actionContext = undefined;
     const omnitrix = Boolean(this.options.omnitrix?.());
     const pad = this.options.gamepad ? this.pad.sample(false, omnitrix,!!this.options.introduction?.(),!!this.options.johnny?.()) : undefined;
-    const keyboardActive = Boolean(i.skipIntro || i.direction || i.down || i.up || i.pressed.length || i.nailHeld ||
+    const keyboardActive = Boolean(i.skipIntro || i.direction || i.down || i.up || i.pressed.length || i.nailHeld || i.tauntHeld ||
       (omnitrix && (this.held.has(this.bindings.heavy) || this.held.has(this.bindings.jump))));
-    const padActive = Boolean(pad && (pad.skipIntro || pad.direction || pad.down || pad.up || pad.pressed.length || pad.nailHeld || pad.omnitrix?.held));
+    const padActive = Boolean(pad && (pad.skipIntro || pad.direction || pad.down || pad.up || pad.pressed.length || pad.nailHeld || pad.tauntHeld || pad.omnitrix?.held));
     if (keyboardActive) this.activeChainKeys = undefined;
     else if (padActive) this.activeChainKeys = this.pad.keys;
     const frame = !keyboardActive && padActive ? pad! : i;
+    if(this.options.johnny?.()&&pad){
+      frame.pressed=[...new Set([...i.pressed,...pad.pressed])];
+      frame.direction=i.direction||pad.direction;frame.down=i.down||pad.down;
+      if(i.up||pad.up)frame.up=true;
+      frame.nailHeld=!!(i.nailHeld||pad.nailHeld);
+      if(pad.pressed.some(b=>['light','medium','heavy'].includes(b))&&!i.pressed.some(b=>['light','medium','heavy'].includes(b)))this.activeChainKeys=this.pad.keys;
+    }
+    // Either device may hold the modifier while the other supplies movement/attacks.
+    if(this.options.johnny?.()&&(i.tauntHeld||pad?.tauntHeld))frame.tauntHeld=true;
+    this.activePartnerKey=pad?.tauntHeld||!keyboardActive&&padActive?this.pad.partnerKey:undefined;
     if (omnitrix) {
       if (frame === i && this.held.has(this.bindings.jump)) frame.up = true;
       this.sampleOmnitrix(frame, i, pad);

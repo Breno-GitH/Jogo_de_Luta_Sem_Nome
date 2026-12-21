@@ -14,8 +14,8 @@ export function johnnyBotTactic(m:Match,f:Fighter,e:Observation|undefined,profil
  const available=s.powers.balls.some(b=>b.phase==='available');
  if(s.reload.phase!=='off'){
   if(e&&d<200&&s.reload.tick>=6)return frame({direction:-f.facing as 1|-1},'encerrar chá sob aproximação percebida');
-  if(v&&v.orders<3&&v.age-v.lastOrder>=16&&beam&&available&&f.meter>=8&&!s.powers.balls.some(b=>b.arsenal&&b.arsenal.resistance>0))
-   return frame({down:true,nailHeld:true,pressed:['dash']},'ordenar interceptação durante chá');
+  if(v&&v.orders<3&&v.age-v.lastOrder>=20&&beam&&available&&f.meter>=8&&!g.skin)
+   return frame({tauntHeld:true,nailHeld:true,pressed:['dash']},'preparar Skin por contato durante chá');
   const safe=!!e&&d>380&&e.state!=='attack',heal=safe&&!s.teaCooldown&&f.health<f.data.health*.9;
   return frame({nailHeld:heal||s.reload.loaded<(safe?5:2)},'administrar ingestão e munição próprias');
  }
@@ -55,7 +55,19 @@ export function johnnyBotTactic(m:Match,f:Fighter,e:Observation|undefined,profil
   const button=e.airborne?'medium':d<470&&d>260?'heavy':'light';
   return frame({up:true,pressed:[button]},'escolher uma saída independente do arsenal');
  }
- if(v){
+ if(v?.v10){
+  if(f.state==='attack'&&f.moveId==='johnnyGoldenTandem'&&f.stateFrame===5)
+   return frame({up:e.airborne,pressed:[e.airborne||d<155?'light':d>430?'heavy':'medium']},'escolher primeira ordem física de Gyro');
+  if(v.age-v.lastOrder>=20&&v.orders<3&&s.assist.phase!=='exit'){
+   const roller=s.powers.balls.find(b=>b.arsenal?.mode==='rolling'&&b.arsenal.settled);
+   if(roller&&Math.abs(roller.x-e.x)<130)return frame({tauntHeld:true,pressed:['medium']},'liberar rotação ascendente na posição observada');
+   const beacon=s.powers.balls.find(b=>b.arsenal?.mode==='scanFloat'&&b.arsenal.settled);
+   if(beacon&&available)return frame({tauntHeld:true,pressed:['heavy']},'enviar segunda bola à primeira posição física');
+   if(d<140)return frame({tauntHeld:true,pressed:['light']},'solicitar Spin Punch sem cancelar Johnny');
+   if(available&&v.age%20===0)return frame({tauntHeld:true,direction:e.airborne?f.facing as 1|-1:0,pressed:[e.airborne?'light':'medium']},'combinar ataque próprio com lançamento físico');
+  }
+ }
+ if(v&&!v.v10){
   const order=v.order;
   if(order?.kind==='deception'&&!order.launched&&order.age<10){
    if(order.age===4&&(s.cast+v.orders)%4===0)return frame({pressed:['dash']},'fingir lançamento antes da decisão final');

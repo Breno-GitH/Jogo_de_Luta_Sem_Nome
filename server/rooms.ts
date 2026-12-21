@@ -430,6 +430,7 @@ export class Rooms {
       down: payload.input.down,
       pressed: [...payload.input.pressed],
       ...(room.match?.fighters[seat].johnny && payload.input.nailHeld!==undefined ? {nailHeld:payload.input.nailHeld}:{}),
+      ...(room.match?.fighters[seat].johnny && payload.input.tauntHeld!==undefined ? {tauntHeld:payload.input.tauntHeld}:{}),
       ...(payload.input.skipIntro === true ? { skipIntro: true } : {}),
       ...((room.match?.fighters[seat].omnitrix || room.match?.fighters[seat].yuta || room.match?.fighters[seat].johnny) && payload.input.up ? { up: true } : {}),
       ...(room.match?.fighters[seat].omnitrix && payload.input.omnitrix

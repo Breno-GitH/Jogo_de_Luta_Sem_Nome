@@ -3,6 +3,7 @@ import {characters} from './engine/characters';
 import {neutral,type InputFrame} from './engine/types';
 import {Renderer} from './render/renderer';
 import {johnnyAct3BodyCel} from './engine/johnny-act3';
+import {johnnyGyroSpinPose} from './engine/johnny-spin-poses';
 
 const canvas=document.querySelector<HTMLCanvasElement>('#fight')!,renderer=new Renderer(canvas);
 const scenario=document.querySelector<HTMLSelectElement>('#scenario')!,side=document.querySelector<HTMLSelectElement>('#side')!,status=document.querySelector<HTMLElement>('#status')!;
@@ -10,13 +11,15 @@ let m:Match,tick=0,running=false,accepted=false,contacts=0,last=0;
 function render(){renderer.tick(m);renderer.draw(m);const a=m.fighters[0],s=a.johnny!;status.textContent=`Quadro ${tick} · unhas ${s.nails}/10 · dano ${m.fighters[1].data.health-m.fighters[1].health} · contatos ${contacts} · ${a.state}`;canvas.dataset.tick=String(tick);canvas.dataset.nails=String(s.nails);canvas.dataset.accepted=String(accepted);canvas.dataset.contacts=String(contacts);canvas.dataset.damage=String(m.fighters[1].data.health-m.fighters[1].health);canvas.dataset.surface=s.arsenal.mortars[0]?.phase??'absent';
  canvas.dataset.bodyCel=String(johnnyAct3BodyCel(a)??'normal');canvas.dataset.flesh=String(a.hurtboxes().length);canvas.dataset.spent=String(s.ammo.spent);
  canvas.dataset.remotes=JSON.stringify(s.arsenal.spatial.remotes);canvas.dataset.exits=JSON.stringify(s.field.exits);canvas.dataset.state=a.state;
+ canvas.dataset.gyro=JSON.stringify({phase:s.assist.phase,visit:s.arsenal.gyro.visit,skin:s.arsenal.gyro.skin,pose:johnnyGyroSpinPose(a),balls:s.powers.balls,banks:s.field.banks,fakes:s.arsenal.gyro.fakes});
 }
 function reset(){
  running=false;document.querySelector('#play')!.textContent='Reproduzir';
  m=new Match(characters.johnny,{training:true,arenaId:'dojo',arenaMode:'classico'},characters.goku);m.phase='fight';m.message='';
  const [a,b]=m.fighters,d=+side.value,claw=scenario.value.startsWith('claw'),act3=['upper','upperRear','evade','shell','omni'].includes(scenario.value);a.x=d===1?220:1060;b.x=a.x+d*(claw?scenario.value==='claw'?95:320:act3?520:scenario.value==='contact'?480:850);b.x=Math.max(60,Math.min(1220,b.x));a.facing=d;b.facing=-d;a.meter=100;
- tick=0;contacts=0;const move={nail:'johnnyNailBullet',claw:'johnnyNailBullet',clawWhiff:'johnnyNailBullet',gold:'johnnyGoldenDrill',hole:'johnnyNailBarrage',contact:'johnnyNailBarrage',upper:'johnnyTrackingHole',upperRear:'johnnyTrackingHole',evade:'johnnyWormhole',shell:'johnnyWormhole',omni:'johnnyCrossfire'}[scenario.value]!;
- a.input={...neutral(),nailHeld:claw};if(claw)a.johnny!.nails=0;accepted=a.attack(move);renderer.resetAnimations();render();
+ const gyro=scenario.value.startsWith('gyro');if(gyro)b.x=Math.max(60,Math.min(1220,a.x+d*(scenario.value==='gyroPunch'?90:700)));
+ tick=0;contacts=0;const move=gyro?scenario.value==='gyroSkin'?'johnnyTea':'johnnyGoldenTandem':{nail:'johnnyNailBullet',claw:'johnnyNailBullet',clawWhiff:'johnnyNailBullet',gold:'johnnyGoldenDrill',hole:'johnnyNailBarrage',contact:'johnnyNailBarrage',upper:'johnnyTrackingHole',upperRear:'johnnyTrackingHole',evade:'johnnyWormhole',shell:'johnnyWormhole',omni:'johnnyCrossfire'}[scenario.value]!;
+ a.input={...neutral(),nailHeld:claw,up:scenario.value==='gyroSkin'};if(claw)a.johnny!.nails=0;accepted=a.attack(move);renderer.resetAnimations();render();
 }
 function step(){
  const i:InputFrame=neutral(),s=scenario.value,d=+side.value as 1|-1;
@@ -28,6 +31,13 @@ function step(){
  if(s==='upper'&&tick===9)i.pressed=['light'];
  if(s==='upperRear'&&tick===9)i.pressed=['heavy'];
  if(s==='omni'&&(tick===32||tick===52)){i.up=true;i.pressed=[tick===32?'medium':'heavy'];}
+ if(s==='gyroSkin')i.nailHeld=true;
+ if(s==='gyroRolling'&&(tick===2||tick===35)){i.tauntHeld=true;i.pressed=['medium'];}
+ if(s==='gyroScan'&&(tick===2||tick===35)){i.tauntHeld=true;i.pressed=['heavy'];}
+ if(s==='gyroLow'&&tick===2){i.direction=-d as 1|-1;i.pressed=['light'];}
+ if(s==='gyroUp'&&tick===2){i.direction=d;i.pressed=['light'];}
+ if(s==='gyroFake'&&tick===4){i.tauntHeld=true;i.pressed=['dash'];}
+ if(s==='gyroDelay'&&tick<29){i.tauntHeld=true;i.nailHeld=true;}
  m.step([i,neutral()]);tick++;contacts+=m.hits.filter(h=>h.attacker===0).length;render();
 }
 function gallery(){
@@ -44,6 +54,11 @@ function gallery(){
  if(body){const p=body.getContext('2d')!.getImageData(0,0,body.width,body.height).data;let partial=0,matte=0,opaque=0;
   for(let i=0;i<p.length;i+=4){if(p[i+3]&&p[i+3]!==255)partial++;if(p[i+3]===255){opaque++;if(p[i]>210&&p[i+1]<65&&p[i+2]<75)matte++;}}
   c.canvas.dataset.body=JSON.stringify({partial,matte,opaque,width:body.width,height:body.height});
+ }
+ const gyro=renderer.johnnyEffectSheet('gyro-spin-v10'),gc=document.querySelector<HTMLCanvasElement>('#gyro-gallery')?.getContext('2d');
+ if(gyro&&gc){const p=gyro.getContext('2d')!.getImageData(0,0,gyro.width,gyro.height).data;let partial=0,matte=0;for(let i=0;i<p.length;i+=4){if(p[i+3]&&p[i+3]!==255)partial++;if(p[i+3]===255&&p[i]>210&&p[i+1]<65&&p[i+2]<75)matte++;}
+  gc.canvas.dataset.audit=JSON.stringify({partial,matte,width:gyro.width,height:gyro.height});gc.imageSmoothingEnabled=false;
+  for(let row=0;row<3;row++)for(let col=0;col<6;col++)gc.drawImage(gyro,col*256,row*256,256,256,col*210,row*170-40,256,256);
  }
 }
 document.querySelector('#reset')!.addEventListener('click',reset);scenario.onchange=side.onchange=reset;

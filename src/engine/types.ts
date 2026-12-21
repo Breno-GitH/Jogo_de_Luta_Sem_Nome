@@ -14,6 +14,8 @@ export type Button =
 export interface InputFrame {
   /** Johnny precision shot: physical button hold, separate from press edges. */
   nailHeld?: boolean;
+  /** Johnny's partner modifier; a physical hold, never a repeated press edge. */
+  tauntHeld?: boolean;
   /** Intro-only edge; LAN records a vote rather than releasing either client. */
   skipIntro?: boolean;
   direction: -1 | 0 | 1;

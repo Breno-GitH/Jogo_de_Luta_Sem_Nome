@@ -202,10 +202,10 @@ expect(q.s.shots).toHaveLength(0);expect(q.s.ammo.spent).toBe(1);expect(q.b.heal
     expect(r.s.tactics.glide.active).toBe(false);
     expect(r.a.meter).toBe(100);
   });
-  it("Puppeteer holds a bounded physical region, contacts once and returns", () => {
+  it("Scan holds a bounded physical region, contacts once and returns", () => {
 
-const q=R.arsenalCase();q.b.x=q.a.x+220;q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['medium']});let held=false;const hits=new Set();
-for(let t=0;t<220;t++){q.step();held ||=q.s.powers.balls.some(b=>b.arsenal?.mode==='hold');q.m.hits.filter(h=>h.move.startsWith('johnnyArsenalBall:')).forEach(h=>hits.add(h.serial));}
+const q=R.arsenalCase();q.b.x=q.a.x+220;q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['heavy']});let held=false;const hits=new Set();
+for(let t=0;t<220;t++){q.step();held ||=q.s.powers.balls.some(b=>b.arsenal?.mode==='scanFloat');q.m.hits.filter(h=>h.move.startsWith('johnnySpinBall:')).forEach(h=>hits.add(h.serial));}
 expect(held).toBe(true);expect(hits.size).toBe(1);expect(q.s.powers.balls.every(b=>b.phase==='available')).toBe(true);expect(q.s.assist.phase).toBe('absent');expect(q.s.ammo.spent).toBe(0);
 });
   it("a distant victim never takes damage from a whirling zone", () => {

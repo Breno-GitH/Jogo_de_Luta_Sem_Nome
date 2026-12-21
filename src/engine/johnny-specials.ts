@@ -107,7 +107,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyGoldenTandem: {
-    name: "Gyro Zeppeli: The Master's Gambit",
+    name: "Go! Go! Zeppeli!",
     family: 2,
     button: "heavy",
     nails: 0,

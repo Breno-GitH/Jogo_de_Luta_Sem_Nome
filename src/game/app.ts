@@ -677,6 +677,7 @@ export class GameApp {
     const bindings = this.preferences.bindings;
     this.renderer.chainKeys = this.keyboard.activeChainKeys ?? [bindings.light, bindings.medium, bindings.heavy].map(keyLabel);
     const padKeys=this.keyboard.activeChainKeys;
+    this.renderer.partnerKey=this.keyboard.activePartnerKey??keyLabel(bindings.taunt);
     this.renderer.relayControls={attack:this.renderer.chainKeys,enter:this.renderer.chainKeys.slice(0,2).join(" + "),up:padKeys?"↑":keyLabel(bindings.jump),down:padKeys?"↓":keyLabel(bindings.down),left:padKeys?"←":keyLabel(bindings.left),right:padKeys?"→":keyLabel(bindings.right)};
     this.renderer.draw(this.online?.match ?? this.session?.match ?? this.demo);
     this.el("training-panel").inert=this.session?.match.phase==="intro";

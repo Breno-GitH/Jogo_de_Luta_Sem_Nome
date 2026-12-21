@@ -1,0 +1,30 @@
+{
+  "method": "Original native image edit. Approved in-game gyro-arsenal-v9 is the style/model reference; the new production atlas supplies original gesture poses. Physical hand-held/loose balls are removed from body art and rendered by the simulation. Existing PNGs are preserved.",
+  "generation": "exec-e4267426-32e7-4431-80ba-325f543dac5d.png",
+  "file": "public/sprites/johnny/gyro-spin-v10.png",
+  "grid": [
+    6,
+    3
+  ],
+  "rows": [
+    "Low throw and recovery",
+    "Scan preparation, second release and receiving",
+    "Spin Punch and body-contact gestures"
+  ],
+  "prompt": "Use case: identity-preserve. Edit target: FIRST reference, the 18-pose Gyro Zeppeli sprite production atlas. SECOND reference is the approved IN-GAME Gyro model and pixel-art style, which must remain unchanged. Make a CLEAN TRANSPARENT production version of the first atlas. Preserve its SIX COLUMNS and THREE ROWS, all 18 full-body poses, their order, proportions, costume, face, blond hair, brown wide-brim hat with goggles, green cape and purple shirt, brown trousers and boots. Keep the model, palette and detail level consistent with the approved second reference. Do not redesign Gyro or change his anatomy, shoulders, elbows, wrists or head size. Make the whole background truly transparent, including every vivid red/magenta scrap around the silhouettes and all black or pale matte. NO red rim, colored glow, white halo, painted backdrop or rectangular shadow. IMPORTANT technical separation: remove EVERY hand-held or loose green steel ball from these BODY cels, because the game renders its two physical Steel Balls separately; leave anatomically correct hands in the SAME throwing, cupping and gripping gestures around the empty space. Keep the round green belt decorations/holders that belong to his costume. Do not add a third ball, particles, energy, auras, trails, motion lines, labels or grid. This is sprite cleanup and body-gesture continuity, not a new character design. Row 1: standing preparation, lowering, low rolling throw near the floor, release, following through, recovery. Row 2: preparing the first throw, observing the suspended target, preparing a second throw, second release, receiving, ready stance. Row 3: fist preparation, coil, short Spin Punch, retract, pressing a hand near the chest, recovery. Retain distinct authored full-body poses and natural five-finger hands. Crisp limited-palette genuine pixel art, hard outline clusters matching the in-game reference, no blur, painterly smoothing, bilinear interpolation or plastic lighting. All feet and capes fully within individual cells, generous transparent gutters. Output one landscape 6x3 PNG spritesheet with true alpha, same atlas arrangement as the first reference. Do not stretch individual bodies to fill cells.",
+  "sha256": "ce6445cb9de069210ee6f6c1280d1ca9ee3d1b1a0083b7b1d113988d9902dca6",
+  "sourceDimensions": {
+    "width": 1774,
+    "height": 887
+  },
+  "registered": {
+    "columns": 6,
+    "rows": 3,
+    "cellWidth": 256,
+    "cellHeight": 256,
+    "bodyReferenceHeight": 135,
+    "filter": "nearest",
+    "alpha": "binary at load",
+    "muzzle": "authoritative gesture hand table, physical SteelBall slots 0/1"
+  }
+}

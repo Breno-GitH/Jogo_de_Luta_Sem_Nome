@@ -879,11 +879,19 @@ export class Fighter {
     if (!opponent.combo && this.state !== "attack")
       this.reverseBeatUsed = false;
     this.buffer.push(input, frame, this.facing);
-    if(this.johnny&&input.up&&input.pressed.some(x=>["light","medium","heavy"].includes(x)))this.buffer.consume("jump");
+    if(this.johnny&&!(input.tauntHeld&&this.johnny.arsenal.gyro.visit?.v10)&&input.up&&input.pressed.some(x=>["light","medium","heavy"].includes(x)))this.buffer.consume("jump");
     const astaRelayOwned=!!this.asta?.relay;
     this.stateFrame++;
     if(this.johnny&&inputJohnnyReload(this,input))return;
-    if(this.johnny&&inputJohnnyTactics(this,input))return;
+    if(this.johnny){
+      const tactic=inputJohnnyTactics(this,input);
+      if(tactic==='partner'){
+        // Keep the caller's frame intact: authoritative LAN broadcasts the raw inputs.
+        // A partner order consumes only its own buttons; Johnny's simulation still advances.
+        input={...input,nailHeld:false,pressed:input.pressed.filter(b=>!['light','medium','heavy','taunt','dash'].includes(b))};
+        this.input=input;
+      }else if(tactic)return;
+    }
     if (this.controlFrames < antiLightCombo.recoveryFrames)
       this.chainAge++;
     if (["idle", "walk", "crouch", "air"].includes(this.state) && !this.knockedDown) {

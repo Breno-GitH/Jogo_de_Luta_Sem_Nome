@@ -1,4 +1,5 @@
 import type { Fighter, Match } from "./combat";
+import {johnnyGyroSpinPose} from './johnny-spin-poses';
 import {stepJohnnyGyroVisit} from './johnny-gyro-arsenal';
 import { mainFloorHeight } from "./arena-terrain";
 import { johnnyStageMoving } from "./johnny-horse";
@@ -182,6 +183,8 @@ export function requestJohnnyAssist(
       returnAge: 0,
       returnHit: false,
       returnVia: undefined,
+      spinBudget: undefined,
+      arsenal: undefined,
       nailRedirected: false,
       banked: false,
       zoneAge: 0,
@@ -255,6 +258,8 @@ export function continueJohnnyAssist(
   a.cooldown = Math.max(a.cooldown, 55);
   for (const b of balls)
     Object.assign(b, {
+      spinBudget: undefined,
+      arsenal: undefined,
       phase: "windup",
       age: 0,
       x: s.gyro.x,
@@ -582,6 +587,7 @@ export function stepJohnnyAssist(f: Fighter, m: Match) {
   }
 }
 export function assistHand(f: Fighter) {
+  const spinPose=johnnyGyroSpinPose(f);if(spinPose)return spinPose.hand;
   const s = f.johnny!,
     a = s.assist,
     g = s.gyro,

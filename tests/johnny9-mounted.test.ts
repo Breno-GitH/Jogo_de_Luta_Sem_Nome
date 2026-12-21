@@ -61,7 +61,7 @@ describe('9.0 mounted arsenal and physical fallback',()=>{
   const q=setup();q.s.nails=0;expect(q.a.attack('johnnySlowDancer')).toBe(true);q.ticks(40);expect(q.s.horse.phase).not.toBe('mounted');expect(q.a.state).toBe('idle');expect(q.s.ammo.spent).toBe(0);expect(q.a.movementData.speed).toBe(2.35);
  });
  it('Cavalry Gambit uses the existing single Valkyrie partner and leaves Johnny in control',()=>{
-  const q=setup();q.a.attack('johnnyGoldenTandem');expect(q.s.assist.riding).toBe(true);q.ticks(23,{direction:1});expect(q.a.attack('stand_medium')).toBe(true);q.step({down:true,pressed:['heavy']});expect(q.s.arsenal.gyro.visit!.order!.kind).toBe('deception');expect(q.a.moveId).toBe('stand_medium');expect(q.s.powers.balls).toHaveLength(2);
+  const q=setup();q.a.attack('johnnyGoldenTandem');expect(q.s.assist.riding).toBe(true);q.ticks(23,{direction:1});expect(q.a.attack('stand_medium')).toBe(true);q.step({tauntHeld:true,pressed:['heavy']});expect(q.s.arsenal.gyro.visit!.order!.kind).toBe('scan');expect(q.a.moveId).toBe('stand_medium');expect(q.s.powers.balls).toHaveLength(2);
  });
  it('measured Golden Resonance retains priority over a portal command and reserves exactly one ball',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(35);q.s.horse.spin=120;const meter=q.a.meter;q.step({up:true,pressed:['heavy']});

@@ -99,7 +99,7 @@ import { yutaAnimations } from "./yuta-animations";
 import { johnnyAnimations, gyroAnimations, tuskAnimations,act4SuperAnimations } from './johnny-animations';
 import { prepareJohnnySheet } from './johnny-art';
 import {slowDancerAnimations,valkyrieAnimations,johnnyBodyYOffset} from './johnny-horse-animations';
-import { clipJohnnySpatialBody, drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals } from './johnny-fx';
+import { clipJohnnySpatialBody, drawJohnnyPartner, drawJohnnyShots, drawJohnnyHud, drawJohnnyPortals,drawJohnnyBodySpin } from './johnny-fx';
 import { prepareYutaSheet } from "./yuta-art";
 import { drawYutaTechniques, yutaTechniqueCamera } from "./yuta-copy-fx";
 import { rikaV5Sheets, rikaV5Grid } from "./rika-v5-art";
@@ -145,6 +145,7 @@ export class Renderer {
   cameraShake = true;
   superKey = "R";
   interactionKey = "T";
+  partnerKey = "T";
   chainKeys: readonly string[] = ["J", "K", "L"];
   relayControls:RelayControls={...defaultRelayControls};
   inspectionZoom = 1;
@@ -245,7 +246,7 @@ export class Renderer {
     void this.loading.catch(() => {});
   }
   arenaSheet(name: string) { return this.sprites.get(`arenas/events/${name}.png`); }
-  johnnyEffectSheet(name:'nails-canon-v10'|'holes-canon-v10'|'spatial-body-v10') { return this.yutaSheets.get('johnny/'+name+'.png'); }
+  johnnyEffectSheet(name:'nails-canon-v10'|'holes-canon-v10'|'spatial-body-v10'|'gyro-spin-v10') { return this.yutaSheets.get('johnny/'+name+'.png'); }
   async preparePalette(palette: "cyan" | AlternatePalette) {
     const generation = ++this.preparation;
     await this.loading;
@@ -964,6 +965,7 @@ export class Renderer {
           sprite.width,
           sprite.height,
         );
+        drawJohnnyBodySpin(c,f,image,sprite,rootShift+jetShift,ghostDepth);
         c.restore();
       }
       c.globalAlpha = 1;
@@ -1322,7 +1324,7 @@ export class Renderer {
       }
       if (f.domination) drawDomination(c, f.domination, x, m.frame);
       if (f.asta) drawAstaSwordHud(c,f,x);
-      if (f.johnny) drawJohnnyHud(c,f,x,this.chainKeys[0],this.chainKeys[1],this.chainKeys[2]);
+      if (f.johnny) drawJohnnyHud(c,f,x,this.chainKeys[0],this.chainKeys[1],this.chainKeys[2],this.partnerKey);
       if (f.yuta) {
         drawYutaCollaboration(c,f,x,this.chainKeys);
       }

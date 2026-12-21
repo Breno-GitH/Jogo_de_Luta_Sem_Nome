@@ -43,7 +43,7 @@ describe('9.0 Johnny-only BOT observes and orders the actual arsenal',()=>{
   const before=q.s.arsenal.spatial.omni!.orders;const i=q.tactic()!;expect(i.input.up).toBe(true);q.step(i.input);expect(q.s.arsenal.spatial.omni!.orders).toBe(before+1);
  });
  it('Gyro receives a compatible initial order based on a public airborne pose',()=>{
-  const q=setup();q.a.attack('johnnyGoldenTandem');q.ticks(5);const e={...q.view(500),airborne:true,y:q.a.y-120};const i=q.tactic(e)!;expect(i.input.pressed).toEqual(['medium']);expect(i.input.up).toBe(true);q.step(i.input);expect(q.s.arsenal.gyro.visit!.order!.kind).toBe('puppeteer');
+  const q=setup();q.a.attack('johnnyGoldenTandem');q.ticks(5);const e={...q.view(500),airborne:true,y:q.a.y-120};const i=q.tactic(e)!;expect(i.input.pressed).toEqual(['light']);expect(i.input.up).toBe(true);q.step(i.input);expect(q.s.arsenal.gyro.visit!.order!.kind).toBe('spin');expect(q.s.arsenal.gyro.visit!.order!.variant).toBe('up');
  });
  it('tea decisions use completed ingestion and perceived danger without granting free health or nails',()=>{
   const q=setup();q.s.nails=1;q.a.attack('johnnyTea');q.ticks(8,{nailHeld:true});const safe=q.tactic(q.view(850))!;expect(safe.input.nailHeld).toBe(true);

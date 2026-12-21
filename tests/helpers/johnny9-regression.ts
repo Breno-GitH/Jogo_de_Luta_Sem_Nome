@@ -131,13 +131,13 @@ export function phantomFeint(){
 }
 export function gyroOrder(button:Button='medium',side=1){
  const q=arsenalCase(side);q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:[button]});
- expect(q.g.visit!.order!.kind).toBe(button==='light'?'reversal':button==='medium'?'puppeteer':'deception');
+ expect(q.g.visit!.order!.kind).toBe(button==='light'?'spin':button==='medium'?'rolling':'scan');
  expect(q.g.visit!.orders).toBe(1);q.ticks(25);expect(q.a.attack('stand_light')).toBe(true);expect(q.s.ammo.spent).toBe(0);
  q.ticks(200);expect(q.s.assist.phase).toBe('absent');expect(q.g.visit).toBeNull();expect(q.s.powers.balls).toHaveLength(2);
 }
 export function gyroFake(){
  const q=arsenalCase();q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['heavy']});q.ticks(2);const meter=q.a.meter;
- q.step({pressed:['dash']});q.ticks(30);expect(q.g.fakes).toBe(1);expect(q.s.powers.balls.some(b=>b.phase==='flight')).toBe(false);expect(q.a.meter).toBe(meter);
+ q.step({tauntHeld:true,pressed:['dash']});q.ticks(30);expect(q.g.fakes).toBe(1);expect(q.s.powers.balls.some(b=>b.phase==='flight')).toBe(false);expect(q.a.meter).toBe(meter);
  q.ticks(180);expect(q.s.assist.phase).toBe('absent');expect(q.s.powers.balls.every(b=>b.phase==='available')).toBe(true);
 }
 export function gyroLaunch(side=1,interrupt=false){
@@ -153,42 +153,42 @@ export function gyroLaunch(side=1,interrupt=false){
  for(const ball of q.s.powers.balls){const home=ballHome(q.a,ball.slot);expect(ball.x).toBeCloseTo(home.x,1);expect(ball.y).toBeCloseTo(home.y,1);}
 }
 export function gyroBank(side=1){
- const q=arsenalCase(side);q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({up:true,pressed:['medium']});q.ticks(28);
- const ball=q.s.powers.balls.find(b=>b.arsenal?.mode==='bank')!;expect(ball).toBeDefined();
+ const q=arsenalCase(side);q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['heavy']});q.ticks(28);
+ const ball=q.s.powers.balls.find(b=>b.arsenal?.mode==='scanFloat')!;expect(ball).toBeDefined();
  emitJohnnyNail(q.a,{move:'johnnyNailBullet',kind:'nail',cast:q.s.cast,x:ball.x-side*8,y:ball.y,previousX:ball.x-side*16,previousY:ball.y,vx:20*side,vy:0,direction:side,life:40});
  const id=q.s.shots[0].id,life=q.s.shots[0].life,spent=q.s.ammo.spent;q.step();const p=q.s.shots.find(p=>p.id===id)!;
  expect(q.g.infusions).toBe(1);expect(p.curve).toBeDefined();expect(p.life).toBeLessThan(life);expect(p.spinInteractions).toBe(1);expect(q.s.ammo.spent).toBe(spent);
  q.ticks(130);expect(q.s.shots.some(p=>p.id===id)).toBe(false);expect(q.s.powers.balls).toHaveLength(2);
 }
 export function gyroDoubleBank(){
- const q=arsenalCase();q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['medium']});q.ticks(28);
- q.step({down:true,direction:1,pressed:['medium']});let banked=false;
+ const q=arsenalCase();q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['heavy']});q.ticks(28);
+ q.step({tauntHeld:true,pressed:['heavy']});let banked=false;
  for(let t=0;t<80;t++){q.step();banked ||=q.s.field.banks>0;expect(q.s.powers.balls).toHaveLength(2);}
  expect(banked).toBe(true);expect(q.s.ammo.spent).toBe(0);expect(q.g.visit?.orders??2).toBeGreaterThanOrEqual(2);
 }
 export function gyroReturn(side=1){
- const q=arsenalCase(side);q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['medium']});q.ticks(35);
- const b=q.s.powers.balls.find(b=>b.arsenal?.mode==='hold')!,id=b.slot,x=b.x;expect(b).toBeDefined();
- q.step({down:true,direction:-side as 1|-1,pressed:['medium']});q.ticks(13);
+ const q=arsenalCase(side);q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['heavy']});q.ticks(35);
+ const b=q.s.powers.balls.find(b=>b.arsenal?.mode==='scanFloat')!,id=b.slot,x=b.x;expect(b).toBeDefined();
+ q.step({tauntHeld:true,direction:-side as 1|-1,pressed:['heavy']});q.ticks(13);
  expect(b.slot).toBe(id);expect(b.phase).toBe('return');expect(b.returnArmed).toBe(true);expect(Math.abs(b.x-x)).toBeLessThan(150);expect(b.x).not.toBe(q.s.gyro.x);
  q.ticks(150);expect(q.s.powers.balls.every(b=>b.phase==='available')).toBe(true);expect(q.s.ammo.spent).toBe(0);
 }
 export function safeHaven(){
  const q=arsenalCase();q.s.nails=1;q.a.attack('johnnyTea');q.ticks(20,{nailHeld:true});
- const b=q.s.powers.balls.find(b=>b.arsenal?.mode==='shelter')!;expect(b).toBeDefined();expect(q.s.nails).toBe(2);const life=b.arsenal!.life;
+ const b=q.s.powers.balls.find(b=>b.arsenal?.mode==='rolling')!;expect(b).toBeDefined();expect(q.s.nails).toBe(2);const life=b.arsenal!.life;
  q.step({direction:-1});q.ticks(9);expect(q.s.reload.phase).toBe('off');expect(b.arsenal!.life).toBeLessThan(life);expect(q.a.invulnerable).toBe(false);
  expect(q.a.attack('johnnyNailBullet')).toBe(true);q.ticks(7);expect(q.s.ammo.spent).toBe(1);expect(q.s.powers.balls).toHaveLength(2);
 }
 export function muscleControl(){
  for(const blocked of [false,true]){
-  const q=arsenalCase();q.b.x=q.a.x+(blocked?160:220);q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['medium']});let seen=false,contact=false;
-  for(let t=0;t<120;t++){q.step({},blocked?{direction:1}:{});seen ||=!!q.s.tactics.muscle;contact ||=q.m.hits.some(h=>h.move.startsWith('johnnyArsenalBall:'));expect(q.b.state).not.toBe('grabbed');}
+  const q=arsenalCase();q.b.x=q.a.x+(blocked?160:220);q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['heavy']});let seen=false,contact=false;
+  for(let t=0;t<120;t++){q.step({},blocked?{direction:1}:{});seen ||=!!q.s.tactics.muscle;contact ||=q.m.hits.some(h=>h.move.startsWith('johnnySpinBall:'));expect(q.b.state).not.toBe('grabbed');}
   expect(contact).toBe(true);expect(seen,'blocked='+blocked).toBe(!blocked);expect(q.s.tactics.muscle).toBeNull();expect(q.b.state).not.toBe('hitstun');expect(q.s.ammo.spent).toBe(0);
  }
 }
 export function confirmedFollow(){
- const q=arsenalCase();q.b.x=q.a.x+220;q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['medium']});let hit=false;
- for(let t=0;t<100;t++){q.step();if(q.m.hits.some(h=>h.move.startsWith('johnnyArsenalBall:')&&!h.blocked)){
+ const q=arsenalCase();q.b.x=q.a.x+220;q.a.attack('johnnyGoldenTandem');q.ticks(2);q.step({pressed:['heavy']});let hit=false;
+ for(let t=0;t<100;t++){q.step();if(q.m.hits.some(h=>h.move.startsWith('johnnySpinBall:')&&!h.blocked)){
   hit=true;expect(canJohnnyFollow(q.a,'special')).toBe(true);expect(q.a.attack('johnnyGoldenDrill')).toBe(true);expect(q.s.combo.used).toBe(true);expect(q.s.combo.window).toBe(0);break;
  }}expect(hit).toBe(true);expect(q.b.state).not.toBe('grabbed');
 }

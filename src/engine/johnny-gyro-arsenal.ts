@@ -10,19 +10,23 @@ import {hasMainFloor} from './arena-layouts';
 import {johnnyCommand} from './johnny-specials';
 import {absorbJohnnyProjectile} from './johnny-tactics';
 import {johnnyMounted} from './johnny-horse';
+import {stepCanonicalSpinBall} from './johnny-spin-ball';
+import {reserveGyroSpinOrder,inputGyroSpinOrders,stepGyroSpinOrder} from './johnny-spin-orders';
 
-type OrderKind='reversal'|'puppeteer'|'deception'|'interception'|'shelter'|'screen'|'skin'|'return';
-type Deception='direct'|'delay'|'fake'|'rebound'|'reverse'|'repulse';
+export type OrderKind='spin'|'rolling'|'scan'|'punch'|'reversal'|'puppeteer'|'deception'|'interception'|'shelter'|'screen'|'skin'|'return';
+type Deception='direct'|'delay'|'fake'|'rebound'|'reverse'|'repulse'|'up'|'low'|'burst';
 export interface ArsenalBall {
- mode:'hold'|'shelter'|'screen'|'intercept'|'bank'|'doubleBank';age:number;life:number;
+ mode:'hold'|'shelter'|'screen'|'intercept'|'bank'|'doubleBank'|'spinThrow'|'rolling'|'rollingLift'|'scanFloat'|'scanStrike'|'skinTouch';age:number;life:number;
  targetX:number;targetY:number;settled:boolean;resistance:number;lastPulse:string;
  contacts:number;infused:number[];banked:boolean;facing:number;
+ stageHit?:boolean;travel?:number;targetSlot?:number;targetCast?:number;bend?:number;skinCharged?:boolean;
+ manualLift?:boolean;trajectory?:'straight'|'up'|'low';
 }
 export interface JohnnyGyroArsenal {
- visit:null|{cast:number;purpose:'gambit'|'haven';age:number;orders:number;lastOrder:number;
-   order:null|{kind:OrderKind;age:number;variant:Deception;slot:number;launched:boolean;done:boolean};
+ visit:null|{cast:number;purpose:'gambit'|'haven';age:number;orders:number;lastOrder:number;v10?:true;
+   order:null|{kind:OrderKind;age:number;variant:Deception;slot:number;launched:boolean;done:boolean;releaseAt?:number;beaconSlot?:number;beaconCast?:number};
    pose:'deception'|'puppeteer'|'interception';poseTick:number};
- skin:null|{life:number;used:boolean};
+ skin:null|{life:number;used:boolean;slot?:number;cast?:number;bodyContact?:true};
  interceptions:number;infusions:number;fakes:number;manipulations:number;
 }
 export const newJohnnyGyroArsenal=():JohnnyGyroArsenal=>({visit:null,skin:null,interceptions:0,infusions:0,fakes:0,manipulations:0});
@@ -65,18 +69,19 @@ export function beginJohnnyGyroArsenal(f:Fighter,id:string){
  if(q.visit&&s.assist.phase!=='absent')return;
  if(!requestJohnnyAssist(f,'recoil'))return;
  const purpose=id==='johnnyTea'?'haven':'gambit';
- q.visit={cast:s.assist.cast,purpose,age:0,orders:0,lastOrder:-30,order:null,pose:'interception',poseTick:0};
+ q.visit={cast:s.assist.cast,purpose,age:0,orders:0,lastOrder:-30,order:null,pose:'interception',poseTick:0,v10:true};
  s.assist.context='other';
  s.assist.riding=johnnyMounted(f);
  if(purpose==='haven'){
   // The tea remains useful if no ball is available: this is earned cover, not a mandatory gate.
-  const choice=f.input.up?'skin':f.input.direction===f.facing?'screen':'shelter';
-  if(!order(f,choice))order(f,'reversal');
- }else order(f,'reversal');
+  const choice=f.input.up?'skin':f.input.direction===f.facing?'spin':'rolling';
+  if(!reserveGyroSpinOrder(f,choice))reserveGyroSpinOrder(f,'punch');
+ }else if(!reserveGyroSpinOrder(f,'spin'))reserveGyroSpinOrder(f,'punch');
 }
-/** No new keys or partner AI. Initial J/K/L select an order, S+J/K/L order during ordinary combat. */
+/** No partner AI. Initial J/K/L select an order; held taunt modifies ordinary combat buttons. */
 export function inputJohnnyGyroArsenal(f:Fighter,i:InputFrame){
  const q=state(f),v=q.visit;if(!v||locked(f))return false;
+ if(v.v10)return inputGyroSpinOrders(f,i);
  const b=i.pressed.find(b=>['light','medium','heavy'].includes(b));
  if(b&&['idle','walk','crouch','landing'].includes(f.state)&&johnnyCommand(f.buffer,b))return false;
  const o=v.order,initial=f.state==='attack'&&['johnnyGoldenTandem','johnnyTea'].includes(f.moveId)&&v.age<12;
@@ -143,6 +148,7 @@ export function stepJohnnyGyroVisit(f:Fighter,m:Match){
  }else if(a.phase==='action'){
   g.mode='throw';const o=v.order;
   if(o){o.age++;v.poseTick=o.age;
+   if(v.v10&&stepGyroSpinOrder(f,m,o))return true;
    const at=o.kind==='deception'&&o.variant==='delay'?30:o.kind==='reversal'?5:12;
    if(o.kind==='deception'&&o.variant==='fake'&&o.age>=10&&!o.done){releaseReserved(f,o.slot);o.done=true;q.fakes++;}
    if(o.age>=at&&!o.launched&&!o.done){
@@ -172,6 +178,7 @@ export function stepJohnnyGyroVisit(f:Fighter,m:Match){
 /** Bounded, visible circular motion. An order never teleports an already active ball. */
 export function stepJohnnyArsenalBall(f:Fighter,m:Match,b:SteelBall){
  const p=b.arsenal;if(!p)return false;
+ if(['spinThrow','rolling','rollingLift','scanFloat','scanStrike','skinTouch'].includes(p.mode))return stepCanonicalSpinBall(f,m,b,p);
  if(!['flight','orbit','ricochet'].includes(b.phase)){b.arsenal=undefined;return false;}
  p.age++;p.life--;b.age++;b.previousX=b.x;b.previousY=b.y;
  if(p.life<=0){b.arsenal=undefined;b.phase='return';b.age=0;return true;}
@@ -214,7 +221,7 @@ export function johnnyGyroBeamScreen(m:Match,beam:KiBeam):number|undefined{
 }
 export function johnnyArsenalSkin(f:Fighter,move:Move){
  const skin=f.johnny?.arsenal.gyro.skin;
- if(!skin||skin.used||skin.life<=0||move.super||move.kind==='grab'||move.level==='throw'||move.damage>130)return 1;
+ if(!skin||!skin.bodyContact||skin.used||skin.life<=0||move.super||move.kind==='grab'||move.level==='throw'||move.damage>130)return 1;
  skin.used=true;f.johnny!.impacts.push({x:f.x,y:f.y-45,kind:'guard',life:14});return .45;
 }
-export function stepJohnnyArsenalSkin(f:Fighter){const q=state(f);if(q.skin&&--q.skin.life<=0)q.skin=null;}
+export function stepJohnnyArsenalSkin(f:Fighter){const q=state(f);if(q.skin&&--q.skin.life<=0)q.skin=null;if(locked(f))for(const b of f.johnny!.powers.balls)b.returnArmed=false;}

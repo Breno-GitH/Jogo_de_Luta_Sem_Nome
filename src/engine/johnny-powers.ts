@@ -34,6 +34,7 @@ import {
 
 export interface SteelBall {
   arsenal?:ArsenalBall;
+  spinBudget?:number;
   projectilesStopped?: number;
   returnArmed?: boolean;
   returnAge?: number;
@@ -495,7 +496,7 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
       }
       ball.x = nextX;
       ball.y = nextY;
-      if (ball.returnArmed && !ball.returnHit) {
+      if (ball.returnArmed && !ball.returnHit && (ball.spinBudget??1)>0) {
         const move: Move = {
           startup: 0,
           active: 1,
@@ -521,8 +522,9 @@ export function stepJohnnyPowers(f: Fighter, match: Match) {
             volume,
             Math.sign(nextX - ball.previousX) || -f.facing,
           )
-        )
-          ball.returnHit = true;
+        ){
+          ball.returnHit = true;if(ball.spinBudget!==undefined)ball.spinBudget--;
+        }
       }
       continue;
     }

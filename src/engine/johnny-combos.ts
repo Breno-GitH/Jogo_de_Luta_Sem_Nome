@@ -58,7 +58,7 @@ export function confirmJohnnyRoute(
   )
     return;
   const ball = s.powers.balls.find(
-    (x) => move === `johnnySteelBall:${x.slot}:${x.cast}` || move === `johnnyArsenalBall:${x.slot}:${x.cast}`,
+    (x) => move === `johnnySteelBall:${x.slot}:${x.cast}` || move === `johnnyArsenalBall:${x.slot}:${x.cast}` || move.startsWith(`johnnySpinBall:${x.slot}:${x.cast}:`),
   );
   const route =
     (s.shots.some(
@@ -68,9 +68,9 @@ export function confirmJohnnyRoute(
     )
       ? "spiral"
       : null) ??
-    ball?.style ??
+    (ball?.arsenal?.mode==='rollingLift'?'launcher':ball?.style) ??
     (move.startsWith("johnnyWhirl:") || move.startsWith("johnnyMortar:") ? "spiral" : null) ??
-    (move.startsWith("johnnyReversal:") ? "recoil" : null) ??
+    (move.startsWith("johnnyReversal:") || move.startsWith('johnnySpinPunch:') ? "recoil" : null) ??
     (move.startsWith("johnnyPhantomMine:") ? "predator" : null) ??
     (move === "johnnyCrossfire"
       ? "ambush"

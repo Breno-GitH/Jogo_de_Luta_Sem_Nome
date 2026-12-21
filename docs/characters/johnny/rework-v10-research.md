@@ -1,5 +1,13 @@
 # The Art of Spin — referências consultadas
 
+## Aplicação das referências — ordens de Gyro 10.0
+
+A leitura dos comandos de ASBR/EOH já registrada abaixo orientou três ações distintas: arremesso com ida/volta, bola rolante com liberação ascendente localizada e colisão entre duas Steel Balls. O sistema não atribui a Gyro satélites de Wekapipo nem onisciência do Scan. Golden Skin em Johnny é a adaptação cooperativa solicitada: a mesma bola precisa tocar Gyro e depois o corpo do parceiro.
+
+As [notas oficiais históricas de ASBR 2.0](https://www.bandainamcoent.com/news/jojos-bizarre-adventure-all-star-battle-r-patch-v-2), seção Gyro, registram a remoção de hitbox no retorno de Raaaaugh quando Gyro sofre reação ou defende. No M.S.F.D., a interrupção de Johnny desarma o retorno ofensivo; projéteis legitimamente lançados continuam físicos e finitos. Isso é uma regra de cooperação deste jogo, não reprodução dos números ou de todas as propriedades de ASBR.
+
+O atlas adicional de gestos usa o Gyro aprovado como referência de modelo e preserva todos os PNGs recebidos. As bolas não estão pintadas nas mãos: a simulação posiciona apenas os dois objetos físicos. [Procedência e prompt](../../../art/johnny10/gyro-provenance.json).
+
 ## Método e limites
 
 Mangá é a referência de identidade. As páginas oficiais de [VIZ](https://www.viz.com/jojo-s-bizarre-adventure) e do [anime, Gyro/Valkyrie](https://jojo-portal-anime.com/sbr/character/02/) foram consultadas; não oferecem gratuitamente todos os capítulos de combate. Os números de capítulos e descrições abaixo foram confrontados com bibliografia secundária, sem declarar leitura integral de páginas licenciadas indisponíveis. Não se contornam paywalls ou restrições. Nenhum sprite ou código de terceiros foi importado.
