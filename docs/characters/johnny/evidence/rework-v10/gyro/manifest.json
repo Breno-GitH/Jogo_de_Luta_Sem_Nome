@@ -1,0 +1,121 @@
+{
+  "source": "534edaa1c86c879c717c73e1410b59f09c219324",
+  "engine": "d6e4b2c88438bcfbc7735903",
+  "files": [
+    {
+      "file": "browser-published.json",
+      "normalization": "lf",
+      "sha256": "55506908121067fab3cb31b62faa34e7d431cb8611e4b8cd757df12cd6ff04bb"
+    },
+    {
+      "file": "browser-published.log",
+      "normalization": "lf",
+      "sha256": "1c87a35b5adc9e3c7dee64845bc22211a864540908f89ecbcf0d02d6ff0301e2"
+    },
+    {
+      "file": "general-before-input-guard.json.gz",
+      "normalization": "binary",
+      "sha256": "9f0f73a99ac7f5c4e3054f4eb4d154b1e400ed62908fdb61abc52e184446f2bf"
+    },
+    {
+      "file": "gyroLow-1-f15.png",
+      "normalization": "binary",
+      "sha256": "36a483a37426dc2f00e2002a4cea488f1c00eef3d41c29464aaa548512823db9"
+    },
+    {
+      "file": "gyroPunch-1-f10.png",
+      "normalization": "binary",
+      "sha256": "75a997018fd9c5a89e46c3ce76363bf800311735a8f223e9c5420844c50dffc1"
+    },
+    {
+      "file": "gyroRolling-1-f40.png",
+      "normalization": "binary",
+      "sha256": "a396cdba6cd924987d1455c320014cb0ef1f0bba11ae58b5c333bb2a4d44fb29"
+    },
+    {
+      "file": "gyroScan--1-f50.png",
+      "normalization": "binary",
+      "sha256": "f51d93117faa3e799fc2c69c0697cfb83a834cb429d3969b4b5eeffcbbe5a7a0"
+    },
+    {
+      "file": "gyroSkin-1-f25.png",
+      "normalization": "binary",
+      "sha256": "a52c0a6d86040164257a4baff85159934c4f8ac1036d7936ceed276c7d7c26bf"
+    },
+    {
+      "file": "gyroSpin-1-f15.png",
+      "normalization": "binary",
+      "sha256": "d78053f09dd819764ce506a3b59e3276df15962b091ec83990fc7f6ca475c6a6"
+    },
+    {
+      "file": "gyroUp-1-f15.png",
+      "normalization": "binary",
+      "sha256": "361f7b1661fdbeaa1835969ae3a1729551bf44a8bbb577bb73dfe5a06ae06fa9"
+    },
+    {
+      "file": "johnny-release.json.gz",
+      "normalization": "binary",
+      "sha256": "9d7b5e86b7bd41a9f293513d741a845c02d1a2d1a8dc3ba628441d68e4a8c2c6"
+    },
+    {
+      "file": "lan-published.json",
+      "normalization": "lf",
+      "sha256": "a9980ddd60cb513846429a81abc85960c595647d8e45dc49cd898e05efa525d1"
+    },
+    {
+      "file": "lan-published.log",
+      "normalization": "lf",
+      "sha256": "0116d9bb7ba9c2a2bc13bde265b579decacd91e4dbcd3f4c403c87c757e0779f"
+    },
+    {
+      "file": "native-poses.png",
+      "normalization": "binary",
+      "sha256": "9ca7c8be3fc044a0dcd80fc1ffa276d2d499818a674fd60cbc0f9f02dc74f496"
+    },
+    {
+      "file": "opposition-rolling.json",
+      "normalization": "lf",
+      "sha256": "2d810936a26b4d51b9465e6f79d934b99133a525b53625823883bd154ec194b3"
+    },
+    {
+      "file": "opposition-rolling.webm",
+      "normalization": "binary",
+      "sha256": "6316358c6474cdb7318e086a350ee7738e3348eeb6d132f88ed86498f01b2b8a"
+    },
+    {
+      "file": "opposition-scan.json",
+      "normalization": "lf",
+      "sha256": "f9e77cfec835fb8b8502e2ac4661a6576c48846763cdee9d4fdf3a2d4d5b7c9b"
+    },
+    {
+      "file": "opposition-scan.webm",
+      "normalization": "binary",
+      "sha256": "c6f02de7254981da1ef85c971ac54dd3ec3bf06e930b10499b5f48559ee39dcd"
+    },
+    {
+      "file": "opposition-skin.json",
+      "normalization": "lf",
+      "sha256": "f1f785588eda853bf126d7c86cb85400f960083be5d2622dd02ff7f0a3918c8a"
+    },
+    {
+      "file": "opposition-skin.webm",
+      "normalization": "binary",
+      "sha256": "33c41263efb773ba15486aa86ae71f15b71e779489a4bcc8756a5d39b13d5011"
+    },
+    {
+      "file": "protected.json",
+      "normalization": "lf",
+      "sha256": "7ffe61c8d5f2c19559cfa152cd919a430a1c66b1e6bd8d84ab3012e6f6ebfabf"
+    },
+    {
+      "file": "sprites-published.json",
+      "normalization": "lf",
+      "sha256": "810483ccc65d968d4cd357b796f2922266dbd8702b5e0d2cfa6008bd3421b143"
+    },
+    {
+      "file": "xampp-update.log",
+      "normalization": "lf",
+      "sha256": "ef9966f6c6e1d7f6080de544daf713aa934902ef1c0301ea56657c6fac4aec35"
+    }
+  ]
+}

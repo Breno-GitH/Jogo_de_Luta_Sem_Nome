@@ -4,7 +4,7 @@
 
 Spin, Spin!, Raaaaugh!, Scan com colisão entre duas bolas, Spin Punch, atraso, finta, retorno e Golden Skin por contato foram implementados. As ordens usam a provocação segurada junto de J/K/L para preservar os normais agachados e permitir a movimentação independente de Johnny. Dezoito poses adicionais mantêm o modelo aprovado e separam as bolas da arte corporal. [Relatório da etapa](rework-v10-gyro-validation.md).
 
-A suíte geral de 2.646 testes passou, seguida de verificações delimitadas de input; os testes visuais de 18 situações e três cenários com oposição ativa passaram. A rede temporária local reproduziu 1.107 estados iguais. A publicação deste checkpoint ainda está em validação. As pendências listadas na sequência de produção permanecem explícitas.
+A suíte geral de 2.646 testes passou, seguida de 572 testes de Johnny/controles na fonte final. A publicação repetiu 252 verificações de compatibilidade, 18 situações visuais, três cenários com oposição ativa e 1.107 estados LAN iguais. Fonte publicada: `534edaa`, motor `d6e4b2c88438bcfbc7735903`; 56 PNGs e 296 arquivos conferidos. As pendências listadas na sequência de produção permanecem explícitas. A próxima etapa é a cavalaria, preservando os modelos aprovados.
 
 Base limpa e sincronizada: `37cb62a793fe322c72c14350e01d32a2dd1e4923`, branch `codex/johnny-gyro-dupla-v1`, PR #25. Fonte 9.0 extraída para `deployment/msfd-work/j10-baseline/src`, sem trocar a pasta ativa. Apache recebido: fonte `4054316`, motor `5bd54885a30f287f27a5136f`.
 

@@ -1,0 +1,4833 @@
+{
+  "version": "d6e4b2c88438bcfbc7735903",
+  "url": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+  "counts": [
+    1107,
+    1107
+  ],
+  "fightFrames": [
+    850,
+    850
+  ],
+  "matchingStepHashes": 1107,
+  "divergences": 0,
+  "held": true,
+  "scan": true,
+  "lift": true,
+  "skin": true,
+  "independent": true,
+  "maxOrders": 2,
+  "orders": [
+    "spin",
+    "scan",
+    "rolling",
+    "skin"
+  ],
+  "topology": "Two actual Socket.IO clients on this computer through the published Apache proxy; every authoritative step replayed and hashed.",
+  "trace": [
+    {
+      "t": 5,
+      "state": "idle",
+      "move": "",
+      "frame": 4,
+      "meter": 0,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 10,
+      "state": "idle",
+      "move": "",
+      "frame": 9,
+      "meter": 0,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 15,
+      "state": "idle",
+      "move": "",
+      "frame": 14,
+      "meter": 0,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 20,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 1,
+      "meter": 0,
+      "visit": {
+        "orders": 1,
+        "kind": "spin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "windup",
+          "x": 400.0859375,
+          "y": 485.53125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": 426,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 25,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 6,
+      "meter": 0,
+      "visit": {
+        "orders": 1,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "windup",
+          "x": 448,
+          "y": 475,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": 440,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 30,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 11,
+      "meter": 0,
+      "visit": {
+        "orders": 1,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "windup",
+          "x": 448,
+          "y": 505,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": 440,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 35,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 16,
+      "meter": 0,
+      "visit": {
+        "orders": 1,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "flight",
+          "mode": "scanFloat",
+          "x": 551.98046875,
+          "y": 493.17578125,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": 440,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 40,
+      "state": "idle",
+      "move": "",
+      "frame": 3,
+      "meter": 0,
+      "visit": {
+        "orders": 1,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "flight",
+          "mode": "scanFloat",
+          "x": 621.9609375,
+          "y": 494.359375,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": 440,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 45,
+      "state": "idle",
+      "move": "",
+      "frame": 8,
+      "meter": 0,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "flight",
+          "mode": "scanFloat",
+          "x": 660,
+          "y": 495,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": 440,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 50,
+      "state": "idle",
+      "move": "",
+      "frame": 13,
+      "meter": 0,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "flight",
+          "mode": "scanFloat",
+          "x": 660,
+          "y": 495,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available",
+          "x": 440,
+          "y": 522
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 55,
+      "state": "idle",
+      "move": "",
+      "frame": 18,
+      "meter": 0,
+      "visit": {
+        "orders": 2,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "flight",
+          "mode": "scanFloat",
+          "x": 660,
+          "y": 495,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "windup",
+          "x": 448,
+          "y": 475,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 60,
+      "state": "idle",
+      "move": "",
+      "frame": 23,
+      "meter": 0,
+      "visit": {
+        "orders": 2,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "flight",
+          "mode": "scanFloat",
+          "x": 660,
+          "y": 495,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "flight",
+          "mode": "scanStrike",
+          "x": 503.99609375,
+          "y": 492.37109375,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 65,
+      "state": "idle",
+      "move": "",
+      "frame": 28,
+      "meter": 0,
+      "visit": {
+        "orders": 2,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "flight",
+          "mode": "scanFloat",
+          "x": 660,
+          "y": 495,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "flight",
+          "mode": "scanStrike",
+          "x": 613.9765625,
+          "y": 494.2265625,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 70,
+      "state": "idle",
+      "move": "",
+      "frame": 33,
+      "meter": 0,
+      "visit": {
+        "orders": 2,
+        "kind": "scan"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "return",
+          "x": 618,
+          "y": 495.5859375,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 717.96875,
+          "y": 489.44921875,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 75,
+      "state": "idle",
+      "move": "",
+      "frame": 38,
+      "meter": 0,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "return",
+          "x": 548,
+          "y": 496.16015625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 817.96875,
+          "y": 483.453125,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 80,
+      "state": "idle",
+      "move": "",
+      "frame": 40,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "return",
+          "x": 520,
+          "y": 496.3515625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 857.96875,
+          "y": 482.17578125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 85,
+      "state": "idle",
+      "move": "",
+      "frame": 44,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "return",
+          "x": 464,
+          "y": 496.734375,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 857.96875,
+          "y": 482.17578125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 90,
+      "state": "idle",
+      "move": "",
+      "frame": 49,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "recovery",
+          "x": 421.74609375,
+          "y": 517.53515625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 857.96875,
+          "y": 482.17578125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 95,
+      "state": "idle",
+      "move": "",
+      "frame": 54,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "recovery",
+          "x": 414.015625,
+          "y": 521.48046875,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 857.96875,
+          "y": 482.17578125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 100,
+      "state": "idle",
+      "move": "",
+      "frame": 59,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 843.98046875,
+          "y": 482.69921875,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 105,
+      "state": "idle",
+      "move": "",
+      "frame": 64,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 774.0390625,
+          "y": 485.31640625,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 110,
+      "state": "idle",
+      "move": "",
+      "frame": 69,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 704.09765625,
+          "y": 487.93359375,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 115,
+      "state": "idle",
+      "move": "",
+      "frame": 74,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 333,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 634.125,
+          "y": 489.9140625,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 120,
+      "state": "idle",
+      "move": "",
+      "frame": 79,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 564.14453125,
+          "y": 491.34765625,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 125,
+      "state": "idle",
+      "move": "",
+      "frame": 84,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 494.1640625,
+          "y": 492.67578125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 130,
+      "state": "idle",
+      "move": "",
+      "frame": 89,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 424.18359375,
+          "y": 494,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 135,
+      "state": "idle",
+      "move": "",
+      "frame": 94,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 354.203125,
+          "y": 495.3203125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 140,
+      "state": "idle",
+      "move": "",
+      "frame": 99,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "return",
+          "x": 284.22265625,
+          "y": 496.63671875,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 145,
+      "state": "idle",
+      "move": "",
+      "frame": 104,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "recovery",
+          "x": 275.8828125,
+          "y": 515.1328125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 150,
+      "state": "idle",
+      "move": "",
+      "frame": 109,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "recovery",
+          "x": 279.5234375,
+          "y": 521.203125,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 155,
+      "state": "idle",
+      "move": "",
+      "frame": 114,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 279.9453125,
+          "y": 521.91015625,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 160,
+      "state": "idle",
+      "move": "",
+      "frame": 119,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 165,
+      "state": "idle",
+      "move": "",
+      "frame": 124,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 170,
+      "state": "idle",
+      "move": "",
+      "frame": 129,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 175,
+      "state": "idle",
+      "move": "",
+      "frame": 134,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 180,
+      "state": "idle",
+      "move": "",
+      "frame": 139,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 185,
+      "state": "idle",
+      "move": "",
+      "frame": 144,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 190,
+      "state": "idle",
+      "move": "",
+      "frame": 149,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 195,
+      "state": "idle",
+      "move": "",
+      "frame": 154,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 200,
+      "state": "idle",
+      "move": "",
+      "frame": 159,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 205,
+      "state": "idle",
+      "move": "",
+      "frame": 164,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 3,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 210,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 1,
+      "meter": 3,
+      "visit": {
+        "orders": 1,
+        "kind": "spin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "windup",
+          "x": 400.0859375,
+          "y": 485.53125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 426,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 215,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 6,
+      "meter": 3,
+      "visit": {
+        "orders": 1,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "windup",
+          "x": 450.8359375,
+          "y": 549.6484375,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 220,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 11,
+      "meter": 3,
+      "visit": {
+        "orders": 1,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 465,
+          "y": 570,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 225,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 16,
+      "meter": 3,
+      "visit": {
+        "orders": 1,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 502.5,
+          "y": 570,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 230,
+      "state": "idle",
+      "move": "",
+      "frame": 3,
+      "meter": 3,
+      "visit": {
+        "orders": 1,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 540,
+          "y": 570,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 235,
+      "state": "idle",
+      "move": "",
+      "frame": 8,
+      "meter": 3,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 577.5,
+          "y": 570,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 240,
+      "state": "idle",
+      "move": "",
+      "frame": 13,
+      "meter": 3,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 615,
+          "y": 570,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 245,
+      "state": "idle",
+      "move": "",
+      "frame": 18,
+      "meter": 3,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 652.5,
+          "y": 570,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 250,
+      "state": "idle",
+      "move": "",
+      "frame": 23,
+      "meter": 3,
+      "visit": {
+        "orders": 2,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 690,
+          "y": 570,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 255,
+      "state": "idle",
+      "move": "",
+      "frame": 28,
+      "meter": 3,
+      "visit": {
+        "orders": 2,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rollingLift",
+          "x": 709.5,
+          "y": 545.76171875,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 260,
+      "state": "idle",
+      "move": "",
+      "frame": 33,
+      "meter": 3,
+      "visit": {
+        "orders": 2,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rollingLift",
+          "x": 717,
+          "y": 513.765625,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 265,
+      "state": "idle",
+      "move": "",
+      "frame": 38,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rollingLift",
+          "x": 724.5,
+          "y": 492.265625,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 270,
+      "state": "idle",
+      "move": "",
+      "frame": 43,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "flight",
+          "mode": "rollingLift",
+          "x": 732,
+          "y": 481.265625,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 275,
+      "state": "idle",
+      "move": "",
+      "frame": 48,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "return",
+          "x": 722.52734375,
+          "y": 480.58203125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 280,
+      "state": "idle",
+      "move": "",
+      "frame": 53,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "return",
+          "x": 652.6640625,
+          "y": 484.98046875,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 285,
+      "state": "idle",
+      "move": "",
+      "frame": 58,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "return",
+          "x": 582.80078125,
+          "y": 489.3828125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 290,
+      "state": "idle",
+      "move": "",
+      "frame": 63,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "return",
+          "x": 512.9375,
+          "y": 493.7890625,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 295,
+      "state": "idle",
+      "move": "",
+      "frame": 68,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "recovery",
+          "x": 444.8515625,
+          "y": 505.75,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 300,
+      "state": "idle",
+      "move": "",
+      "frame": 73,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "recovery",
+          "x": 416.6953125,
+          "y": 520.11328125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 305,
+      "state": "idle",
+      "move": "",
+      "frame": 78,
+      "meter": 3,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "recovery",
+          "x": 346.26171875,
+          "y": 521.78125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 340,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 310,
+      "state": "idle",
+      "move": "",
+      "frame": 83,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 315,
+      "state": "idle",
+      "move": "",
+      "frame": 88,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 320,
+      "state": "idle",
+      "move": "",
+      "frame": 93,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 325,
+      "state": "idle",
+      "move": "",
+      "frame": 98,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 330,
+      "state": "idle",
+      "move": "",
+      "frame": 103,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 335,
+      "state": "idle",
+      "move": "",
+      "frame": 108,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 340,
+      "state": "idle",
+      "move": "",
+      "frame": 113,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 345,
+      "state": "idle",
+      "move": "",
+      "frame": 118,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 350,
+      "state": "idle",
+      "move": "",
+      "frame": 123,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 355,
+      "state": "idle",
+      "move": "",
+      "frame": 128,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 360,
+      "state": "idle",
+      "move": "",
+      "frame": 133,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 365,
+      "state": "idle",
+      "move": "",
+      "frame": 138,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 370,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 2,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 375,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 7,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 380,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 12,
+      "meter": 3,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 385,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 17,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 390,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 18,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 395,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 23,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 400,
+      "state": "idle",
+      "move": "",
+      "frame": 3,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 405,
+      "state": "idle",
+      "move": "",
+      "frame": 8,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 410,
+      "state": "idle",
+      "move": "",
+      "frame": 13,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 415,
+      "state": "idle",
+      "move": "",
+      "frame": 18,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 420,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 2,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 425,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 7,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 430,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 12,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 435,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 17,
+      "meter": 9,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 440,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 19,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 445,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 23,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 450,
+      "state": "idle",
+      "move": "",
+      "frame": 3,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 455,
+      "state": "idle",
+      "move": "",
+      "frame": 8,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 460,
+      "state": "idle",
+      "move": "",
+      "frame": 13,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 465,
+      "state": "idle",
+      "move": "",
+      "frame": 18,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 470,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 2,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 475,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 7,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 480,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 12,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 485,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 17,
+      "meter": 15,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 490,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 21,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 495,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 23,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 500,
+      "state": "idle",
+      "move": "",
+      "frame": 3,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 505,
+      "state": "idle",
+      "move": "",
+      "frame": 8,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 510,
+      "state": "idle",
+      "move": "",
+      "frame": 13,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 515,
+      "state": "idle",
+      "move": "",
+      "frame": 18,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 520,
+      "state": "idle",
+      "move": "",
+      "frame": 23,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 525,
+      "state": "idle",
+      "move": "",
+      "frame": 28,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 530,
+      "state": "idle",
+      "move": "",
+      "frame": 33,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 535,
+      "state": "idle",
+      "move": "",
+      "frame": 38,
+      "meter": 21,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 7,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 540,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 1,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "skin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "windup",
+          "x": 401.8359375,
+          "y": 500.296875,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 426,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 545,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 6,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "skin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "windup",
+          "x": 448,
+          "y": 500,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 550,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 11,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "skin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "windup",
+          "x": 445,
+          "y": 498,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 555,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 16,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "skin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "return",
+          "x": 400,
+          "y": 538,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 560,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 21,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "skin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "recovery",
+          "x": 445,
+          "y": 498,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 565,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 26,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "recovery",
+          "x": 416.71484375,
+          "y": 519.21484375,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 570,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 31,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "recovery",
+          "x": 413.43359375,
+          "y": 521.67578125,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 575,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 36,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 580,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 41,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 585,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 46,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 590,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 51,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 595,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 56,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 413,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 600,
+      "state": "attack",
+      "move": "johnnyTea",
+      "frame": 61,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 373,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 400,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 605,
+      "state": "idle",
+      "move": "",
+      "frame": 4,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 273,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 300,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 610,
+      "state": "idle",
+      "move": "",
+      "frame": 9,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": true
+    },
+    {
+      "t": 615,
+      "state": "idle",
+      "move": "",
+      "frame": 14,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 620,
+      "state": "idle",
+      "move": "",
+      "frame": 19,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 625,
+      "state": "idle",
+      "move": "",
+      "frame": 24,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 630,
+      "state": "idle",
+      "move": "",
+      "frame": 29,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 635,
+      "state": "idle",
+      "move": "",
+      "frame": 34,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 640,
+      "state": "idle",
+      "move": "",
+      "frame": 39,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 645,
+      "state": "idle",
+      "move": "",
+      "frame": 44,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 650,
+      "state": "idle",
+      "move": "",
+      "frame": 49,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 655,
+      "state": "idle",
+      "move": "",
+      "frame": 54,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 660,
+      "state": "idle",
+      "move": "",
+      "frame": 59,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 665,
+      "state": "idle",
+      "move": "",
+      "frame": 64,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 670,
+      "state": "idle",
+      "move": "",
+      "frame": 69,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 675,
+      "state": "idle",
+      "move": "",
+      "frame": 74,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 680,
+      "state": "idle",
+      "move": "",
+      "frame": 79,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 685,
+      "state": "idle",
+      "move": "",
+      "frame": 84,
+      "meter": 13,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 9,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 0
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 280,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 690,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 1,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "spin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "windup",
+          "x": 400.0859375,
+          "y": 485.53125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 426,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 695,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 6,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "spin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "windup",
+          "x": 448,
+          "y": 475,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 700,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 11,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "spin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "windup",
+          "x": 448,
+          "y": 505,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 705,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "frame": 16,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "spin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 567,
+          "y": 491.6015625,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 710,
+      "state": "idle",
+      "move": "",
+      "frame": 3,
+      "meter": 13,
+      "visit": {
+        "orders": 1,
+        "kind": "spin"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 652,
+          "y": 495.1953125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 715,
+      "state": "idle",
+      "move": "",
+      "frame": 8,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 737,
+          "y": 502.79296875,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 720,
+      "state": "idle",
+      "move": "",
+      "frame": 13,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 822,
+          "y": 514.39453125,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 725,
+      "state": "idle",
+      "move": "",
+      "frame": 18,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 907,
+          "y": 530,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 730,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 2,
+      "meter": 13,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "flight",
+          "mode": "spinThrow",
+          "x": 992,
+          "y": 549.6015625,
+          "budget": 2
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 735,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 6,
+      "meter": 16,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 1060,
+          "y": 568.15625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 740,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 8,
+      "meter": 16,
+      "visit": {
+        "orders": 1
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 1060,
+          "y": 568.15625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 4,
+          "phase": "available",
+          "x": 440,
+          "y": 522,
+          "budget": 1
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 745,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 13,
+      "meter": 16,
+      "visit": {
+        "orders": 2,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 1060,
+          "y": 568.15625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "windup",
+          "x": 450.4609375,
+          "y": 548.32421875,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 750,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 18,
+      "meter": 16,
+      "visit": {
+        "orders": 2,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 1060,
+          "y": 568.15625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 465,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 755,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 23,
+      "meter": 16,
+      "visit": {
+        "orders": 2,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 1060,
+          "y": 568.15625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 502.5,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 760,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "frame": 24,
+      "meter": 22,
+      "visit": {
+        "orders": 2,
+        "kind": "rolling"
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 1060,
+          "y": 568.15625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 510,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 765,
+      "state": "idle",
+      "move": "",
+      "frame": 4,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 990.4453125,
+          "y": 560.2578125,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 547.5,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 770,
+      "state": "idle",
+      "move": "",
+      "frame": 9,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 920.875,
+          "y": 552.48046875,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 585,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 775,
+      "state": "idle",
+      "move": "",
+      "frame": 14,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 851.3203125,
+          "y": 544.5546875,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 622.5,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 780,
+      "state": "idle",
+      "move": "",
+      "frame": 19,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 781.828125,
+          "y": 536.0625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 660,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 785,
+      "state": "idle",
+      "move": "",
+      "frame": 24,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 712.3359375,
+          "y": 527.57421875,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 697.5,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 790,
+      "state": "idle",
+      "move": "",
+      "frame": 29,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 642.84375,
+          "y": 519.0859375,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 735,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 795,
+      "state": "idle",
+      "move": "",
+      "frame": 34,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 573.3515625,
+          "y": 510.6015625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 772.5,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 800,
+      "state": "idle",
+      "move": "",
+      "frame": 39,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 503.796875,
+          "y": 502.78515625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 810,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 805,
+      "state": "idle",
+      "move": "",
+      "frame": 44,
+      "meter": 22,
+      "visit": {
+        "orders": 2
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 433.859375,
+          "y": 499.93359375,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "flight",
+          "mode": "rolling",
+          "x": 847.5,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 810,
+      "state": "idle",
+      "move": "",
+      "frame": 49,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 363.8671875,
+          "y": 498.640625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 885,
+          "y": 570,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 815,
+      "state": "idle",
+      "move": "",
+      "frame": 54,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "return",
+          "x": 293.8671875,
+          "y": 497.48046875,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 815.48828125,
+          "y": 561.81640625,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 820,
+      "state": "idle",
+      "move": "",
+      "frame": 59,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "recovery",
+          "x": 256.296875,
+          "y": 515.1328125,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 745.9765625,
+          "y": 553.6328125,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 825,
+      "state": "idle",
+      "move": "",
+      "frame": 64,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "recovery",
+          "x": 253.3828125,
+          "y": 521.203125,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 676.46484375,
+          "y": 545.44921875,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 830,
+      "state": "idle",
+      "move": "",
+      "frame": 69,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "available",
+          "x": 253.046875,
+          "y": 521.91015625,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 606.953125,
+          "y": 537.265625,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 835,
+      "state": "idle",
+      "move": "",
+      "frame": 74,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 537.44140625,
+          "y": 529.08203125,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 840,
+      "state": "idle",
+      "move": "",
+      "frame": 79,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 467.9296875,
+          "y": 520.8984375,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 845,
+      "state": "idle",
+      "move": "",
+      "frame": 84,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 398.41796875,
+          "y": 512.71484375,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    },
+    {
+      "t": 850,
+      "state": "idle",
+      "move": "",
+      "frame": 89,
+      "meter": 22,
+      "visit": null,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 11,
+          "phase": "available",
+          "x": 253,
+          "y": 522,
+          "budget": 1
+        },
+        {
+          "slot": 1,
+          "cast": 12,
+          "phase": "return",
+          "x": 328.90625,
+          "y": 504.53125,
+          "budget": 2
+        }
+      ],
+      "skin": false
+    }
+  ]
+}

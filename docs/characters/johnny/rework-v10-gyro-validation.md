@@ -31,4 +31,24 @@ A suíte geral passou **2.646 testes, em 121 arquivos**. Essa execução começo
 
 A camada corporal foi verificada em uma segunda execução real: três situações com oposição ativa, gravadas diretamente do canvas. Raaaaugh é liberado enquanto Goku se aproxima; Scan colide as duas bolas enquanto Goku ataca; Skin recebe e reduz um contato enquanto os pulsos seguintes de Kamehameha continuam a causar dano. Nenhum desses testes impõe dano nem encerra à força o adversário. As três situações passaram, sem erro de página.
 
-A publicação XAMPP e a repetição no servidor publicado serão registradas após sua execução. Não tratar este relatório parcial como declaração de conclusão do prompt 10.0.
+## Publicação verificada
+
+Apache serve a fonte `534edaa1c86c879c717c73e1410b59f09c219324`, motor `d6e4b2c88438bcfbc7735903`. O publicador repetiu **252 testes de compatibilidade**, compilou cliente e servidor e verificou **296 arquivos**. Os **56 PNGs** de Johnny coincidem entre fonte, dist e HTTP. O aviso conhecido de chunks maiores que 500kB permanece.
+
+Na publicação foram repetidas as **18 situações visuais**, com **108 capturas**, a galeria de poses e **zero erro de página**. Também foram repetidos os três cenários gravados com oposição ativa. A forma corporal de Skin e sua indicação de duração estão nesta build; não se usa bolha ou barreira.
+
+Os dois clientes Socket.IO reais repetiram **1.107 estados correspondentes, zero divergências**, agora através do proxy Apache publicado. Foram observados Scan com colisão, Raaaaugh ascendente, Skin com contato corporal e ordem independente durante Nail Bullet. A visita teve no máximo duas ordens neste roteiro; o teto de três é exercitado nos testes unitários. Nenhum teste usou dois computadores físicos ou um controle USB físico.
+
+## Evidências reais
+
+![18 poses registradas de Gyro](evidence/rework-v10/gyro/native-poses.png)
+
+![Arremesso ascendente no jogo](evidence/rework-v10/gyro/gyroUp-1-f15.png)
+
+![Scan espelhado com as duas bolas físicas](evidence/rework-v10/gyro/gyroScan--1-f50.png)
+
+[Raaaaugh contra aproximação](evidence/rework-v10/gyro/opposition-rolling.webm) · [Scan sob ataque](evidence/rework-v10/gyro/opposition-scan.webm) · [Skin recebe Kamehameha](evidence/rework-v10/gyro/opposition-skin.webm).
+
+Relatórios, logs, relatórios de testes comprimidos e manifesto SHA-256 estão em `evidence/rework-v10/gyro/`. Os 23 arquivos listados no manifesto são evidências de execução/validação; a arte conceitual ou os candidatos de cavalaria não participam desta comprovação. A gravação longa de toda a revisão permanece local em `test-results`; os três vídeos curtos acompanham o repositório.
+
+Checkpoint publicado sem push forçado e sem integrar à main. A revisão de cavalaria, guard cancel por bloqueio real, sinergias finais e comparação 9.0/10.0 continuam pendentes; este documento não declara concluído todo o prompt 10.0.
