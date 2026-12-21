@@ -81,7 +81,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnyTea: {
-    name: "Gyro's Safe Haven",
+    name: "Lesson Two",
     family: 2,
     button: "light",
     nails: 0,
@@ -94,7 +94,7 @@ export const johnnyTechniques = {
     air: false,
   },
   johnnySlowDancer: {
-    name: "Steel Ball Run: Mobile Artillery",
+    name: "The Steel Ball Run",
     family: 2,
     button: "medium",
     nails: 0,

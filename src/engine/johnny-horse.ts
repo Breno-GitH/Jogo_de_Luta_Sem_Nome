@@ -6,6 +6,7 @@ import { mainFloorHeight } from "./arena-terrain";
 import { johnnySolid, safeJohnnyExit } from "./johnny-powers";
 import { emitJohnnyNail } from "./johnny-ammo";
 import { cancelJohnnyAssist } from "./johnny-assist";
+import {johnnyMountedShotPose} from './johnny-mounted-shots';
 
 export type MountedAction =
   | "jab"
@@ -43,6 +44,7 @@ export interface JohnnyHorse {
   comboHits: number;
   lastCombo: number;
   fall: number;
+  fallTotal?:number;
   castMounted: boolean;
   released: number[];
 }
@@ -126,10 +128,6 @@ export function beginJohnnyHorse(f: Fighter, id: string) {
     leaveJohnnyHorse(f, false);
     return;
   }
-  if(h.castMounted&&['johnnyTrackingHole','johnnyWormhole','johnnyCrossfire'].includes(id)){
-    leaveJohnnyHorse(f,false);
-    return;
-  }
   if (id !== "johnnySlowDancer") return;
   if (h.phase === "mounted") {
     leaveJohnnyHorse(f, false);
@@ -158,13 +156,15 @@ export function cleanupJohnnyHorse(f: Fighter) {
   h.remaining = 0;
   h.spin=0;
   h.fall = 0;
+  delete h.fallTotal;
   h.castMounted = false;
   h.released = [];
   h.comboHits = 0;
   h.action = null;
   h.turn = 0;
 }
-function leaveJohnnyHorse(f: Fighter, panic: boolean) {
+export function dismountJohnnyHorse(f:Fighter,duration=24){leaveJohnnyHorse(f,false,duration);}
+function leaveJohnnyHorse(f: Fighter, panic: boolean,duration=24) {
   const h = f.johnny!.horse;
   if (h.phase !== "mounted") return;
   Object.assign(h, {
@@ -174,7 +174,8 @@ function leaveJohnnyHorse(f: Fighter, panic: boolean) {
     facing: h.facing,
     tick: 0,
     remaining: 0,
-    fall: 24,
+    fall: duration,
+    fallTotal:duration,
     hit: false,
   });
 }
@@ -344,7 +345,7 @@ export function johnnyHorseNailCost(f: Fighter, id: string) {
 export function driveJohnnyHorse(f: Fighter) {
   if (!johnnyMounted(f) || f.state !== "attack") return;
   const h = f.johnny!.horse,
-    t = f.stateFrame;
+    t = f.johnny!.arsenal.spatial.upper?.mounted?f.johnny!.arsenal.spatial.upper.age:f.stateFrame;
   if (h.action === "evasion")
     f.vx =
       t >= 10 && t < 24 ? safeJohnnyExit(f, f.x + h.direction * 6) - f.x : 0;
@@ -388,13 +389,16 @@ export function mountedNailVector(
 export function johnnyHorseHurtboxes(f: Fighter): Rect[] | undefined {
   const h = f.johnny?.horse;
   if (!h) return;
-  if (h.phase === "mounted")
+  if (h.phase === "mounted"){
+    const shot=johnnyMountedShotPose(f);
     return [
       { x: f.x - 65, y: f.y - 117, w: 130, h: 112 },
       { x: f.x - 30, y: f.y - 194, w: 60, h: 100 },
+      ...(shot&&shot.frame>=2&&shot.frame<=3?[{x:Math.min(f.x,shot.hand.x)-8,y:Math.min(f.y-149,shot.hand.y)-8,w:Math.abs(f.x-shot.hand.x)+16,h:Math.abs(f.y-149-shot.hand.y)+16}]:[]),
     ];
+  }
   if (h.fall)
-    return [{ x: f.x - 35, y: f.y - 74 - (85 * h.fall) / 24, w: 70, h: 70 }];
+    return [{ x: f.x - 35, y: f.y - 74 - (85 * h.fall) / (h.fallTotal??24), w: 70, h: 70 }];
 }
 export function stepJohnnyHorse(f: Fighter, m: Match) {
   const s = f.johnny!,

@@ -166,8 +166,8 @@ export function newJohnnyPowers(): JohnnyPowers {
 const clamp = (x: number) => Math.max(45, Math.min(1235, x));
 const round = (n: number) => Math.round(n * 256) / 256;
 export function ballHome(f: Fighter, slot: 0 | 1) {
-  const g = f.johnny!.gyro;
-  return { x: g.x + g.facing * (slot === 0 ? -7 : 20), y: g.y - 58 };
+  const s=f.johnny!,g=s.gyro,riding=s.assist.riding&&s.assist.phase!=='absent';
+  return { x: g.x + g.facing * (slot === 0 ? -7 : 20), y: g.y - (riding?132:58) };
 }
 export function gyroReleaseHand(f: Fighter) {
   return assistHand(f);

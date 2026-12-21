@@ -19,6 +19,8 @@ const layouts: Record<
 > = {
   "johnny/spatial-body-v10.png": {rows:4,columns:6,reference:0,target:74},
   "johnny/gyro-spin-v10.png": {rows:3,columns:6,reference:0,target:135},
+  "johnny/mounted-aim-v10.png": {rows:4,columns:6,reference:0,target:195,width:384,height:320},
+  "johnny/mounted-act3-v10.png": {rows:3,columns:6,reference:0,target:195,width:384,height:320},
   // Separate original cels for physical nails and surface/body openings.
   "johnny/nails-canon-v10.png": {rows:2,columns:6,reference:0,target:10,rowTargets:[10,14],effect:true},
   "johnny/holes-canon-v10.png": {rows:2,columns:6,reference:0,target:12,rowTargets:[12,68],effect:true},

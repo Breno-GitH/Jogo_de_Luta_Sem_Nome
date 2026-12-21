@@ -13,7 +13,7 @@ import {johnnyMounted} from './johnny-horse';
 import {stepCanonicalSpinBall} from './johnny-spin-ball';
 import {reserveGyroSpinOrder,inputGyroSpinOrders,stepGyroSpinOrder} from './johnny-spin-orders';
 
-export type OrderKind='spin'|'rolling'|'scan'|'punch'|'reversal'|'puppeteer'|'deception'|'interception'|'shelter'|'screen'|'skin'|'return';
+export type OrderKind='spin'|'rolling'|'scan'|'punch'|'reversal'|'puppeteer'|'deception'|'interception'|'shelter'|'screen'|'skin'|'return'|'crossRide'|'winds'|'doubleSpin';
 type Deception='direct'|'delay'|'fake'|'rebound'|'reverse'|'repulse'|'up'|'low'|'burst';
 export interface ArsenalBall {
  mode:'hold'|'shelter'|'screen'|'intercept'|'bank'|'doubleBank'|'spinThrow'|'rolling'|'rollingLift'|'scanFloat'|'scanStrike'|'skinTouch';age:number;life:number;
@@ -24,7 +24,7 @@ export interface ArsenalBall {
 }
 export interface JohnnyGyroArsenal {
  visit:null|{cast:number;purpose:'gambit'|'haven';age:number;orders:number;lastOrder:number;v10?:true;
-   order:null|{kind:OrderKind;age:number;variant:Deception;slot:number;launched:boolean;done:boolean;releaseAt?:number;beaconSlot?:number;beaconCast?:number};
+   order:null|{kind:OrderKind;age:number;variant:Deception;slot:number;launched:boolean;done:boolean;releaseAt?:number;beaconSlot?:number;beaconCast?:number;slots?:number[];releases?:number[];contact?:boolean;travel?:number};
    pose:'deception'|'puppeteer'|'interception';poseTick:number};
  skin:null|{life:number;used:boolean;slot?:number;cast?:number;bodyContact?:true};
  interceptions:number;infusions:number;fakes:number;manipulations:number;
@@ -72,11 +72,13 @@ export function beginJohnnyGyroArsenal(f:Fighter,id:string){
  q.visit={cast:s.assist.cast,purpose,age:0,orders:0,lastOrder:-30,order:null,pose:'interception',poseTick:0,v10:true};
  s.assist.context='other';
  s.assist.riding=johnnyMounted(f);
+ if(s.assist.riding)s.gyro.x=s.assist.target-s.assist.facing*155;
  if(purpose==='haven'){
   // The tea remains useful if no ball is available: this is earned cover, not a mandatory gate.
   const choice=f.input.up?'skin':f.input.direction===f.facing?'spin':'rolling';
   if(!reserveGyroSpinOrder(f,choice))reserveGyroSpinOrder(f,'punch');
- }else if(!reserveGyroSpinOrder(f,'spin'))reserveGyroSpinOrder(f,'punch');
+ }else if(s.assist.riding)reserveGyroSpinOrder(f,'crossRide');
+ else if(!reserveGyroSpinOrder(f,'spin'))reserveGyroSpinOrder(f,'punch');
 }
 /** No partner AI. Initial J/K/L select an order; held taunt modifies ordinary combat buttons. */
 export function inputJohnnyGyroArsenal(f:Fighter,i:InputFrame){
@@ -141,8 +143,8 @@ export function stepJohnnyGyroVisit(f:Fighter,m:Match){
  v.age++;a.age++;a.tick++;g.tick=a.tick;g.facing=a.facing;
  if((locked(f)||v.age>180)&&a.phase!=='exit'){if(v.order&&!v.order.launched)releaseReserved(f,v.order.slot);v.order=null;cancelJohnnyAssist(f);}
  if(a.phase==='enter'){
-  const dx=a.target-g.x,x=g.x+Math.sign(dx)*Math.min(Math.abs(dx),20);
-  if(x>=45&&x<=1235&&(!hasMainFloor(m.arena,x)||johnnySolid(m,{x:x-23,y:g.y-120,w:46,h:115}))){cancelJohnnyAssist(f);return true;}
+  const dx=a.target-g.x,x=g.x+Math.sign(dx)*Math.min(Math.abs(dx),a.riding?23:20),half=a.riding?60:23;
+  if(x>=45&&x<=1235&&(!hasMainFloor(m.arena,x-half)||!hasMainFloor(m.arena,x+half)||johnnySolid(m,{x:x-half,y:g.y-(a.riding?190:120),w:half*2,h:a.riding?185:115}))){cancelJohnnyAssist(f);return true;}
   g.x=round(x);if(x>=45&&x<=1235)g.y=mainFloorHeight(m.arena,x);g.mode='forward';
   if(Math.abs(dx)<=20){a.phase='action';a.tick=0;}
  }else if(a.phase==='action'){
@@ -170,8 +172,14 @@ export function stepJohnnyGyroVisit(f:Fighter,m:Match){
  }else if(a.phase==='recover'){
   g.mode='cover';if(a.tick>34||v.orders>=3&&a.tick>8||v.age>150){a.phase='exit';a.tick=0;}
  }else if(a.phase==='exit'){
-  g.mode='backward';g.x-=a.facing*20;
-  if(Math.abs(g.x-a.target)>=155){a.phase='absent';a.tick=0;a.cooldown=Math.max(a.cooldown,45);q.visit=null;}
+  g.mode=a.riding?'forward':'backward';
+  const next=g.x+a.facing*(a.riding?23:-20);
+  if(a.riding&&next>60&&next<1220&&(!hasMainFloor(m.arena,next-60)||!hasMainFloor(m.arena,next+60)||johnnySolid(m,{x:Math.min(next,g.x)-60,y:g.y-190,w:Math.abs(next-g.x)+120,h:185}))){
+   a.facing*=-1;g.facing=a.facing;
+  }else{g.x=next;if(a.riding&&next>=60&&next<=1220)g.y=mainFloorHeight(m.arena,next);}
+  // A blocked passage cannot leave a partner alive forever; renderer retracts the exit over its final ten ticks.
+  if(a.riding&&a.tick>=70)a.launched=false;
+  if(a.riding?g.x < -170||g.x > 1450||a.tick>=80:Math.abs(g.x-a.target)>=155){a.phase='absent';a.tick=0;a.cooldown=Math.max(a.cooldown,45);q.visit=null;}
  }else q.visit=null;
  return true;
 }

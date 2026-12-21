@@ -9,7 +9,7 @@ import { johnnySolid } from './johnny-powers';
 import { mainFloorHeight } from './arena-terrain';
 import { hasMainFloor } from './arena-layouts';
 import { johnnyAimVector } from './johnny-combos';
-import { johnnyMounted } from './johnny-horse';
+import { johnnyMounted,dismountJohnnyHorse } from './johnny-horse';
 import {johnnyAct3Mask,johnnyRemoteBox,type JohnnyBodyCast} from './johnny-act3';
 
 export type MineFunction = 'pursuit' | 'ambush' | 'vertical' | 'relay';
@@ -34,7 +34,7 @@ export interface JohnnySpatialArsenal {
   shell: null | ({ cast: number; age: number; prepared: boolean; selfShot: number | null; orders: number; shot: boolean } & Partial<JohnnyBodyCast>);
   omni: null | { age: number; life: number; cast: number; exits: number[]; selected: number; orders: number;
     lastOrder: number; entryX: number; entryY: number; stored: JohnnyShot | null; releaseAt: number;
-    recursions: number; recursiveId: number | null; formed: boolean; first: boolean; moving?:true; selfShot?:number|null; prepared?:boolean; bodyReturn?:number };
+    recursions: number; recursiveId: number | null; formed: boolean; first: boolean; moving?:true; selfShot?:number|null; prepared?:boolean; bodyReturn?:number;mounted?:true };
   remotes: RemoteAction[];
   transports: number; feints: number;
 }
@@ -63,10 +63,10 @@ export function beginJohnnySpatialArsenal(f: Fighter, move: string) {
   q.minePlan = null; q.shell = null; q.upper=null;
   q.remotes=[];
   if (move === 'johnnyTrackingHole') {
-    q.upper={cast:s.cast,age:0,prepared:preparedPoint(f).source!=='hand',selfShot:null,orders:0,shot:false,lastOrder:-20,returnAt:44,v10:true};
+    q.upper={cast:s.cast,age:0,prepared:preparedPoint(f).source!=='hand',selfShot:null,orders:0,shot:false,lastOrder:-20,returnAt:johnnyMounted(f)?32:44,v10:true,...(johnnyMounted(f)?{mounted:true}:{})};
   }
   if (move === 'johnnyWormhole') {
-    q.shell = { cast: s.cast, age: 0, prepared: preparedPoint(f).source !== 'hand', selfShot: null, orders: 0, shot: false,lastOrder:-20,returnAt:22,v10:true };
+    q.shell = { cast: s.cast, age: 0, prepared: preparedPoint(f).source !== 'hand', selfShot: null, orders: 0, shot: false,lastOrder:-20,returnAt:22,v10:true,...(johnnyMounted(f)?{mounted:true}:{}) };
     s.powers.wormholeCooldown = 85;
     s.powers.portal = null;
   }
@@ -74,7 +74,7 @@ export function beginJohnnySpatialArsenal(f: Fighter, move: string) {
     // Recasting never extends the lifetime of a stored paid nail.
     q.omni = { age: 0, life: 240, cast: s.cast, exits: [], selected: 0, orders: 0, lastOrder: -30,
       entryX: f.x + f.facing * 65, entryY: f.y - (johnnyMounted(f) ? 145 : 51), stored: null,
-      releaseAt: 0, recursions: 0, recursiveId: null, formed: false, first: false,moving:true,prepared:preparedPoint(f).source!=='hand' };
+      releaseAt: 0, recursions: 0, recursiveId: null, formed: false, first: false,moving:true,prepared:preparedPoint(f).source!=='hand',...(johnnyMounted(f)?{mounted:true}:{}) };
     s.powers.crossfire = null;
   }
 }
@@ -109,8 +109,9 @@ function queueRemote(f: Fighter, move: RemoteAction['move'], exit: number, feint
   const q = state(f), e = f.johnny!.field.exits.find(e => e.id === exit && e.life > 25);
   if (!e || q.remotes.some(r => !(r.resolved??r.fired) && !r.feint) || !feint && f.johnny!.nails < 1) return false;
   e.signal = 'warning'; e.signalTick = 0;
-  q.remotes.push({ id: ++q.serial, exit, x: e.x, y: e.y, direction: e.direction,
-    aim: e.role === 'sky'&&!e.motion&&move==='johnnyWormhole'&&!q.shell?.v10 ? 1 : 0, age: 0, fired: false, resolved:false, feint, part: e.role === 'reverse' ? 'torso' : 'hand', cast: f.johnny!.cast, move });
+  const mounted=!!(q.upper?.mounted||q.omni?.mounted&&move==='johnnyCrossfire');
+  q.remotes.push({ id: ++q.serial, exit, x: e.x, y: e.y, direction: mounted?Math.sign(f.opponent!.x-e.x)||e.direction:e.direction,
+    aim: e.role === 'sky'&&!e.motion&&move==='johnnyWormhole'&&!q.shell?.v10 ? 1 : 0, age: 0, fired: false, resolved:false, feint, part: e.role === 'reverse'&&!mounted ? 'torso' : 'hand', cast: f.johnny!.cast, move });
   return true;
 }
 /** Exits are chosen once and warned before flesh/emission. They never chase the target. */
@@ -118,7 +119,7 @@ function bodyExit(f:Fighter,b:string,i:InputFrame,move:RemoteAction['move']) {
  const prepared=preparedArsenalPoint(f)??preparedPoint(f),rear=b==='heavy'&&!i.down;
  let x=rear?f.opponent!.x+f.facing*100:prepared.x,role:NonNullable<import('./johnny-field').SpatialExit['role']>=rear?'reverse':i.down?'low':'front';
  x=clamp(x);
- let y=floor(f,x)-(i.down?24:rear?20:51);
+ let y=floor(f,x)-(i.down?24:rear&&!state(f).upper?.mounted?20:51);
  if(i.up){
   // A high manifestation is tied to an existing supported opening, never a free sky ring.
   if(prepared.source==='hand')return false;
@@ -137,7 +138,7 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
   if (b && ['idle', 'walk', 'crouch', 'landing'].includes(f.state) && johnnyCommand(f.buffer, b)) return false;
   const body=q.upper??(q.shell?.v10?q.shell as JohnnyBodyCast:null);
   if(body&&casting(f,q.upper?'johnnyTrackingHole':'johnnyWormhole',body.cast)&&body.age>=8&&body.age<body.returnAt){
-   if(b&&body.orders<(q.upper?3:1)&&body.age-body.lastOrder>=12&&(body.prepared||body.shot)){
+   if(b&&body.orders<(q.upper?body.mounted?2:3:1)&&body.age-body.lastOrder>=12&&(body.prepared||body.shot)){
     if(!q.upper&&i.down&&b==='medium'){
      const p=preparedPoint(f);if(p.source!=='hand'&&Math.abs(p.x-f.x)>=60&&!johnnySolid(f.match!,{x:p.x-38,y:floor(f,p.x)-74,w:76,h:74})){
       body.escape={x:p.x,y:floor(f,p.x)};body.orders++;consume(f,i);return true;
@@ -145,7 +146,9 @@ export function inputJohnnySpatialArsenal(f: Fighter, i: InputFrame) {
     }else if(!q.upper&&b==='heavy'&&i.down){
      if(!body.delay){body.delay=4;body.returnAt+=4;consume(f,i);return true;}
     }else if(bodyExit(f,b,i,q.upper?'johnnyTrackingHole':'johnnyWormhole')){
-     body.orders++;body.lastOrder=body.age;consume(f,i);return true;
+     body.orders++;body.lastOrder=body.age;
+     if(body.mounted&&q.upper)body.returnAt=Math.min(50,Math.max(body.returnAt,body.age+18));
+     consume(f,i);return true;
     }
    }
    if(i.pressed.includes('dash')){body.returnAt=Math.min(body.returnAt,body.age+2);consume(f,i);return true;}
@@ -213,7 +216,7 @@ function formOmni(f: Fighter) {
   const prepared = preparedArsenalPoint(f) ?? preparedPoint(f);
   if(o.moving){
    if(!o.prepared){
-    const x=f.x+18*f.facing,y=f.y-48;
+    const x=f.x+(o.mounted?28:18)*f.facing,y=f.y-(o.mounted?150:48);
     if(!emitJohnnyNail(f,{move:'johnnyCrossfire',cast:o.cast,kind:'self',x,y,previousX:x,previousY:y,vx:-6*f.facing,vy:0,direction:-f.facing,life:5}))return;
     o.selfShot=s.ammo.serial;
    }
@@ -256,6 +259,9 @@ export function phantomMineBox(h: PhantomMine): Rect {
 }
 export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
   const q = state(f), s = f.johnny!;
+  if(q.omni?.mounted&&!johnnyMounted(f)){
+   const exits=q.omni.exits;s.field.exits=s.field.exits.filter(e=>!exits.includes(e.id));q.remotes=q.remotes.filter(r=>r.move!=='johnnyCrossfire');q.omni=null;
+  }
   for(const key of ['upper','shell'] as const){
    const body=q[key];if(!body?.v10)continue;
    const p=body as JohnnyBodyCast,move=key==='upper'?'johnnyTrackingHole':'johnnyWormhole';
@@ -263,11 +269,12 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
    if(s.horse.fall>0){f.stateFrame=0;continue;}
    p.age++;
    if(p.age===4&&!p.prepared){
-    const x=f.x+18*f.facing,y=f.y-48;
+    const mounted=p.mounted&&johnnyMounted(f),x=f.x+(mounted?28:18)*f.facing,y=f.y-(mounted?150:48);
     p.shot=emitJohnnyNail(f,{move,cast:p.cast,kind:'self',x,y,previousX:x,previousY:y,vx:-6*f.facing,vy:0,direction:-f.facing,life:5});
     p.selfShot=p.shot?s.ammo.serial:null;
    }
    if(p.age===6)s.shots=s.shots.filter(n=>n.id!==p.selfShot);
+   if(p.mounted&&move==='johnnyWormhole'&&p.age===6&&johnnyMounted(f)){dismountJohnnyHorse(f,8);f.stateFrame=0;continue;}
    if(p.age>=p.returnAt&&!p.escaped&&p.escape){
     // The exit was visibly prepared in advance. Revalidate terrain before committing.
     const e=p.escape;if(hasMainFloor(m.arena,e.x)&&!johnnySolid(m,{x:e.x-38,y:e.y-74,w:76,h:74})){
@@ -305,6 +312,7 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
   if(o&&s.horse.fall>0){f.stateFrame=0;}
   else if (o) {
     o.age++; o.life--;
+    if(o.mounted&&johnnyMounted(f)){o.entryX=f.x+28*f.facing;o.entryY=f.y-150;}
     if(o.bodyReturn){o.bodyReturn++;if(o.bodyReturn>12)o.bodyReturn=0;}
     if (!o.formed && casting(f, 'johnnyCrossfire', o.cast) && o.age >= 8) formOmni(f);
     if (!o.moving && !o.first && o.formed && o.age >= 16 && !locked(f)) {

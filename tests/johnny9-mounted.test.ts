@@ -40,18 +40,18 @@ describe('9.0 mounted arsenal and physical fallback',()=>{
  it('failed emission cannot consume accumulated horse Spin when another legitimate shot used the last nail',()=>{
   const q=setup();q.s.horse.spin=120;q.s.nails=1;q.a.attack('johnnyGoldenDrill');q.ticks(10);q.s.nails=0;q.ticks(10);expect(q.s.horse.spin).toBe(120);expect(q.s.ammo.spent).toBe(0);
  });
- it('Upper Half descends from the horse before its paid body absorption and manual remote shot',()=>{
-  const q=setup();q.a.attack('johnnyTrackingHole');q.ticks(15);expect(q.s.horse.fall).toBeGreaterThan(0);expect(q.s.ammo.spent).toBe(0);expect(johnnyShellMask(q.a)).toBeUndefined();
-  q.ticks(20);expect(q.s.horse.fall).toBe(0);expect(q.s.arsenal.spatial.upper).not.toBeNull();q.step({pressed:['light']});q.ticks(14);expect(q.s.ammo.spent).toBe(2);expect(q.s.arsenal.spatial.mines).toHaveLength(0);
+ it('Mounted Remote Shot preserves the saddle and uses a paid remote arm with exposed rider',()=>{
+  const q=setup();q.a.attack('johnnyTrackingHole');q.ticks(10);expect(q.s.horse.phase).toBe('mounted');expect(q.s.horse.fall).toBe(0);expect(q.s.ammo.spent).toBe(1);expect(johnnyShellMask(q.a)).toBeUndefined();
+  expect(q.s.arsenal.spatial.upper).not.toBeNull();q.step({pressed:['light']});q.ticks(14);expect(q.s.ammo.spent).toBe(2);expect(q.s.arsenal.spatial.mines).toHaveLength(0);expect(q.s.horse.phase).toBe('mounted');
  });
  it('Dimensional Dismount shows an ordinary vulnerable descent before ground Shell can hide flesh',()=>{
-  const q=setup();q.a.attack('johnnyWormhole');q.ticks(15);expect(q.s.horse.phase).not.toBe('mounted');expect(q.s.horse.fall).toBeGreaterThan(0);expect(johnnyShellMask(q.a)).toBeUndefined();expect(q.a.invulnerable).toBe(false);expect(q.s.ammo.spent).toBe(0);
+  const q=setup();q.a.attack('johnnyWormhole');q.ticks(10);expect(q.s.horse.phase).not.toBe('mounted');expect(q.s.horse.fall).toBeGreaterThan(0);expect(johnnyShellMask(q.a)).toBeUndefined();expect(q.a.invulnerable).toBe(false);expect(q.s.ammo.spent).toBe(1);
   q.ticks(20);expect(q.s.horse.fall).toBe(0);expect(johnnyShellMask(q.a)).toBeDefined();expect(q.s.ammo.spent).toBe(1);
  });
- it('a mounted ACT3 command descends before using supported moving exits and a manual order',()=>{
+ it('Moving Hole Pursuit uses supported moving exits and a manual arm while mounted',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(33);expect(q.s.arsenal.spatial.omni).not.toBeNull();expect(q.s.field.exits).toHaveLength(3);q.step({up:true,pressed:['medium']});
   for(let t=0;t<30&&q.s.ammo.spent<2;t++)q.step(); // A real earlier hit can pause every actor during hitstop.
-  expect(q.s.ammo.spent).toBe(2);expect(q.s.horse.phase).not.toBe('mounted');expect(q.s.arsenal.spatial.remotes.filter(r=>r.fired).length).toBeGreaterThan(0);
+  expect(q.s.ammo.spent).toBe(2);expect(q.s.horse.phase).toBe('mounted');expect(q.s.arsenal.spatial.remotes.filter(r=>r.fired).length).toBeGreaterThan(0);expect(q.s.arsenal.spatial.remotes.every(r=>r.part==='hand')).toBe(true);
  });
  it('Protected Dismount & Tea waits for the physical descent, while finite Gyro cover can start',()=>{
   const q=setup();q.s.nails=1;q.a.attack('johnnyTea');q.ticks(18,{nailHeld:true});expect(q.s.nails).toBe(1);expect(q.s.horse.fall).toBeGreaterThan(0);q.ticks(25,{nailHeld:true});
@@ -61,7 +61,7 @@ describe('9.0 mounted arsenal and physical fallback',()=>{
   const q=setup();q.s.nails=0;expect(q.a.attack('johnnySlowDancer')).toBe(true);q.ticks(40);expect(q.s.horse.phase).not.toBe('mounted');expect(q.a.state).toBe('idle');expect(q.s.ammo.spent).toBe(0);expect(q.a.movementData.speed).toBe(2.35);
  });
  it('Cavalry Gambit uses the existing single Valkyrie partner and leaves Johnny in control',()=>{
-  const q=setup();q.a.attack('johnnyGoldenTandem');expect(q.s.assist.riding).toBe(true);q.ticks(23,{direction:1});expect(q.a.attack('stand_medium')).toBe(true);q.step({tauntHeld:true,pressed:['heavy']});expect(q.s.arsenal.gyro.visit!.order!.kind).toBe('scan');expect(q.a.moveId).toBe('stand_medium');expect(q.s.powers.balls).toHaveLength(2);
+  const q=setup();q.a.attack('johnnyGoldenTandem');expect(q.s.assist.riding).toBe(true);q.ticks(23,{direction:1});expect(q.a.attack('stand_medium')).toBe(true);q.step({tauntHeld:true,pressed:['heavy']});expect(q.s.arsenal.gyro.visit!.order!.kind).toBe('doubleSpin');expect(q.a.moveId).toBe('stand_medium');expect(q.s.powers.balls).toHaveLength(2);
  });
  it('measured Golden Resonance retains priority over a portal command and reserves exactly one ball',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(35);q.s.horse.spin=120;const meter=q.a.meter;q.step({up:true,pressed:['heavy']});

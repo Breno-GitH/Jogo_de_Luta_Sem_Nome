@@ -6,6 +6,7 @@ export interface JohnnyBodyCast {
  cast:number; age:number; prepared:boolean; selfShot:number|null; shot:boolean;
  orders:number; lastOrder:number; returnAt:number; v10:true;
  delay?:number; escape?:{x:number;y:number}; escaped?:boolean; cut?:boolean;
+ mounted?:true;
 }
 export function johnnyBodyCast(f:Fighter):JohnnyBodyCast|undefined {
  const q=f.johnny?.arsenal.spatial, p=q?.upper??q?.shell;
@@ -16,6 +17,8 @@ export function johnnyBodyCast(f:Fighter):JohnnyBodyCast|undefined {
 /** -1 is an entirely absent body; 0–5 select separately drawn absorption poses. */
 export function johnnyAct3BodyCel(f:Fighter):number|undefined {
  const p=johnnyBodyCast(f);
+ if(f.johnny?.horse.phase==='mounted'&&(p?.mounted||f.johnny.arsenal.spatial.omni?.mounted))return;
+ if(f.johnny?.horse.fall&&(p?.mounted||f.johnny.arsenal.spatial.omni?.mounted))return;
  if(!p){
   const q=f.johnny?.arsenal.spatial;
   if(!q?.omni?.moving||!['idle','walk','crouch','landing','attack'].includes(f.state)||f.state==='attack'&&f.moveId!=='johnnyCrossfire')return;

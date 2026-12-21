@@ -1,6 +1,7 @@
 import { johnnyScene } from "../engine/johnny-scenes";
 import type { AnimationData, AnimationClip } from "./animator";
 import type { Fighter } from "../engine/combat";
+import {johnnyMountedShotPose} from '../engine/johnny-mounted-shots';
 const row = (r: number) => Array.from({ length: 6 }, (_, i) => r * 6 + i);
 const clip = (
   sheet: string,
@@ -32,6 +33,8 @@ const v5 = (
   pivot: { x: 192, y: 288 },
 });
 export const johnnyMountedClips: Record<string, AnimationClip> = {
+  ...Object.fromEntries(Array.from({length:24},(_,i)=>['horseAimPose'+i,{sheet:'johnny/mounted-aim-v10.png',frames:[i],durations:[1],ticks:1,loop:false,frameWidth:384,frameHeight:320,pivot:{x:192,y:288}}])),
+  ...Object.fromEntries(Array.from({length:18},(_,i)=>['horseAct3Pose'+i,{sheet:'johnny/mounted-act3-v10.png',frames:[i],durations:[1],ticks:1,loop:false,frameWidth:384,frameHeight:320,pivot:{x:192,y:288}}])),
   horseIdle: mounted(0, [7, 7, 7, 7, 7, 7], true),
   horseWalk: v5("mounted-motion", 0, [5, 5, 5, 5, 5, 5], true),
   horseBack: v5("mounted-rider", 3, [5, 5, 5, 5, 5, 5], true),
@@ -79,6 +82,7 @@ export const slowDancerAnimations = library("slow-dancer", {
   rear: clip("slow-dancer", row(3), [2, 2, 2, 2, 2, 2]),
 });
 export const valkyrieAnimations = library("valkyrie", {
+  doubleThrow:{...v5('valkyrie-actions',1,[6,3,3,6,2,2]),frames:[6,7,8,9,10,11,6,7,8,9,10,11],durations:[6,3,3,5,2,2,1,2,3,5,3,7]},
   gallop: v5("valkyrie-actions", 0, [3, 3, 3, 3, 3, 3], true),
   throw: v5("valkyrie-actions", 1, [6, 6, 6, 9, 6, 6]),
   exit: v5("valkyrie-actions", 2, [3, 3, 3, 3, 3, 3]),
@@ -92,11 +96,20 @@ export function johnnyMountedPose(
   if (h.fall > 0)
     return {
       clip: h.phase === "panic" ? "horseFall" : "horseLeave",
-      tick: 24 - h.fall,
+      tick: 24*(1-h.fall/(h.fallTotal??24)),
     };
   if (h.phase === "mounting") return { clip: "horseMount", tick: h.tick*24/16 };
   if (h.phase === "approach") return { clip: "idle", tick: f.stateFrame };
   if (h.phase !== "mounted") return;
+  const spatial=f.johnny!.arsenal.spatial,cast=spatial.upper??spatial.shell;
+  if(cast?.mounted&&cast.cast===f.johnny!.cast&&f.state==='attack'){
+    const row=f.moveId==='johnnyWormhole'?1:0;
+    const end=cast.returnAt??(row?22:32);
+    const frame=row===1?Math.min(5,cast.age):cast.age<6?Math.floor(cast.age/2):cast.age<end?3:Math.min(5,4+Math.floor((cast.age-end)/5));
+    return{clip:'horseAct3Pose'+(row*6+frame),tick:0};
+  }
+  if(spatial.omni?.mounted){const r=spatial.remotes.find(r=>r.move==='johnnyCrossfire');if(r||spatial.omni.bodyReturn){const frame=r?Math.min(3,Math.floor(r.age/2)):Math.min(5,4+Math.floor((spatial.omni.bodyReturn??0)/5));return{clip:'horseAct3Pose'+(12+frame),tick:0};}}
+  const shot=johnnyMountedShotPose(f);if(shot)return{clip:shot.clip,tick:shot.tick};
   let id =
     f.state === "walk"
       ? f.vx * f.facing < 0
@@ -154,7 +167,7 @@ export function johnnyBodyYOffset(f: Fighter) {
   return !h
     ? 0
     : h.fall
-      ? (-70 * h.fall) / 24
+      ? (-70 * h.fall) / (h.fallTotal??24)
       : h.phase === "mounting"
         ? (-70 * h.tick) / 16
         : 0;

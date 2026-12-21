@@ -187,7 +187,7 @@ export function drawJohnnyPartner(
         ? a.phase === "exit"
           ? "exit"
           : a.phase === "action"
-            ? a.kind === "cavalry"
+            ? order?.kind==='doubleSpin'?'doubleThrow':a.kind === "cavalry"
               ? "cavalry"
               : "throw"
             : "gallop"
@@ -195,8 +195,11 @@ export function drawJohnnyPartner(
     );
     const poseTick=order?.kind==='deception'&&order.variant==='delay'
       ?order.age<30?Math.min(10,order.age):12+order.age-30:visit?.poseTick??a.tick;
-    animator.seekTick(spinPose&&a.phase==='action'?spinPose.tick:arsenalClip?poseTick:a.tick);
+    animator.seekTick(spinPose&&a.phase==='action'?spinPose.tick:arsenalClip?poseTick:order&&a.riding&&a.phase==='action'?order.age:a.tick);
+    if(a.riding&&order?.kind==='winds'&&a.phase==='action'&&order.age<12)drawGoldenSpiral(c,g.x+48*a.facing,g.y-30,order.age,12);
+    c.save();if(a.riding&&a.phase==='exit'&&a.tick>=70)c.globalAlpha*=Math.max(0,(80-a.tick)/10);
     body(c, sheets, animator, g.x, g.y, g.facing);
+    c.restore();
   }
   for (const ball of p.balls) {
     if (!visible && ball.phase === "available") continue;
@@ -416,7 +419,7 @@ export function drawJohnnyPortals(
     if (e.signal === "warning" || e.signal === "firing") {
       drawGoldenSpiral(c,e.x,e.y,e.signalTick??0,7);
       if (
-        !remoteArsenal.some(r=>r.exit===e.id) && ((e.source === "crossfire" && (e.signalTick ?? 0) >= 6) ||
+        !e.motion && !remoteArsenal.some(r=>r.exit===e.id) && ((e.source === "crossfire" && (e.signalTick ?? 0) >= 6) ||
         (e.source === "crossfire" && e.signal === "firing"))
       )
         drawRemoteHand(c, sheets, {
@@ -522,7 +525,7 @@ export function drawJohnnyHud(
   const spatial=s.arsenal.spatial;
   const gyroVisit=s.arsenal.gyro.visit;
   const skin=s.arsenal.gyro.skin;
-  const detail = skin?.bodyContact&&!skin.used?`GOLDEN SKIN · 1 CONTATO · ${(skin.life/60).toFixed(1)}s`:spatial.upper?`ACT3 · ${spatial.upper.orders}/3 TIROS · ${light}/${medium} BRAÇO · ${heavy} TORSO` : spatial.shell ? `ACT3 · ${johnnyAct3BodyCel(f)===-1?'OCULTO':spatial.shell.age<8?'ENTRADA':'RETORNO'} · ${spatial.shell.orders}/1 RESPOSTA` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`BURACOS MÓVEIS · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/3 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
+  const detail = skin?.bodyContact&&!skin.used?`GOLDEN SKIN · 1 CONTATO · ${(skin.life/60).toFixed(1)}s`:spatial.upper?`ACT3 · ${spatial.upper.orders}/${spatial.upper.mounted?2:3} TIROS · ${light}/${medium} BRAÇO · ${heavy} ${spatial.upper.mounted?'BRAÇO TRASEIRO':'TORSO'}` : spatial.shell ? `ACT3 · ${johnnyAct3BodyCel(f)===-1?'OCULTO':spatial.shell.age<8?'ENTRADA':'RETORNO'} · ${spatial.shell.orders}/1 RESPOSTA` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`BURACOS MÓVEIS · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/3 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
       ? `SPIN NETWORK · ${s.powers.holes.length}/3 BURACOS · ${s.field.exits.length}/4 SAÍDAS`
@@ -568,7 +571,7 @@ export function drawJohnnyHud(
     s.assist.phase === "absent" && !s.assist.cooldown ? "#d8e4ac" : "#aaa9bc";
   c.fillText(
     s.assist.phase !== "absent"
-      ? gyroVisit ? `GYRO ${gyroVisit.orders}/3 ${gyroVisit.order?{spin:'SPIN',rolling:'RAAAUGH',scan:'SCAN',punch:'PUNHO',reversal:'RECUO',puppeteer:'SPIN',deception:'FINTA',interception:'DEFESA',shelter:'ABRIGO',screen:'COBRE',skin:'SKIN',return:'VOLTA'}[gyroVisit.order.kind]:s.assist.phase==='exit'?'SAI':'ESPERA'}`
+      ? gyroVisit ? `GYRO ${gyroVisit.orders}/3 ${gyroVisit.order?{spin:'SPIN',rolling:'RAAAUGH',scan:'SCAN',punch:'PUNHO',reversal:'RECUO',puppeteer:'SPIN',deception:'FINTA',interception:'DEFESA',shelter:'ABRIGO',screen:'COBRE',skin:'SKIN',return:'VOLTA',crossRide:'CROSS RIDERS',winds:'WINDS',doubleSpin:'DOUBLE SPIN'}[gyroVisit.order.kind]:s.assist.phase==='exit'?'SAI':'ESPERA'}`
       : `GYRO ${s.assist.phase === "action" ? { ground: "SOLO", spinRicochet: "RICOCHETE ATIVO", ricochet: "RICOCHETE", transfer: "TRANSFER", mark: "MARCA", guard: "GUARDA", recoil: "RECUO", double: "DUPLO", spiral: "ÓRBITA", launcher: "LANÇADOR", retreat: "COBERTURA", ambush: "PORTAL", horseback: "MONTADO", predator: "PRESSÃO", coach: "LIÇÃO", tea: "CHÁ", mount: "MONTARIA", muscle: "CONTROLE", cavalry: "CAVALARIA" }[s.assist.kind] : { enter: "ENTRANDO", recover: "RECUPERA", exit: "SAINDO", absent: "PRONTO" }[s.assist.phase]}`
       : s.assist.cooldown
         ? `GYRO ${Math.ceil(s.assist.cooldown / 60)}s`
@@ -596,7 +599,7 @@ export function drawJohnnyHud(
     );
   } else if ((detail||gyroVisit) && s.reload.phase === "off") {
     c.fillStyle = "#ddcba4";
-    c.fillText(detail||`${partner} + ${light} SPIN · ${medium} RAAAUGH · ${heavy} SCAN`, x + 5, 691,310);
+    c.fillText(detail||(s.assist.riding?`${partner} + ${light} CROSS · ${medium} WINDS · ${heavy} DUPLO`:`${partner} + ${light} SPIN · ${medium} RAAAUGH · ${heavy} SCAN`), x + 5, 691,310);
   }
   c.restore();
 }

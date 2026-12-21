@@ -5,7 +5,9 @@ import {assistHand} from './johnny-assist';
 import {johnnyCommand} from './johnny-specials';
 import {johnnySolid} from './johnny-powers';
 import {mainFloorHeight} from './arena-terrain';
-const kinds=new Set(['spin','rolling','scan','punch','skin','return']);
+import {hasMainFloor} from './arena-layouts';
+const cavalry=new Set(['crossRide','winds','doubleSpin']);
+const kinds=new Set(['spin','rolling','scan','punch','skin','return',...cavalry]);
 const clamp=(x:number)=>Math.max(60,Math.min(1220,x));
 const locked=(f:Fighter)=>f.health<=0||!!f.match?.capture||!!f.match?.cinematicActive||['hitstun','blockstun','grabbed','grabbing','ko','getup'].includes(f.state);
 type Order=NonNullable<NonNullable<NonNullable<Fighter['johnny']>['arsenal']['gyro']['visit']>['order']>;
@@ -16,8 +18,21 @@ export function canonicalGyroOrder(kind:string){return kinds.has(kind);}
 export function reserveGyroSpinOrder(f:Fighter,requested:OrderKind,variant:Variant='direct',selecting=false){
  const s=f.johnny!,q=s.arsenal.gyro,v=q.visit,a=s.assist;
  if(!v?.v10||locked(f)||a.phase==='exit'||!selecting&&(v.orders>=3||v.age-v.lastOrder<18||!!v.order?.launched&&v.order.age<16))return false;
+ if(cavalry.has(requested)){
+  if(!a.riding)return false;
+  const previous=v.order,held=previous?.slots??(previous&&previous.slot>=0?[previous.slot]:[]);
+  const balls=s.powers.balls.filter(b=>b.phase==='available'||selecting&&held.includes(b.slot)&&b.phase==='windup');
+  if(requested==='doubleSpin'&&balls.length<2)return false;
+  const chosen=requested==='doubleSpin'?balls.slice(0,2):[];
+  for(const slot of held){const b=s.powers.balls[slot];if(b?.phase==='windup'&&!chosen.includes(b)){b.phase='return';b.age=0;b.returnArmed=false;}}
+  for(const b of chosen)Object.assign(b,{phase:'windup',cast:++a.sequence,sourceCast:s.cast,age:0,hit:false,returnHit:false,returnArmed:false,arsenal:undefined,spinBudget:2,x:s.gyro.x,y:s.gyro.y-154,previousX:s.gyro.x,previousY:s.gyro.y-154});
+  if(!selecting)v.orders++;v.lastOrder=v.age;v.order={kind:requested,age:0,variant,slot:chosen[0]?.slot??-1,slots:chosen.map(b=>b.slot),releases:[],launched:false,done:false,travel:0};
+  a.kind=requested==='doubleSpin'?'double':'cavalry';a.actions=v.orders;a.slots=chosen.map(b=>b.slot);a.facing=s.gyro.facing=f.facing;
+  if(a.phase==='recover'){a.phase='action';a.tick=0;}return true;
+ }
  let kind=requested;
  if(kind==='spin'&&Math.abs(f.opponent!.x-a.target)<130&&variant==='direct')kind='punch';
+ const previousSlots=v.order?.slots??(v.order&&v.order.slot>=0?[v.order.slot]:[]);
  const prior=v.order&&!v.order.launched&&v.order.slot>=0?s.powers.balls[v.order.slot]:undefined;
  const available=selecting&&prior?.phase==='windup'?prior:s.powers.balls.find(b=>b.phase==='available');
  const roller=s.powers.balls.find(b=>b.arsenal?.mode==='rolling'&&b.arsenal.settled&&b.arsenal.manualLift);
@@ -27,7 +42,7 @@ export function reserveGyroSpinOrder(f:Fighter,requested:OrderKind,variant:Varia
  if(kind!=='punch'&&!chosen)return false;
  if(kind==='skin'&&f.meter<8)return false;
  if(a.phase!=='enter'){a.facing=Math.sign(f.opponent!.x-s.gyro.x)||f.facing;s.gyro.facing=a.facing;}
- if(prior&&prior!==chosen){prior.phase='return';prior.age=0;prior.returnArmed=false;}
+ for(const slot of previousSlots){const old=s.powers.balls[slot];if(old?.phase==='windup'&&old!==chosen){old.phase='return';old.age=0;old.returnArmed=false;}}
  if(chosen&&!(kind==='return'||kind==='rolling'&&chosen===roller)){
   Object.assign(chosen,{phase:'windup',cast:++a.sequence,sourceCast:s.cast,age:0,hit:false,returnHit:false,returnArmed:false,returnVia:undefined,arsenal:undefined,spinBudget:2,
    x:s.gyro.x,y:s.gyro.y-83,previousX:s.gyro.x,previousY:s.gyro.y-83});
@@ -59,7 +74,7 @@ export function inputGyroSpinOrders(f:Fighter,i:InputFrame){
   return false;
  }
  const returning=i.direction===-f.facing&&b==='heavy';
- const kind:OrderKind=returning?'return':b==='light'?'spin':b==='medium'?'rolling':v.purpose==='haven'&&s.reload.phase!=='off'?'skin':'scan';
+ const kind:OrderKind=returning?'return':s.assist.riding&&v.purpose==='gambit'?b==='light'?'crossRide':b==='medium'?'winds':'doubleSpin':b==='light'?'spin':b==='medium'?'rolling':v.purpose==='haven'&&s.reload.phase!=='off'?'skin':'scan';
  const variant:Variant=i.direction===f.facing?'up':i.direction===-f.facing?'low':i.up?'up':'direct';
  const selecting=initial&&!!o&&!o.launched&&o.age<6;
  if(reserveGyroSpinOrder(f,kind,variant,selecting)){consume(f,i);return true;}
@@ -102,6 +117,7 @@ function emit(f:Fighter,o:Order){
 /** Called by the existing single Gyro visit, after his physical entry has completed. */
 export function stepGyroSpinOrder(f:Fighter,m:Match,o:Order){
  const s=f.johnny!,v=s.arsenal.gyro.visit!;if(!v.v10||!canonicalGyroOrder(o.kind))return false;
+ if(cavalry.has(o.kind))return stepCavalryOrder(f,m,o);
  const at=o.releaseAt??(o.kind==='rolling'?8:o.kind==='punch'?5:10);o.releaseAt=at;
  if(o.variant==='fake'){
   if(o.age>=10&&!o.done){const b=s.powers.balls[o.slot];if(b?.phase==='windup'){b.phase='return';b.age=0;b.returnArmed=false;}o.done=true;s.arsenal.gyro.fakes++;s.assist.phase='recover';s.assist.tick=0;v.order=null;}return true;
@@ -111,5 +127,35 @@ export function stepGyroSpinOrder(f:Fighter,m:Match,o:Order){
   if(!johnnySolid(m,box)&&m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:44,stun:19,blockstun:11,push:25,launch:-2,rank:2,level:'mid',box,cancels:[],hitstop:5,kind:'johnnyNail'},`johnnySpinPunch:${v.cast}:${v.orders}`,box,d))o.launched=true;
  }else if(o.age>=at&&!o.launched&&!o.done){o.launched=emit(f,o);if(!o.launched)o.done=true;}
  if(o.age>=at+12||o.done){s.assist.phase='recover';s.assist.tick=0;v.order=null;}
+ return true;
+}
+
+/** Cavalry occupies the actual arena: hoof charge or two paid physical slots, never a captured victim. */
+function stepCavalryOrder(f:Fighter,m:Match,o:Order){
+ const s=f.johnny!,a=s.assist,g=s.gyro,v=s.arsenal.gyro.visit!,double=o.kind==='doubleSpin',start=double?5:8,end=double?34:o.kind==='winds'?28:25;
+ if(o.variant==='fake'){
+  if(o.age>=10){for(const slot of o.slots??[]){const b=s.powers.balls[slot];if(b?.phase==='windup'){b.phase='return';b.age=0;b.returnArmed=false;}}s.arsenal.gyro.fakes++;a.phase='recover';a.tick=0;v.order=null;}return true;
+ }
+ if(o.age>=start&&o.age<end){
+  const speed=double?2.2:o.kind==='winds'?14:10,previous=g.x,next=previous+speed*a.facing;
+  const sweep={x:Math.min(previous,next)-60,y:g.y-190,w:Math.abs(next-previous)+120,h:185};
+  if(next<60||next>1220||!hasMainFloor(m.arena,next-60)||!hasMainFloor(m.arena,next+60)||johnnySolid(m,sweep)){
+   for(const slot of o.slots??[]){const b=s.powers.balls[slot];if(b?.phase==='windup'){b.phase='return';b.age=0;}}a.phase='recover';a.tick=0;v.order=null;return true;
+  }
+  g.x=next;g.y=mainFloorHeight(m.arena,next);o.travel=(o.travel??0)+speed;
+  if(!double&&o.age>=12){
+   o.launched=true;
+   const box={x:Math.min(previous,next)+(a.facing>0?20:-90),y:g.y-106,w:Math.abs(next-previous)+70,h:98};
+   if(!o.contact&&!johnnySolid(m,box)&&m.applyCompanionContact(f,{startup:0,active:1,recovery:0,damage:o.kind==='winds'?52:38,stun:21,blockstun:12,push:17,launch:-3,rank:2,level:'mid',box,cancels:[],hitstop:5,kind:'johnnyNail'},`johnnyCavalry:${v.cast}:${v.orders}`,box,a.facing))o.contact=true;
+  }
+ }
+ if(double){
+  for(const [index,at]of [12,27].entries())if(o.age>=at&&!o.releases?.includes(index)){
+   const slot=o.slots?.[index];if(slot===undefined)continue;const b=s.powers.balls[slot];if(b?.phase!=='windup')continue;
+   const hand=assistHand(f);Object.assign(b,{phase:'flight',x:hand.x,y:hand.y,previousX:hand.x,previousY:hand.y,age:0,vx:(index?18:16)*a.facing,vy:index?4:3,style:'ground',hit:false,returnHit:false,returnArmed:false,spinBudget:2});
+   b.arsenal=ballData('spinThrow',f,44);o.releases??=[];o.releases.push(index);o.launched=o.releases.length===2;
+  }
+ }
+ if(o.age>=end+8){a.phase='recover';a.tick=0;v.order=null;}
  return true;
 }

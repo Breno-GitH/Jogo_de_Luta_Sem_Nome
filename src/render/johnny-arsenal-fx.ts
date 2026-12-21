@@ -24,18 +24,19 @@ export function drawJohnnyArsenal(c:CanvasRenderingContext2D,f:Fighter,s:Sheets)
  const shell=q.spatial.shell;
  const body=q.spatial.upper??shell;
  if(body&&body.age>=3){const end=body.returnAt??27;
-  drawJohnnyHole(c,s,f.x,f.y-24,body.age-3,false,Math.max(0,end+11-body.age),.7);
+  const mounted=body.mounted&&f.johnny!.horse.phase==='mounted';
+  drawJohnnyHole(c,s,f.x+(mounted?28*f.facing:0),f.y-(mounted?150:24),body.age-3,false,Math.max(0,end+11-body.age),mounted ? .35 : .7);
   if(body.escape&&!body.escaped)drawJohnnyHole(c,s,body.escape.x,body.escape.y-24,body.age,false,30,.7);
  }
  const omni=q.spatial.omni;
- if(omni?.moving){const r=q.spatial.remotes.find(r=>!r.feint&&r.move==='johnnyCrossfire');
+ if(omni?.moving&&!omni.mounted){const r=q.spatial.remotes.find(r=>!r.feint&&r.move==='johnnyCrossfire');
   if(r)drawJohnnyHole(c,s,f.x,f.y-24,r.age,false,Math.max(0,25-r.age),.7);
   else if(omni.bodyReturn)drawJohnnyHole(c,s,f.x,f.y-24,20,false,13-omni.bodyReturn,.7);
  }
- if(omni?.formed)drawJohnnyHole(c,s,omni.entryX,omni.entryY,omni.age,false,omni.life,.85);
+ if(omni?.formed)drawJohnnyHole(c,s,omni.entryX,omni.entryY,omni.age,false,omni.life,omni.mounted ? .35 : .85);
  for(const a of q.mortars){
   if(a.phase==='flight'){
-   drawJohnnyNail(c,s,{...a.seed,x:a.x,y:a.y,vx:a.targetX-a.x,vy:a.targetY-a.y},a.age);
+   drawJohnnyNail(c,s,{...a.seed,x:a.x,y:a.y,vx:a.flightVx??a.targetX-a.x,vy:a.flightVy??a.targetY-a.y},a.age);
   }else if(!(a.hit&&!a.surface&&!a.travel)){
    const box=mortarBox(a),life=a.phase==='dissipate'?Math.max(0,10-a.age):a.life;
    drawJohnnyHole(c,s,a.x,a.y,a.phase==='formation'?a.age:20,true,life,1.4);
