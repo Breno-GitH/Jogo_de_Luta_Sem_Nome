@@ -1,4 +1,5 @@
 import { inputJohnnyResonance } from "./johnny-resonance";
+import {inputJohnnyDefense,type JohnnyDefense} from './johnny-defense';
 import { inputJohnnyArsenal } from './johnny-arsenal';
 import {johnnySpinningClawBox} from './johnny-act1';
 import {johnnyBodyCast} from './johnny-act3';
@@ -20,6 +21,7 @@ import { johnnyMounted } from "./johnny-horse";
 
 export type SpinProperty = "angle" | "guard" | "pierce" | "confirm" | "stabilize";
 export interface JohnnyTactics {
+  defense?:JohnnyDefense;
   cast: number;
   hold: number;
   direction: number;
@@ -175,6 +177,7 @@ export function beginJohnnyTactics(f: Fighter, id: string) {
 export function inputJohnnyTactics(f: Fighter, input: InputFrame) {
   const s = f.johnny!,
     t = s.tactics;
+  if(inputJohnnyDefense(f,input))return 'partner' as const;
   if(s.arsenal.gyro.visit?.v10&&inputJohnnyGyroArsenal(f,input))return 'partner' as const;
   if(inputJohnnyArsenal(f,input))return true;
   if(inputJohnnyResonance(f,input))return true;

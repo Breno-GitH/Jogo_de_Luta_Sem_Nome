@@ -1,4 +1,5 @@
 import {stepJohnnyResonance} from "./johnny-resonance";
+import {auditJohnnyDefense,stepJohnnyDefense} from './johnny-defense';
 import {beginJohnnyGyroArsenal,newJohnnyGyroArsenal,stepJohnnyArsenalSkin} from './johnny-gyro-arsenal';
 import {beginJohnnySpatialArsenal,stepJohnnySpatialArsenal,newJohnnySpatialArsenal} from './johnny-spatial-arsenal';
 import {newJohnnyArsenal,beginJohnnyArsenal,stepJohnnyArsenal,clearJohnnyArsenal,type JohnnyArsenal} from './johnny-arsenal';
@@ -259,6 +260,7 @@ export function beginJohnny(f: Fighter, id: string) {
 }
 const clamp = (x: number) => Math.max(45, Math.min(1235, x));
 export function auditJohnnyTeam(match: Match) {
+  for(const f of match.fighters)if(f.johnny)auditJohnnyDefense(match,f);
   for (const f of match.fighters)
     if (f.johnny) {
       f.johnny.powers ??= newJohnnyPowers();
@@ -337,6 +339,7 @@ export function stepJohnny(f: Fighter, match: Match) {
   const s = f.johnny;
   if (!s || match.temporal.isFrozen(f.id)) return;
   stepJohnnyHorse(f, match);
+  stepJohnnyDefense(f,match);
   if (s.teaCooldown > 0) s.teaCooldown--;
   s.impacts = s.impacts.filter((x) => --x.life > 0);
   stepJohnnyCombo(f);

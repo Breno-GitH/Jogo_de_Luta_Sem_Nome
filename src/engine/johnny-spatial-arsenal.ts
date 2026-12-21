@@ -34,7 +34,7 @@ export interface JohnnySpatialArsenal {
   shell: null | ({ cast: number; age: number; prepared: boolean; selfShot: number | null; orders: number; shot: boolean } & Partial<JohnnyBodyCast>);
   omni: null | { age: number; life: number; cast: number; exits: number[]; selected: number; orders: number;
     lastOrder: number; entryX: number; entryY: number; stored: JohnnyShot | null; releaseAt: number;
-    recursions: number; recursiveId: number | null; formed: boolean; first: boolean; moving?:true; selfShot?:number|null; prepared?:boolean; bodyReturn?:number;mounted?:true };
+    recursions: number; recursiveId: number | null; formed: boolean; first: boolean; moving?:true; selfShot?:number|null; prepared?:boolean; bodyReturn?:number;mounted?:true;storedExit?:number;releaseDirection?:number };
   remotes: RemoteAction[];
   transports: number; feints: number;
 }
@@ -110,7 +110,7 @@ function queueRemote(f: Fighter, move: RemoteAction['move'], exit: number, feint
   if (!e || q.remotes.some(r => !(r.resolved??r.fired) && !r.feint) || !feint && f.johnny!.nails < 1) return false;
   e.signal = 'warning'; e.signalTick = 0;
   const mounted=!!(q.upper?.mounted||q.omni?.mounted&&move==='johnnyCrossfire');
-  q.remotes.push({ id: ++q.serial, exit, x: e.x, y: e.y, direction: mounted?Math.sign(f.opponent!.x-e.x)||e.direction:e.direction,
+  q.remotes.push({ id: ++q.serial, exit, x: e.x, y: e.y, direction: mounted||e.motion?Math.sign(f.opponent!.x-e.x)||e.direction:e.direction,
     aim: e.role === 'sky'&&!e.motion&&move==='johnnyWormhole'&&!q.shell?.v10 ? 1 : 0, age: 0, fired: false, resolved:false, feint, part: e.role === 'reverse'&&!mounted ? 'torso' : 'hand', cast: f.johnny!.cast, move });
   return true;
 }
@@ -268,12 +268,12 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
    if(!casting(f,move,p.cast)){q[key]=null;s.shots=s.shots.filter(n=>n.id!==p.selfShot);continue;}
    if(s.horse.fall>0){f.stateFrame=0;continue;}
    p.age++;
-   if(p.age===4&&!p.prepared){
+   if(p.age===(p.guardCancel?2:4)&&!p.prepared){
     const mounted=p.mounted&&johnnyMounted(f),x=f.x+(mounted?28:18)*f.facing,y=f.y-(mounted?150:48);
     p.shot=emitJohnnyNail(f,{move,cast:p.cast,kind:'self',x,y,previousX:x,previousY:y,vx:-6*f.facing,vy:0,direction:-f.facing,life:5});
     p.selfShot=p.shot?s.ammo.serial:null;
    }
-   if(p.age===6)s.shots=s.shots.filter(n=>n.id!==p.selfShot);
+   if(p.age===(p.guardCancel?4:6))s.shots=s.shots.filter(n=>n.id!==p.selfShot);
    if(p.mounted&&move==='johnnyWormhole'&&p.age===6&&johnnyMounted(f)){dismountJohnnyHorse(f,8);f.stateFrame=0;continue;}
    if(p.age>=p.returnAt&&!p.escaped&&p.escape){
     // The exit was visibly prepared in advance. Revalidate terrain before committing.
@@ -334,12 +334,12 @@ export function stepJohnnySpatialArsenal(f: Fighter, m: Match) {
     if (o.stored) {
       if (--o.stored.life <= 0) o.stored = null;
       else if (o.age >= o.releaseAt && !locked(f)) {
-        const e = s.field.exits.find(e => e.id === o.exits[o.selected] && e.life > 15);
+        const e = s.field.exits.find(e => e.id === (o.storedExit??o.exits[o.selected]) && e.life > 15);
         if (e) {
-          const nail = o.stored, v = johnnyAimVector(e.direction, Math.max(10, Math.min(30, Math.hypot(nail.vx, nail.vy))), e.role === 'sky' ? 1 : 0);
-          s.shots.push({ ...nail, x: e.x + 26 * e.direction, y: e.y, previousX: e.x + 26 * e.direction, previousY: e.y, ...v,
+          const nail = o.stored,d=o.releaseDirection??e.direction, v = johnnyAimVector(d, Math.max(10, Math.min(30, Math.hypot(nail.vx, nail.vy))), e.role === 'sky' ? 1 : 0);
+          s.shots.push({ ...nail, x: e.x + 26 * d, y: e.y, previousX: e.x + 26 * d, previousY: e.y, ...v,
             arsenal:nail.arsenal?{...nail.arsenal,holdVx:0}:undefined,
-            direction: e.direction, redirected: true, low: e.role === 'low', networkPasses: (nail.networkPasses ?? 0) + 1, spinInteractions: (nail.spinInteractions ?? 0) + 1 });
+            direction: d, redirected: true, low: e.role === 'low', networkPasses: (nail.networkPasses ?? 0) + 1, spinInteractions: (nail.spinInteractions ?? 0) + 1 });
           e.signal = 'firing'; e.signalTick = 0; q.transports++;
         }
         o.stored = null;
@@ -419,11 +419,13 @@ export function transportArsenalNail(f: Fighter, p: JohnnyShot, volume: Rect) {
   if (p.pierced || ['infinite', 'self', 'holeSeed', 'mortarSeed'].includes(p.kind ?? '') || (p.spinInteractions ?? 0) >= 4) return false;
   if (o && o.formed && !o.stored && o.life > 20 && (p.networkPasses ?? 0) < (o.recursiveId === p.id ? 3 : 1) &&
       overlaps(volume, { x: o.entryX - 14, y: o.entryY - 22, w: 28, h: 44 })) {
+    const e = f.johnny!.field.exits.find(e => e.id === o.exits[o.selected]&&e.life>25);if(!e)return false;
     o.stored = { ...p }; o.releaseAt = o.age + 10;
+    o.storedExit=e.id;o.releaseDirection=o.moving?Math.sign(f.opponent!.x-e.x)||e.direction:e.direction;
     // A recursive request authorizes exactly one crossing, not every later pass
     // through the same entrance after the moving exit has returned the nail.
     if(o.recursiveId===p.id)o.recursiveId=null;
-    const e = f.johnny!.field.exits.find(e => e.id === o.exits[o.selected]); if (e) { e.signal = 'warning'; e.signalTick = 0; }
+    e.signal = 'warning'; e.signalTick = 0;
     return true;
   }
   const relay = q.mines.find(h => h.type === 'relay' && h.phase === 'ready' && h.relayUses < 2 && overlaps(volume, { x: h.x - 22, y: h.y - 64, w: 44, h: 65 }));

@@ -101,7 +101,6 @@ describe("Johnny base combat and deterministic resources", () => {
   it("never exposes an invisible body hitbox for a nail shot", () => {
     const { a } = setup();
     for (const id of [
-      "air_medium",
       "johnnyNailBullet",
     ]) {
       a.setState("idle");

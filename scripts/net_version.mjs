@@ -25,6 +25,7 @@ const files = [
   'src/engine/johnny-spin-ball.ts',
   'src/engine/johnny-spin-poses.ts',
   'src/engine/johnny-mounted-shots.ts',
+  'src/engine/johnny-defense.ts',
   "src/engine/yuta.ts",
   "src/engine/yuta-normals.ts",
   "src/engine/yuta-rika.ts",

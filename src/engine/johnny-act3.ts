@@ -7,6 +7,7 @@ export interface JohnnyBodyCast {
  orders:number; lastOrder:number; returnAt:number; v10:true;
  delay?:number; escape?:{x:number;y:number}; escaped?:boolean; cut?:boolean;
  mounted?:true;
+ guardCancel?:true;
 }
 export function johnnyBodyCast(f:Fighter):JohnnyBodyCast|undefined {
  const q=f.johnny?.arsenal.spatial, p=q?.upper??q?.shell;
@@ -30,10 +31,10 @@ export function johnnyAct3BodyCel(f:Fighter):number|undefined {
  }
  const a=p.age;
  if(a>=p.returnAt)return Math.max(0,5-Math.floor((a-p.returnAt)/2));
- if(a<4)return Math.floor(a/2);
+ if(a<(p.guardCancel?2:4))return Math.floor(a/2);
  if(!(p.prepared||p.shot))return 0;
- if(f.moveId==='johnnyWormhole'&&a>=12&&a<p.returnAt-2)return -1;
- return Math.min(5,Math.floor(a/2));
+ if(f.moveId==='johnnyWormhole'&&a>=(p.guardCancel?8:12)&&a<p.returnAt-2)return -1;
+ return Math.min(5,Math.floor(a/(p.guardCancel?1.5:2)));
 }
 export function johnnyAct3Mask(f:Fighter):Rect|undefined {
  const cel=johnnyAct3BodyCel(f);if(cel===undefined||cel<2&&cel!==-1)return;

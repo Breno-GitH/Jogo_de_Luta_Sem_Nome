@@ -1,6 +1,7 @@
 import { johnnyBarrageTimes } from "../engine/johnny-field";
 import { johnnyScenePose } from "../engine/johnny-scenes";
 import {johnnyAct3BodyCel} from '../engine/johnny-act3';
+import {johnnyGuardPushCel} from '../engine/johnny-defense';
 import type { AnimationData, AnimationClip } from "./animator";
 import type { Fighter } from "../engine/combat";
 import { Animator } from "./animator";
@@ -54,6 +55,7 @@ export const johnnyAnimations: AnimationData = {
   pivot: { x: 128, y: 224 },
   scale: 1,
   clips: {
+    ...Object.fromEntries(Array.from({length:12},(_,i)=>['guardPushPose'+i,cel('johnny-physical',[(i<6?0:12)+i%6],[1],false,5)])),
     ...Object.fromEntries(Array.from({length:6},(_,i)=>['act3Body'+i,cel('spatial-body',[6+i],[1],false,10)])),
     ...Object.fromEntries(Array.from({length:6},(_,i)=>["lessonJohnny"+i,cel("final-lesson-acting",[i],[1],false,8)])),
     ...johnnyMountedClips,
@@ -279,6 +281,7 @@ export function tickJohnnyAnimation(f: Fighter, a: Animator) {
     a.seekTick(scene.tick);
     return;
   }
+  const guard=johnnyGuardPushCel(f);if(guard!==undefined){a.update('guardPushPose'+guard);a.seekTick(0);return;}
   if(f.johnny?.horse.fall){const fall=johnnyMountedPose(f);if(fall){a.update(fall.clip);a.seekTick(fall.tick);return;}}
   const body=johnnyAct3BodyCel(f);
   if(body!==undefined){a.update('act3Body'+Math.max(0,body));a.seekTick(0);return;}

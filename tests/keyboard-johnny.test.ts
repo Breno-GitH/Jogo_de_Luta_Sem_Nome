@@ -11,6 +11,9 @@ function keyboard(johnny=true){
  return{input,key,hold:(n:number[])=>padHeld=n,blur:()=>handlers.get('blur')!({}),disconnect:()=>connected=false};
 }
 describe('Johnny physical partner modifier across keyboard and standard USB mapper',()=>{
+ it('a standard controller supplies back plus K/L together for the paid defensive chord',()=>{
+  const q=keyboard();q.hold([14,2,3]);const i=q.input.sample();expect(i.direction).toBe(-1);expect(i.pressed).toEqual(expect.arrayContaining(['medium','heavy']));
+ });
  it('holding T produces one press edge and a separate held flag, released on keyup/blur',()=>{
   const q=keyboard();q.key('KeyT');expect(q.input.sample()).toMatchObject({tauntHeld:true,pressed:['taunt']});q.key('KeyT',true,true);
   expect(q.input.sample()).toMatchObject({tauntHeld:true,pressed:[]});q.key('KeyT',false);expect(q.input.sample().tauntHeld).not.toBe(true);

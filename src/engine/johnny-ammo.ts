@@ -22,7 +22,7 @@ export function johnnyEntryNails(f: Fighter, id: string, _reuse = false) {
   )
     return 1;
   if (f.johnny?.horse.phase === "mounted") return id === "crouch_light" ? 1 : 0;
-  return id === "air_medium" ? 1 : 0;
+  return 0;
 }
 /** The ONLY debit point. Failed/interrupted preparations and redirected IDs never debit. */
 export function emitJohnnyNail(f: Fighter, shot: Omit<JohnnyShot, "id">) {

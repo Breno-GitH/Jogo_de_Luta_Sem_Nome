@@ -525,6 +525,7 @@ export function drawJohnnyHud(
   const spatial=s.arsenal.spatial;
   const gyroVisit=s.arsenal.gyro.visit;
   const skin=s.arsenal.gyro.skin;
+  const defense=s.tactics.defense;
   const detail = skin?.bodyContact&&!skin.used?`GOLDEN SKIN · 1 CONTATO · ${(skin.life/60).toFixed(1)}s`:spatial.upper?`ACT3 · ${spatial.upper.orders}/${spatial.upper.mounted?2:3} TIROS · ${light}/${medium} BRAÇO · ${heavy} ${spatial.upper.mounted?'BRAÇO TRASEIRO':'TORSO'}` : spatial.shell ? `ACT3 · ${johnnyAct3BodyCel(f)===-1?'OCULTO':spatial.shell.age<8?'ENTRADA':'RETORNO'} · ${spatial.shell.orders}/1 RESPOSTA` : execution ? `${light} · SEGUNDO DISPARO / NOVA MIRA` : artillery.length?`BURACOS ACT2 ${artillery.length}/2 · ${artillery.some(a=>a.phase==='waiting')?`W+${medium} ATIVAR`:artillery.some(a=>a.phase==='active')?'ATIVA':artillery.some(a=>a.phase==='warning')?'AVISO':'FORMAÇÃO'}` : spatial.omni?`BURACOS MÓVEIS · ${spatial.omni.orders}/3 ORDENS · ${s.field.exits.length}/3 SAÍDAS`: spatial.mines.length?`MINAS ${spatial.mines.length}/3 · ${spatial.mines.filter(h=>h.phase==='ready').length} PREPARADAS · W+${light}` : tactic.transfer
     ? `SPIN TRANSFER · ${{ angle: "ÂNGULO", guard: "GUARDA", pierce: "PERFURAÇÃO", confirm: "CONFIRMAÇÃO", stabilize: "ESTABILIZAR" }[tactic.transfer.property]}`
     : s.field.exits.length || s.powers.holes.length
@@ -597,6 +598,8 @@ export function drawJohnnyHud(
       x + 5,
       691,
     );
+  } else if(defense?.permit&&f.state==='blockstun'&&!defense.cooldown){
+    c.fillStyle='#ddcba4';c.fillText(`TRÁS + ${light}+${medium} 15 SPIN · ${medium}+${heavy} 25 SPIN`,x+5,691,310);
   } else if ((detail||gyroVisit) && s.reload.phase === "off") {
     c.fillStyle = "#ddcba4";
     c.fillText(detail||(s.assist.riding?`${partner} + ${light} CROSS · ${medium} WINDS · ${heavy} DUPLO`:`${partner} + ${light} SPIN · ${medium} RAAAUGH · ${heavy} SCAN`), x + 5, 691,310);

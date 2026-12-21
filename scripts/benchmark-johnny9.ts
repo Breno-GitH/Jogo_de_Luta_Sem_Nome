@@ -5,14 +5,14 @@ import {pathToFileURL} from "node:url";
 import {execFileSync} from "node:child_process";
 
 const args=Object.fromEntries(process.argv.slice(2).map(a=>{const [k,...v]=a.replace(/^--/,"").split("=");return [k,v.join("=")];}));
-const baseline=resolve("deployment/msfd-work/j9-baseline"),current=resolve(".");
-if(!existsSync(resolve(baseline,"src/engine/combat.ts"))){mkdirSync(baseline,{recursive:true});const archive=resolve(baseline,"../j9-baseline-source.tar");execFileSync("git",["archive","--format=tar","-o",archive,"16d7df2","src"]);execFileSync("tar",["-xf",archive,"-C",baseline]);}
+const baseline=resolve(args['baseline-root']??"deployment/msfd-work/j9-baseline"),current=resolve("."),baselineRef=args['baseline-ref']??'16d7df2',baselineLabel=args['baseline-label']??'8.1';
+if(!existsSync(resolve(baseline,"src/engine/combat.ts"))){mkdirSync(baseline,{recursive:true});const archive=resolve(baseline,"../j9-baseline-source.tar");execFileSync("git",["archive","--format=tar","-o",archive,baselineRef,"src"]);execFileSync("tar",["-xf",archive,"-C",baseline]);}
 const load=(root:string,file:string)=>import(pathToFileURL(resolve(root,"src",file)).href);
 const engineRoot=args.engine==="baseline"?baseline:current;
 const {Match}=await load(engineRoot,"engine/combat.ts"),{characters}=await load(engineRoot,"engine/characters.ts");
 const {Bot:OldBot}=await load(baseline,"engine/bot.ts");
 const {Bot:JohnnyBot}=await load(args["johnny-bot"]==="current"?current:baseline,"engine/bot.ts");
-const opponents=["goku","asta","xebec","yuta","dio","ben","sasuke","luffy"];
+const opponents=(args.opponents??"goku,asta,xebec,yuta,dio,ben,sasuke,luffy").split(',');
 const grids=[{seed:731,arena:"dojo"},{seed:1731,arena:"budokai"},{seed:2731,arena:"cairo"}];
 const output=args.out??"deployment/msfd-work/j9-benchmark.json",label=args.label??`${args.engine}-${args["johnny-bot"]}`;
 const specialIds=["johnnyNailBullet","johnnyNailBarrage","johnnyGoldenDrill","johnnyTrackingHole","johnnyWormhole","johnnyCrossfire","johnnyTea","johnnySlowDancer","johnnyGoldenTandem"];
@@ -31,10 +31,10 @@ for(const grid of grids)for(const mode of ["classico","interativo"])for(const se
     const s=f.johnny;let category="other",sourceCast:number|undefined,air=false,rushing=false;
     if(f.id===seat&&s){
       air=!!f.opponent.airborne;rushing=(f.opponent.x-f.x)*f.opponent.vx<0&&Math.abs(f.opponent.vx)>=3;
-      if(/^johnny(FieldHole|Trap|Residual|Hunt|PhantomMine|Mortar)/.test(id)){category="traps";const h=s.powers.holes.find((h:any)=>id.split(":").includes(String(h.id)));sourceCast=h?.sourceCast??h?.nail?.cast??s.arsenal?.mortars.find((h:any)=>id.split(":").includes(String(h.id)))?.cast;}
+      if(/^johnny(FieldHole|Trap|Residual|Hunt|PhantomMine|Mortar|SurfaceSeed|SurfaceHole)/.test(id)){category="traps";const h=s.powers.holes.find((h:any)=>id.split(":").includes(String(h.id)));sourceCast=h?.sourceCast??h?.nail?.cast??s.arsenal?.mortars.find((h:any)=>id.split(":").includes(String(h.id)))?.cast;}
       else if(/^johnny(Resonance|BallBreaker)/.test(id)){category="resonance";sourceCast=s.powers.resonance?.sourceCast;}
       else if(/^johnny(Horse|Cavalry)/.test(id)){category="horses";sourceCast=s.cast;}
-      else if(/^johnny(SteelBall|Whirl|SpinRecoil|Gyro|Assist|ArsenalBall|Reversal)/.test(id)){category="gyro";const ball=s.powers.balls.find((b:any)=>id.includes(`:${b.slot}:${b.cast}`));sourceCast=ball?.sourceCast??s.assist.originCast??visits.get(`${m.round}:${s.assist.cast}`);}
+      else if(/^johnny(SteelBall|Whirl|SpinRecoil|SpinBall|SpinPunch|Gyro|Assist|ArsenalBall|Reversal)/.test(id)){category="gyro";const ball=s.powers.balls.find((b:any)=>id.includes(`:${b.slot}:${b.cast}`));sourceCast=ball?.sourceCast??s.assist.originCast??visits.get(`${m.round}:${s.assist.cast}`);}
       else if(move.kind==="johnnyNail"||specialIds.slice(0,6).includes(id)||id.startsWith("johnnyNail:")){category="directNails";const p=id.startsWith("johnnyNail:")?s.shots.find((p:any)=>p.id===Number(id.split(":")[1])):null;sourceCast=p?.cast??s.cast;}
       else if(s.horse.phase==="mounted"&&/^(stand|crouch|air)_/.test(id)&&id!=="crouch_light")category="horses";
       else category="normals";
@@ -93,4 +93,5 @@ for(const grid of grids)for(const mode of ["classico","interativo"])for(const se
 const digest=(root:string)=>{const dir=resolve(root,"src/engine"),hash=createHash("sha256");for(const file of readdirSync(dir).filter(x=>x.endsWith(".ts")).sort())hash.update(file+"\n"+readFileSync(resolve(dir,file),"utf8").replaceAll("\r\n","\n"));return hash.digest("hex")};
 const sourceState={engineSha256:digest(engineRoot),opponentBotSha256:createHash("sha256").update(readFileSync(resolve(baseline,"src/engine/bot.ts"),"utf8").replaceAll("\r\n","\n")).digest("hex"),sourceDiff:execFileSync("git",["diff","--stat","--","src"],{encoding:"utf8"}).trim(),seedMeaning:"BOT seeds as listed, with the same default deterministic arena state in corresponding cases"};
 const report={label,sourceState,code:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),engine:args.engine,johnnyBot:args["johnny-bot"],opponentBot:"frozen 8.1",baseline:"16d7df2",date:new Date().toISOString(),setup:{opponents,grids,modes:["classico","interativo"],seats:[0,1],difficulty:"hard",normalRounds:true,modifiedHealth:false,forcedWinner:false},definitions:{damage:"Actual recorded contact damage, separated by contact origin; Super excluded from ordinary damage.",opportunity:"A committed ordinary special cast, not every button attempted; success requires an unblocked damaging contact attributed to that cast.",ammoEfficiency:"Direct nail damage / every actual nail debit. Trap damage and team damage are reported separately.",coverage:"Legacy plus 9.0 active assistance/flight/orbit/ricochet coverage plus an actual Golden Resonance entity.",space:"Close range under 130 to spacing above 300 within 120 frames; diagnostic geometry, not proof of causal escape.",antiAir:"Unblocked companion/projectile contacts with an airborne target at contact; public-state observation only."},limitations:["BOT win rates are diagnostic, not proof of competitive balance.","The opponent controller is frozen across cohorts. Compare current engine + old Johnny BOT before current engine + updated BOT.","Delayed contacts without identifiable source-cast metadata cannot be attributed precisely to per-special success; aggregate damage remains exact.","A cast may spend nails after another action starts; total ammo is authoritative, per-cast debit is diagnostic."],frameData:Object.fromEntries(specialIds.map(id=>[id,characters.johnny.specialMoves[id]])),results};
+report.opponentBot='frozen '+baselineLabel;report.baseline=baselineRef;
 mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(report,null,2)+"\n");console.log(`Report ${output}`);

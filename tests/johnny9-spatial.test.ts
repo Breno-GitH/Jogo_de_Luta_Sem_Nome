@@ -93,7 +93,9 @@ describe('9.0 prepared traps, partial Shell and independent remote arsenal',()=>
  });
  it('remote preparation is visible before its origin produces a shot, and orders cap at three',()=>{
   const q=setup();q.a.attack('johnnyCrossfire');q.ticks(30);
-  for(let t=0;t<90;t++){q.step(t%18===0?{up:true,pressed:['heavy']}:{});}
+  // The corrected rear-facing nail can now connect: issue later manual orders
+  // on active owner ticks rather than losing test inputs inside the resulting hitstop.
+  for(let t=0;t<160;t++){const o=q.q.omni!;q.step(!q.m.hitstop&&o.orders<3&&o.age-o.lastOrder>=18?{up:true,pressed:['heavy']}:{});}
   expect(q.q.omni!.orders).toBe(3);expect(q.s.ammo.spent).toBe(4);expect(q.q.remotes.length).toBeLessThanOrEqual(2);
  });
  it('recursive routing preserves a physical nail ID, life and debit and requires actual entrance contact',()=>{

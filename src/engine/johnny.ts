@@ -44,12 +44,7 @@ function normal(rank: number, box: Rect, level = "mid", launch = 0): Move {
     hitstop: rank + 3,
   };
 }
-/** The aerial medium fires a nail; other ground normals are real physical attacks. */
-const nailNormal = (rank: number, level = "mid"): Move => ({
-  ...normal(rank, { x: 0, y: 0, w: 0, h: 0 }, level),
-});
 export const johnnyNailCosts: Record<string, number> = {
-  air_medium: 1,
   ...johnnySpecialNails,
 };
 export const johnny: CharacterData = {
@@ -103,7 +98,7 @@ export const johnny: CharacterData = {
     crouch_medium: normal(2, { x: 20, y: -36, w: 82, h: 31 }, "low"),
     crouch_heavy: normal(3, { x: 13, y: -126, w: 58, h: 108 }, "mid", -10),
     air_light: normal(1, { x: 12, y: -55, w: 52, h: 43 }),
-    air_medium: nailNormal(2),
+    air_medium: normal(2,{x:18,y:-61,w:64,h:48}),
     air_heavy: normal(3, { x: 17, y: -44, w: 61, h: 48 }, "high", 4),
     throw: {
       ...normal(2, { x: 15, y: -71, w: 42, h: 65 }, "throw"),
