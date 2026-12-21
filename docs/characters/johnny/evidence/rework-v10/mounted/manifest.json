@@ -1,0 +1,155 @@
+{
+  "source": "ddf645ac730b65248db4bd5826502a6326cc690a",
+  "engine": "b265af8989595d9588c02d43",
+  "counts": {
+    "johnny": 625
+  },
+  "generalPending": true,
+  "files": [
+    {
+      "file": "browser-published.json",
+      "normalization": "lf",
+      "sha256": "dd7ec27bc001eef288c6e39750a862060ee9ad588435e58ea05b1f6608ea8e41"
+    },
+    {
+      "file": "browser-published.log",
+      "normalization": "lf",
+      "sha256": "6ddc2f19de3f27fd7840bb8b6caef13ab1c02b30f74c36831acbb6add3b0fae5"
+    },
+    {
+      "file": "build-info.json",
+      "normalization": "lf",
+      "sha256": "b9e35b7a1da498bb454bfe9cb2da83178ad600b80d7992cfd9a7cfe3ccd22e22"
+    },
+    {
+      "file": "johnny.json.gz",
+      "normalization": "binary",
+      "sha256": "f4d4501094b07c6ef66aa6c167183ca1c8491dd2f21a6d6e3853fb492e52f582"
+    },
+    {
+      "file": "lan-published.json",
+      "normalization": "lf",
+      "sha256": "b22dacc9471012c26e1ed7008d53bece3a97c85010faba028674a3ceed907ebc"
+    },
+    {
+      "file": "lan-published.log",
+      "normalization": "lf",
+      "sha256": "982c19928abe651aa5453460ec5ac3b2c1ca6e3494158b038c31f1fe77c5ee7c"
+    },
+    {
+      "file": "mountedDismount-1-f15.png",
+      "normalization": "binary",
+      "sha256": "646b4633d3db666b3c12b90426425ce9513296e37778c7b5aa7db827a23024e3"
+    },
+    {
+      "file": "mountedDown--1-f6.png",
+      "normalization": "binary",
+      "sha256": "ba072d8684630a7e62b868685de1ce9666d565267b57ee5b94b630a64e06f3ae"
+    },
+    {
+      "file": "mountedPursuit-1-f50.png",
+      "normalization": "binary",
+      "sha256": "1978ceabeee68a1af45eba312616074901f43215a042b781f180c465a2d4ffa4"
+    },
+    {
+      "file": "mountedRear-1-f6.png",
+      "normalization": "binary",
+      "sha256": "817496c8727b5f5ee70a64c9b0517551c443dbb742c434e66b064016e0f28a6f"
+    },
+    {
+      "file": "mountedRemote-1-f30.png",
+      "normalization": "binary",
+      "sha256": "73d4c73e22cf9c31314288f36f97ef0f81949fc8b19a00b10f97a2492fdd97ff"
+    },
+    {
+      "file": "mountedTrail-1-f15.png",
+      "normalization": "binary",
+      "sha256": "44912a6fd3daa152eb4a5f59088b617290eb909e6ba1bbd979d0309090ae1206"
+    },
+    {
+      "file": "native-act3-poses.png",
+      "normalization": "binary",
+      "sha256": "d87afa92fb5b1a38bb3df977312e82e40436762126d1ded6e5b8127ec7dda936"
+    },
+    {
+      "file": "native-poses.png",
+      "normalization": "binary",
+      "sha256": "15c88377ddfdd0d9a7756baf3f4803d537c6db3b349b9036eeaf5d3856caa1fe"
+    },
+    {
+      "file": "opposition-crossRide--1.json",
+      "normalization": "lf",
+      "sha256": "780e98f05ecf022f36c6eca30536d93467c5b61dfc301525de77ec6b4750b026"
+    },
+    {
+      "file": "opposition-crossRide-1.json",
+      "normalization": "lf",
+      "sha256": "78537e826b27b9f4c933a267a3375ba214fb0a4158f9fdc3c44eca299695ca9f"
+    },
+    {
+      "file": "opposition-crossRide.png",
+      "normalization": "binary",
+      "sha256": "c8d96674331a51358ce1ab0974d1f01d4dc45ae036a13d4cc13752410bda12c3"
+    },
+    {
+      "file": "opposition-crossRide.webm",
+      "normalization": "binary",
+      "sha256": "32d2f9d31f566efcc2f292ccb2f796c094554077d83b4eeb9ed617d9fef50990"
+    },
+    {
+      "file": "opposition-doubleSpin--1.json",
+      "normalization": "lf",
+      "sha256": "dd491236fb47524fa27456dfda863c942b3fca07bfec49bd0272157169f9c7bf"
+    },
+    {
+      "file": "opposition-doubleSpin-1.json",
+      "normalization": "lf",
+      "sha256": "431d0f06350714988cfa6ccf75b45f6bae392e14ce07e6ba94f0a612841be1c0"
+    },
+    {
+      "file": "opposition-doubleSpin.png",
+      "normalization": "binary",
+      "sha256": "b57c574427cbe4bcce5c86ac56bb6c2572b266354560b743694ea89ce311fcba"
+    },
+    {
+      "file": "opposition-doubleSpin.webm",
+      "normalization": "binary",
+      "sha256": "cf1f668b79f60bffff11c502f52a5e8cc4afd57efaa85a615520e707e3ddc854"
+    },
+    {
+      "file": "opposition-winds--1.json",
+      "normalization": "lf",
+      "sha256": "3465e9097e49f931594e40ead2d2706121bc427833e20f698d2045604ae3bb34"
+    },
+    {
+      "file": "opposition-winds-1.json",
+      "normalization": "lf",
+      "sha256": "d70e81bf5a868f2604e046ada2b3d81bd6cd8a5bbf074bfca1fa74c1460c478c"
+    },
+    {
+      "file": "opposition-winds.png",
+      "normalization": "binary",
+      "sha256": "9e86d06e945ce02cb70af0cbaf5a2ab3a441490c633af4a9eda68113e7b1a42c"
+    },
+    {
+      "file": "opposition-winds.webm",
+      "normalization": "binary",
+      "sha256": "47a3e9585125c61b99bbd646db17c0c66aeb7c3a8249031c357fbb467befdb8d"
+    },
+    {
+      "file": "protected.json",
+      "normalization": "lf",
+      "sha256": "7ffe61c8d5f2c19559cfa152cd919a430a1c66b1e6bd8d84ab3012e6f6ebfabf"
+    },
+    {
+      "file": "sprites-published.json",
+      "normalization": "lf",
+      "sha256": "abcffa6df883cb5ce15c745b314acae8a7aa63ea2c479ac35b6dd5c5b60d6c8a"
+    },
+    {
+      "file": "xampp-update.log",
+      "normalization": "lf",
+      "sha256": "2091306f2d9e7578f9c8939ae5fe7d8d2531ecc345c142264cc53a6e3946eb75"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+
+Running 2 tests using 1 worker
+
+(node:6648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny10-cavalry.pw.mjs:5:1 › three distinct cavalry orders coexist with manual Johnny shots and actual opposition (52.7s)
+(node:19592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 e2e\johnny10-mounted-shots.pw.mjs:5:1 › mounted shots use matching authored fingers, scale and physical trajectories in both facings (1.9m)
+
+  2 passed (2.9m)

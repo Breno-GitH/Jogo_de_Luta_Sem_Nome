@@ -1,6 +1,10 @@
 # Johnny & Gyro 10.0 — The Art of Spin
 
-## Etapa atual — Gyro / ordens físicas
+## Etapa atual — cavalaria publicada / sinergias finais
+
+A cavalaria foi publicada em `ddf645a`, motor `b265af8989595d9588c02d43`: 42 poses complementares, disparos direcionais ligados à mão, ACT2 balístico, ACT3 montado e três ordens físicas de Valkyrie. Foram aprovados 625 testes específicos, 252 verificações do publicador, 20 situações visuais, seis situações com oposição ativa e 2.047 estados LAN correspondentes. Os 58 PNGs servidos foram conferidos. [Relatório da montaria](rework-v10-mounted-validation.md). A próxima etapa é a revisão das sinergias, defesa paga e comparação 9.0/10.0. A regressão geral permanece em execução, sem aprovação presumida.
+
+## Checkpoint anterior — Gyro / ordens físicas
 
 Spin, Spin!, Raaaaugh!, Scan com colisão entre duas bolas, Spin Punch, atraso, finta, retorno e Golden Skin por contato foram implementados. As ordens usam a provocação segurada junto de J/K/L para preservar os normais agachados e permitir a movimentação independente de Johnny. Dezoito poses adicionais mantêm o modelo aprovado e separam as bolas da arte corporal. [Relatório da etapa](rework-v10-gyro-validation.md).
 
