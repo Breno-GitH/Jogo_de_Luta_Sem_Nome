@@ -1,0 +1,61 @@
+{
+  "other": "goku",
+  "seat": 0,
+  "mode": "classico",
+  "seed": 731,
+  "simulationSpeed": 12,
+  "frames": 4251,
+  "phase": "finished",
+  "wins": [
+    2,
+    0
+  ],
+  "positions": [
+    46,
+    88
+  ],
+  "moves": {
+    "johnnyNailBarrage": 189,
+    "johnnyTrackingHole": 196,
+    "johnnyGoldenTandem": 210,
+    "johnnyWormhole": 351,
+    "johnnyNailGlide": 318,
+    "stand_medium": 17,
+    "stand_heavy": 48,
+    "johnnyTea": 343,
+    "johnnyGoldenDrill": 163,
+    "johnnyNailBullet": 72,
+    "air_heavy": 14,
+    "crouch_light": 59,
+    "johnnyInfiniteRotation": 65,
+    "air_light": 13,
+    "air_medium": 2
+  },
+  "opponentMoves": {
+    "ki_light": 278,
+    "crouch_light": 40,
+    "teleport_medium": 90,
+    "stand_light": 75,
+    "air_heavy": 25,
+    "air_light": 20,
+    "ki_heavy": 152,
+    "kamehameha_light": 51,
+    "throw": 3,
+    "stand_medium": 34,
+    "stand_heavy": 80,
+    "ssj1_fury": 106,
+    "crouch_medium": 12
+  },
+  "metric": {
+    "active": 2936,
+    "actionable": 622,
+    "hitstun": 361,
+    "blockstun": 19,
+    "opponentBlockstun": 44,
+    "emptyAmmo": 1288,
+    "gyroAvailable": 1091,
+    "damageDealt": 2000,
+    "damageTaken": 1005
+  },
+  "renderP95Ms": 7.0999999940395355
+}

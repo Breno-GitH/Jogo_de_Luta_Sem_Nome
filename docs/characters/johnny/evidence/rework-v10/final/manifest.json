@@ -1,0 +1,368 @@
+{
+  "source": "e354503694723e4761755dbd79e83723671e86be",
+  "engine": "7812bfd6576da11828db6ebf",
+  "counts": {
+    "general": 2723,
+    "johnny": 650,
+    "controlledBrowserSituations": 72,
+    "completeBrowserMatches": 4,
+    "comparisonMatches": 120,
+    "pressureCasesPerVersion": 144
+  },
+  "lan": {
+    "defense": 1689,
+    "mounted": 2047
+  },
+  "files": [
+    {
+      "file": "act3-rear.png",
+      "normalization": "binary",
+      "sha256": "e710a5179b7b9155c31d44e024aa887a00d3f3dcc779964aa5c363a37f300d48"
+    },
+    {
+      "file": "act3-report.json.gz",
+      "normalization": "binary",
+      "sha256": "d88f3f72a75ec6e31b6ace793eadeb04264dad5ca3eb927400a8f02473bd12ef"
+    },
+    {
+      "file": "act3-vulnerable.png",
+      "normalization": "binary",
+      "sha256": "bdf0fd9ac78724ed604091413595ff07261cb8e8293657369e6ece3face1abbc"
+    },
+    {
+      "file": "air-cut.png",
+      "normalization": "binary",
+      "sha256": "8ce1041a2ea886752d5a767cc2f065cfeb69ad2c730ea57a62f0301ac90e541d"
+    },
+    {
+      "file": "airCut.webm",
+      "normalization": "binary",
+      "sha256": "e721a7f364604ed39369c4b3c76bcd63c549ed99c11f1217c829d2789f91639a"
+    },
+    {
+      "file": "backend-health.json",
+      "normalization": "lf",
+      "sha256": "2188ec00efa34e1455e3bd9e0c19d12a6a32da33b51bf45711d100dd01d298aa"
+    },
+    {
+      "file": "bench-goku-baseline.json.gz",
+      "normalization": "binary",
+      "sha256": "7baf141af4e6fa26aacc7498bf01817238241aa98471b1f2af327e43782f4de8"
+    },
+    {
+      "file": "bench-goku-current.json.gz",
+      "normalization": "binary",
+      "sha256": "9b5410719ce945ca335037d981d05d743c872fc01d56a2e3c6bd130476a70edb"
+    },
+    {
+      "file": "bench-goku-mechanics.json.gz",
+      "normalization": "binary",
+      "sha256": "3931c3e7cbddf6b5f92d12c5c6a6a69c900c25d2dbaf58bd07f051fa0f153717"
+    },
+    {
+      "file": "bench-roster-baseline.json.gz",
+      "normalization": "binary",
+      "sha256": "b1e84d83932cc665c9122a5b4246682808476bd381892821e3ee210ff8e733a1"
+    },
+    {
+      "file": "bench-roster-current.json.gz",
+      "normalization": "binary",
+      "sha256": "501ade62e5e74a31c7d65dbf96b5a43ccb9b6336f62062667923327c35b93bd6"
+    },
+    {
+      "file": "bench-roster-mechanics.json.gz",
+      "normalization": "binary",
+      "sha256": "6c0ff13c3613bc4b86feef6ee99eb90eaec98cbb922051fb4dbb21aec576d15b"
+    },
+    {
+      "file": "browser.log",
+      "normalization": "lf",
+      "sha256": "a19984fea9f5f8bce8cbfbc7e61889e1d48fa8bf8c9d2ae69120605f8fe74521"
+    },
+    {
+      "file": "build-info.json",
+      "normalization": "lf",
+      "sha256": "56904f205c40e446a5b23664ac4774114f2a0189dc3804b188caa0b08e65a8a1"
+    },
+    {
+      "file": "cancel.webm",
+      "normalization": "binary",
+      "sha256": "4cfc7489fa9cc3b388033c97db1db360c2335bdda8ad061c66c6a1b8bf841e39"
+    },
+    {
+      "file": "cavalry-crossRide--1.json.gz",
+      "normalization": "binary",
+      "sha256": "488abab73138ac22dc567e48423ddc82f19da79d16e2dae0278fa8a3f0423350"
+    },
+    {
+      "file": "cavalry-crossRide-1.json.gz",
+      "normalization": "binary",
+      "sha256": "0d020f2a8a2e753632ce23cc3c0cee1525b52f77bde24d3c14edf69b0fd14d37"
+    },
+    {
+      "file": "cavalry-doubleSpin--1.json.gz",
+      "normalization": "binary",
+      "sha256": "be95525ae5e17e05ac14eec60cbec11b7f19ac7ac55500794a202be4c61f1b9b"
+    },
+    {
+      "file": "cavalry-doubleSpin-1.json.gz",
+      "normalization": "binary",
+      "sha256": "7a89e9bded147cace1addf25b92c0cc72698eaca2fd8938a2e40745208b2078b"
+    },
+    {
+      "file": "cavalry-page-errors.json.gz",
+      "normalization": "binary",
+      "sha256": "50c15d921df28492e2d9bf2da5d1cd5c78ee416bdcf478074db63d76d2381cba"
+    },
+    {
+      "file": "cavalry-winds--1.json.gz",
+      "normalization": "binary",
+      "sha256": "7bbffbbc447fbcc30adad211a75be91e1d8295c9c16f10caddd54411a031fde5"
+    },
+    {
+      "file": "cavalry-winds-1.json.gz",
+      "normalization": "binary",
+      "sha256": "676c9f1b8029a3770cdca8a9adb3f57d87cb3f0f03d0701ea83b785094991aed"
+    },
+    {
+      "file": "crossRide.webm",
+      "normalization": "binary",
+      "sha256": "6b1b5c321400cb709677e8bb6576f4f77ffad71f3d61df35b1646e8fcf7729d0"
+    },
+    {
+      "file": "defense-airCut--1.json.gz",
+      "normalization": "binary",
+      "sha256": "0f9010429f65afa4188a2f6d75887fec3190fcb81c1a26d6c34f1e867410471d"
+    },
+    {
+      "file": "defense-airCut-1.json.gz",
+      "normalization": "binary",
+      "sha256": "b1631a4737d712b2e2ceb23271e99d8c253883a752b71aac0a16a727c7c74cd0"
+    },
+    {
+      "file": "defense-cancel--1.json.gz",
+      "normalization": "binary",
+      "sha256": "dfdc595c24a1d8b06dba4764db7409b2d92f45dc4da820e00740ed0ed9c4fb2e"
+    },
+    {
+      "file": "defense-cancel-1.json.gz",
+      "normalization": "binary",
+      "sha256": "defd7d0df2c883e8065fa8622e91d3116f46cdf114c85850f2e0333799441f81"
+    },
+    {
+      "file": "defense-hitstun--1.json.gz",
+      "normalization": "binary",
+      "sha256": "60ab741bb77e2a67aeb900d623e704f46ed7be624cc775ab46a99d0a643ee252"
+    },
+    {
+      "file": "defense-hitstun-1.json.gz",
+      "normalization": "binary",
+      "sha256": "d0b12bf86d6f302b192fa0883c7bf33ca12ba132d9e37779865cf9f7d3aed8e3"
+    },
+    {
+      "file": "defense-page-errors.json.gz",
+      "normalization": "binary",
+      "sha256": "50c15d921df28492e2d9bf2da5d1cd5c78ee416bdcf478074db63d76d2381cba"
+    },
+    {
+      "file": "defense-push--1.json.gz",
+      "normalization": "binary",
+      "sha256": "a7a172d7a24986a6f13a025182b8d5abfb9eb4862e3845c1f2598095943ca468"
+    },
+    {
+      "file": "defense-push-1.json.gz",
+      "normalization": "binary",
+      "sha256": "987b46a7b21f1f231dd6249862d3898d19b7fb1bdb98053558ad3557de92fe3d"
+    },
+    {
+      "file": "doubleSpin.webm",
+      "normalization": "binary",
+      "sha256": "fe74c7aa23eca9d1efa5714a3894d590129fd2844841599cec571ef7780205f7"
+    },
+    {
+      "file": "evaluation.json",
+      "normalization": "lf",
+      "sha256": "d0f1d221ade908e95b5dc847be53fd7b9fa51bc0992498d1a106e8309304e33d"
+    },
+    {
+      "file": "fx-report.json.gz",
+      "normalization": "binary",
+      "sha256": "475495bc84ca71a3448bbaccf7fce2d069195fc11cf8cdf135d11bb9b74f2f21"
+    },
+    {
+      "file": "general.json.gz",
+      "normalization": "binary",
+      "sha256": "e8efbcfa53a2ceb66ee365f2aff2b3a14cdae9fb8cc98de24b16adc794dfa5c7"
+    },
+    {
+      "file": "guard-cancel.png",
+      "normalization": "binary",
+      "sha256": "e94f31f5da2b6f273de3d16f6847ddd96e25e0df4b896527a2a8ed156d283f29"
+    },
+    {
+      "file": "guard-push.png",
+      "normalization": "binary",
+      "sha256": "f557a800849c60ed43381ecde34c1c989ba22f837a01033d9725313a4f2cc76f"
+    },
+    {
+      "file": "gyro-report.json.gz",
+      "normalization": "binary",
+      "sha256": "f94a0873e35e72d7104d3d7a4a9d13e3bd117e96f94bf062f58f50b0a413eb97"
+    },
+    {
+      "file": "gyro-scan.png",
+      "normalization": "binary",
+      "sha256": "2504f0db2c18e30c80e7996902b9427c2ba9456af0a5ebb465eef56d1e1a37bc"
+    },
+    {
+      "file": "gyro-skin.png",
+      "normalization": "binary",
+      "sha256": "a52c0a6d86040164257a4baff85159934c4f8ac1036d7936ceed276c7d7c26bf"
+    },
+    {
+      "file": "hitstun-no-escape.png",
+      "normalization": "binary",
+      "sha256": "4d81dd74b870c5d1070dcbe69becf912c6a5c951eb24106737c731b4960a3f94"
+    },
+    {
+      "file": "hitstun.webm",
+      "normalization": "binary",
+      "sha256": "261e904dc7302003ac17b0bf40691bceabd73b020bcb28691e304d4cf547e4dd"
+    },
+    {
+      "file": "johnny.json.gz",
+      "normalization": "binary",
+      "sha256": "cb2d084c5c3eb5a0507a85c616e1aefb739a04322ba8f9f29e2eb9e0a4861bcf"
+    },
+    {
+      "file": "lan-defense.json",
+      "normalization": "lf",
+      "sha256": "9979dc8ea3c71badc5904492e2ed908b5cdbf4c70fc5c3cd874f8ace59a65493"
+    },
+    {
+      "file": "lan-defense.log",
+      "normalization": "lf",
+      "sha256": "a8cbb6f1b029c5da6a797c16d928381fa67d16a58ed8844947c4f30d125ed2a9"
+    },
+    {
+      "file": "lan-mounted.json",
+      "normalization": "lf",
+      "sha256": "9275ca7a3df69a6a5daa482b2ed8d33438f772d117762a88a30d0f237e4942c7"
+    },
+    {
+      "file": "lan-mounted.log",
+      "normalization": "lf",
+      "sha256": "5d68d33f75d1236f4d13c1673c048698978c42b90b2b686a913d231110183438"
+    },
+    {
+      "file": "match-asta-p2-interativo.json",
+      "normalization": "lf",
+      "sha256": "e8faaacf29a6faf921cae2331e2bf9a8026c448fc655a33f9f8f55793390fb41"
+    },
+    {
+      "file": "match-asta-p2-interativo.webm",
+      "normalization": "binary",
+      "sha256": "b6ae7c31cb464cd8f2f57a14049dad6823049ab3bcad36fe3ee478d7e1feabcd"
+    },
+    {
+      "file": "match-goku-p1-classico.json",
+      "normalization": "lf",
+      "sha256": "42bac5d24d330202e4ae2b06f27a9ef344d80e395d738957e01d8c288074eda4"
+    },
+    {
+      "file": "match-goku-p1-classico.webm",
+      "normalization": "binary",
+      "sha256": "d3b909a878f396e0cde57f7b276b7bdefa1f48bfec9bb4f37a6bb9d81f6811be"
+    },
+    {
+      "file": "match-luffy-p2-interativo.json",
+      "normalization": "lf",
+      "sha256": "7e730537f00bc0a6178efb488fdcc5c374b5ca7c577982336ca2d0732d2af3eb"
+    },
+    {
+      "file": "match-luffy-p2-interativo.webm",
+      "normalization": "binary",
+      "sha256": "0ed6bd05d0b62788657f80f67d30d2e23be650037ab82f7953a3904d2e532b01"
+    },
+    {
+      "file": "match-yuta-p1-classico.json",
+      "normalization": "lf",
+      "sha256": "828d42d6bdd9a4f0d5ce1f53c294e9c4e7efc99283ebfd253a7bae35080bf2b2"
+    },
+    {
+      "file": "match-yuta-p1-classico.webm",
+      "normalization": "binary",
+      "sha256": "6567d9d7f4e75ecc7e8e54a13c0c3f27fa12f70d2941718e3ddfa947079ca608"
+    },
+    {
+      "file": "mounted-act3-gallery.png",
+      "normalization": "binary",
+      "sha256": "d87afa92fb5b1a38bb3df977312e82e40436762126d1ded6e5b8127ec7dda936"
+    },
+    {
+      "file": "mounted-aim-gallery.png",
+      "normalization": "binary",
+      "sha256": "15c88377ddfdd0d9a7756baf3f4803d537c6db3b349b9036eeaf5d3856caa1fe"
+    },
+    {
+      "file": "mounted-rear-shot.png",
+      "normalization": "binary",
+      "sha256": "817496c8727b5f5ee70a64c9b0517551c443dbb742c434e66b064016e0f28a6f"
+    },
+    {
+      "file": "mounted-report.json.gz",
+      "normalization": "binary",
+      "sha256": "d815dbbef580fe637078399ee760a7b10e6c6ebf0f747e6e3ff55c9f9511954a"
+    },
+    {
+      "file": "mounted-retracted-arm.png",
+      "normalization": "binary",
+      "sha256": "1978ceabeee68a1af45eba312616074901f43215a042b781f180c465a2d4ffa4"
+    },
+    {
+      "file": "nails-and-openings.png",
+      "normalization": "binary",
+      "sha256": "34ec28c2016175bb3e453ad972790b667422c3074882c4a365b793abc336008c"
+    },
+    {
+      "file": "physical-nails.png",
+      "normalization": "binary",
+      "sha256": "f378cfd4b65ee36c46a7e889dcd42a55e73501aa9ff896f965b331736db1a245"
+    },
+    {
+      "file": "pressure-current.json.gz",
+      "normalization": "binary",
+      "sha256": "c651ac7f6860dd668656dd469b49f18be81813afbde5f20e3e75b1e185bcac74"
+    },
+    {
+      "file": "protected.json",
+      "normalization": "lf",
+      "sha256": "7ffe61c8d5f2c19559cfa152cd919a430a1c66b1e6bd8d84ab3012e6f6ebfabf"
+    },
+    {
+      "file": "push.webm",
+      "normalization": "binary",
+      "sha256": "1af763db98a9169ca8273c5eee53b1dcc8dca61d494d5da9dfe2341f44b0f46b"
+    },
+    {
+      "file": "sprites-published.json",
+      "normalization": "lf",
+      "sha256": "80f22dc2fba5d46e0605990b336f936abe5006432d953ab7c3d337aaa703e555"
+    },
+    {
+      "file": "winds-from-mexico.png",
+      "normalization": "binary",
+      "sha256": "9e86d06e945ce02cb70af0cbaf5a2ab3a441490c633af4a9eda68113e7b1a42c"
+    },
+    {
+      "file": "winds.webm",
+      "normalization": "binary",
+      "sha256": "d95f6ab1925a479c6cf92559e6482867e35b0feacc0dada2bffc701d0756c72e"
+    },
+    {
+      "file": "xampp-update.log",
+      "normalization": "lf",
+      "sha256": "c6ce79d8ed773d683179d655482d5d039c0fee41321670f18da5d9b4bfae0655"
+    }
+  ]
+}

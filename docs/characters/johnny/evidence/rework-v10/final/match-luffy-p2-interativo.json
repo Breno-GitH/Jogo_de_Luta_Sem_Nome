@@ -1,0 +1,54 @@
+{
+  "other": "luffy",
+  "seat": 1,
+  "mode": "interativo",
+  "seed": 731,
+  "simulationSpeed": 12,
+  "frames": 4157,
+  "phase": "finished",
+  "wins": [
+    0,
+    2
+  ],
+  "positions": [
+    117,
+    84
+  ],
+  "moves": {
+    "johnnyTrackingHole": 233,
+    "johnnyGoldenTandem": 215,
+    "johnnyNailBullet": 198,
+    "johnnyNailBarrage": 129,
+    "johnnyTea": 294,
+    "johnnyNailGlide": 147,
+    "crouch_light": 26,
+    "air_heavy": 3,
+    "johnnyGoldenDrill": 100,
+    "stand_light": 13,
+    "johnnyInfiniteRotation": 50,
+    "stand_heavy": 46,
+    "air_light": 13,
+    "johnnyWormhole": 29
+  },
+  "opponentMoves": {
+    "air_heavy": 3,
+    "crouch_light": 17,
+    "stand_heavy": 91,
+    "jet_gigant": 68,
+    "air_light": 5,
+    "stand_medium": 28,
+    "stand_light": 15
+  },
+  "metric": {
+    "active": 2270,
+    "actionable": 898,
+    "hitstun": 0,
+    "blockstun": 0,
+    "opponentBlockstun": 45,
+    "emptyAmmo": 691,
+    "gyroAvailable": 632,
+    "damageDealt": 2000,
+    "damageTaken": 0
+  },
+  "renderP95Ms": 7.100000008940697
+}

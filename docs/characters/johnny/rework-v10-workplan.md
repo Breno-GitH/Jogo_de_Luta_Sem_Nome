@@ -1,6 +1,14 @@
 # Johnny & Gyro 10.0 — The Art of Spin
 
-## Etapa atual — cavalaria publicada / sinergias finais
+## Entrega atual — fonte final publicada e verificada
+
+Fonte do jogo: `e354503694723e4761755dbd79e83723671e86be`, motor `7812bfd6576da11828db6ebf`, na branch `codex/johnny-gyro-dupla-v1`, PR #25. Unhas/portais, ACT3, ordens físicas de Gyro, cavalaria, defesa paga e sinergias passaram pela revisão final. Os 57 arquivos protegidos permanecem iguais. A publicação XAMPP foi recompilada e o backend restabelecido; as verificações finais foram repetidas através do Apache.
+
+Passaram 2.723 testes gerais e, depois do último caso específico de teste, 650 de Johnny/controles. São rodadas sobrepostas. A publicação passou por sete testes de navegador, 72 situações controladas, quatro partidas completas e 1.689/2.047 estados LAN correspondentes, sem divergências. Os 58 PNGs publicados foram comparados com a fonte. As etapas históricas abaixo registram resultados e pendências existentes em cada checkpoint, já atendidas na fonte final.
+
+A comparação de 120 partidas e 144 ensaios de pressão por versão não mostra melhora uniforme: canto e teletransporte ainda são dificuldades, e a política atual passa mais tempo sem munição. Controle USB físico, duas máquinas físicas e equilíbrio competitivo humano não foram validados. Ver [entrega e evidências](rework-v10-validation.md) e [comparação completa](rework-v10-evaluation.md). A main não foi integrada.
+
+## Checkpoint anterior — cavalaria publicada
 
 A cavalaria foi publicada em `ddf645a`, motor `b265af8989595d9588c02d43`: 42 poses complementares, disparos direcionais ligados à mão, ACT2 balístico, ACT3 montado e três ordens físicas de Valkyrie. Foram aprovados 2.699 testes gerais, 625 testes específicos, 252 verificações do publicador, 20 situações visuais, seis situações com oposição ativa e 2.047 estados LAN correspondentes. Os 58 PNGs servidos foram conferidos. [Relatório da montaria](rework-v10-mounted-validation.md). A próxima etapa é a revisão das sinergias, defesa paga e comparação 9.0/10.0.
 

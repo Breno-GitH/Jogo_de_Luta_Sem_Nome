@@ -1,0 +1,64 @@
+{
+  "other": "yuta",
+  "seat": 0,
+  "mode": "classico",
+  "seed": 731,
+  "simulationSpeed": 12,
+  "frames": 7125,
+  "phase": "finished",
+  "wins": [
+    2,
+    1
+  ],
+  "positions": [
+    63,
+    86
+  ],
+  "moves": {
+    "johnnyNailBarrage": 256,
+    "johnnyTrackingHole": 267,
+    "johnnyCrossfire": 27,
+    "johnnyGoldenTandem": 302,
+    "crouch_light": 57,
+    "crouch_medium": 62,
+    "crouch_heavy": 101,
+    "stand_medium": 28,
+    "stand_light": 59,
+    "air_light": 38,
+    "air_medium": 11,
+    "johnnyGoldenDrill": 185,
+    "johnnyNailGlide": 253,
+    "johnnyTea": 203,
+    "johnnyNailBullet": 156,
+    "air_heavy": 25,
+    "stand_heavy": 48,
+    "johnnyWormhole": 34,
+    "johnnyInfiniteRotation": 75,
+    "throw": 11
+  },
+  "opponentMoves": {
+    "air_heavy": 88,
+    "yutaRikaPunch": 286,
+    "stand_heavy": 407,
+    "yutaCursedRush": 18,
+    "air_light": 17,
+    "crouch_light": 131,
+    "stand_light": 196,
+    "stand_medium": 201,
+    "yutaDomain": 168,
+    "throw": 11,
+    "crouch_medium": 88
+  },
+  "metric": {
+    "active": 3869,
+    "actionable": 876,
+    "hitstun": 740,
+    "blockstun": 71,
+    "opponentBlockstun": 66,
+    "emptyAmmo": 262,
+    "gyroAvailable": 1284,
+    "damageDealt": 2480,
+    "damageTaken": 2093
+  },
+  "renderP95Ms": 5.9000000059604645
+}
