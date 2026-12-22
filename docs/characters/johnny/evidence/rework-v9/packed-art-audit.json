@@ -1,0 +1,635 @@
+{
+  "method": "Read-only native RGBA/alpha/margin audit. Numeric checks do not certify anatomy or human visual fidelity; actual renderer captures are reviewed separately.",
+  "atlases": [
+    {
+      "file": "public/sprites/johnny/arsenal-shooting-v9.png",
+      "sha256": "babfe9eb779f27fc9ce046b10c630974cebecf97c74bfe01cf0eb883833a247d",
+      "size": [
+        1536,
+        512
+      ],
+      "binaryAlpha": true,
+      "visibleSaturatedMatte": 0,
+      "cells": [
+        {
+          "row": 0,
+          "frame": 0,
+          "opaque": 3065,
+          "bounds": [
+            85,
+            150,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 1,
+          "opaque": 3129,
+          "bounds": [
+            85,
+            152,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 2,
+          "opaque": 3160,
+          "bounds": [
+            85,
+            151,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 3,
+          "opaque": 3347,
+          "bounds": [
+            85,
+            146,
+            172,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 4,
+          "opaque": 3184,
+          "bounds": [
+            85,
+            152,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 5,
+          "opaque": 3107,
+          "bounds": [
+            85,
+            151,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 0,
+          "opaque": 3053,
+          "bounds": [
+            85,
+            151,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 1,
+          "opaque": 3342,
+          "bounds": [
+            85,
+            151,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 2,
+          "opaque": 3380,
+          "bounds": [
+            84,
+            153,
+            171,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 3,
+          "opaque": 3211,
+          "bounds": [
+            85,
+            152,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 4,
+          "opaque": 3011,
+          "bounds": [
+            85,
+            156,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 5,
+          "opaque": 3055,
+          "bounds": [
+            85,
+            151,
+            168,
+            223
+          ]
+        }
+      ]
+    },
+    {
+      "file": "public/sprites/johnny/arsenal-fx-v9.png",
+      "sha256": "6ae9c8986240def9a9c2210bd84b275f3a575c5028c979df11612766b6176649",
+      "size": [
+        1536,
+        1024
+      ],
+      "binaryAlpha": true,
+      "visibleSaturatedMatte": 0,
+      "cells": [
+        {
+          "row": 0,
+          "frame": 0,
+          "opaque": 778,
+          "bounds": [
+            98,
+            193,
+            157,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 1,
+          "opaque": 2475,
+          "bounds": [
+            88,
+            156,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 2,
+          "opaque": 3773,
+          "bounds": [
+            80,
+            134,
+            176,
+            222
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 3,
+          "opaque": 5693,
+          "bounds": [
+            85,
+            77,
+            170,
+            222
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 4,
+          "opaque": 6737,
+          "bounds": [
+            88,
+            50,
+            168,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 5,
+          "opaque": 398,
+          "bounds": [
+            102,
+            200,
+            153,
+            222
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 0,
+          "opaque": 1033,
+          "bounds": [
+            88,
+            114,
+            167,
+            141
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 1,
+          "opaque": 2058,
+          "bounds": [
+            71,
+            109,
+            183,
+            146
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 2,
+          "opaque": 2917,
+          "bounds": [
+            62,
+            104,
+            193,
+            149
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 3,
+          "opaque": 3942,
+          "bounds": [
+            52,
+            101,
+            202,
+            154
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 4,
+          "opaque": 4088,
+          "bounds": [
+            49,
+            99,
+            206,
+            156
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 5,
+          "opaque": 2159,
+          "bounds": [
+            57,
+            108,
+            201,
+            147
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 0,
+          "opaque": 946,
+          "bounds": [
+            96,
+            107,
+            160,
+            148
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 1,
+          "opaque": 2031,
+          "bounds": [
+            82,
+            96,
+            173,
+            159
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 2,
+          "opaque": 3423,
+          "bounds": [
+            69,
+            81,
+            187,
+            174
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 3,
+          "opaque": 2472,
+          "bounds": [
+            70,
+            88,
+            185,
+            168
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 4,
+          "opaque": 2264,
+          "bounds": [
+            86,
+            93,
+            169,
+            162
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 5,
+          "opaque": 907,
+          "bounds": [
+            96,
+            110,
+            160,
+            144
+          ]
+        },
+        {
+          "row": 3,
+          "frame": 0,
+          "opaque": 2421,
+          "bounds": [
+            81,
+            165,
+            173,
+            222
+          ]
+        },
+        {
+          "row": 3,
+          "frame": 1,
+          "opaque": 6196,
+          "bounds": [
+            57,
+            133,
+            198,
+            222
+          ]
+        },
+        {
+          "row": 3,
+          "frame": 2,
+          "opaque": 5731,
+          "bounds": [
+            38,
+            144,
+            217,
+            222
+          ]
+        },
+        {
+          "row": 3,
+          "frame": 3,
+          "opaque": 4339,
+          "bounds": [
+            85,
+            105,
+            172,
+            223
+          ]
+        },
+        {
+          "row": 3,
+          "frame": 4,
+          "opaque": 3286,
+          "bounds": [
+            101,
+            80,
+            156,
+            223
+          ]
+        },
+        {
+          "row": 3,
+          "frame": 5,
+          "opaque": 909,
+          "bounds": [
+            90,
+            190,
+            167,
+            223
+          ]
+        }
+      ]
+    },
+    {
+      "file": "public/sprites/johnny/gyro-arsenal-v9.png",
+      "sha256": "23bea71bf4198e6be4effcee396721ef6f0bdbab006e6d6104d7b0863dc99e74",
+      "size": [
+        1536,
+        768
+      ],
+      "binaryAlpha": true,
+      "visibleSaturatedMatte": 0,
+      "cells": [
+        {
+          "row": 0,
+          "frame": 0,
+          "opaque": 6784,
+          "bounds": [
+            76,
+            89,
+            170,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 1,
+          "opaque": 7046,
+          "bounds": [
+            71,
+            93,
+            173,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 2,
+          "opaque": 7529,
+          "bounds": [
+            65,
+            88,
+            174,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 3,
+          "opaque": 7191,
+          "bounds": [
+            65,
+            91,
+            189,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 4,
+          "opaque": 7420,
+          "bounds": [
+            63,
+            90,
+            198,
+            223
+          ]
+        },
+        {
+          "row": 0,
+          "frame": 5,
+          "opaque": 7156,
+          "bounds": [
+            67,
+            92,
+            179,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 0,
+          "opaque": 6851,
+          "bounds": [
+            74,
+            87,
+            169,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 1,
+          "opaque": 7163,
+          "bounds": [
+            65,
+            87,
+            174,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 2,
+          "opaque": 7227,
+          "bounds": [
+            66,
+            87,
+            178,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 3,
+          "opaque": 6755,
+          "bounds": [
+            61,
+            92,
+            174,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 4,
+          "opaque": 7144,
+          "bounds": [
+            70,
+            87,
+            184,
+            223
+          ]
+        },
+        {
+          "row": 1,
+          "frame": 5,
+          "opaque": 7241,
+          "bounds": [
+            68,
+            87,
+            173,
+            223
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 0,
+          "opaque": 7160,
+          "bounds": [
+            69,
+            88,
+            171,
+            223
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 1,
+          "opaque": 7764,
+          "bounds": [
+            64,
+            89,
+            172,
+            223
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 2,
+          "opaque": 7800,
+          "bounds": [
+            60,
+            89,
+            186,
+            223
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 3,
+          "opaque": 7822,
+          "bounds": [
+            63,
+            99,
+            200,
+            223
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 4,
+          "opaque": 7797,
+          "bounds": [
+            66,
+            100,
+            191,
+            223
+          ]
+        },
+        {
+          "row": 2,
+          "frame": 5,
+          "opaque": 7354,
+          "bounds": [
+            66,
+            89,
+            173,
+            223
+          ]
+        }
+      ]
+    }
+  ]
+}

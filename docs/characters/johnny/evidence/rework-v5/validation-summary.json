@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-12",
+  "sourceCommit": "374eb2d9d5653e55629fc19d605983f929d6e7bf",
+  "engineVersion": "acfb64c0a90e33be2a207e85",
+  "unitRuns": [
+    {
+      "run": "full-unit",
+      "total": 2280,
+      "passed": 2272,
+      "failed": 8,
+      "success": false
+    },
+    {
+      "run": "final-regressions",
+      "total": 119,
+      "passed": 118,
+      "failed": 1,
+      "success": false
+    },
+    {
+      "run": "confirmed",
+      "total": 131,
+      "passed": 131,
+      "failed": 0,
+      "success": true
+    },
+    {
+      "run": "final-unit",
+      "total": 177,
+      "passed": 176,
+      "failed": 1,
+      "success": false
+    },
+    {
+      "run": "heavy-confirmed",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "success": true
+    },
+    {
+      "run": "expiry-final",
+      "total": 48,
+      "passed": 48,
+      "failed": 0,
+      "success": true
+    }
+  ],
+  "unitCountsOverlap": true,
+  "fullSuiteGreenRerun": false,
+  "typecheck": "passed",
+  "productionBuild": "passed",
+  "lanBuild": "passed",
+  "browser": {
+    "distinctValidatedCases": 13,
+    "preview": {
+      "passed": 11,
+      "failed": 1,
+      "failure": "Evidence collector lacked states; corrected, rerun on XAMPP passed"
+    },
+    "xamppFirst": {
+      "passed": 1,
+      "failed": 1,
+      "failure": "Raw body alpha assertion expected 255; changed to >=128, matching loader; rerun passed"
+    },
+    "xamppFinalExpiry": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "publishedLan": {
+    "url": "http://127.0.0.1:3001",
+    "version": "acfb64c0a90e33be2a207e85",
+    "counts": [
+      687,
+      687
+    ],
+    "fightFrames": [
+      430,
+      430
+    ],
+    "matchingStepHashes": 687,
+    "commands": [
+      "johnnyNailBullet",
+      "johnnyTea",
+      "johnnyCrossfire"
+    ],
+    "assisted": true,
+    "maxSpent": 3,
+    "divergences": 0
+  },
+  "performance": {
+    "frames": 180,
+    "elapsedMs": 2962.2000000029802,
+    "averageFps": 60.76564715408106,
+    "frameIntervalsMs": {
+      "median": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "max": 166.8000000000029
+    },
+    "simulationAndDrawMs": {
+      "median": 3,
+      "p95": 4,
+      "max": 4.800000000745058
+    },
+    "heapMiB": 55.236130714416504,
+    "horsePhase": "mounted",
+    "remaining": 90,
+    "notes": "Local headless Chrome, production preview. Includes actual requestAnimationFrame intervals; not a guarantee for other hardware or network latency."
+  },
+  "publication": {
+    "urls": [
+      "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+      "http://localhost/2025/M.S.F.D/"
+    ],
+    "filesVerifiedPerUrl": 295,
+    "johnnyPngsVerifiedPerUrl": 41
+  },
+  "limitations": [
+    "No full green suite rerun; failed cases rerun in focused suites",
+    "Simulated gamepad mapper inputs; no physical USB gamepad session",
+    "Local headless browser performance measurement",
+    "Gameplay recordings use controlled simulation advancement and no audio"
+  ]
+}

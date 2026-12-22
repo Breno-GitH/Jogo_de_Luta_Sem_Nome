@@ -1,0 +1,118 @@
+{
+  "files": [
+    {
+      "file": "aliases.json",
+      "bytes": 1589,
+      "normalization": "lf",
+      "sha256": "f40f9cbf32906b04f13d97eaec734f6eac7b7965dd84797d26cbca24c387a324"
+    },
+    {
+      "file": "common-alias.log",
+      "bytes": 243,
+      "normalization": "lf",
+      "sha256": "e0326c966dd5212017e43d90fe6b20a8cc9d234a25fb139384fdec11405aacf8"
+    },
+    {
+      "file": "common-main.log",
+      "bytes": 257,
+      "normalization": "lf",
+      "sha256": "fbb7e96e63e904f8a3b8bea821b4a31664e9a331c8e9489f786c06bded17271a"
+    },
+    {
+      "file": "controls/keyboard-johnnyGoldenTandem.png",
+      "bytes": 1265124,
+      "normalization": "binary",
+      "sha256": "a0358e779136149704dd8782c4745f7f6917eb6126b5fa80301ec41c0ffa0ed3"
+    },
+    {
+      "file": "controls/keyboard-johnnyNailBullet.png",
+      "bytes": 1252148,
+      "normalization": "binary",
+      "sha256": "fd32d909601bed069359f03acc2f9132fb174bb1326e10b49f49564a82c653fc"
+    },
+    {
+      "file": "controls/keyboard-johnnyWormhole.png",
+      "bytes": 1249475,
+      "normalization": "binary",
+      "sha256": "6a232dc61a3fa312951b7bef670bd553d2f23a1a331641bda7ec5206169ccfb8"
+    },
+    {
+      "file": "controls/keyboard.json",
+      "bytes": 1004,
+      "normalization": "lf",
+      "sha256": "c504a40173cae7ca97a0ca916a3b7c17dd6fda65bc7c1fd76d8dce39d27b247e"
+    },
+    {
+      "file": "controls/simulated-standard-usb-johnnyGoldenTandem.png",
+      "bytes": 1266888,
+      "normalization": "binary",
+      "sha256": "63c82026d688452689e9ddc1b83cc2e652f6c65103f3eb869c0971f50807d1ab"
+    },
+    {
+      "file": "controls/simulated-standard-usb-johnnyNailBullet.png",
+      "bytes": 1253086,
+      "normalization": "binary",
+      "sha256": "1846ade7d500b96a5706c0cdabaaa26a2d10bc3b71a45301aff0746ef28c9deb"
+    },
+    {
+      "file": "controls/simulated-standard-usb-johnnyWormhole.png",
+      "bytes": 1249235,
+      "normalization": "binary",
+      "sha256": "ec22684f6d27f0b907eda2dadcd59cc6d676d5910a548cf34f1492705bf885df"
+    },
+    {
+      "file": "controls/simulated-standard-usb.json",
+      "bytes": 1018,
+      "normalization": "lf",
+      "sha256": "10dab56be69a511d1a448ff8680bba10c1d9158bc6b536318fa7ae9de96527c3"
+    },
+    {
+      "file": "controls.log",
+      "bytes": 616,
+      "normalization": "lf",
+      "sha256": "f137a26a34f696c1bc4a9b3e6ab6dd5e1c7c8385a1a117a3aecbf8003d0b20c2"
+    },
+    {
+      "file": "lan-first-attempt.log",
+      "bytes": 703,
+      "normalization": "lf",
+      "sha256": "4e59f1109eb9a8c78830a02a45c068a8ae06193c2f24b7ce76435420bb588e41"
+    },
+    {
+      "file": "lan.json",
+      "bytes": 14442,
+      "normalization": "lf",
+      "sha256": "eb72ed05c4c8d62f81039fa8179d46b420b74e5b6727e281c340fa3ab4ccdebe"
+    },
+    {
+      "file": "lan.log",
+      "bytes": 8730,
+      "normalization": "lf",
+      "sha256": "c3d09d70854052901eef7dbddc0853b6d4d9a8def6a9f754f746543b6331fa04"
+    },
+    {
+      "file": "sprites-alias.json",
+      "bytes": 7844,
+      "normalization": "lf",
+      "sha256": "009684e7a77d1c6bd3517ad70dd33620334cb04d0d502dd4d1422e5961928aa9"
+    },
+    {
+      "file": "sprites-main.json",
+      "bytes": 7858,
+      "normalization": "lf",
+      "sha256": "40b363d146646fb9d7f68b81bb1970394a858b694981e9e69206503f2a45465f"
+    },
+    {
+      "file": "xampp-first-attempt.log",
+      "bytes": 480,
+      "normalization": "lf",
+      "sha256": "9afd017b0ce11fc2fb9c6c8bc925e7e729cc98de16786ac864adf401ca1f8509"
+    },
+    {
+      "file": "xampp-publication.log",
+      "bytes": 6861,
+      "normalization": "lf",
+      "sha256": "facff9319ae8628382870b7fc15e1423bdd9a7917344e8177e8c2ea4cf7ddb2f"
+    }
+  ]
+}

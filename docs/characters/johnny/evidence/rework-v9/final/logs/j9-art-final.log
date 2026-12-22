@@ -1,0 +1,105 @@
+test_all_old_and_new_clips_use_whole_drawings (__main__.CompleteGokuRebuild.test_all_old_and_new_clips_use_whole_drawings) ... ok
+test_anatomical_pose_depth_and_whole_frame_seams (__main__.CompleteGokuRebuild.test_anatomical_pose_depth_and_whole_frame_seams) ... ok
+test_base_and_manifest_match_the_current_export (__main__.CompleteGokuRebuild.test_base_and_manifest_match_the_current_export) ... ok
+test_complete_connected_alpha_and_safe_margins_for_every_cel (__main__.CompleteGokuRebuild.test_complete_connected_alpha_and_safe_margins_for_every_cel) ... ok
+test_drawings_not_confused_with_ticks_and_air_has_tucked_legs (__main__.CompleteGokuRebuild.test_drawings_not_confused_with_ticks_and_air_has_tucked_legs) ... ok
+test_exact_uniform_whole_source_import_no_limb_reconstruction (__main__.CompleteGokuRebuild.test_exact_uniform_whole_source_import_no_limb_reconstruction) ... ok
+test_hurtboxes_cover_opaque_pose_and_no_offensive_boxes (__main__.CompleteGokuRebuild.test_hurtboxes_cover_opaque_pose_and_no_offensive_boxes) ... ok
+test_no_translated_duplicate_cels_inside_a_clip (__main__.CompleteGokuRebuild.test_no_translated_duplicate_cels_inside_a_clip) ... ok
+test_one_scale_per_calibration_sheet_not_per_pose (__main__.CompleteGokuRebuild.test_one_scale_per_calibration_sheet_not_per_pose) ... ok
+test_other_characters_and_shared_physics_remain_exact (__main__.CompleteGokuRebuild.test_other_characters_and_shared_physics_remain_exact) ... ok
+test_packing_reconstructs_standalone_cells_and_individual_durations (__main__.CompleteGokuRebuild.test_packing_reconstructs_standalone_cells_and_individual_durations) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 54.947s
+
+OK
+test_atlases_reconstruct_the_complete_native_cells_without_wrong_pivots (__main__.CompleteGokuWalkFrames.test_atlases_reconstruct_the_complete_native_cells_without_wrong_pivots) ... ok
+test_contract_describes_complete_poses_and_no_active_mesh_stops (__main__.CompleteGokuWalkFrames.test_contract_describes_complete_poses_and_no_active_mesh_stops) ... ok
+test_each_direction_contains_distinct_complete_poses_not_translated_duplicates (__main__.CompleteGokuWalkFrames.test_each_direction_contains_distinct_complete_poses_not_translated_duplicates) ... ok
+test_export_is_exactly_uniform_scale_palette_and_translation_of_each_whole_source (__main__.CompleteGokuWalkFrames.test_export_is_exactly_uniform_scale_palette_and_translation_of_each_whole_source) ... ok
+test_full_goku_rebuild_preserves_other_characters_and_existing_physics (__main__.CompleteGokuWalkFrames.test_full_goku_rebuild_preserves_other_characters_and_existing_physics) ... ok
+test_gi_skin_hair_and_boot_materials_remain_present (__main__.CompleteGokuWalkFrames.test_gi_skin_hair_and_boot_materials_remain_present) ... ok
+test_no_obsolete_mesh_cells_are_left_in_the_published_walk_export (__main__.CompleteGokuWalkFrames.test_no_obsolete_mesh_cells_are_left_in_the_published_walk_export) ... ok
+test_the_character_is_connected_not_a_collection_of_detached_parts (__main__.CompleteGokuWalkFrames.test_the_character_is_connected_not_a_collection_of_detached_parts) ... ok
+test_transparency_palette_margins_and_real_floor_contact (__main__.CompleteGokuWalkFrames.test_transparency_palette_margins_and_real_floor_contact) ... ok
+test_every_prepared_cell_passes_complete_figure_checks_before_atlas_export (__main__.WholePoseSourceProtocol.test_every_prepared_cell_passes_complete_figure_checks_before_atlas_export) ... ok
+test_normalized_sources_are_exact_raw_whole_pose_crops_without_alpha_cleanup (__main__.WholePoseSourceProtocol.test_normalized_sources_are_exact_raw_whole_pose_crops_without_alpha_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 9.788s
+
+OK
+test_apng_frames_are_the_real_exported_cels_with_individual_ticks (__main__.GokuCombatArt.test_apng_frames_are_the_real_exported_cels_with_individual_ticks) ... ok
+test_approved_locomotion_samurai_dio_and_world_remain_byte_identical (__main__.GokuCombatArt.test_approved_locomotion_samurai_dio_and_world_remain_byte_identical) ... ok
+test_complete_binary_palette_connected_silhouettes_and_floor (__main__.GokuCombatArt.test_complete_binary_palette_connected_silhouettes_and_floor) ... ok
+test_download_contains_usable_sheets_animation_metadata_and_combat_data (__main__.GokuCombatArt.test_download_contains_usable_sheets_animation_metadata_and_combat_data) ... ok
+test_durations_active_windows_and_real_limb_contacts (__main__.GokuCombatArt.test_durations_active_windows_and_real_limb_contacts) ... ok
+test_every_atlas_recrops_to_the_standalone_cel_in_order (__main__.GokuCombatArt.test_every_atlas_recrops_to_the_standalone_cel_in_order) ... ok
+test_exact_whole_pose_source_reconstruction (__main__.GokuCombatArt.test_exact_whole_pose_source_reconstruction) ... ok
+test_grab_and_combo_rules_use_the_shared_data_contract (__main__.GokuCombatArt.test_grab_and_combo_rules_use_the_shared_data_contract) ... ok
+test_no_cels_are_duplicates_or_just_translated_inside_a_clip (__main__.GokuCombatArt.test_no_cels_are_duplicates_or_just_translated_inside_a_clip) ... ok
+test_pose_hurtboxes_cover_the_drawn_character (__main__.GokuCombatArt.test_pose_hurtboxes_cover_the_drawn_character) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 17.876s
+
+OK
+test_all_effect_layers_are_independent_clean_pixel_sheets (__main__.GokuCommonSpecialArt.test_all_effect_layers_are_independent_clean_pixel_sheets) ... ok
+test_body_has_no_baked_offensive_shapes_and_releases_track_actual_hands (__main__.GokuCommonSpecialArt.test_body_has_no_baked_offensive_shapes_and_releases_track_actual_hands) ... ok
+test_common_special_balance_has_no_super_or_cinematic_contract (__main__.GokuCommonSpecialArt.test_common_special_balance_has_no_super_or_cinematic_contract) ... ok
+test_distinct_cels_not_just_translations_and_real_apng_frames (__main__.GokuCommonSpecialArt.test_distinct_cels_not_just_translations_and_real_apng_frames) ... ok
+test_every_approved_old_asset_and_data_file_is_unchanged (__main__.GokuCommonSpecialArt.test_every_approved_old_asset_and_data_file_is_unchanged) ... ok
+test_exact_whole_source_import_without_morphing_or_limb_assembly (__main__.GokuCommonSpecialArt.test_exact_whole_source_import_without_morphing_or_limb_assembly) ... ok
+test_full_connected_bodies_binary_alpha_palette_margin_and_ground (__main__.GokuCommonSpecialArt.test_full_connected_bodies_binary_alpha_palette_margin_and_ground) ... ok
+test_packing_timings_and_pivots_match_both_combat_and_animator (__main__.GokuCommonSpecialArt.test_packing_timings_and_pivots_match_both_combat_and_animator) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 14.365s
+
+OK
+test_all_approved_characters_movement_normals_and_specials_are_preserved (__main__.FuryArt.test_all_approved_characters_movement_normals_and_specials_are_preserved) ... ok
+test_all_cells_packing_binary_alpha_margins_pivots (__main__.FuryArt.test_all_cells_packing_binary_alpha_margins_pivots) ... ok
+test_all_real_apng_frames_match_exported_pngs (__main__.FuryArt.test_all_real_apng_frames_match_exported_pngs) ... ok
+test_complete_whole_pose_import_no_morphing_or_limb_compositing (__main__.FuryArt.test_complete_whole_pose_import_no_morphing_or_limb_compositing) ... ok
+test_contact_metadata_points_are_on_actual_fists_boots_and_palms (__main__.FuryArt.test_contact_metadata_points_are_on_actual_fists_boots_and_palms) ... ok
+test_fx_are_separate_bounded_transparent_pixel_atlases (__main__.FuryArt.test_fx_are_separate_bounded_transparent_pixel_atlases) ... ok
+test_gold_and_base_return_are_actual_hair_drawings_not_global_tints (__main__.FuryArt.test_gold_and_base_return_are_actual_hair_drawings_not_global_tints) ... ok
+test_no_duplicate_translation_only_padding_in_individual_action_clips (__main__.FuryArt.test_no_duplicate_translation_only_padding_in_individual_action_clips) ... ok
+test_reviewed_energy_origin_follows_the_cupped_palms_not_the_elbow (__main__.FuryArt.test_reviewed_energy_origin_follows_the_cupped_palms_not_the_elbow) ... ok
+test_timing_not_confused_with_unique_drawings_and_first_hit_only_active (__main__.FuryArt.test_timing_not_confused_with_unique_drawings_and_first_hit_only_active) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 16.147s
+
+OK
+test_every_active_contact_sits_on_the_authored_weapon_or_limb (__main__.SasukeHebiArt.test_every_active_contact_sits_on_the_authored_weapon_or_limb) ... ok
+test_movement_has_45_distinct_binary_alpha_cels_and_correct_ground_pivot (__main__.SasukeHebiArt.test_movement_has_45_distinct_binary_alpha_cels_and_correct_ground_pivot) ... ok
+test_throw_cells_and_grip_match_the_two_approved_forms (__main__.SasukeHebiArt.test_throw_cells_and_grip_match_the_two_approved_forms) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.438s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.121s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.496s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.478s
+
+OK
+C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\tests\test_kaneki_art.py:35: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  reds = [pixel for pixel in head.getdata()
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.446s
+
+OK

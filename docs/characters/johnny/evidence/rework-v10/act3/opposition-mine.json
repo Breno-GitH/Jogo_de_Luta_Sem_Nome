@@ -1,0 +1,262 @@
+{
+  "scenario": "mine",
+  "accepted": true,
+  "activated": true,
+  "mask": false,
+  "remote": false,
+  "beamStarted": false,
+  "hits": [
+    {
+      "t": 107,
+      "move": "johnnySurfaceHole:1:1",
+      "damage": 72,
+      "blocked": false,
+      "attacker": 0
+    }
+  ],
+  "states": [
+    {
+      "t": 8,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 21,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 25,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 32,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 37,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 44,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 60,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 90,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 115,
+      "state": "idle",
+      "health": [
+        980,
+        928
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 160,
+      "state": "idle",
+      "health": [
+        980,
+        928
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 189,
+      "state": "idle",
+      "health": [
+        980,
+        928
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "upper": null,
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    }
+  ],
+  "spent": 1
+}

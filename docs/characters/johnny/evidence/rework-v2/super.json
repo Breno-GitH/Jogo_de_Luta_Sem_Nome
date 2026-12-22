@@ -1,0 +1,97 @@
+{
+  "actHeight": 183,
+  "human": 130,
+  "ratio": 1.4076923076923078,
+  "scenarios": [
+    {
+      "mounted": false,
+      "frames": 245,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 8,
+        "clock": 214
+      },
+      "hits": [
+        "johnnySuper:70",
+        "johnnySuper:90",
+        "johnnySuper:103",
+        "johnnySuper:116",
+        "johnnySuper:129",
+        "johnnySuper:142",
+        "johnnySuper:153",
+        "johnnySuper:174"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horseCounts": [
+        {
+          "empty": 1,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        },
+        {
+          "empty": 1,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        }
+      ]
+    },
+    {
+      "mounted": true,
+      "frames": 247,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 8,
+        "clock": 214
+      },
+      "hits": [
+        "johnnySuper:70",
+        "johnnySuper:90",
+        "johnnySuper:103",
+        "johnnySuper:116",
+        "johnnySuper:129",
+        "johnnySuper:142",
+        "johnnySuper:153",
+        "johnnySuper:174"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horseCounts": [
+        {
+          "empty": 0,
+          "ridden": 1
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        }
+      ]
+    }
+  ],
+  "performance": {
+    "p95": 2.5999999940395355,
+    "max": 5.9000000059604645
+  }
+}

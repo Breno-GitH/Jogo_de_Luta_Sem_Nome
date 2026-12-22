@@ -1,0 +1,28 @@
+{
+  "url": "http://127.0.0.1:3001",
+  "version": "71a6377182c18ca19b26c7c8",
+  "counts": [
+    877,
+    877
+  ],
+  "fightFrames": [
+    620,
+    620
+  ],
+  "matchingStepHashes": 877,
+  "commands": [
+    "johnnyNailBullet",
+    "johnnyTea",
+    "johnnyTrackingHole",
+    "johnnyWormhole",
+    "johnnyCrossfire"
+  ],
+  "assisted": true,
+  "maxSpent": 5,
+  "fieldSeen": true,
+  "remoteSeen": true,
+  "holdSeen": true,
+  "mazeSeen": true,
+  "maxTransports": 2,
+  "divergences": 0
+}

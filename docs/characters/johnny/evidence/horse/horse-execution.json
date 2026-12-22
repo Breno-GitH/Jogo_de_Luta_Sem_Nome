@@ -1,0 +1,30 @@
+{
+  "mounted": {
+    "accepted": true,
+    "phase": "mounted"
+  },
+  "first": {
+    "hits": 1,
+    "phase": "mounted",
+    "health": 935,
+    "state": "hitstun"
+  },
+  "second": {
+    "hits": 2,
+    "phase": "panic",
+    "health": 866,
+    "state": "hitstun",
+    "combo": 2,
+    "stun": 30,
+    "vx": -3.15
+  },
+  "end": {
+    "horse": "absent",
+    "states": [
+      "idle",
+      "idle"
+    ],
+    "phase": "fight"
+  },
+  "errors": []
+}

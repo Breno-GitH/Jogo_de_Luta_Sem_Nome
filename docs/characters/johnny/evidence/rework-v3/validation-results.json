@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-12",
+  "engine": "f2ee9935accafc6bf7eaeb98",
+  "typescript": "passed",
+  "previewBuild": "passed",
+  "selectedRegression": {
+    "tests": 649,
+    "files": 25,
+    "result": "passed"
+  },
+  "chrome": {
+    "cases": 11,
+    "result": "passed"
+  },
+  "finalChromeControls": {
+    "cases": 3,
+    "result": "passed"
+  },
+  "hardwareLimits": [
+    "standard USB gamepad API simulated, no physical controller claimed",
+    "two real local Socket.IO clients, no physical two-machine LAN claimed"
+  ],
+  "sourceArtifacts": {
+    "scaleAndSuper": "super-v3.json",
+    "specialsAndGyro": "tactics-browser.json",
+    "loadedAlphaAudit": "atlas-audit.json"
+  },
+  "publication": "Separate receipts recorded after the source commit in deployment/msfd-work"
+}

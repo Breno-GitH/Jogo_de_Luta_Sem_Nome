@@ -1,0 +1,15 @@
+{
+  "method": "Original native image edit/addition, using the approved mounted-rider-v5 and mounted-motion-v5 models. Existing PNGs are preserved. Actual game integration/visual validation is pending stage 6.",
+  "file": "public/sprites/johnny/mounted-aim-v10.png",
+  "generation": "exec-4e2043be-1fed-4e64-bd78-fc89ad1b32be.png",
+  "grid": [
+    6,
+    4
+  ],
+  "rows": [
+    "Forward finger shot",
+    "Rear finger shot, horse facing forward",
+    "Diagonal upward shot",
+    "Diagonal downward shot"
+  ]
+}

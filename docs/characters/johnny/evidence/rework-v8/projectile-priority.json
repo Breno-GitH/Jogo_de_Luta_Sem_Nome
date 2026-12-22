@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "other": "johnny",
+      "started": [
+        true,
+        true
+      ],
+      "clashes": 1,
+      "enemyProjectilesAfterCrossing": 0,
+      "spent": 1
+    },
+    {
+      "other": "dio",
+      "started": [
+        true,
+        true
+      ],
+      "clashes": 0,
+      "enemyProjectilesAfterCrossing": 1,
+      "spent": 1
+    }
+  ],
+  "performance": {
+    "samples": 278,
+    "median": 3.699999999254942,
+    "p95": 5.800000000745058,
+    "max": 11.100000001490116,
+    "unit": "ms for one simulation + animation + draw",
+    "fpsMeasured": false
+  }
+}

@@ -1,3 +1,5 @@
+import {johnnyBotTactic} from './johnny-bot';
+import {johnnyScene} from './johnny-scenes';
 import profiles from "../data/bot-profiles.json";
 import { astaTechniques, type AstaSpecialId } from "./asta-specials";
 import { neutral, type Button, type InputFrame, type State } from "./types";
@@ -150,6 +152,7 @@ export class Bot {
     const self = match.fighters[this.controlled];
     if (self !== this.actor) this.reset(self);
     if (match.temporal.isFrozen(self.id)) return neutral();
+    if(johnnyScene(match))return neutral();
     if (
       match.phase !== "fight" ||
       match.capture ||
@@ -227,6 +230,10 @@ export class Bot {
       this.plan = neutral();
       this.airRoute = false;
       return neutral();
+    }
+    if(self.johnny&&!this.queue.length){
+      const tactic=johnnyBotTactic(match,self,this.perceived,this.profile);
+      if(tactic){this.lastDecision=tactic.label;return tactic.input;}
     }
     if (openStage(match.arena) && self.state !== "attack" && (self.x < 285 || self.x > 995)) {
       this.queue = [];
@@ -388,6 +395,63 @@ export class Bot {
       );
     }
     const remaining = enemy.remaining - (now - enemy.frame);
+    if (self.johnny) {
+      const team = self.johnny;
+      const terrain=team.arsenal.spatial.mines;
+      const prepared = terrain.some(h=>h.phase==='ready') || team.arsenal.mortars.some(h=>h.surface&&!h.hit&&h.life>25) || team.powers.holes.some(h => h.ready) || !!team.tactics.mark;
+      // Plans use the same delayed public observation as the rest of the BOT.
+      // Resource checks concern its own team; no opponent input is inspected.
+      const beamVisible=match.beams.some(b=>b.owner!==self.id&&b.state==='active'&&b.age>=this.profile.reaction);
+      if(beamVisible){
+        if((prepared||team.nails>0)&&self.canStartSpecial('johnnyWormhole')){
+          this.lastDecision='usar Shell preparado contra beam percebido';return this.command([2,4],'medium',self);
+        }
+        return this.choose({direction:away,down:false,pressed:[]},'defender beam enquanto busca janela legítima');
+      }
+      if((distance<165||enemy.airborne&&distance<360)&&team.assist.phase==='absent'&&self.canStartSpecial("johnnyGoldenTandem")){
+        this.lastDecision="ordenar cobertura de Gyro contra aproximação";
+        return this.command([2,5,2],"heavy",self);
+      }
+      if (self.canStartSuper() && distance > 140 && distance < 900 &&
+          ((enemy.phase === "recovery" && remaining > 20) ||
+           prepared && ["hitstun", "blockstun"].includes(enemy.state)))
+        return this.choose({...neutral(), pressed:["ultimate"]}, "confirmar Infinite Rotation");
+      if(enemy.state==='attack'&&enemy.phase==='recovery'&&remaining>20&&distance>180&&self.canStartSpecial('johnnyNailBullet')&&this.chance(this.profile.punish)){
+        this.lastDecision='punir recuperação percebida com Dead Eye';return this.command([2,6],'light',self);
+      }
+      if (team.nails <= 2 && distance > 230 && self.canStartSpecial("johnnyTea")) {
+        this.lastDecision = "recarregar parcialmente atrás da rede";
+        return this.command([2,5,2], "light", self);
+      }
+      if (distance < 155 && prepared && self.canStartSpecial("johnnyWormhole")) {
+        this.lastDecision = "ocultar corpo e preparar retaliação manual";
+        return this.command([2,4], "medium", self);
+      }
+      if (distance >= 180 && this.chance(this.profile.special * 1.8)) {
+        const choice = this.random();
+        let id = "johnnyNailBullet", pattern = [2,6], button: Button = "light";
+        if (team.nails && choice < .25) {
+          id = "johnnyTrackingHole"; pattern = [2,4];
+        } else if (team.nails && prepared && !team.arsenal.spatial.omni && choice < .45) {
+          id = "johnnyCrossfire"; pattern = [2,4]; button = "heavy";
+        } else if (team.nails && team.arsenal.mortars.length<2 && choice < .65) {
+          id = "johnnyNailBarrage"; button = "medium";
+        } else if (team.nails && choice < .8) {
+          id = "johnnyGoldenDrill"; button = "heavy";
+        } else if(choice>.8 && choice<.88 && distance>430 && self.canStartSpecial("johnnySlowDancer")){
+          id="johnnySlowDancer";pattern=[2,5,2];button="medium";
+        } else if (!team.nails || choice > .92) {
+          id = "johnnyGoldenTandem"; pattern = [2,5,2]; button = "heavy";
+        }
+        if (self.canStartSpecial(id)) {
+          this.lastDecision = `Spin Arsenal · ${id}`;
+          return this.command(pattern, button, self);
+        }
+        if(self.canStartSpecial('johnnyNailBullet'))return this.command([2,6],'light',self);
+      }
+      if (distance > 240)
+        return this.choose({direction:distance > 670 ? toward : 0, down:false, pressed:[]}, "manter distância de zoneamento");
+    }
     if (
       enemy.state === "attack" &&
       enemy.phase === "recovery" &&
@@ -707,6 +771,8 @@ export class Bot {
         "variar distância",
       );
     const roll = this.random();
+    if(self.johnny&&self.johnny.nails===0)
+      return this.choose({...neutral(),down:!self.airborne&&roll<.45,pressed:[!self.airborne&&roll<.45?'light':'heavy']},'ataque sem gastar unhas');
     const button: Button =
       roll < 0.48 ? "light" : roll < 0.78 ? "medium" : "heavy";
     return this.choose(

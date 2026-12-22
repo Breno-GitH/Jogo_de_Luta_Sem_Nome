@@ -1,0 +1,60 @@
+{
+  "opponent": "samurai",
+  "phase": "finished",
+  "frames": 4462,
+  "round": 2,
+  "wins": [
+    0,
+    2
+  ],
+  "moves": [
+    [
+      "johnnyNailBarrage",
+      "johnnyTrackingHole",
+      "johnnyWormhole",
+      "stand_heavy",
+      "crouch_light",
+      "johnnyCrossfire",
+      "crouch_medium",
+      "johnnyGoldenTandem",
+      "johnnyTea",
+      "johnnyGoldenDrill",
+      "johnnyInfiniteRotation",
+      "johnnyNailGlide",
+      "air_light",
+      "crouch_heavy",
+      "stand_light",
+      "stand_medium",
+      "air_medium",
+      "johnnyNailBullet"
+    ],
+    [
+      "crouch_light",
+      "crouch_medium",
+      "crouch_heavy",
+      "draw_medium",
+      "air_light",
+      "air_heavy",
+      "stand_medium",
+      "stand_heavy",
+      "stand_light",
+      "crescent_heavy",
+      "draw_heavy",
+      "crescent_medium",
+      "ultimate_start",
+      "crescent_light",
+      "throw"
+    ]
+  ],
+  "positions": [
+    47,
+    90
+  ],
+  "captures": 385,
+  "lowest": 0,
+  "states": [
+    "defeat",
+    "victory"
+  ],
+  "errors": []
+}

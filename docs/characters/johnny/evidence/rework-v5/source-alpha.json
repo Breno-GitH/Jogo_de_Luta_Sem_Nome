@@ -1,0 +1,128 @@
+[
+  {
+    "file": "public/sprites/johnny/entrance-v5.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "fullyTransparentPixels": 1142228,
+    "opaquePixels": 314475,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/gyro-cooperation-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "fullyTransparentPixels": 850056,
+    "opaquePixels": 537454,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/johnny-physical-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 583472,
+    "opaquePixels": 485003,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/mounted-motion-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 912511,
+    "opaquePixels": 466568,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/mounted-rider-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 881118,
+    "opaquePixels": 532137,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/mounted-strikes-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 888513,
+    "opaquePixels": 502776,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/spin-fx-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 799556,
+    "opaquePixels": 288885,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/tusk-physical-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 921432,
+    "opaquePixels": 402782,
+    "redMattePixelsAboveHalfAlpha": 0
+  },
+  {
+    "file": "public/sprites/johnny/valkyrie-actions-v5.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 743734,
+    "opaquePixels": 635246,
+    "redMattePixelsAboveHalfAlpha": 0
+  }
+]

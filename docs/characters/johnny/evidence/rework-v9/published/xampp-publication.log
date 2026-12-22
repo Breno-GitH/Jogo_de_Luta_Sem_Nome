@@ -1,0 +1,88 @@
+Already up to date.
+Publicando codex/johnny-gyro-dupla-v1 em 40543169f291a47832ca188ac07077483d7cd5b5.
+
+ RUN  v5.0.5 C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome
+
+
+ Test Files  13 passed (13)
+      Tests  252 passed (252)
+   Start at  19:22:01
+   Duration  66.57s (tests 88%, import 11%, transform 1%)
+
+Pausando o backend LAN do M.S.F.D. (PID 1956).
+
+> jogo-de-luta-sem-nome@0.1.0 build:lan
+> node scripts/build-lan.mjs
+
+vite v6.4.5 building for production...
+transforming...
+✓ 416 modules transformed.
+rendering chunks...
+computing gzip size...
+deployment/msfd-work/staging/client/index.html                               1.30 kB │ gzip:   0.47 kB
+deployment/msfd-work/staging/client/art/arenas.html                          2.86 kB │ gzip:   1.34 kB
+deployment/msfd-work/staging/client/art/dio-secondary.html                   3.37 kB │ gzip:   1.61 kB
+deployment/msfd-work/staging/client/art/kaneki.html                          3.59 kB │ gzip:   1.36 kB
+deployment/msfd-work/staging/client/art/luffy-secondary.html                 3.83 kB │ gzip:   1.45 kB
+deployment/msfd-work/staging/client/art/luffy-jet.html                       3.89 kB │ gzip:   1.42 kB
+deployment/msfd-work/staging/client/art/luffy.html                           4.29 kB │ gzip:   1.80 kB
+deployment/msfd-work/staging/client/art/road-roller.html                     4.39 kB │ gzip:   1.97 kB
+deployment/msfd-work/staging/client/art/sasuke.html                          4.44 kB │ gzip:   1.57 kB
+deployment/msfd-work/staging/client/art/ben.html                             5.02 kB │ gzip:   1.90 kB
+deployment/msfd-work/staging/client/art/dio-specials.html                    5.49 kB │ gzip:   2.30 kB
+deployment/msfd-work/staging/client/art/goku-combat.html                     6.08 kB │ gzip:   2.09 kB
+deployment/msfd-work/staging/client/art/kaneki-combat.html                   6.23 kB │ gzip:   1.93 kB
+deployment/msfd-work/staging/client/art/goku-fury.html                       6.32 kB │ gzip:   2.22 kB
+deployment/msfd-work/staging/client/art/goku.html                            6.37 kB │ gzip:   2.28 kB
+deployment/msfd-work/staging/client/art/goku-specials.html                   6.47 kB │ gzip:   2.28 kB
+deployment/msfd-work/staging/client/art/dio-combat.html                      6.52 kB │ gzip:   2.67 kB
+deployment/msfd-work/staging/client/art/dio.html                             8.85 kB │ gzip:   3.02 kB
+deployment/msfd-work/staging/client/art/samurai.html                        10.45 kB │ gzip:   3.14 kB
+deployment/msfd-work/staging/client/assets/kaneki-D9LnRzoI.css               1.52 kB │ gzip:   0.76 kB
+deployment/msfd-work/staging/client/assets/game-D-O88EZD.css                25.02 kB │ gzip:   6.38 kB
+deployment/msfd-work/staging/client/assets/loop-LRiz5Snv.js                  0.61 kB │ gzip:   0.34 kB
+deployment/msfd-work/staging/client/assets/luffyJet-BUyufYCx.js              1.84 kB │ gzip:   1.09 kB
+deployment/msfd-work/staging/client/assets/ben-BMPKLzPC.js                   2.84 kB │ gzip:   1.23 kB
+deployment/msfd-work/staging/client/assets/luffySecondary-Q2rusNql.js        3.45 kB │ gzip:   1.83 kB
+deployment/msfd-work/staging/client/assets/roadRoller-DwO4A1_w.js            4.15 kB │ gzip:   2.11 kB
+deployment/msfd-work/staging/client/assets/dioSecondary-BhX87-Q5.js          4.95 kB │ gzip:   2.36 kB
+deployment/msfd-work/staging/client/assets/dioSpecials-D-0DfOqF.js           5.40 kB │ gzip:   2.57 kB
+deployment/msfd-work/staging/client/assets/pixel-contour-BSXey394.js         5.67 kB │ gzip:   2.07 kB
+deployment/msfd-work/staging/client/assets/luffy-DyxjMYoU.js                 5.96 kB │ gzip:   2.63 kB
+deployment/msfd-work/staging/client/assets/sasuke-Gm_GBh4N.js                6.27 kB │ gzip:   2.83 kB
+deployment/msfd-work/staging/client/assets/gokuFury-CXlkn3UZ.js              6.38 kB │ gzip:   3.10 kB
+deployment/msfd-work/staging/client/assets/kanekiCombat-C5DwoZnz.js          6.57 kB │ gzip:   3.03 kB
+deployment/msfd-work/staging/client/assets/training-BqzbL3Fo.js              6.97 kB │ gzip:   3.00 kB
+deployment/msfd-work/staging/client/assets/dioCombat-CibAriAo.js             7.13 kB │ gzip:   3.33 kB
+deployment/msfd-work/staging/client/assets/kaneki-DvMWxopR.js                8.26 kB │ gzip:   3.88 kB
+deployment/msfd-work/staging/client/assets/arenas-D0fTIdoW.js                8.67 kB │ gzip:   3.74 kB
+deployment/msfd-work/staging/client/assets/gokuCombat-BZNxdDnC.js            8.68 kB │ gzip:   3.79 kB
+deployment/msfd-work/staging/client/assets/gokuSpecials-d_JsDSQg.js          8.81 kB │ gzip:   3.76 kB
+deployment/msfd-work/staging/client/assets/goku-pxOslSp1.js                  9.94 kB │ gzip:   4.26 kB
+deployment/msfd-work/staging/client/assets/samurai-CQiJzNHg.js              11.25 kB │ gzip:   4.45 kB
+deployment/msfd-work/staging/client/assets/kagune-CvDlzBqe.js               17.25 kB │ gzip:   6.60 kB
+deployment/msfd-work/staging/client/assets/dio-CxNYJCHS.js                  17.84 kB │ gzip:   6.90 kB
+deployment/msfd-work/staging/client/assets/sound-DEeaFADx.js                20.24 kB │ gzip:   7.26 kB
+deployment/msfd-work/staging/client/assets/bot-DSRiL1YN.js                  24.98 kB │ gzip:   7.88 kB
+deployment/msfd-work/staging/client/assets/dio-motion-BIeloYP1.js           57.32 kB │ gzip:   8.38 kB
+deployment/msfd-work/staging/client/assets/game-BGcDZdpJ.js                131.18 kB │ gzip:  43.10 kB
+deployment/msfd-work/staging/client/assets/luffy-special-fx-CwBL4Yw4.js    152.65 kB │ gzip:  39.60 kB
+deployment/msfd-work/staging/client/assets/renderer-B8D0E1IZ.js            458.53 kB │ gzip: 140.18 kB
+deployment/msfd-work/staging/client/assets/animator-DvBg8rqP.js            732.93 kB │ gzip: 215.49 kB
+deployment/msfd-work/staging/client/assets/characters-BixhHctc.js        1,164.84 kB │ gzip: 188.56 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 22.36s
+Build publicado para Apache. Commit: 40543169f291a47832ca188ac07077483d7cd5b5 | Motor: 5bd54885a30f287f27a5136f
+http://localhost/2025/M.S.F.D/
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+M.S.F.D. verificado em http://localhost/2025/Jogo_de_Luta_Sem_Nome/
+Commit 40543169f291a47832ca188ac07077483d7cd5b5 | Motor 5bd54885a30f287f27a5136f | Build 2026-12-19T22:24:01.197Z
+296 arquivos com SHA-256 identico a dist, backend e Socket.IO verificados.

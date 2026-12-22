@@ -1,0 +1,699 @@
+{
+  "move": "johnnyNailBarrage",
+  "accepted": true,
+  "mortarActive": true,
+  "contest": false,
+  "spent": 1,
+  "hits": [
+    {
+      "t": 24,
+      "move": "kamehameha_heavy",
+      "damage": 29,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 35,
+      "move": "kamehameha_heavy",
+      "damage": 27,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 46,
+      "move": "kamehameha_heavy",
+      "damage": 25,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 57,
+      "move": "kamehameha_heavy",
+      "damage": 22,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 65,
+      "move": "johnnyMortar:1:1",
+      "damage": 72,
+      "blocked": false,
+      "attacker": 0
+    }
+  ],
+  "states": [
+    {
+      "t": 5,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 0,
+        "plan": {
+          "move": "johnnyNailBarrage",
+          "cast": 1,
+          "age": 6,
+          "fired": 0,
+          "aim": 0,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 12,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": {
+          "move": "johnnyNailBarrage",
+          "cast": 1,
+          "age": 13,
+          "fired": 1,
+          "aim": 0,
+          "charged": false,
+          "followAt": 0,
+          "targetX": 870,
+          "mode": "ground",
+          "emergency": false,
+          "mounted": false
+        },
+        "mortars": [
+          {
+            "id": 1,
+            "cast": 1,
+            "seed": {
+              "move": "johnnyNailBarrage",
+              "cast": 1,
+              "kind": "mortarSeed",
+              "x": 286,
+              "y": 529,
+              "previousX": 286,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 220,
+              "id": 1,
+              "charged": true
+            },
+            "x": 345.79835641250133,
+            "y": 533.9149334037672,
+            "targetX": 870,
+            "targetY": 577,
+            "phase": "flight",
+            "age": 2,
+            "life": 218,
+            "sky": false,
+            "delayed": false,
+            "hit": false,
+            "infused": false
+          }
+        ],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 24,
+      "state": "hitstun",
+      "health": [
+        951,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": null,
+        "mortars": [
+          {
+            "id": 1,
+            "cast": 1,
+            "seed": {
+              "move": "johnnyNailBarrage",
+              "cast": 1,
+              "kind": "mortarSeed",
+              "x": 286,
+              "y": 529,
+              "previousX": 286,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 220,
+              "id": 1,
+              "charged": true
+            },
+            "x": 704.5884948875093,
+            "y": 563.4045338263707,
+            "targetX": 870,
+            "targetY": 577,
+            "phase": "flight",
+            "age": 14,
+            "life": 206,
+            "sky": false,
+            "delayed": false,
+            "hit": false,
+            "infused": false
+          }
+        ],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 828,
+          "y": 514,
+          "length": 828,
+          "radius": 25,
+          "age": 1,
+          "life": 39,
+          "state": "active",
+          "hitIds": [
+            0
+          ],
+          "impactAge": 0
+        }
+      ]
+    },
+    {
+      "t": 32,
+      "state": "hitstun",
+      "health": [
+        951,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": null,
+        "mortars": [
+          {
+            "id": 1,
+            "cast": 1,
+            "seed": {
+              "move": "johnnyNailBarrage",
+              "cast": 1,
+              "kind": "mortarSeed",
+              "x": 286,
+              "y": 529,
+              "previousX": 286,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 220,
+              "id": 1,
+              "charged": true
+            },
+            "x": 824.185207712512,
+            "y": 573.2344006339051,
+            "targetX": 870,
+            "targetY": 577,
+            "phase": "flight",
+            "age": 18,
+            "life": 202,
+            "sky": false,
+            "delayed": false,
+            "hit": false,
+            "infused": false
+          }
+        ],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 816,
+          "y": 499,
+          "length": 816,
+          "radius": 25,
+          "age": 5,
+          "life": 35,
+          "state": "active",
+          "hitIds": [
+            0
+          ],
+          "impactAge": 0
+        }
+      ]
+    },
+    {
+      "t": 42,
+      "state": "hitstun",
+      "health": [
+        924,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": null,
+        "mortars": [
+          {
+            "id": 1,
+            "cast": 1,
+            "seed": {
+              "move": "johnnyNailBarrage",
+              "cast": 1,
+              "kind": "mortarSeed",
+              "x": 286,
+              "y": 529,
+              "previousX": 286,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 220,
+              "id": 1,
+              "charged": true
+            },
+            "x": 870,
+            "y": 577,
+            "targetX": 870,
+            "targetY": 577,
+            "phase": "formation",
+            "age": 4,
+            "life": 196,
+            "sky": false,
+            "delayed": false,
+            "hit": false,
+            "infused": false
+          }
+        ],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 816,
+          "y": 499,
+          "length": 816,
+          "radius": 25,
+          "age": 11,
+          "life": 29,
+          "state": "active",
+          "hitIds": [
+            0,
+            1
+          ],
+          "impactAge": 7
+        }
+      ]
+    },
+    {
+      "t": 53,
+      "state": "hitstun",
+      "health": [
+        899,
+        1000
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": null,
+        "mortars": [
+          {
+            "id": 1,
+            "cast": 1,
+            "seed": {
+              "move": "johnnyNailBarrage",
+              "cast": 1,
+              "kind": "mortarSeed",
+              "x": 286,
+              "y": 529,
+              "previousX": 286,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 220,
+              "id": 1,
+              "charged": true
+            },
+            "x": 870,
+            "y": 577,
+            "targetX": 870,
+            "targetY": 577,
+            "phase": "warning",
+            "age": 3,
+            "life": 189,
+            "sky": false,
+            "delayed": false,
+            "hit": false,
+            "infused": false
+          }
+        ],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 816,
+          "y": 499,
+          "length": 816,
+          "radius": 25,
+          "age": 18,
+          "life": 22,
+          "state": "active",
+          "hitIds": [
+            0,
+            1,
+            2
+          ],
+          "impactAge": 14
+        }
+      ]
+    },
+    {
+      "t": 70,
+      "state": "hitstun",
+      "health": [
+        877,
+        928
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": null,
+        "mortars": [
+          {
+            "id": 1,
+            "cast": 1,
+            "seed": {
+              "move": "johnnyNailBarrage",
+              "cast": 1,
+              "kind": "mortarSeed",
+              "x": 286,
+              "y": 529,
+              "previousX": 286,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 220,
+              "id": 1,
+              "charged": true
+            },
+            "x": 870,
+            "y": 577,
+            "targetX": 870,
+            "targetY": 577,
+            "phase": "active",
+            "age": 2,
+            "life": 180,
+            "sky": false,
+            "delayed": false,
+            "hit": true,
+            "infused": false
+          }
+        ],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": [
+        {
+          "id": 1,
+          "owner": 1,
+          "move": "kamehameha_heavy",
+          "cast": 1,
+          "facing": -1,
+          "x": 819,
+          "y": 504,
+          "length": 819,
+          "radius": 25,
+          "age": 1,
+          "life": 7,
+          "state": "dissipate",
+          "hitIds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "impactAge": 21
+        }
+      ]
+    },
+    {
+      "t": 120,
+      "state": "idle",
+      "health": [
+        877,
+        928
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": null,
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    },
+    {
+      "t": 179,
+      "state": "idle",
+      "health": [
+        877,
+        928
+      ],
+      "nails": 9,
+      "arsenal": {
+        "gyro": {
+          "visit": null,
+          "skin": null,
+          "interceptions": 0,
+          "infusions": 0,
+          "fakes": 0,
+          "manipulations": 0
+        },
+        "spatial": {
+          "serial": 0,
+          "minePlan": null,
+          "mines": [],
+          "chain": [],
+          "shell": null,
+          "omni": null,
+          "remotes": [],
+          "transports": 0,
+          "feints": 0
+        },
+        "serial": 1,
+        "plan": null,
+        "mortars": [],
+        "contests": 0
+      },
+      "shots": [],
+      "beams": []
+    }
+  ],
+  "art": [
+    {
+      "name": "arsenal-shooting-v9",
+      "width": 1536,
+      "height": 512,
+      "partial": 0,
+      "opaque": 38044,
+      "red": 0
+    },
+    {
+      "name": "arsenal-fx-v9",
+      "width": 1536,
+      "height": 1024,
+      "partial": 0,
+      "opaque": 70976,
+      "red": 0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+
+Running 2 tests using 1 worker
+
+(node:3496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny-v5.pw.mjs:7:1 › Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and full ACT4 (2.1m)
+  x  2 e2e\johnny-v5.pw.mjs:414:1 › published build: mount expiry releases combat and the cleaned Gyro atlas is actually loaded (28.1s)
+
+
+  1) e2e\johnny-v5.pw.mjs:414:1 › published build: mount expiry releases combat and the cleaned Gyro atlas is actually loaded 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1000
+    Received:   2
+
+      492 |   expect(errors).toEqual([]);
+      493 |   expect(result.clear).toBeGreaterThan(1000);
+    > 494 |   expect(result.opaque).toBeGreaterThan(1000);
+          |                         ^
+      495 |   expect(result.atlasLoaded).toBe(true);
+      496 |   for (const r of result.rows) {
+      497 |     expect(r.hp, r.id).toBe(1000);
+        at C:\xampp\htdocs\2025\Jogo_de_Luta_Sem_Nome\e2e\johnny-v5.pw.mjs:494:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\johnny-v5.pw.mjs-published-d1150-ro-atlas-is-actually-loaded\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\johnny-v5.pw.mjs-published-d1150-ro-atlas-is-actually-loaded\error-context.md
+
+  1 failed
+    e2e\johnny-v5.pw.mjs:414:1 › published build: mount expiry releases combat and the cleaned Gyro atlas is actually loaded 
+  1 passed (2.6m)

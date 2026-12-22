@@ -1,0 +1,42 @@
+{
+  "other": "asta",
+  "seat": 1,
+  "mode": "interativo",
+  "seed": 731,
+  "simulationSpeed": 12,
+  "frames": 7600,
+  "phase": "finished",
+  "wins": [
+    0,
+    2
+  ],
+  "positions": [
+    105,
+    122
+  ],
+  "moves": {
+    "johnnyTrackingHole": 205,
+    "johnnyGoldenTandem": 90,
+    "johnnyNailBullet": 253,
+    "johnnyNailBarrage": 154,
+    "crouch_light": 15,
+    "stand_medium": 61,
+    "johnnyGoldenDrill": 237,
+    "johnnyNailGlide": 37,
+    "johnnyInfiniteRotation": 101,
+    "johnnyTea": 247,
+    "johnnyCrossfire": 4,
+    "johnnySlowDancer": 41
+  },
+  "metric": {
+    "active": 2210,
+    "actionable": 443,
+    "hitstun": 340,
+    "blockstun": 12,
+    "emptyAmmo": 0,
+    "gyroAvailable": 868,
+    "damageDealt": 2006,
+    "damageTaken": 1171
+  },
+  "renderP95Ms": 4.7000000001862645
+}

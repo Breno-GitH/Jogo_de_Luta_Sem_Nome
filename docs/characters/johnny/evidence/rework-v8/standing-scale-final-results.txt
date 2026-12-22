@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:10656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny-scenes.pw.mjs:241:1 › ACT4 3.0 beatdown has original full-body poses, correct rendered scale, both facings and uninterrupted video (1.1m)
+
+  1 passed (1.2m)

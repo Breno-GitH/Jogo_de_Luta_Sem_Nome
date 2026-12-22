@@ -1,0 +1,62 @@
+{
+  "other": "asta",
+  "seat": 1,
+  "mode": "interativo",
+  "seed": 731,
+  "simulationSpeed": 12,
+  "frames": 7520,
+  "phase": "finished",
+  "wins": [
+    2,
+    1
+  ],
+  "positions": [
+    123,
+    118
+  ],
+  "moves": {
+    "johnnyTrackingHole": 435,
+    "johnnyGoldenTandem": 176,
+    "johnnyNailBullet": 268,
+    "johnnyNailBarrage": 451,
+    "johnnyTea": 578,
+    "stand_light": 26,
+    "crouch_light": 42,
+    "johnnyNailGlide": 160,
+    "johnnyGoldenDrill": 46,
+    "crouch_medium": 61,
+    "johnnySlowDancer": 41,
+    "stand_heavy": 44,
+    "stand_medium": 18,
+    "crouch_heavy": 42
+  },
+  "opponentMoves": {
+    "astaBlackSlash": 339,
+    "astaSeveringLine": 218,
+    "astaBlackMeteorite": 96,
+    "stand_heavy": 219,
+    "astaBlackRush": 21,
+    "astaBlackDivider": 197,
+    "astaIaiSlash": 59,
+    "astaFlashSteps": 148,
+    "stand_light": 30,
+    "stand_medium": 73,
+    "crouch_medium": 82,
+    "air_light": 29,
+    "astaDualBreak": 65,
+    "astaRisingDemon": 61,
+    "crouch_light": 20
+  },
+  "metric": {
+    "active": 4012,
+    "actionable": 749,
+    "hitstun": 882,
+    "blockstun": 0,
+    "opponentBlockstun": 0,
+    "emptyAmmo": 654,
+    "gyroAvailable": 1504,
+    "damageDealt": 2635,
+    "damageTaken": 2352
+  },
+  "renderP95Ms": 8.099999994039536
+}

@@ -1,0 +1,652 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\node_modules\\playwright\\cli.js",
+      "test",
+      "e2e/johnny-network.pw.mjs",
+      "e2e/johnny-base.pw.mjs",
+      "e2e/johnny-performance.pw.mjs",
+      "e2e/johnny-powers.pw.mjs",
+      "e2e/johnny-v5.pw.mjs",
+      "e2e/johnny-field.pw.mjs",
+      "e2e/johnny-tactics.pw.mjs",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\playwright.config.mjs",
+    "rootDir": "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/e2e",
+        "testIgnore": [
+          "**/online/**"
+        ],
+        "testMatch": [
+          "**/*.pw.mjs"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e",
+        "snapshotDir": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e",
+        "testIgnore": "**/online/**",
+        "testMatch": "**/*.pw.mjs",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+          "channel": "chrome",
+          "headless": true,
+          "launchOptions": {
+            "args": [
+              "--no-proxy-server"
+            ]
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1100
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "johnny-base.pw.mjs",
+      "file": "johnny-base.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Johnny movement reference: real menu, keyboard, crawl, retreat and short hop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 40763,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:24:45.865Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251f253ac78468773610-d5399ed1a1a996d4c23b",
+          "file": "johnny-base.pw.mjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "registered cels have clean alpha, stable baseline and mirrored geometry",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32286,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[33m@@ -1,9 +1,10 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"johnny/act4-heavy-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-impact-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-pursuit-v3.png\",\u001b[22m\n\u001b[31m+   \"johnny/act4-rupture-v7.png\",\u001b[39m\n\u001b[2m    \"johnny/act4-rush-a-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-rush-b-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-super-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/air-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/combat-v1.png\",\u001b[22m\n\u001b[33m@@ -23,10 +24,11 @@\u001b[39m\n\u001b[2m    \"johnny/mounted-strikes-v5.png\",\u001b[22m\n\u001b[2m    \"johnny/mounted-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/movement-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/portals-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/reactions-v1.png\",\u001b[22m\n\u001b[31m+   \"johnny/self-shot-v7.png\",\u001b[39m\n\u001b[2m    \"johnny/slow-dancer-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/specials-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/spin-fx-v5.png\",\u001b[22m\n\u001b[2m    \"johnny/tea-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/tusk-act1-v2.png\",\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[33m@@ -1,9 +1,10 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"johnny/act4-heavy-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-impact-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-pursuit-v3.png\",\u001b[22m\n\u001b[31m+   \"johnny/act4-rupture-v7.png\",\u001b[39m\n\u001b[2m    \"johnny/act4-rush-a-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-rush-b-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-super-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/air-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/combat-v1.png\",\u001b[22m\n\u001b[33m@@ -23,10 +24,11 @@\u001b[39m\n\u001b[2m    \"johnny/mounted-strikes-v5.png\",\u001b[22m\n\u001b[2m    \"johnny/mounted-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/movement-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/portals-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/reactions-v1.png\",\u001b[22m\n\u001b[31m+   \"johnny/self-shot-v7.png\",\u001b[39m\n\u001b[2m    \"johnny/slow-dancer-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/specials-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/spin-fx-v5.png\",\u001b[22m\n\u001b[2m    \"johnny/tea-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/tusk-act1-v2.png\",\u001b[22m\n    at C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e\\johnny-base.pw.mjs:194:43",
+                    "location": {
+                      "file": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e\\johnny-base.pw.mjs",
+                      "column": 43,
+                      "line": 194
+                    },
+                    "snippet": "  192 |   });\n  193 |   writeFileSync(`${out}/atlas-audit.json`, JSON.stringify(audit, null, 2));\n> 194 |   expect(audit.map((s) => s.name).sort()).toEqual(\n      |                                           ^\n  195 |     [\n  196 |       \"mounted-motion-v5\",\n  197 |       \"mounted-rider-v5\","
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e\\johnny-base.pw.mjs",
+                        "column": 43,
+                        "line": 194
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[33m@@ -1,9 +1,10 @@\u001b[39m\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"johnny/act4-heavy-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-impact-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-pursuit-v3.png\",\u001b[22m\n\u001b[31m+   \"johnny/act4-rupture-v7.png\",\u001b[39m\n\u001b[2m    \"johnny/act4-rush-a-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-rush-b-v3.png\",\u001b[22m\n\u001b[2m    \"johnny/act4-super-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/air-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/combat-v1.png\",\u001b[22m\n\u001b[33m@@ -23,10 +24,11 @@\u001b[39m\n\u001b[2m    \"johnny/mounted-strikes-v5.png\",\u001b[22m\n\u001b[2m    \"johnny/mounted-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/movement-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/portals-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/reactions-v1.png\",\u001b[22m\n\u001b[31m+   \"johnny/self-shot-v7.png\",\u001b[39m\n\u001b[2m    \"johnny/slow-dancer-v1.png\",\u001b[22m\n\u001b[2m    \"johnny/specials-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/spin-fx-v5.png\",\u001b[22m\n\u001b[2m    \"johnny/tea-v2.png\",\u001b[22m\n\u001b[2m    \"johnny/tusk-act1-v2.png\",\u001b[22m\n\n  192 |   });\n  193 |   writeFileSync(`${out}/atlas-audit.json`, JSON.stringify(audit, null, 2));\n> 194 |   expect(audit.map((s) => s.name).sort()).toEqual(\n      |                                           ^\n  195 |     [\n  196 |       \"mounted-motion-v5\",\n  197 |       \"mounted-rider-v5\",\n    at C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e\\johnny-base.pw.mjs:194:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:25:27.098Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\test-results\\johnny-base.pw.mjs-registe-66e75-eline-and-mirrored-geometry\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\test-results\\johnny-base.pw.mjs-registe-66e75-eline-and-mirrored-geometry\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e\\johnny-base.pw.mjs",
+                    "column": 43,
+                    "line": 194
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "251f253ac78468773610-0bab704b39a2e39f5990",
+          "file": "johnny-base.pw.mjs",
+          "line": 122,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "johnny-field.pw.mjs",
+      "file": "johnny-field.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Johnny 6.0 uses approved art for spatial field, territorial choices and the ranged super",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 57473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:26:01.009Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41537cab283ba671a35e-010312418d1ab04fd0f1",
+          "file": "johnny-field.pw.mjs",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "johnny-network.pw.mjs",
+      "file": "johnny-network.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "7.0 registered art preserves the approved model and consistent pivots",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 876,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:26:59.564Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-47c0e312eb279bab6481",
+          "file": "johnny-network.pw.mjs",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "7.0 all nine ground/mounted commands, physical maze, exposed body and complete ACT4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 65226,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:27:29.237Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-a7fe062236f7785f83c0",
+          "file": "johnny-network.pw.mjs",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "7.0 complete moving BOT match versus samurai",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 210000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13004,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:28:34.497Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-34a50954b920648d115d",
+          "file": "johnny-network.pw.mjs",
+          "line": 328,
+          "column": 3
+        },
+        {
+          "title": "7.0 complete moving BOT match versus goku",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 210000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20250,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:28:47.532Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-b5bf234dddcf49a92320",
+          "file": "johnny-network.pw.mjs",
+          "line": 328,
+          "column": 3
+        },
+        {
+          "title": "7.0 complete moving BOT match versus yuta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 210000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12575,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:29:07.825Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-a7e86050eddf01cad6bb",
+          "file": "johnny-network.pw.mjs",
+          "line": 328,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "johnny-performance.pw.mjs",
+      "file": "johnny-performance.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mounted combat runs on actual animation frames with bounded presentation cost",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:29:21.029Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "722e8a484ae97a766f61-4b208504445252fa6a0d",
+          "file": "johnny-performance.pw.mjs",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "johnny-powers.pw.mjs",
+      "file": "johnny-powers.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "approved Tusk models execute the real special attacks, portals and two physical Steel Balls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:29:52.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1f260d99a1fabb77287e-d3fe0ce16bfaa4208ca0",
+          "file": "johnny-powers.pw.mjs",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "johnny-tactics.pw.mjs",
+      "file": "johnny-tactics.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Johnny spatial regression: nine commands, strategic Gyro calls and defensible mobility on both sides",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 95643,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:30:22.131Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17ed1952430f12f888f9-c6c57e7c3bfcc09cce01",
+          "file": "johnny-tactics.pw.mjs",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "johnny-v5.pw.mjs",
+      "file": "johnny-v5.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Johnny 5.0: real ground/mounted moves, cooperation, zero ammo, panic and full ACT4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 120210,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:31:57.841Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e2ad6e5f8b2e14706b03-bcb53132dc712e03956c",
+          "file": "johnny-v5.pw.mjs",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "published build: mount expiry releases combat and the cleaned Gyro atlas is actually loaded",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25675,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:33:58.070Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e2ad6e5f8b2e14706b03-4dc701b2d91e31703ea7",
+          "file": "johnny-v5.pw.mjs",
+          "line": 415,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T17:24:43.806Z",
+    "duration": 580388.775,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

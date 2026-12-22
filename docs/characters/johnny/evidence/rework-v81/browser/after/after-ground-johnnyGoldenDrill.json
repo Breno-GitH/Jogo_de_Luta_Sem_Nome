@@ -1,0 +1,131 @@
+{
+  "label": "after",
+  "move": "johnnyGoldenDrill",
+  "other": "johnny",
+  "problem": "second-opportunity",
+  "mounted": false,
+  "calls": [
+    {
+      "id": "johnnyGoldenDrill",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyWormhole",
+      "t": 100,
+      "accepted": false
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 10,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        980
+      ],
+      "positions": [
+        300,
+        1080
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        980
+      ],
+      "positions": [
+        300,
+        1080
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 9,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        980
+      ],
+      "positions": [
+        300,
+        1080
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 9,
+      "state": "attack",
+      "assist": "action",
+      "horse": "absent",
+      "health": [
+        980,
+        884
+      ],
+      "positions": [
+        300,
+        1181.3264292521806
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 9,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        884
+      ],
+      "positions": [
+        300,
+        1181.3264292521806
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 9,
+      "state": "idle",
+      "assist": "absent",
+      "horse": "absent",
+      "health": [
+        980,
+        884
+      ],
+      "positions": [
+        300,
+        1181.3264292521806
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 43,
+      "move": "johnnyGoldenDrill",
+      "attacker": 0,
+      "damage": 96,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 0,
+  "maxExits": 0,
+  "gyroFrames": 39,
+  "horseFrames": 0,
+  "damageDealt": 96,
+  "damageTaken": 0,
+  "initialNails": 10,
+  "spent": 1,
+  "finalNails": 9,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 7.699999995529652
+}

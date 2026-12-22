@@ -1,0 +1,780 @@
+{
+  "scenario": "skin",
+  "accepted": true,
+  "enemyAttack": true,
+  "banked": false,
+  "lift": false,
+  "skin": true,
+  "used": true,
+  "hits": [
+    {
+      "t": 34,
+      "move": "kamehameha_heavy",
+      "damage": 13,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 45,
+      "move": "kamehameha_heavy",
+      "damage": 27,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 56,
+      "move": "kamehameha_heavy",
+      "damage": 25,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 67,
+      "move": "kamehameha_heavy",
+      "damage": 22,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 78,
+      "move": "kamehameha_heavy",
+      "damage": 20,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 89,
+      "move": "kamehameha_heavy",
+      "damage": 18,
+      "blocked": false,
+      "attacker": 1
+    }
+  ],
+  "states": [
+    {
+      "t": 8,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": {
+          "cast": 1,
+          "purpose": "haven",
+          "age": 9,
+          "orders": 1,
+          "lastOrder": 0,
+          "order": {
+            "kind": "skin",
+            "age": 6,
+            "variant": "direct",
+            "slot": 0,
+            "launched": false,
+            "done": false,
+            "releaseAt": 10
+          },
+          "pose": "interception",
+          "poseTick": 6,
+          "v10": true
+        },
+        "skin": null,
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "windup",
+          "x": 275,
+          "y": 498,
+          "previousX": 196,
+          "previousY": 497,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 2
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 270,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false
+        }
+      ]
+    },
+    {
+      "t": 15,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": {
+          "cast": 1,
+          "purpose": "haven",
+          "age": 16,
+          "orders": 1,
+          "lastOrder": 0,
+          "order": {
+            "kind": "skin",
+            "age": 13,
+            "variant": "direct",
+            "slot": 0,
+            "launched": true,
+            "done": false,
+            "releaseAt": 10
+          },
+          "pose": "interception",
+          "poseTick": 13,
+          "v10": true
+        },
+        "skin": null,
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "flight",
+          "x": 233.80078125,
+          "y": 533.30859375,
+          "previousX": 243.8671875,
+          "previousY": 520.87109375,
+          "vx": -10.06640625,
+          "vy": 12.4375,
+          "age": 4,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "arsenal": {
+            "mode": "skinTouch",
+            "age": 4,
+            "life": 34,
+            "targetX": 0,
+            "targetY": 0,
+            "settled": false,
+            "resistance": 0,
+            "lastPulse": "",
+            "contacts": 0,
+            "infused": [],
+            "banked": false,
+            "facing": 1,
+            "skinCharged": true
+          },
+          "spinBudget": 0,
+          "style": "ground"
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 270,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false
+        }
+      ]
+    },
+    {
+      "t": 21,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": {
+          "cast": 1,
+          "purpose": "haven",
+          "age": 22,
+          "orders": 1,
+          "lastOrder": 0,
+          "order": {
+            "kind": "skin",
+            "age": 19,
+            "variant": "direct",
+            "slot": 0,
+            "launched": true,
+            "done": false,
+            "releaseAt": 10
+          },
+          "pose": "interception",
+          "poseTick": 19,
+          "v10": true
+        },
+        "skin": {
+          "life": 55,
+          "used": false,
+          "slot": 0,
+          "cast": 2,
+          "bodyContact": true
+        },
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "recovery",
+          "x": 275,
+          "y": 498,
+          "previousX": 271.85546875,
+          "previousY": 500.79296875,
+          "vx": -3.80078125,
+          "vy": 4.69140625,
+          "age": 13,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 0,
+          "style": "ground",
+          "returnAge": 5
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 270,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false
+        }
+      ]
+    },
+    {
+      "t": 35,
+      "state": "hitstun",
+      "health": [
+        967,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": {
+          "cast": 1,
+          "purpose": "haven",
+          "age": 35,
+          "orders": 1,
+          "lastOrder": 0,
+          "order": null,
+          "pose": "interception",
+          "poseTick": 22,
+          "v10": true
+        },
+        "skin": {
+          "life": 42,
+          "used": true,
+          "slot": 0,
+          "cast": 2,
+          "bodyContact": true
+        },
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 236.12109375,
+          "y": 521.91015625,
+          "previousX": 271.85546875,
+          "previousY": 500.79296875,
+          "vx": -3.80078125,
+          "vy": 4.69140625,
+          "age": 0,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 0,
+          "style": "ground",
+          "returnAge": 5
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 250,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "returnArmed": false
+        }
+      ]
+    },
+    {
+      "t": 44,
+      "state": "hitstun",
+      "health": [
+        967,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": {
+          "cast": 1,
+          "purpose": "haven",
+          "age": 41,
+          "orders": 1,
+          "lastOrder": 0,
+          "order": null,
+          "pose": "interception",
+          "poseTick": 22,
+          "v10": true
+        },
+        "skin": {
+          "life": 36,
+          "used": true,
+          "slot": 0,
+          "cast": 2,
+          "bodyContact": true
+        },
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 103,
+          "y": 522,
+          "previousX": 271.85546875,
+          "previousY": 500.79296875,
+          "vx": -3.80078125,
+          "vy": 4.69140625,
+          "age": 0,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 0,
+          "style": "ground",
+          "returnAge": 5
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 130,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "returnArmed": false
+        }
+      ]
+    },
+    {
+      "t": 55,
+      "state": "hitstun",
+      "health": [
+        940,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": null,
+        "skin": {
+          "life": 29,
+          "used": true,
+          "slot": 0,
+          "cast": 2,
+          "bodyContact": true
+        },
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 83,
+          "y": 522,
+          "previousX": 271.85546875,
+          "previousY": 500.79296875,
+          "vx": -3.80078125,
+          "vy": 4.69140625,
+          "age": 0,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 0,
+          "style": "ground",
+          "returnAge": 5
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 110,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "returnArmed": false
+        }
+      ]
+    },
+    {
+      "t": 90,
+      "state": "hitstun",
+      "health": [
+        855,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": null,
+        "skin": {
+          "life": 7,
+          "used": true,
+          "slot": 0,
+          "cast": 2,
+          "bodyContact": true
+        },
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 83,
+          "y": 522,
+          "previousX": 271.85546875,
+          "previousY": 500.79296875,
+          "vx": -3.80078125,
+          "vy": 4.69140625,
+          "age": 0,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 0,
+          "style": "ground",
+          "returnAge": 5
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 110,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "returnArmed": false
+        }
+      ]
+    },
+    {
+      "t": 140,
+      "state": "idle",
+      "health": [
+        855,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": null,
+        "skin": null,
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 83,
+          "y": 522,
+          "previousX": 271.85546875,
+          "previousY": 500.79296875,
+          "vx": -3.80078125,
+          "vy": 4.69140625,
+          "age": 0,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 0,
+          "style": "ground",
+          "returnAge": 5
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 110,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "returnArmed": false
+        }
+      ]
+    },
+    {
+      "t": 189,
+      "state": "idle",
+      "health": [
+        855,
+        1000
+      ],
+      "nails": 10,
+      "gyro": {
+        "visit": null,
+        "skin": null,
+        "interceptions": 0,
+        "infusions": 0,
+        "fakes": 0,
+        "manipulations": 0
+      },
+      "balls": [
+        {
+          "slot": 0,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 83,
+          "y": 522,
+          "previousX": 271.85546875,
+          "previousY": 500.79296875,
+          "vx": -3.80078125,
+          "vy": 4.69140625,
+          "age": 0,
+          "bounces": 0,
+          "cast": 2,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "sourceCast": 1,
+          "returnHit": false,
+          "returnArmed": false,
+          "spinBudget": 0,
+          "style": "ground",
+          "returnAge": 5
+        },
+        {
+          "slot": 1,
+          "zoneAge": 0,
+          "zoneX": 0,
+          "zoneY": 0,
+          "pulses": [],
+          "covered": false,
+          "phase": "available",
+          "x": 110,
+          "y": 522,
+          "previousX": 0,
+          "previousY": 0,
+          "vx": 0,
+          "vy": 0,
+          "age": 0,
+          "bounces": 0,
+          "cast": 0,
+          "hit": false,
+          "crossed": false,
+          "crossfire": false,
+          "returnArmed": false
+        }
+      ]
+    }
+  ]
+}

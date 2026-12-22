@@ -1,5 +1,6 @@
 import {unionBeats as astaBeats,unionContacts} from "../engine/asta-super-acts";
 import { entranceStagger } from "../engine/entrances";
+import {johnnyScene} from '../engine/johnny-scenes';
 import type { Match, HitEvent } from "../engine/combat";
 import type { CentipedeCue } from "../engine/kaneki-centipede";
 import { kingWill, xebecPressure } from "../engine/xebec-specials";
@@ -12,6 +13,7 @@ import { eniesShotCount, eniesShotDelay, isEniesBombardment } from "../engine/en
 import { eventTiming } from "../engine/arena-events";
 import { assistBeat, assistSpecs } from "../engine/arena-assists";
 export type Cue =
+  | "infiniteNail"
   | "yutaRing" | "yutaSeal" | "yutaSky" | "yutaSpeech" | "yutaRelay" | "yutaLadder" | "yutaRelease"
   | "introSword" | "introWatch" | "introPresence" | "introCloth"
   | "arenaWarning" | "arenaImpact" | "arenaDescent"
@@ -92,6 +94,8 @@ export class Sound {
   private lastCentipedeFrame = -1;
   private onlineRound?: string;
   private moves = ["", ""];
+  private johnnyNailCasts = ["", ""];
+  private johnnyLessonCue = "";
   private message = "";
   private musicGain?: GainNode;
   private musicTimer?: ReturnType<typeof setInterval>;
@@ -245,7 +249,11 @@ export class Sound {
         envelope.disconnect();
       };
     };
-    if (cue === "arenaHorn") {
+    if (cue === "infiniteNail") {
+      tone(1900, 110, .22, "sawtooth", .15);
+      tone(730, 1460, .13, "triangle", .2);
+      tone(180, 65, .26, "sine", .35, .04);
+    } else if (cue === "arenaHorn") {
       tone(147, 164, .32, "triangle", .12); tone(220, 196, .35, "sine", .07, .08);
     } else if (cue === "arenaCannon") {
       tone(137, 28, .32, "sawtooth", .25); tone(382, 94, .09, "square", .09);
@@ -462,6 +470,26 @@ export class Sound {
     } else if (cue === "menu") tone(660, 880, 0.06, "sine", 0.15);
   }
   tick(match: Match, onlineRound?: string) {
+    const lessonScene=johnnyScene(match);
+    if(lessonScene){
+      const marker=[1,90,164,215,236,300,378,480,551,600,660,700,834,864,894,1005,1020,1110].filter(t=>t<=lessonScene.age).at(-1)??0;
+      const key=match.round+":"+lessonScene.owner+":"+marker;
+      if(key!==this.johnnyLessonCue){
+        this.johnnyLessonCue=key;
+        if(marker===236)this.play("nrgMetal");
+        else if([90,378,480,600,660].includes(marker))this.play(marker===480?"introCloth":"introPresence");
+        else if([164,215,551,700,834,864,894,1005,1110].includes(marker))this.play(marker===1110?"infiniteNail":"heavy");
+      }
+    }else this.johnnyLessonCue="";
+    if (this.owner !== match) this.johnnyNailCasts = ["", ""];
+    match.fighters.forEach((f, seat) => {
+      const lesson = f.johnny?.field.lesson;
+      if (!lesson?.launched) return;
+      const key = `${match.round}:${lesson.cast}`;
+      if (this.johnnyNailCasts[seat] === key) return;
+      this.johnnyNailCasts[seat] = key;
+      this.play("infiniteNail");
+    });
     const activeAssist=match.arena.assists?.active;
     if(activeAssist&&!activeAssist.decorative&&!match.temporal.active){const phase=assistBeat(activeAssist).phase,key=`${match.round}:${activeAssist.serial}:${phase}`;if(key!==this.assistCue){this.assistCue=key;if(phase==="prepare")this.play("arenaWarning");else if(phase==="attack"){const cue=assistSpecs[activeAssist.id].cue;this.play(cue==="electric"?"feedbackSpark":cue==="ice"?"arenaGlass":cue==="void"?"introPresence":cue==="emerald"?"arenaMana":cue==="wind"?"chainWhoosh":"arenaImpact");}}}
     const tournament=match.arena.budokai?.sequence;
@@ -523,7 +551,7 @@ export class Sound {
     const beats = pandemoniumBeats;
     const kingSilence = !match.cinematicActive && match.fighters.some(f => f.moveId === kingWill && f.state === "attack" && f.stateFrame < 56);
     const unionTick = match.astaUnion?.tick ?? -1;
-    this.setMusicDucked(unionTick >= astaBeats.liebe && unionTick < astaBeats.slayer || unionTick >= astaBeats.charge && unionTick < astaBeats.impact || kingSilence || ticks >= 0 && (ticks >= beats.uppercut && ticks < beats.cut || ticks >= beats.flight && ticks < beats.quake || ticks >= beats.rush && ticks < beats.rupture));
+this.setMusicDucked(!!lessonScene && ['silence','fall','thanks','lesson'].includes(lessonScene.phase) || unionTick >= astaBeats.liebe && unionTick < astaBeats.slayer || unionTick >= astaBeats.charge && unionTick < astaBeats.impact || kingSilence || ticks >= 0 && (ticks >= beats.uppercut && ticks < beats.cut || ticks >= beats.flight && ticks < beats.quake || ticks >= beats.rush && ticks < beats.rupture));
     if (ticks >= 0 && ticks > this.rocksTick) {
       const cues: [number, Cue][] = [...pandemoniumPrelude.map(({ tick, angle }): [number, Cue] =>
         [tick, angle === "rising" ? "rocksLift" : "rocksCut"]), [beats.lift, "rocksGather"], [beats.cut, "rocksSlash"],

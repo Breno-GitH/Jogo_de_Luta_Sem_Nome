@@ -1,0 +1,173 @@
+[
+  {
+    "id": "johnnyNailBullet",
+    "label": "ACT1: Perfect Execution",
+    "before": {
+      "startup": 9,
+      "active": 1,
+      "recovery": 16,
+      "damage": 39
+    },
+    "after": {
+      "startup": 7,
+      "active": 1,
+      "recovery": 18,
+      "damage": 43
+    },
+    "beforeBehaviour": "Tiro com espera de retenção, sem segundo tiro reativo próprio.",
+    "resources": "Uma por emissão; segundo disparo opcional também pago.",
+    "presentation": "Poses de mira aprovadas, três inclinações manuais da trajetória e recuo por emissão."
+  },
+  {
+    "id": "johnnyNailBarrage",
+    "label": "Zeppeli's Ambush",
+    "before": {
+      "startup": 13,
+      "active": 17,
+      "recovery": 10,
+      "damage": 29
+    },
+    "after": {
+      "startup": 9,
+      "active": 13,
+      "recovery": 17,
+      "damage": 34
+    },
+    "beforeBehaviour": "Rajada básica de três emissões; assistência com condições e taxa adicional.",
+    "resources": "Básico duas; False Barrage uma; Double Bank uma e duas bolas físicas.",
+    "presentation": "Entrada/arremesso/retorno de Gyro em relógio independente; uma ou duas bolas conforme ordem."
+  },
+  {
+    "id": "johnnyGoldenDrill",
+    "label": "Golden Rectangle: Second Chance",
+    "before": {
+      "startup": 21,
+      "active": 1,
+      "recovery": 25,
+      "damage": 84
+    },
+    "after": {
+      "startup": 17,
+      "active": 1,
+      "recovery": 26,
+      "damage": 96
+    },
+    "beforeBehaviour": "Unha forte e rede existente; sem crédito residual restrito a erro terminal.",
+    "resources": "Uma; resíduo não duplica a unha ou dano do contato inicial.",
+    "presentation": "Curva de 12 quadros após contato de Spin; resíduo territorial visível após erro."
+  },
+  {
+    "id": "johnnyTrackingHole",
+    "label": "ACT2: Predator's Domain",
+    "before": {
+      "startup": 16,
+      "active": 1,
+      "recovery": 19,
+      "damage": 25
+    },
+    "after": {
+      "startup": 16,
+      "active": 1,
+      "recovery": 19,
+      "damage": 25
+    },
+    "beforeBehaviour": "Buracos móveis existentes; sem agenda Chain Hunt nem ataque vertical de Landing Trap.",
+    "resources": "Uma por semente; preparações usam pontos existentes, máximo três.",
+    "presentation": "Aviso e coluna curta de rotação; buracos continuam desenhados durante outras ações."
+  },
+  {
+    "id": "johnnyWormhole",
+    "label": "ACT3: Dimensional Body Assault",
+    "before": {
+      "startup": 12,
+      "active": 20,
+      "recovery": 23,
+      "damage": 0
+    },
+    "after": {
+      "startup": 12,
+      "active": 12,
+      "recovery": 12,
+      "damage": 52
+    },
+    "beforeBehaviour": "Fragmentação e fuga; cooldown espacial 78, sem sequência remota rápida de uma unha.",
+    "resources": "Uma paga cobre self-shot e primeira emissão; tiros adicionais pagos; saída preparada permite ação defensiva sem unha.",
+    "presentation": "Recortes de mão/torso aprovados emergem e recuam em saídas sucessivas; escala/pivô preservados."
+  },
+  {
+    "id": "johnnyCrossfire",
+    "label": "ACT3: Impossible Labyrinth",
+    "before": {
+      "startup": 25,
+      "active": 16,
+      "recovery": 16,
+      "damage": 37
+    },
+    "after": {
+      "startup": 12,
+      "active": 1,
+      "recovery": 13,
+      "damage": 58
+    },
+    "beforeBehaviour": "Rede existente; sem duas reentradas manuais persistentes da mesma unha.",
+    "resources": "Uma por tiro; reentradas preservam ID/vida, até duas a 4 de Spin cada.",
+    "presentation": "Quatro saídas, mão falsa e aviso verdadeiro; projétil contínuo entre passagens."
+  },
+  {
+    "id": "johnnyTea",
+    "label": "Emergency Tea",
+    "before": {
+      "startup": 12,
+      "active": 57,
+      "recovery": 10,
+      "damage": 0
+    },
+    "after": {
+      "startup": 12,
+      "active": 57,
+      "recovery": 10,
+      "damage": 0
+    },
+    "beforeBehaviour": "Primeira unha no quadro 23; máximo quatro por postura.",
+    "resources": "Zero gasto; +1 no quadro 14, até +6 no 54; cura longa de 4%, teto 12%/round.",
+    "presentation": "Ciclos de ingestão sincronizados ao contador; cobertura de Gyro independente."
+  },
+  {
+    "id": "johnnySlowDancer",
+    "label": "Slow Dancer: Cavalry Breaker",
+    "before": {
+      "startup": 108,
+      "active": 1,
+      "recovery": 12,
+      "damage": 0
+    },
+    "after": {
+      "startup": 42,
+      "active": 1,
+      "recovery": 12,
+      "damage": 0
+    },
+    "beforeBehaviour": "Preparação declarada 108; entrada sem a nova ameaça física.",
+    "resources": "Zero unhas físicas; entrada custa 20 de barra; 300 quadros ativos.",
+    "presentation": "Aproximação e embarque acelerados sem acelerar rastejamento; contato do cavalo acompanha seu corpo."
+  },
+  {
+    "id": "johnnyGoldenTandem",
+    "label": "Gyro: Absolute Checkmate",
+    "before": {
+      "startup": 6,
+      "active": 1,
+      "recovery": 11,
+      "damage": 32
+    },
+    "after": {
+      "startup": 6,
+      "active": 1,
+      "recovery": 11,
+      "damage": 32
+    },
+    "beforeBehaviour": "Apoio com 20 de barra; sem reserva comum de Ball Breaker.",
+    "resources": "Básico zero barra/unhas; ações avançadas mantêm custos; Resonance 25 barra, Spin de viagem e uma bola.",
+    "presentation": "Biblioteca aprovada de ações/bolas; Ball Breaker usa 12 cels existentes, com entrada e saída finitas."
+  }
+]

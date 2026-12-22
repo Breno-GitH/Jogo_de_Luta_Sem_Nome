@@ -15,9 +15,11 @@ export class GamepadInput {
   private previous = new Set<number>();
   private index = -1;
   private up = false;
+  private partnerBlocked = false;
   keys: readonly string[] = standardChainKeys;
+  partnerKey = "LT";
 
-  sample(baseline = false, omnitrix = false, introduction = false): InputFrame {
+  sample(baseline = false, omnitrix = false, introduction = false, johnny = false): InputFrame {
     let pad: Gamepad | null | undefined;
     try {
       pad = Array.from(navigator.getGamepads?.() ?? []).find(
@@ -33,6 +35,8 @@ export class GamepadInput {
       return neutral();
     }
     const down = (i: number) => !!pad.buttons[i]?.pressed;
+    if(baseline||this.index!==pad.index)this.partnerBlocked=down(6);
+    if(!down(6))this.partnerBlocked=false;
     const horizontal = pad.axes[0] ?? 0;
     const vertical = pad.axes[1] ?? 0;
     const direction = (Number(down(15) || horizontal > 0.48) -
@@ -53,8 +57,11 @@ export class GamepadInput {
       : /nintendo|057e/i.test(pad.id)
         ? ["B", "Y", "X"]
         : standardChainKeys;
+    this.partnerKey=/playstation|dualsense|dualshock|054c/i.test(pad.id)?"L2":/nintendo|057e/i.test(pad.id)?"ZL":"LT";
     const frame: InputFrame = { direction, down: down(13) || vertical > 0.55, pressed };
     if(up)frame.up=true;
+    if(johnny)frame.nailHeld=!baseline&&down(0);
+    if(johnny&&!baseline&&!this.partnerBlocked&&down(6))frame.tauntHeld=true;
     if(skip)frame.skipIntro=true;
     if (omnitrix) {
       frame.omnitrix = { held: down(3) };

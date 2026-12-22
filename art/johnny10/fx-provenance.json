@@ -1,0 +1,53 @@
+{
+  "scope": "Two new original FX sheets; the approved fighter and Stand sprites remain unchanged.",
+  "method": "Native integrated image generation; separate source pixel artwork and load-time registration through the existing Johnny sprite pipeline.",
+  "sources": [
+    {
+      "url": "https://jojowiki.com/File:Johnny_tusk_act2.png",
+      "role": "Reference only: finger-axis nail rotation; no panel pixels imported."
+    },
+    {
+      "url": "https://jojowiki.com/File:Act3wormhole.jpg",
+      "role": "Reference only: black inward spiral with environment visible between bands."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eb1rMn3rTE8",
+      "role": "Selected frames of Dry-Mugen Johnny demonstration, ground opening and low firing poses; no downloaded sprites or code."
+    }
+  ],
+  "files": [
+    {
+      "file": "public/sprites/johnny/nails-canon-v10.png",
+      "sha256": "dbaa635f9991aa4f8ff5e8e6132f21ec36722be2e01309e5c663a6e489224c97",
+      "grid": [
+        6,
+        2
+      ],
+      "rows": [
+        "ACT1 nail plate rotation",
+        "ACT2 curled keratin rotation"
+      ]
+    },
+    {
+      "file": "public/sprites/johnny/holes-canon-v10.png",
+      "grid": [
+        6,
+        2
+      ],
+      "rows": [
+        "ACT2 ground opening",
+        "ACT3 body opening"
+      ],
+      "sha256": "71a4fe4f82427adf209f520af130f687598578968b7f5e2204ec5ace56f734e3"
+    }
+  ],
+  "discarded": [
+    "exec-f57a6cb5-7e60-4faf-b474-e331f81db2cc.png",
+    "exec-6b6cdaef-ae8a-431c-86ee-d31fa67ea09e.png"
+  ],
+  "prompts": {
+    "johnny10-holes-canon-prompt": "Use case: stylized-concept. Create an ORIGINAL production pixel-art sprite atlas of Tusk ACT2/ACT3 spatial holes for a 2D Steel Ball Run fighting game. The provided manga panel is the strict SHAPE reference, especially the thick pure-black SPIRAL VOID carving through Johnny's torso. Do not copy the manga panel, the character, the blood, text, background or orange beam. Translate the black spiral's anatomy into clean hand-clustered pixel-art effects. 6 columns x 2 rows, 1536x512 transparent PNG, evenly registered 256x256 cells, no visible grid or labels, all sprites isolated with large empty transparent margins. ROW ONE six consecutive ACT2 GROUND HOLE animation cels: small dark absence adhering to a horizontal surface, viewed obliquely as a compressed ellipse, opens from a pinhole into an irregular 90x30 pixel oval, black interior, ONE strong curved cut curling inward, very thin gray-blue surface rim, a tiny black trailing curved slit that indicates rotation and travel. This is matter being removed, NOT a rocky crater, pothole, puddle or material object sitting on the ground. No rubble border. ROW TWO six ACT3 BODY OPENING animation cels: open a thick BLACK comma-like curved slit into the distinctive single inward-curling black spiral from the manga; negative-space gap between the spiral bands stays TRANSPARENT so the arena or body behind can show through; asymmetrical tapered spiral bands with sharp clean edges, one thin pale gray-blue lip on only part of the cut, about 100x100 px fully open. Opening, curling, fully open, rotation change, return curl, closing slit. It must resemble the curved removal of flesh and space in the reference, never a decorative whirlpool with seven concentric rings. Restrained palette: pure black, deepest indigo, tiny neutral-gray or blue-gray rim only. NO purple aura, glow, golden lines, luminous rings, runes, stars, particles, stones, ground texture, ambient lighting, colored fog, drop shadows or giant portals. True alpha zero outside the clean opaque pixel clusters. These are fighting-game sprites with no background at all. Keep visual pivot consistent.",
+    "johnny10-nails-canon-prompt": "Use case: stylized-concept. Asset type: a precise original PIXEL ART game atlas of JOHNNY JOESTAR'S SPINNING HUMAN FINGERNAILS, based on the supplied Steel Ball Run manga references. Study the nail spinning about the finger axis. Make it immediately recognizable as a tiny thumbnail plate being rotated, not a clam, tooth, stone, white seed, bullet, rocket, shuriken, industrial drill or energy sphere. 1536x512 transparent PNG, six columns and two rows, evenly spaced invisible 256px cells. Draw NO character, hand, scenery, words, grid, manga panel or blood. Each cell is one isolated attack-animation cel with abundant completely empty transparent margin. Limited palette, sharp discrete pixel clusters, NO antialias, no smoothing, no soft lighting or haze. ROW 1 SIX views of the SAME physical ACT1 thumbnail rotating in flight toward RIGHT: a short broad rounded rectangular nail plate with pale rose nail bed, hard cool ivory/white convex outer face, thin defined white free edge and darker hollow pink underside. About 70x35 source pixels, a little curved as a real human nail, NOT a pointed almond or crescent shell. Show its broad face, three-quarter curvature, thin edge-on profile, concave underside, returning three-quarter and broad face. One tiny cyan/white curved motion streak makes the circular spin legible; no halo or filled disk. ROW 2 SIX ACT2 views of that same nail transforming its rotation around a longitudinal axis: a tight short HELICAL RIBBON of real nail keratin, pale ivory outer edge and rose inner surface, hollow concave curl with one to two visible tightly wound turns, thin tip and small opening at the rear, about 75x35 pixels. Think the fingernail wraps and drills around its finger's axis in the source manga, NOT an industrial screw. Use restrained cyan-white curved streaks around this small physical object; one small muted gold glint is allowed, never a giant golden flare. The physical nail is ALWAYS clearly visible. No long beam or laser tail. All cores keep the same overall size across each six-frame loop. Rotational silhouette changes must be genuinely redrawn, not rotated whole-image duplicates. True alpha zero outside opaque pixel sprites, no glow backdrop or cast shadow. Professional restrained MUGEN sprite sheet.",
+    "johnny10-nails-clean-prompt": "Technical edit of this 6-column 2-row transparent pixel sprite atlas. PRESERVE ONLY the physical ivory-and-pink fingernail drawings in all twelve cels, with their dark plum outlines, silhouettes, internal shading, exact positions and sizes. DELETE EVERY external cyan, blue, yellow, gold and red pixel: all motion streaks, energy ribbons, stars, glow, fog and colored matte outside the actual fingernails must become completely TRANSPARENT. Remove the big cyan trail from every cel. Leave NO particles or motion marks at all. Retain the source's pink/ivory nail plates in row 1 and short rolled keratin nail curls in row 2 unchanged. Hard clean pixel edges with alpha only zero outside and 255 inside, no antialias. Do NOT replace or add a background. Do NOT redraw the nail into a sphere, bullet, tooth or clam. Same grid and transparent PNG. This is an isolated physical-object layer; all Spin effects will be separate layers."
+  }
+}

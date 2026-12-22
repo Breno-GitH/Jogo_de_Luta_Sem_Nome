@@ -1,0 +1,32 @@
+[
+  {
+    "file": "public/sprites/johnny/self-shot-v7.png",
+    "sha256": "b2fe9d20462876a0b5731db6a2f926e956ff827abd60e1f87dc05ddeac9b60d5",
+    "origin": "Original additional poses generated for this project using the approved project sprite as visual reference",
+    "generationTool": "image_gen",
+    "sourceOutput": "exec-b903b300-d40a-45ed-8a21-688aa944db0d.png",
+    "reference": "crossfire-v2.png",
+    "grid": [
+      3,
+      2
+    ],
+    "actions": "Self-Shot: prepare, point to own tunic, self-shot, enter, remote aim, recover",
+    "registration": "Existing nearest-neighbor alpha registration, stable feet pivot; no original PNG changed",
+    "designConstraint": "Same identity, proportions, anatomy, palette family and pixel-art style as approved art; no third-party sprite copied"
+  },
+  {
+    "file": "public/sprites/johnny/act4-rupture-v7.png",
+    "sha256": "9a78dfaff3a8c07ea8251af7a30ff040319bb4c68089eb9a37c95590ae30b689",
+    "origin": "Original additional poses generated for this project using the approved project sprite as visual reference",
+    "generationTool": "image_gen",
+    "sourceOutput": "exec-553ecd62-59f6-4412-b740-67e20e71bd06.png",
+    "reference": "act4-super-v1.png",
+    "grid": [
+      3,
+      2
+    ],
+    "actions": "ACT4: reach, grip seam, pull, spread, emerge, punch",
+    "registration": "Existing nearest-neighbor alpha registration, stable feet pivot; no original PNG changed",
+    "designConstraint": "Same identity, proportions, anatomy, palette family and pixel-art style as approved art; no third-party sprite copied"
+  }
+]

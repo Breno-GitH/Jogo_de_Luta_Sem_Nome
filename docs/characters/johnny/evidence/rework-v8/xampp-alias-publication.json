@@ -1,0 +1,13 @@
+{
+  "url": "http://localhost/2025/M.S.F.D/",
+  "commit": "569401b9732544e50d61d761024dcba35534de61",
+  "engine": "71a6377182c18ca19b26c7c8",
+  "filesVerified": 296,
+  "checks": [
+    "source commit",
+    "SHA-256 against dist",
+    "backend health",
+    "Socket.IO"
+  ],
+  "verificationOutput": "M.S.F.D. verificado em http://localhost/2025/M.S.F.D/\r\nCommit 569401b9732544e50d61d761024dcba35534de61 | Motor 71a6377182c18ca19b26c7c8 | Build 2026-12-15T15:02:46.364Z\r\n296 arquivos com SHA-256 identico a dist, backend e Socket.IO verificados.\r\n"
+}

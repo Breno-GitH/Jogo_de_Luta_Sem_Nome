@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "id": "stand_medium",
+      "hp": 1000,
+      "spent": 0,
+      "state": "idle",
+      "horse": "absent",
+      "shapes": 0,
+      "capture": false,
+      "assist": "absent"
+    },
+    {
+      "id": "stand_heavy",
+      "hp": 1000,
+      "spent": 0,
+      "state": "idle",
+      "horse": "absent",
+      "shapes": 0,
+      "capture": false,
+      "assist": "absent"
+    },
+    {
+      "id": "crouch_heavy",
+      "hp": 1000,
+      "spent": 0,
+      "state": "idle",
+      "horse": "absent",
+      "shapes": 0,
+      "capture": false,
+      "assist": "absent"
+    },
+    {
+      "id": "johnnyGoldenTandem",
+      "hp": 1000,
+      "spent": 0,
+      "state": "idle",
+      "horse": "absent",
+      "shapes": 0,
+      "capture": false,
+      "assist": "absent"
+    }
+  ],
+  "clear": 850056,
+  "opaque": 537454,
+  "atlasLoaded": true,
+  "errors": []
+}

@@ -1,0 +1,15 @@
+
+Running 2 tests using 1 worker
+
+(node:14888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny10-act3.pw.mjs:5:1 › ACT3 draws absorption, vulnerable body manifestations and supported moving openings in the real renderer (1.6m)
+(node:16688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 e2e\johnny9-spatial.pw.mjs:4:1 › ACT2 surfaces, ACT3 beam evasion and manual moving origins run against active opposition (45.5s)
+
+  2 passed (2.5m)

@@ -1,0 +1,738 @@
+{
+  "rows": [
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyNailBullet",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "johnnyNailBullet",
+        "idle"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyNailBarrage",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "johnnyNailBarrage",
+        "idle"
+      ],
+      "nails": 7,
+      "spent": 3,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyGoldenDrill",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "johnnyGoldenDrill",
+        "idle"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyTrackingHole",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "johnnyTrackingHole",
+        "idle"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyWormhole",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "johnnyCrossfire",
+        "idle"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyCrossfire",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "johnnyCrossfire",
+        "idle"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyTea",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "idle",
+        "teaPrepare",
+        "teaSip",
+        "teaRecover"
+      ],
+      "nails": 4,
+      "spent": 0,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnySlowDancer",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "idle",
+        "horseMount",
+        "horseIdle"
+      ],
+      "nails": 10,
+      "spent": 0,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": false,
+      "id": "johnnyGoldenTandem",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "crouch",
+        "idle",
+        "johnnyGoldenTandem"
+      ],
+      "nails": 10,
+      "spent": 0,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyNailBullet",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "horseIdle",
+        "horseBullet"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyNailBarrage",
+      "began": true,
+      "riding": true,
+      "clips": [
+        "horseIdle",
+        "horseBarrage"
+      ],
+      "nails": 7,
+      "spent": 3,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyGoldenDrill",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "horseIdle",
+        "horseDrill"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyTrackingHole",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "horseIdle",
+        "horseBullet"
+      ],
+      "nails": 9,
+      "spent": 1,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyWormhole",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "horseIdle",
+        "horseEvasion"
+      ],
+      "nails": 10,
+      "spent": 0,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyCrossfire",
+      "began": true,
+      "riding": true,
+      "clips": [
+        "horseIdle",
+        "horseBarrage"
+      ],
+      "nails": 8,
+      "spent": 2,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyTea",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "horseIdle",
+        "teaPrepare",
+        "teaSip",
+        "teaRecover",
+        "idle"
+      ],
+      "nails": 4,
+      "spent": 0,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnySlowDancer",
+      "began": true,
+      "riding": false,
+      "clips": [
+        "horseIdle",
+        "horseLeave",
+        "idle"
+      ],
+      "nails": 10,
+      "spent": 0,
+      "horse": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "special",
+      "mounted": true,
+      "id": "johnnyGoldenTandem",
+      "began": true,
+      "riding": true,
+      "clips": [
+        "horseIdle",
+        "horseTandem"
+      ],
+      "nails": 10,
+      "spent": 0,
+      "horse": "mounted",
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "capture": false
+    },
+    {
+      "kind": "zero",
+      "mounted": false,
+      "id": "stand_light",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 975,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": false,
+      "id": "stand_medium",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 961,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": false,
+      "id": "stand_heavy",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 938,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": false,
+      "id": "crouch_medium",
+      "hits": 2,
+      "nails": 0,
+      "spent": 0,
+      "hp": 937,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": false,
+      "id": "crouch_heavy",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 938,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": true,
+      "id": "stand_light",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 974,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": true,
+      "id": "stand_medium",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 951,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": true,
+      "id": "stand_heavy",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 932,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": true,
+      "id": "crouch_medium",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 960,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "zero",
+      "mounted": true,
+      "id": "crouch_heavy",
+      "hits": 1,
+      "nails": 0,
+      "spent": 0,
+      "hp": 936,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "ricochet",
+      "seen": true,
+      "actions": 1,
+      "redirects": 1,
+      "guards": 0,
+      "muscle": false,
+      "spent": 3,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "transfer",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": false,
+      "spent": 1,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "mark",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": false,
+      "spent": 1,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "double",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": false,
+      "spent": 1,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "whirl",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": false,
+      "spent": 1,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "muscle",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": true,
+      "spent": 0,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "recoil",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": false,
+      "spent": 0,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "guard",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 1,
+      "muscle": false,
+      "spent": 0,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "multi",
+      "seen": true,
+      "actions": 3,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": false,
+      "spent": 0,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "glide",
+      "seen": true,
+      "actions": 1,
+      "redirects": 0,
+      "guards": 0,
+      "muscle": false,
+      "spent": 1,
+      "assist": "absent",
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "panic",
+      "panic": true,
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "spent": 0,
+      "horse": "absent"
+    },
+    {
+      "kind": "super",
+      "side": 1,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 10,
+        "clock": 380
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    },
+    {
+      "kind": "super",
+      "side": -1,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 10,
+        "clock": 380
+      },
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ]
+    }
+  ],
+  "atlas": [
+    {
+      "name": "johnny/mounted-motion-v5.png",
+      "width": 2304,
+      "height": 1280,
+      "opaque": 376802,
+      "edge": 0
+    },
+    {
+      "name": "johnny/mounted-rider-v5.png",
+      "width": 2304,
+      "height": 1280,
+      "opaque": 379174,
+      "edge": 0
+    },
+    {
+      "name": "johnny/mounted-strikes-v5.png",
+      "width": 2304,
+      "height": 1280,
+      "opaque": 409516,
+      "edge": 0
+    },
+    {
+      "name": "johnny/johnny-physical-v5.png",
+      "width": 1536,
+      "height": 1024,
+      "opaque": 58159,
+      "edge": 0
+    },
+    {
+      "name": "johnny/gyro-cooperation-v5.png",
+      "width": 1536,
+      "height": 1024,
+      "opaque": 161640,
+      "edge": 0
+    },
+    {
+      "name": "johnny/tusk-physical-v5.png",
+      "width": 1536,
+      "height": 1024,
+      "opaque": 59464,
+      "edge": 0
+    },
+    {
+      "name": "johnny/valkyrie-actions-v5.png",
+      "width": 2304,
+      "height": 1280,
+      "opaque": 485753,
+      "edge": 0
+    },
+    {
+      "name": "johnny/entrance-v5.png",
+      "width": 1536,
+      "height": 512,
+      "opaque": 60388,
+      "edge": 0
+    },
+    {
+      "name": "johnny/spin-fx-v5.png",
+      "width": 1536,
+      "height": 1024,
+      "opaque": 19832,
+      "edge": 0
+    }
+  ],
+  "errors": []
+}

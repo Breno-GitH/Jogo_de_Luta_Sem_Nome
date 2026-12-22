@@ -1,0 +1,65 @@
+{
+  "gameplayCommit": "fec29a4",
+  "engineVersion": "5bd54885a30f287f27a5136f",
+  "general": {
+    "files": 114,
+    "tests": 2548,
+    "passed": true,
+    "log": "final/logs/j9-general-final.log"
+  },
+  "johnnyRepeat": {
+    "files": 22,
+    "tests": 488,
+    "failed": 0,
+    "log": "final/logs/j9-final-johnny-tests.log"
+  },
+  "networkAndVersion": {
+    "files": 3,
+    "tests": 27,
+    "passed": true,
+    "log": "final/logs/j9-version-and-lan-final.log"
+  },
+  "art": {
+    "suites": 22,
+    "tests": 140,
+    "passed": true,
+    "initialFailure": "The first chain stopped at the stale exact hash ledger for the Johnny-specific shared engine changes. Original Goku freeze and sprites were preserved; the failing test and remaining suites were rerun after the additive three-file ledger was recorded.",
+    "continuation": "final/logs/j9-art-final.log"
+  },
+  "browser": {
+    "main": 10,
+    "mainPassed": true,
+    "additionalDefense": 1,
+    "additionalGroundRepeat": 1,
+    "videos": 28,
+    "logs": [
+      "final/logs/j9-browser-release.log",
+      "final/logs/j9-browser-defense-final.log",
+      "final/logs/j9-browser-ground-final.log"
+    ]
+  },
+  "sprites": [
+    {
+      "file": "public/sprites/johnny/arsenal-shooting-v9.png",
+      "cels": 12
+    },
+    {
+      "file": "public/sprites/johnny/arsenal-fx-v9.png",
+      "cels": 24
+    },
+    {
+      "file": "public/sprites/johnny/gyro-arsenal-v9.png",
+      "cels": 18
+    }
+  ],
+  "protection": true,
+  "limitations": [
+    "Test runs overlap and are not summed as distinct tests.",
+    "A physical USB controller was not operated; the production gamepad mapper received simulated standard-controller inputs.",
+    "LAN clients run on the same computer.",
+    "The first browser control attempt used repeated full reloads and hit loading timeouts; the final successful test uses the production Training reset.",
+    "The 12x full-match drawing p95 is not a guaranteed FPS measurement on other devices.",
+    "Human competitive balance and satisfaction are not established by BOT results."
+  ],
+  "publication": "Recorded separately after the actual Apache update."
+}

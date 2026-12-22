@@ -1,0 +1,248 @@
+{
+  "scenarios": [
+    {
+      "side": 1,
+      "mounted": false,
+      "frames": 404,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 10,
+        "clock": 374
+      },
+      "uniqueCells": 124,
+      "phases": [
+        "spin",
+        "nail",
+        "reveal",
+        "upper",
+        "ora",
+        "heavy",
+        "ora2",
+        "thanks",
+        "rotation",
+        "release"
+      ],
+      "hits": [
+        "johnnySuper:60",
+        "johnnySuper:88",
+        "johnnySuper:114",
+        "johnnySuper:146",
+        "johnnySuper:168",
+        "johnnySuper:188",
+        "johnnySuper:208",
+        "johnnySuper:245",
+        "johnnySuper:281",
+        "johnnySuper:320"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horses": [
+        {
+          "empty": 1,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 1,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        }
+      ],
+      "measure": {
+        "act": {
+          "sourceHeight": 195,
+          "scale": 0.8208000223159786
+        },
+        "human": {
+          "sourceHeight": 130,
+          "scale": 1.1399999856948853,
+          "spriteScale": 1
+        },
+        "actWorldHeight": 140.40000557899475,
+        "humanWorldHeight": 130,
+        "ratio": 1.0800000429153442
+      }
+    },
+    {
+      "side": -1,
+      "mounted": false,
+      "frames": 404,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 10,
+        "clock": 374
+      },
+      "uniqueCells": 124,
+      "phases": [
+        "spin",
+        "nail",
+        "reveal",
+        "upper",
+        "ora",
+        "heavy",
+        "ora2",
+        "thanks",
+        "rotation",
+        "release"
+      ],
+      "hits": [
+        "johnnySuper:60",
+        "johnnySuper:88",
+        "johnnySuper:114",
+        "johnnySuper:146",
+        "johnnySuper:168",
+        "johnnySuper:188",
+        "johnnySuper:208",
+        "johnnySuper:245",
+        "johnnySuper:281",
+        "johnnySuper:320"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horses": [
+        {
+          "empty": 1,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 1,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        }
+      ],
+      "measure": {
+        "act": {
+          "sourceHeight": 195,
+          "scale": 0.8208000223159786
+        },
+        "human": {
+          "sourceHeight": 130,
+          "scale": 1.1399999856948853,
+          "spriteScale": 1
+        },
+        "actWorldHeight": 140.40000557899475,
+        "humanWorldHeight": 130,
+        "ratio": 1.0800000429153442
+      }
+    },
+    {
+      "side": 1,
+      "mounted": true,
+      "frames": 406,
+      "began": true,
+      "last": {
+        "reason": "finished",
+        "damage": 335,
+        "hits": 10,
+        "clock": 374
+      },
+      "uniqueCells": 124,
+      "phases": [
+        "spin",
+        "nail",
+        "reveal",
+        "upper",
+        "ora",
+        "heavy",
+        "ora2",
+        "thanks",
+        "rotation",
+        "release"
+      ],
+      "hits": [
+        "johnnySuper:60",
+        "johnnySuper:88",
+        "johnnySuper:114",
+        "johnnySuper:146",
+        "johnnySuper:168",
+        "johnnySuper:188",
+        "johnnySuper:208",
+        "johnnySuper:245",
+        "johnnySuper:281",
+        "johnnySuper:320"
+      ],
+      "states": [
+        "throwRecover",
+        "hitstun"
+      ],
+      "horses": [
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 0
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        },
+        {
+          "empty": 0,
+          "ridden": 1
+        }
+      ],
+      "measure": {
+        "act": {
+          "sourceHeight": 195,
+          "scale": 0.8208000223159786
+        },
+        "human": {
+          "sourceHeight": 130,
+          "scale": 1.1399999856948853,
+          "spriteScale": 1
+        },
+        "actWorldHeight": 140.40000557899475,
+        "humanWorldHeight": 130,
+        "ratio": 1.0800000429153442
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "act4-beatdown-right-v3",
+      "p95": 5,
+      "frames": 434
+    },
+    {
+      "name": "act4-beatdown-left-v3",
+      "p95": 4.800000000745058,
+      "frames": 434
+    }
+  ],
+  "errors": []
+}

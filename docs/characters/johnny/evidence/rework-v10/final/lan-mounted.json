@@ -1,0 +1,6094 @@
+{
+  "version": "7812bfd6576da11828db6ebf",
+  "url": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+  "counts": [
+    2047,
+    2047
+  ],
+  "fightFrames": [
+    1790,
+    1790
+  ],
+  "matchingStepHashes": 2047,
+  "divergences": 0,
+  "partial": true,
+  "remote": true,
+  "trail": true,
+  "rear": true,
+  "up": true,
+  "double": true,
+  "maxBalls": 2,
+  "seen": [
+    "rolling",
+    "mounted",
+    "descent",
+    "crossRide",
+    "doubleSpin",
+    "winds"
+  ],
+  "topology": "Two actual Socket.IO clients on this computer; every authoritative step replayed and hashed. Only real command-buffer inputs, no imposed damage or mid-match state changes.",
+  "trace": [
+    {
+      "t": 10,
+      "state": "idle",
+      "move": "",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 20,
+      "state": "idle",
+      "move": "",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 30,
+      "state": "idle",
+      "move": "",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 40,
+      "state": "idle",
+      "move": "",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 50,
+      "state": "idle",
+      "move": "",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 60,
+      "state": "idle",
+      "move": "",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 70,
+      "state": "idle",
+      "move": "",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 80,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 0,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 90,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 0,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 9,
+      "spent": 1,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 100,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 6,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 9,
+      "spent": 1,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 110,
+      "state": "idle",
+      "move": "",
+      "meter": 6,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 9,
+      "spent": 1,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 120,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 6,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 9,
+      "spent": 1,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 130,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 6,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 8,
+      "spent": 2,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 140,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 12,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 8,
+      "spent": 2,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 150,
+      "state": "idle",
+      "move": "",
+      "meter": 12,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 8,
+      "spent": 2,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 160,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 12,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 8,
+      "spent": 2,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 170,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 12,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 7,
+      "spent": 3,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 180,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 18,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 7,
+      "spent": 3,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 190,
+      "state": "idle",
+      "move": "",
+      "meter": 18,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 7,
+      "spent": 3,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 200,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 18,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 7,
+      "spent": 3,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 210,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 18,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 6,
+      "spent": 4,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 220,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 24,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 6,
+      "spent": 4,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 230,
+      "state": "idle",
+      "move": "",
+      "meter": 24,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 6,
+      "spent": 4,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 240,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 24,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 6,
+      "spent": 4,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 250,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 24,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 5,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 260,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 24,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 5,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 270,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 5,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 280,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 5,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 0,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 290,
+      "state": "attack",
+      "move": "johnnyTea",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 5,
+      "spent": 5,
+      "assist": {
+        "phase": "enter",
+        "cooldown": 88
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "rolling"
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "windup"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 300,
+      "state": "attack",
+      "move": "johnnyTea",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 5,
+      "spent": 5,
+      "assist": {
+        "phase": "action",
+        "cooldown": 78
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "rolling"
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 310,
+      "state": "attack",
+      "move": "johnnyTea",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 6,
+      "spent": 5,
+      "assist": {
+        "phase": "action",
+        "cooldown": 68
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "rolling"
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 320,
+      "state": "attack",
+      "move": "johnnyTea",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 8,
+      "spent": 5,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 58
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 330,
+      "state": "attack",
+      "move": "johnnyTea",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 9,
+      "spent": 5,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 48
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 340,
+      "state": "attack",
+      "move": "johnnyTea",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 38
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 350,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 28
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 360,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 39
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 370,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 29
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 380,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 19
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 390,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 9
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 400,
+      "state": "idle",
+      "move": "",
+      "meter": 30,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 410,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 10,
+      "horse": {
+        "phase": "approach",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 898
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "enter",
+        "cooldown": 88
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "recovery"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 420,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 10,
+      "horse": {
+        "phase": "approach",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 888
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "action",
+        "cooldown": 78
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 430,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 10,
+      "horse": {
+        "phase": "approach",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 878
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "action",
+        "cooldown": 68
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 440,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 10,
+      "horse": {
+        "phase": "mounting",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 868
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 58
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 450,
+      "state": "idle",
+      "move": "",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 858
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 48
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 460,
+      "state": "idle",
+      "move": "",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 290,
+        "fall": 0,
+        "cooldown": 848
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 38
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 470,
+      "state": "idle",
+      "move": "",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 280,
+        "fall": 0,
+        "cooldown": 838
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 28
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 480,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 270,
+        "fall": 0,
+        "cooldown": 828
+      },
+      "nails": 10,
+      "spent": 5,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 18
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 490,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 260,
+        "fall": 0,
+        "cooldown": 818
+      },
+      "nails": 9,
+      "spent": 6,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 8
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 500,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 250,
+        "fall": 0,
+        "cooldown": 808
+      },
+      "nails": 9,
+      "spent": 6,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 510,
+      "state": "idle",
+      "move": "",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 240,
+        "fall": 0,
+        "cooldown": 798
+      },
+      "nails": 9,
+      "spent": 6,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 520,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 230,
+        "fall": 0,
+        "cooldown": 788
+      },
+      "nails": 9,
+      "spent": 6,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 530,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 220,
+        "fall": 0,
+        "cooldown": 778
+      },
+      "nails": 8,
+      "spent": 7,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 540,
+      "state": "attack",
+      "move": "johnnyNailBullet",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 210,
+        "fall": 0,
+        "cooldown": 768
+      },
+      "nails": 8,
+      "spent": 7,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 550,
+      "state": "idle",
+      "move": "",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 200,
+        "fall": 0,
+        "cooldown": 758
+      },
+      "nails": 8,
+      "spent": 7,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 560,
+      "state": "attack",
+      "move": "johnnyNailBarrage",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 190,
+        "fall": 0,
+        "cooldown": 748
+      },
+      "nails": 8,
+      "spent": 7,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 570,
+      "state": "attack",
+      "move": "johnnyNailBarrage",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 180,
+        "fall": 0,
+        "cooldown": 738
+      },
+      "nails": 7,
+      "spent": 8,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 580,
+      "state": "attack",
+      "move": "johnnyNailBarrage",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 170,
+        "fall": 0,
+        "cooldown": 728
+      },
+      "nails": 7,
+      "spent": 8,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 590,
+      "state": "idle",
+      "move": "",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 160,
+        "fall": 0,
+        "cooldown": 718
+      },
+      "nails": 7,
+      "spent": 8,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 600,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 150,
+        "fall": 0,
+        "cooldown": 708
+      },
+      "nails": 7,
+      "spent": 8,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": {
+        "cast": 11,
+        "age": 45,
+        "prepared": true,
+        "selfShot": null,
+        "orders": 1,
+        "shot": false,
+        "lastOrder": 13,
+        "returnAt": 32,
+        "v10": true,
+        "mounted": true
+      },
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 610,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 140,
+        "fall": 0,
+        "cooldown": 698
+      },
+      "nails": 7,
+      "spent": 8,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": {
+        "cast": 11,
+        "age": 45,
+        "prepared": true,
+        "selfShot": null,
+        "orders": 1,
+        "shot": false,
+        "lastOrder": 13,
+        "returnAt": 32,
+        "v10": true,
+        "mounted": true
+      },
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 620,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 130,
+        "fall": 0,
+        "cooldown": 688
+      },
+      "nails": 7,
+      "spent": 8,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": {
+        "cast": 11,
+        "age": 45,
+        "prepared": true,
+        "selfShot": null,
+        "orders": 1,
+        "shot": false,
+        "lastOrder": 13,
+        "returnAt": 32,
+        "v10": true,
+        "mounted": true
+      },
+      "remote": 1,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 630,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 120,
+        "fall": 0,
+        "cooldown": 678
+      },
+      "nails": 6,
+      "spent": 9,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": {
+        "cast": 11,
+        "age": 45,
+        "prepared": true,
+        "selfShot": null,
+        "orders": 1,
+        "shot": false,
+        "lastOrder": 13,
+        "returnAt": 32,
+        "v10": true,
+        "mounted": true
+      },
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 640,
+      "state": "attack",
+      "move": "johnnyTrackingHole",
+      "meter": 10,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 110,
+        "fall": 0,
+        "cooldown": 668
+      },
+      "nails": 6,
+      "spent": 9,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": {
+        "cast": 11,
+        "age": 45,
+        "prepared": true,
+        "selfShot": null,
+        "orders": 1,
+        "shot": false,
+        "lastOrder": 13,
+        "returnAt": 32,
+        "v10": true,
+        "mounted": true
+      },
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 650,
+      "state": "idle",
+      "move": "",
+      "meter": 16,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 104,
+        "fall": 0,
+        "cooldown": 662
+      },
+      "nails": 6,
+      "spent": 9,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 660,
+      "state": "attack",
+      "move": "johnnyCrossfire",
+      "meter": 16,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 94,
+        "fall": 0,
+        "cooldown": 652
+      },
+      "nails": 6,
+      "spent": 9,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 670,
+      "state": "attack",
+      "move": "johnnyCrossfire",
+      "meter": 16,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 84,
+        "fall": 0,
+        "cooldown": 642
+      },
+      "nails": 6,
+      "spent": 9,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 680,
+      "state": "attack",
+      "move": "johnnyCrossfire",
+      "meter": 16,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 74,
+        "fall": 0,
+        "cooldown": 632
+      },
+      "nails": 6,
+      "spent": 9,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 1,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 690,
+      "state": "idle",
+      "move": "",
+      "meter": 16,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 64,
+        "fall": 0,
+        "cooldown": 622
+      },
+      "nails": 5,
+      "spent": 10,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 1,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 700,
+      "state": "idle",
+      "move": "",
+      "meter": 16,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 54,
+        "fall": 0,
+        "cooldown": 612
+      },
+      "nails": 5,
+      "spent": 10,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 710,
+      "state": "attack",
+      "move": "johnnyWormhole",
+      "meter": 22,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 44,
+        "fall": 0,
+        "cooldown": 602
+      },
+      "nails": 5,
+      "spent": 10,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 720,
+      "state": "attack",
+      "move": "johnnyWormhole",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 5,
+        "cooldown": 596
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 730,
+      "state": "attack",
+      "move": "johnnyWormhole",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 586
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 740,
+      "state": "attack",
+      "move": "johnnyWormhole",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 576
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 750,
+      "state": "attack",
+      "move": "johnnyWormhole",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 566
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 760,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 556
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 770,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 546
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 780,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 536
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 790,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 526
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 800,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 516
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 810,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 506
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 820,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 496
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 830,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 486
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 840,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 476
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 850,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 466
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 860,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 456
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 870,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 446
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 880,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 436
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 890,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 426
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 900,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 416
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 910,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 406
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 920,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 396
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 930,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 386
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 940,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 376
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 950,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 366
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 960,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 356
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 970,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 346
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 980,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 336
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 990,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 326
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1000,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 316
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1010,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 306
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1020,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 296
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1030,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 286
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1040,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 276
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1050,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 266
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1060,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 256
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1070,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 246
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1080,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 236
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1090,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 226
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1100,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 216
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1110,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 206
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1120,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 196
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1130,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 186
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1140,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 176
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1150,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 166
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1160,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 156
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1170,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 146
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1180,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 136
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1190,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 126
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1200,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 116
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1210,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 106
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1220,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 96
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1230,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 86
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1240,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 76
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1250,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 66
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1260,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 56
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1270,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 46
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1280,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 36
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1290,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 26
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1300,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 16
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1310,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 6
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1320,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1330,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1340,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1350,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1360,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1370,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1380,
+      "state": "idle",
+      "move": "",
+      "meter": 22,
+      "horse": {
+        "phase": "absent",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 0
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1390,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 2,
+      "horse": {
+        "phase": "approach",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 898
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "enter",
+        "cooldown": 88
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1400,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 2,
+      "horse": {
+        "phase": "approach",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 888
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "action",
+        "cooldown": 78
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1410,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 2,
+      "horse": {
+        "phase": "approach",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 878
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "action",
+        "cooldown": 68
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1420,
+      "state": "attack",
+      "move": "johnnySlowDancer",
+      "meter": 2,
+      "horse": {
+        "phase": "mounting",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 868
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 58
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1430,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 300,
+        "fall": 0,
+        "cooldown": 858
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 48
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1440,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 290,
+        "fall": 0,
+        "cooldown": 848
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 38
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1450,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 280,
+        "fall": 0,
+        "cooldown": 838
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 28
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1460,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 270,
+        "fall": 0,
+        "cooldown": 828
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 18
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1470,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 260,
+        "fall": 0,
+        "cooldown": 818
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 8
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1480,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 250,
+        "fall": 0,
+        "cooldown": 808
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1490,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 240,
+        "fall": 0,
+        "cooldown": 798
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 2,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 0,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1500,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 230,
+        "fall": 0,
+        "cooldown": 788
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "action",
+        "cooldown": 83
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "doubleSpin",
+        "releases": [
+          0,
+          1
+        ]
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "windup"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "windup"
+        }
+      ]
+    },
+    {
+      "t": 1510,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 220,
+        "fall": 0,
+        "cooldown": 778
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "action",
+        "cooldown": 73
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "doubleSpin",
+        "releases": [
+          0,
+          1
+        ]
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "windup"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "windup"
+        }
+      ]
+    },
+    {
+      "t": 1520,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 210,
+        "fall": 0,
+        "cooldown": 768
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "action",
+        "cooldown": 63
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "doubleSpin",
+        "releases": [
+          0,
+          1
+        ]
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "windup"
+        }
+      ]
+    },
+    {
+      "t": 1530,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 200,
+        "fall": 0,
+        "cooldown": 758
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "action",
+        "cooldown": 53
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "doubleSpin",
+        "releases": [
+          0,
+          1
+        ]
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "flight"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "flight"
+        }
+      ]
+    },
+    {
+      "t": 1540,
+      "state": "idle",
+      "move": "",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 190,
+        "fall": 0,
+        "cooldown": 748
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "action",
+        "cooldown": 43
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "doubleSpin",
+        "releases": [
+          0,
+          1
+        ]
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "flight"
+        }
+      ]
+    },
+    {
+      "t": 1550,
+      "state": "attack",
+      "move": "johnnyGoldenDrill",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 180,
+        "fall": 0,
+        "cooldown": 738
+      },
+      "nails": 4,
+      "spent": 11,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 33
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "flight"
+        }
+      ]
+    },
+    {
+      "t": 1560,
+      "state": "attack",
+      "move": "johnnyGoldenDrill",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 170,
+        "fall": 0,
+        "cooldown": 728
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 23
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1570,
+      "state": "attack",
+      "move": "johnnyGoldenDrill",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 160,
+        "fall": 0,
+        "cooldown": 718
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 13
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1580,
+      "state": "attack",
+      "move": "johnnyGoldenDrill",
+      "meter": 2,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 150,
+        "fall": 0,
+        "cooldown": 708
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 3
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1590,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 145,
+        "fall": 0,
+        "cooldown": 703
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 0
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1600,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 137,
+        "fall": 0,
+        "cooldown": 695
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 0
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1610,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 127,
+        "fall": 0,
+        "cooldown": 685
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 0
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1620,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 117,
+        "fall": 0,
+        "cooldown": 675
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 0
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1630,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 107,
+        "fall": 0,
+        "cooldown": 665
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 42
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1640,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 97,
+        "fall": 0,
+        "cooldown": 655
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 32
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "return"
+        }
+      ]
+    },
+    {
+      "t": 1650,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 87,
+        "fall": 0,
+        "cooldown": 645
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 22
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "return"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "recovery"
+        }
+      ]
+    },
+    {
+      "t": 1660,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 77,
+        "fall": 0,
+        "cooldown": 635
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 12
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "recovery"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "recovery"
+        }
+      ]
+    },
+    {
+      "t": 1670,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 67,
+        "fall": 0,
+        "cooldown": 625
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 2
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1680,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 57,
+        "fall": 0,
+        "cooldown": 615
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "absent",
+        "cooldown": 0
+      },
+      "visit": null,
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1690,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 47,
+        "fall": 0,
+        "cooldown": 605
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "enter",
+        "cooldown": 88
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "crossRide",
+        "releases": []
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1700,
+      "state": "attack",
+      "move": "johnnyGoldenTandem",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 37,
+        "fall": 0,
+        "cooldown": 595
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "action",
+        "cooldown": 78
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "winds",
+        "releases": []
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1710,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 27,
+        "fall": 0,
+        "cooldown": 585
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "action",
+        "cooldown": 68
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "winds",
+        "releases": []
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1720,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 17,
+        "fall": 0,
+        "cooldown": 575
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "action",
+        "cooldown": 58
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "winds",
+        "releases": []
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1730,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "mounted",
+        "remaining": 7,
+        "fall": 0,
+        "cooldown": 565
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "action",
+        "cooldown": 48
+      },
+      "visit": {
+        "orders": 1,
+        "kind": "winds",
+        "releases": []
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1740,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 21,
+        "cooldown": 555
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 38
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1750,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 11,
+        "cooldown": 545
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 28
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1760,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 1,
+        "cooldown": 535
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "recover",
+        "cooldown": 18
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1770,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 525
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 8
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1780,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 515
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 0
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    },
+    {
+      "t": 1790,
+      "state": "idle",
+      "move": "",
+      "meter": 9,
+      "horse": {
+        "phase": "leaving",
+        "remaining": 0,
+        "fall": 0,
+        "cooldown": 505
+      },
+      "nails": 3,
+      "spent": 12,
+      "assist": {
+        "phase": "exit",
+        "cooldown": 0
+      },
+      "visit": {
+        "orders": 1
+      },
+      "upper": null,
+      "remote": 0,
+      "balls": [
+        {
+          "slot": 0,
+          "cast": 6,
+          "phase": "available"
+        },
+        {
+          "slot": 1,
+          "cast": 7,
+          "phase": "available"
+        }
+      ]
+    }
+  ]
+}

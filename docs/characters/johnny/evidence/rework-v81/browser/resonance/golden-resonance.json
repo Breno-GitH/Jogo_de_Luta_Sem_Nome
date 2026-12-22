@@ -1,0 +1,136 @@
+{
+  "mounted": true,
+  "ordered": true,
+  "seen": true,
+  "maxResonances": 1,
+  "hits": [
+    {
+      "serial": 2,
+      "damage": 67,
+      "blocked": false,
+      "t": 152
+    }
+  ],
+  "states": [
+    {
+      "t": 44,
+      "spin": 0,
+      "meter": 80,
+      "nails": 10,
+      "phase": "mounted",
+      "balls": [
+        "available",
+        "available"
+      ]
+    },
+    {
+      "t": 74,
+      "spin": 153.00000000000068,
+      "meter": 80,
+      "nails": 10,
+      "phase": "mounted",
+      "balls": [
+        "available",
+        "available"
+      ]
+    },
+    {
+      "t": 116,
+      "spin": 0,
+      "meter": 55,
+      "nails": 10,
+      "phase": "mounted",
+      "resonance": {
+        "age": 2,
+        "x": 393.0000000000007,
+        "y": 426,
+        "direction": 1,
+        "vy": 3.2,
+        "ball": 0,
+        "sourceCast": 2,
+        "hit": false
+      },
+      "balls": [
+        "resonance",
+        "available"
+      ]
+    },
+    {
+      "t": 129,
+      "spin": 55.79296875,
+      "meter": 55,
+      "nails": 10,
+      "phase": "mounted",
+      "resonance": {
+        "age": 15,
+        "x": 476.00390625,
+        "y": 445.1953125,
+        "direction": 1,
+        "vy": 3.2,
+        "ball": 0,
+        "sourceCast": 2,
+        "hit": false
+      },
+      "balls": [
+        "resonance",
+        "available"
+      ]
+    },
+    {
+      "t": 141,
+      "spin": 86.7890625,
+      "meter": 65,
+      "nails": 10,
+      "phase": "mounted",
+      "resonance": {
+        "age": 20,
+        "x": 540.0078125,
+        "y": 461.19140625,
+        "direction": 1,
+        "vy": 3.2,
+        "ball": 0,
+        "sourceCast": 2,
+        "hit": false
+      },
+      "balls": [
+        "resonance",
+        "available"
+      ]
+    },
+    {
+      "t": 153,
+      "spin": 86.7890625,
+      "meter": 65,
+      "nails": 10,
+      "phase": "mounted",
+      "resonance": {
+        "age": 31,
+        "x": 680.81640625,
+        "y": 496.3828125,
+        "direction": 1,
+        "vy": 3.2,
+        "ball": 0,
+        "sourceCast": 2,
+        "hit": true
+      },
+      "balls": [
+        "resonance",
+        "available"
+      ]
+    },
+    {
+      "t": 219,
+      "spin": 86.7890625,
+      "meter": 65,
+      "nails": 10,
+      "phase": "mounted",
+      "resonance": null,
+      "balls": [
+        "available",
+        "available"
+      ]
+    }
+  ],
+  "final": null,
+  "spent": 0
+}

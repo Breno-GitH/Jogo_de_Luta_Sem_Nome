@@ -1,0 +1,61 @@
+{
+  "scheme": "simulated-standard-usb",
+  "physicalGamepadOperated": false,
+  "rows": [
+    {
+      "move": "johnnyNailBullet",
+      "observed": [
+        "johnnyNailBullet"
+      ]
+    },
+    {
+      "move": "johnnyNailBarrage",
+      "observed": [
+        "johnnyNailBarrage"
+      ]
+    },
+    {
+      "move": "johnnyGoldenDrill",
+      "observed": [
+        "johnnyGoldenDrill"
+      ]
+    },
+    {
+      "move": "johnnyTrackingHole",
+      "observed": [
+        "johnnyTrackingHole"
+      ]
+    },
+    {
+      "move": "johnnyWormhole",
+      "observed": [
+        "johnnyWormhole"
+      ]
+    },
+    {
+      "move": "johnnyCrossfire",
+      "observed": [
+        "johnnyCrossfire"
+      ]
+    },
+    {
+      "move": "johnnyTea",
+      "observed": [
+        "johnnyTea"
+      ]
+    },
+    {
+      "move": "johnnySlowDancer",
+      "observed": [
+        "johnnySlowDancer"
+      ]
+    },
+    {
+      "move": "johnnyGoldenTandem",
+      "observed": [
+        "johnnyGoldenTandem"
+      ]
+    }
+  ],
+  "errors": []
+}

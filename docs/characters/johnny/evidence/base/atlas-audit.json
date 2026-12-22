@@ -1,0 +1,38 @@
+[
+  {
+    "name": "johnny/movement-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 79285
+  },
+  {
+    "name": "johnny/reactions-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 83419
+  },
+  {
+    "name": "johnny/combat-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 76536
+  },
+  {
+    "name": "johnny/air-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 82485
+  },
+  {
+    "name": "johnny/tea-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 48586
+  },
+  {
+    "name": "johnny/gyro-v1.png",
+    "red": 0,
+    "margin": 0,
+    "body": 201447
+  }
+]

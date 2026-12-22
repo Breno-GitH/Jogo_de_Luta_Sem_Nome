@@ -1,0 +1,12 @@
+
+ RUN  v5.0.5 C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome
+
+
+ Test Files  3 passed (3)
+      Tests  71 passed (71)
+   Start at  13:39:52
+   Duration  13.09s (tests 68%, import 23%, transform 8%)
+
+    Isolate  3 workers spawned · ~386ms startup each (spawn + environment, per file)
+             at least ~772ms faster with isolate: false — reuses workers across files instead of one per file
+

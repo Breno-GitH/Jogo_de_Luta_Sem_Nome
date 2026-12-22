@@ -1,0 +1,30 @@
+{
+  "scope": "Exact three-file authorized Johnny 9.0 integration, additive to the immutable original Goku physics/art freeze and the historical 8.1 ledger. No blanket exemption.",
+  "originalFreeze": "art/goku/rebuild/physics-freeze.json",
+  "files": {
+    "src/engine/bot.ts": {
+      "baseline": "0c3a5f1be8210a087fd11b16c6386887502a866835d440d3504effb4c20ac07b",
+      "previous": "5581595bdb332e3370ebf570dd2bd0ad7a36d8d1b567a2d0910296cd400dceb1",
+      "current": "fa3c313baeec35d8dbaa302d046cdaf2edb2f98455ae340bfb52f1bbc50153c2",
+      "normalization": "lf",
+      "startingCommit": "16d7df2f0efccde1e305cfaae36e2da91f3ec2d2",
+      "reason": "User requested a Johnny-only Spin Arsenal controller. It uses delayed public observations and own resources. Input-by-input isolation of nine other characters at three difficulties is recorded in docs/characters/johnny/evidence/rework-v9/controller-isolation.json; opponent profiles are unchanged."
+    },
+    "src/engine/combat.ts": {
+      "baseline": "ed1676686f0e2b68ab9e730a4f1e58a5d99c6d0b4146e956b2aaaf6d02eb5f7b",
+      "previous": "1188a59794e82cd0b9280bdd5c6da370f01bd7e78509d577a92369c0568fd6bb",
+      "current": "f0acb90e2b5c5c32385dc1257d55cf892b04757724cf8b9c7b886a42f565098c",
+      "normalization": "lf",
+      "startingCommit": "16d7df2f0efccde1e305cfaae36e2da91f3ec2d2",
+      "reason": "User requested finite Cannon/Steel Ball interactions with actual persistent beams. Johnny-only screen hooks clip the existing physical and drawn beam by an intersecting paid entity. Golden Skin is one eligible finite contact; there is no universal Super deletion or altered Goku move data."
+    },
+    "src/engine/state.ts": {
+      "baseline": "1c97abf7a8f7b7ad163bf91b0f63a54292d51766803bd010f7e3a5f8b8328ac2",
+      "previous": "4a7eb047965ed62a6df194327a4ae168c992a2c430571ea3be57ce8dcf649e3f",
+      "current": "64c3a3abaabd8c09e692cfd86b5f105bc25f9ef3c1a74d9dcb223eac8a688dfc",
+      "normalization": "lf",
+      "startingCommit": "16d7df2f0efccde1e305cfaae36e2da91f3ec2d2",
+      "reason": "User requested deterministic serialized arsenal state, snapshots and LAN. Restore supplies missing Johnny arsenal/spatial/Gyro defaults for older snapshots; other characters keep their existing restore paths. Current two-socket and replay tests cover the new state."
+    }
+  }
+}

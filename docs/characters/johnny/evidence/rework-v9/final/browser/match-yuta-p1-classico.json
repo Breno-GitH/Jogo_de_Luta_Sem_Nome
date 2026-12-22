@@ -1,0 +1,47 @@
+{
+  "other": "yuta",
+  "seat": 0,
+  "mode": "classico",
+  "seed": 731,
+  "simulationSpeed": 12,
+  "frames": 8294,
+  "phase": "finished",
+  "wins": [
+    2,
+    1
+  ],
+  "positions": [
+    67,
+    88
+  ],
+  "moves": {
+    "johnnyNailBarrage": 347,
+    "johnnyTrackingHole": 192,
+    "johnnyGoldenTandem": 471,
+    "johnnyWormhole": 186,
+    "stand_medium": 62,
+    "stand_light": 52,
+    "stand_heavy": 342,
+    "johnnyNailGlide": 493,
+    "johnnyGoldenDrill": 318,
+    "johnnyTea": 228,
+    "air_light": 41,
+    "crouch_light": 68,
+    "johnnyInfiniteRotation": 156,
+    "crouch_medium": 21,
+    "crouch_heavy": 61,
+    "throw": 9,
+    "johnnyNailBullet": 63
+  },
+  "metric": {
+    "active": 5413,
+    "actionable": 1205,
+    "hitstun": 964,
+    "blockstun": 76,
+    "emptyAmmo": 1824,
+    "gyroAvailable": 1724,
+    "damageDealt": 2857,
+    "damageTaken": 2336
+  },
+  "renderP95Ms": 3.7999999998137355
+}

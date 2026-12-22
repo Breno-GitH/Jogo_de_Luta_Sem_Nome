@@ -1,0 +1,17 @@
+
+Running 6 tests using 1 worker
+
+(node:9856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny-final-lesson.pw.mjs:13:1 › 8.0 compares Johnny's new body poses with his approved body at the same world scale (211ms)
+  ok 2 e2e\johnny-final-lesson.pw.mjs:24:1 › 8.0 original narrative atlases have complete registered cels and clean alpha (728ms)
+  ok 3 e2e\johnny-final-lesson.pw.mjs:46:1 › 8.0 records the complete uncut Final Lesson against three real opponents (1.1m)
+  ok 4 e2e\johnny-final-lesson.pw.mjs:80:1 › 8.0 records nine ground and nine mounted specials in the real renderer (47.7s)
+  ok 5 e2e\johnny-final-lesson.pw.mjs:106:1 › 8.0 records manual spatial decisions, finite ricochets, coverage and zero-ammo combat (51.6s)
+  ok 6 e2e\johnny-final-lesson.pw.mjs:158:1 › 8.0 records complete moving BOT matches against eight opponents from both seats and modes (5.2m)
+
+  Slow test file: e2e\johnny-final-lesson.pw.mjs (8.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  6 passed (8.7m)

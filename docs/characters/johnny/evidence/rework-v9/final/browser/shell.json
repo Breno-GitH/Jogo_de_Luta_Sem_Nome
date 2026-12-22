@@ -1,0 +1,454 @@
+{
+  "scenario": "shell",
+  "accepted": true,
+  "activated": false,
+  "mask": true,
+  "remote": true,
+  "beamStarted": true,
+  "hits": [
+    {
+      "t": 34,
+      "move": "johnnyWormhole",
+      "damage": 52,
+      "blocked": false,
+      "attacker": 0
+    }
+  ],
+  "states": [
+    {
+      "t": 8,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 21,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": {
+          "cast": 1,
+          "age": 10,
+          "prepared": false,
+          "selfShot": 1,
+          "orders": 0,
+          "shot": true
+        },
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 25,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": {
+          "cast": 1,
+          "age": 14,
+          "prepared": false,
+          "selfShot": 1,
+          "orders": 1,
+          "shot": true
+        },
+        "omni": null,
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 730,
+            "y": 529,
+            "direction": -1,
+            "aim": 0,
+            "age": 3,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "torso",
+            "cast": 1,
+            "move": "johnnyWormhole"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 3,
+          "life": 157,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "warning",
+          "signalTick": 3
+        }
+      ]
+    },
+    {
+      "t": 32,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": {
+          "cast": 1,
+          "age": 21,
+          "prepared": false,
+          "selfShot": 1,
+          "orders": 1,
+          "shot": true
+        },
+        "omni": null,
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 730,
+            "y": 529,
+            "direction": -1,
+            "aim": 0,
+            "age": 10,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "torso",
+            "cast": 1,
+            "move": "johnnyWormhole"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 10,
+          "life": 150,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "warning",
+          "signalTick": 10
+        }
+      ]
+    },
+    {
+      "t": 37,
+      "state": "attack",
+      "health": [
+        980,
+        948
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": {
+          "cast": 1,
+          "age": 23,
+          "prepared": false,
+          "selfShot": 1,
+          "orders": 1,
+          "shot": true
+        },
+        "omni": null,
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 730,
+            "y": 529,
+            "direction": -1,
+            "aim": 0,
+            "age": 12,
+            "fired": true,
+            "resolved": true,
+            "feint": false,
+            "part": "torso",
+            "cast": 1,
+            "move": "johnnyWormhole"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 12,
+          "life": 148,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "firing",
+          "signalTick": 1
+        }
+      ]
+    },
+    {
+      "t": 44,
+      "state": "attack",
+      "health": [
+        980,
+        948
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": {
+          "cast": 1,
+          "age": 29,
+          "prepared": false,
+          "selfShot": 1,
+          "orders": 1,
+          "shot": true
+        },
+        "omni": null,
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 730,
+            "y": 529,
+            "direction": -1,
+            "aim": 0,
+            "age": 18,
+            "fired": true,
+            "resolved": true,
+            "feint": false,
+            "part": "torso",
+            "cast": 1,
+            "move": "johnnyWormhole"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 18,
+          "life": 142,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "firing",
+          "signalTick": 7
+        }
+      ]
+    },
+    {
+      "t": 60,
+      "state": "idle",
+      "health": [
+        980,
+        948
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 34,
+          "life": 126,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 23
+        }
+      ]
+    },
+    {
+      "t": 90,
+      "state": "idle",
+      "health": [
+        980,
+        948
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 64,
+          "life": 96,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 53
+        }
+      ]
+    },
+    {
+      "t": 115,
+      "state": "idle",
+      "health": [
+        980,
+        948
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 89,
+          "life": 71,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 78
+        }
+      ]
+    },
+    {
+      "t": 160,
+      "state": "idle",
+      "health": [
+        980,
+        948
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 134,
+          "life": 26,
+          "source": "hand",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 123
+        }
+      ]
+    },
+    {
+      "t": 189,
+      "state": "idle",
+      "health": [
+        980,
+        948
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    }
+  ],
+  "spent": 2
+}

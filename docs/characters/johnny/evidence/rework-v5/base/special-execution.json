@@ -1,0 +1,148 @@
+{
+  "records": [
+    {
+      "started": true,
+      "move": "johnnyNailBarrage",
+      "clip": "johnnyNailBarrage",
+      "nails": 8,
+      "act": 1,
+      "balls": [
+        {
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "holes": 0,
+      "distance": 500,
+      "assist": "absent"
+    },
+    {
+      "started": true,
+      "move": "johnnyGoldenDrill",
+      "clip": "johnnyGoldenDrill",
+      "nails": 9,
+      "act": 2,
+      "balls": [
+        {
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "holes": 0,
+      "distance": 500,
+      "assist": "absent"
+    },
+    {
+      "started": true,
+      "move": "johnnyTrackingHole",
+      "clip": "johnnyTrackingHole",
+      "nails": 9,
+      "act": 2,
+      "balls": [
+        {
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "holes": 1,
+      "distance": 500,
+      "assist": "absent"
+    },
+    {
+      "started": true,
+      "move": "johnnyWormhole",
+      "clip": "johnnyUppercut",
+      "nails": 10,
+      "balls": [
+        {
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "holes": 0,
+      "distance": 500,
+      "assist": "absent"
+    },
+    {
+      "started": true,
+      "move": "johnnyCrossfire",
+      "clip": "johnnyCrossfire",
+      "nails": 9,
+      "act": 3,
+      "balls": [
+        {
+          "phase": "available",
+          "x": -107,
+          "y": 522
+        },
+        {
+          "phase": "available",
+          "x": -80,
+          "y": 522
+        }
+      ],
+      "holes": 0,
+      "distance": 500,
+      "assist": "absent"
+    },
+    {
+      "started": true,
+      "move": "johnnyGoldenTandem",
+      "clip": "johnnyGoldenTandem",
+      "nails": 10,
+      "act": 2,
+      "balls": [
+        {
+          "phase": "windup",
+          "x": 370,
+          "y": 465
+        },
+        {
+          "phase": "available",
+          "x": 355,
+          "y": 522
+        }
+      ],
+      "holes": 0,
+      "distance": 200,
+      "assist": "action"
+    }
+  ],
+  "distantTandem": {
+    "started": false,
+    "nails": 10,
+    "meter": 100,
+    "assist": "absent"
+  },
+  "timing": {
+    "median": 0.8999999985098839,
+    "p95": 2.300000000745058,
+    "max": 11.400000002235174,
+    "frames": 180
+  },
+  "errors": []
+}

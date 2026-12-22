@@ -1,0 +1,60 @@
+{
+  "opponent": "goku",
+  "phase": "finished",
+  "frames": 7031,
+  "round": 2,
+  "wins": [
+    0,
+    2
+  ],
+  "moves": [
+    [
+      "johnnyNailBarrage",
+      "johnnyTrackingHole",
+      "johnnyCrossfire",
+      "johnnyNailBullet",
+      "johnnyNailGlide",
+      "johnnyTea",
+      "air_heavy",
+      "stand_light",
+      "crouch_light",
+      "crouch_heavy",
+      "stand_medium",
+      "stand_heavy",
+      "throw",
+      "johnnyGoldenDrill",
+      "johnnyWormhole",
+      "crouch_medium",
+      "air_light",
+      "johnnyGoldenTandem"
+    ],
+    [
+      "ki_light",
+      "air_light",
+      "stand_medium",
+      "ki_heavy",
+      "kamehameha_light",
+      "crouch_heavy",
+      "crouch_light",
+      "teleport_light",
+      "throw",
+      "teleport_medium",
+      "air_heavy",
+      "crouch_medium",
+      "stand_light",
+      "stand_heavy",
+      "ssj1_fury"
+    ]
+  ],
+  "positions": [
+    100,
+    121
+  ],
+  "captures": 0,
+  "lowest": 0,
+  "states": [
+    "defeat",
+    "victory"
+  ],
+  "errors": []
+}

@@ -13,14 +13,15 @@ export function registerArenaSheet(
   image: HTMLImageElement,
   columns: number,
   rows: number,
+  cacheResult = true,
 ): ArenaCel[][] {
   let grids = registered.get(image);
   if (!grids) {
     grids = new Map();
-    registered.set(image, grids);
+    if(cacheResult) registered.set(image, grids);
   }
   const key = `${columns}:${rows}`,
-    found = grids.get(key);
+    found = cacheResult ? grids.get(key) : undefined;
   if (found) return found;
   const started = performance.now();
   const canvas = document.createElement("canvas");
@@ -165,7 +166,7 @@ export function registerArenaSheet(
       };
     }),
   );
-  grids.set(key, result);
+  if(cacheResult) grids.set(key, result);
   preparationCosts.set(image, performance.now() - started);
   return result;
 }

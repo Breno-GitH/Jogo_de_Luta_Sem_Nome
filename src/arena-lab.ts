@@ -1,3 +1,4 @@
+import { Bot } from "./engine/bot";
 import { Match } from "./engine/combat";
 import { forceArenaAssist, assistSpecs, assistBeat, assistPosition, assistStaging, assistProjectiles, assistAttackAt, assistDuration, type AssistId } from "./engine/arena-assists";
 import { assistSheets, drawArenaAssists, drawAssistEffects } from "./render/arena-assists";
@@ -27,7 +28,7 @@ const status = document.querySelector<HTMLElement>("#status")!;
 arenaSelect.innerHTML = arenas.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
 fighterSelect.innerHTML = Object.values(characters).map(c => `<option value="${c.id}">${c.name}</option>`).join("");
 let match: Match, running = false, held = new Set<string>(), pressed: Button[] = [];
-const buttons: Record<string, Button> = { w: "jump", j: "light", k: "medium", l: "heavy", r: "ultimate" };
+const buttons: Record<string, Button> = { w: "jump", j: "light", k: "medium", l: "heavy", r: "ultimate", shift: "dash", u: "throw", t: "taunt" };
 function reset(id: ArenaId = arenaSelect.value as ArenaId, fighter: CharacterId = fighterSelect.value as CharacterId, opponent: CharacterId = "goku") {
   match = new Match(characters[fighter], { training: true, arenaId: id, arenaMode: "interativo" }, characters[opponent]);
   match.phase = "fight"; match.message = "";
@@ -74,7 +75,11 @@ window.addEventListener("keydown", e => {
 window.addEventListener("keyup", e => held.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => { held.clear(); pressed = []; });
 const lab = {
-  reset, advance, event, renderer,
+  reset, advance, event, renderer, sound,
+  beginBotMatch(opponent:CharacterId,seed=731,mode:"classico"|"interativo"="classico",seat:0|1=0) {
+    running=false;match=new Match(characters[seat===0?"johnny":opponent],{arenaId:"dojo",arenaMode:mode},characters[seat===0?opponent:"johnny"]);
+    renderer.resetAnimations();render();return [new Bot("hard",seed,0),new Bot("hard",seed+1,1)] as const;
+  },
   assist(id:AssistId){match.arena.hazard=undefined;match.hitstop=0;if(assistSpecs[id].actor==='urban'&&match.arena.cairo){const kind=id==='water-tower'?'tower':id==='street-lamp'?'lamp':'manhole',o=match.arena.cairo.objects.find(o=>o.area===match.arena.cairo!.area&&o.kind===kind);if(o){o.health=0;match.arena.cairo.pendingObject=o.id;}}const result=forceArenaAssist(match,id);render();return result;},
   assistInfo(){const h=match.arena.assists?.active;return h?{...h,beat:assistBeat(h),position:assistPosition(h),staging:assistStaging(h),spec:assistSpecs[h.id],attackAt:assistAttackAt(h.id),duration:assistDuration(h.id),volumes:assistProjectiles(h)}:undefined;},
   assistLayerAudit(){
@@ -174,7 +179,7 @@ let previous = performance.now(), accumulator = 0;
 function loop(now: number) {
   accumulator += Math.min(100, now - previous); previous = now;
   while (accumulator >= 1000 / 60) {
-    if (running) { advance(1, { direction: held.has("a") ? -1 : held.has("d") ? 1 : 0, down: held.has("s"), pressed }); pressed = []; }
+    if (running) { advance(1, { direction: held.has("a") ? -1 : held.has("d") ? 1 : 0, down: held.has("s"), up:held.has("w"), nailHeld:match.fighters[0].data.id==="johnny"&&held.has("j"), pressed }); pressed = []; }
     accumulator -= 1000 / 60;
   }
   requestAnimationFrame(loop);

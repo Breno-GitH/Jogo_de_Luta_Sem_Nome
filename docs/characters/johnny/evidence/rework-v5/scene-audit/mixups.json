@@ -1,0 +1,179 @@
+{
+  "rows": [
+    {
+      "route": "ricochet",
+      "phases": [
+        "absent",
+        "enter",
+        "action",
+        "recover",
+        "exit"
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 26,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 37,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 48,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "ambush",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnyCrossfire",
+          "frame": 26,
+          "blocked": false
+        },
+        {
+          "move": "johnnyCrossfire",
+          "frame": 35,
+          "blocked": false
+        },
+        {
+          "move": "johnnySteelBall:0:2",
+          "frame": 50,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "launcher",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnySteelBall:0:1",
+          "frame": 48,
+          "blocked": false
+        }
+      ],
+      "x": 400,
+      "states": [
+        "idle",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "predator",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnySteelBall:0:1",
+          "frame": 42,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "horseback",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 27,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 36,
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "frame": 49,
+          "blocked": false
+        }
+      ],
+      "x": 105,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    },
+    {
+      "route": "spiral",
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "hits": [
+        {
+          "move": "johnnyCrossfire",
+          "frame": 26,
+          "blocked": false
+        },
+        {
+          "move": "johnnyCrossfire",
+          "frame": 35,
+          "blocked": false
+        }
+      ],
+      "x": 167.79999999999853,
+      "states": [
+        "walk",
+        "idle"
+      ],
+      "legacy": false
+    }
+  ],
+  "gyroCalls": 0,
+  "phase": "absent"
+}

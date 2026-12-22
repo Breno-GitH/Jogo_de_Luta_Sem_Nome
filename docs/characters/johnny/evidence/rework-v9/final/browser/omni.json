@@ -1,0 +1,1211 @@
+{
+  "scenario": "omni",
+  "accepted": true,
+  "activated": false,
+  "mask": false,
+  "remote": true,
+  "beamStarted": true,
+  "hits": [
+    {
+      "t": 38,
+      "move": "johnnyCrossfire",
+      "damage": 58,
+      "blocked": false,
+      "attacker": 0
+    },
+    {
+      "t": 56,
+      "move": "johnnyCrossfire",
+      "damage": 54,
+      "blocked": false,
+      "attacker": 0
+    },
+    {
+      "t": 105,
+      "move": "kamehameha_heavy",
+      "damage": 29,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 116,
+      "move": "kamehameha_heavy",
+      "damage": 27,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 127,
+      "move": "kamehameha_heavy",
+      "damage": 25,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 138,
+      "move": "kamehameha_heavy",
+      "damage": 22,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 149,
+      "move": "kamehameha_heavy",
+      "damage": 20,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 160,
+      "move": "kamehameha_heavy",
+      "damage": 18,
+      "blocked": false,
+      "attacker": 1
+    }
+  ],
+  "states": [
+    {
+      "t": 8,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "spatial": {
+        "serial": 0,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 9,
+          "life": 231,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 0,
+          "orders": 0,
+          "lastOrder": -30,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 0,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": false
+        },
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 2,
+          "life": 230,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 2
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 2,
+          "life": 230,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 2
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 2,
+          "life": 230,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 2
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 2,
+          "life": 230,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 2
+        }
+      ]
+    },
+    {
+      "t": 21,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 22,
+          "life": 218,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 0,
+          "orders": 1,
+          "lastOrder": 16,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 0,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 460,
+            "y": 525,
+            "direction": 1,
+            "aim": 0,
+            "age": 7,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 15,
+          "life": 217,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "warning",
+          "signalTick": 7
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 15,
+          "life": 217,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 15
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 15,
+          "life": 217,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 15
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 15,
+          "life": 217,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 15
+        }
+      ]
+    },
+    {
+      "t": 25,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 26,
+          "life": 214,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 0,
+          "orders": 1,
+          "lastOrder": 16,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 0,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 460,
+            "y": 525,
+            "direction": 1,
+            "aim": 0,
+            "age": 11,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 19,
+          "life": 213,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "warning",
+          "signalTick": 11
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 19,
+          "life": 213,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 19
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 19,
+          "life": 213,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 19
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 19,
+          "life": 213,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 19
+        }
+      ]
+    },
+    {
+      "t": 32,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 2,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 33,
+          "life": 207,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 1,
+          "orders": 2,
+          "lastOrder": 32,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 0,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 460,
+            "y": 525,
+            "direction": 1,
+            "aim": 0,
+            "age": 18,
+            "fired": true,
+            "resolved": true,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          },
+          {
+            "id": 2,
+            "exit": 2,
+            "x": 580,
+            "y": 410,
+            "direction": 1,
+            "aim": 1,
+            "age": 1,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 26,
+          "life": 206,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "firing",
+          "signalTick": 7
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 26,
+          "life": 206,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "warning",
+          "signalTick": 1
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 26,
+          "life": 206,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 26
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 26,
+          "life": 206,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 26
+        }
+      ]
+    },
+    {
+      "t": 37,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 2,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 38,
+          "life": 202,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 1,
+          "orders": 2,
+          "lastOrder": 32,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 0,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [
+          {
+            "id": 1,
+            "exit": 1,
+            "x": 460,
+            "y": 525,
+            "direction": 1,
+            "aim": 0,
+            "age": 23,
+            "fired": true,
+            "resolved": true,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          },
+          {
+            "id": 2,
+            "exit": 2,
+            "x": 580,
+            "y": 410,
+            "direction": 1,
+            "aim": 1,
+            "age": 6,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 31,
+          "life": 201,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 12
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 31,
+          "life": 201,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "warning",
+          "signalTick": 6
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 31,
+          "life": 201,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 31
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 31,
+          "life": 201,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 31
+        }
+      ]
+    },
+    {
+      "t": 44,
+      "state": "idle",
+      "health": [
+        980,
+        942
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 2,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 41,
+          "life": 199,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 1,
+          "orders": 2,
+          "lastOrder": 32,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 0,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [
+          {
+            "id": 2,
+            "exit": 2,
+            "x": 580,
+            "y": 410,
+            "direction": 1,
+            "aim": 1,
+            "age": 9,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 34,
+          "life": 198,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 15
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 34,
+          "life": 198,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "warning",
+          "signalTick": 9
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 34,
+          "life": 198,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 34
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 34,
+          "life": 198,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 34
+        }
+      ]
+    },
+    {
+      "t": 60,
+      "state": "idle",
+      "health": [
+        980,
+        888
+      ],
+      "nails": 8,
+      "spatial": {
+        "serial": 3,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 53,
+          "life": 187,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 2,
+          "orders": 3,
+          "lastOrder": 48,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 0,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [
+          {
+            "id": 2,
+            "exit": 2,
+            "x": 580,
+            "y": 410,
+            "direction": 1,
+            "aim": 1,
+            "age": 21,
+            "fired": true,
+            "resolved": true,
+            "feint": false,
+            "part": "hand",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          },
+          {
+            "id": 3,
+            "exit": 3,
+            "x": 730,
+            "y": 529,
+            "direction": -1,
+            "aim": 0,
+            "age": 5,
+            "fired": false,
+            "resolved": false,
+            "feint": false,
+            "part": "torso",
+            "cast": 1,
+            "move": "johnnyCrossfire"
+          }
+        ],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 46,
+          "life": 186,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 27
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 46,
+          "life": 186,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 10
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 46,
+          "life": 186,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "warning",
+          "signalTick": 5
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 46,
+          "life": 186,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 46
+        }
+      ]
+    },
+    {
+      "t": 90,
+      "state": "attack",
+      "health": [
+        980,
+        888
+      ],
+      "nails": 6,
+      "spatial": {
+        "serial": 3,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 83,
+          "life": 157,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 2,
+          "orders": 3,
+          "lastOrder": 48,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 78,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [],
+        "transports": 1,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 76,
+          "life": 156,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 57
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 76,
+          "life": 156,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 40
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 76,
+          "life": 156,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "firing",
+          "signalTick": 6
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 76,
+          "life": 156,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 76
+        }
+      ]
+    },
+    {
+      "t": 115,
+      "state": "hitstun",
+      "health": [
+        951,
+        888
+      ],
+      "nails": 6,
+      "spatial": {
+        "serial": 3,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 104,
+          "life": 136,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 2,
+          "orders": 3,
+          "lastOrder": 48,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 78,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [],
+        "transports": 1,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 97,
+          "life": 135,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 71
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 97,
+          "life": 135,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 54
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 97,
+          "life": 135,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 20
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 97,
+          "life": 135,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 90
+        }
+      ]
+    },
+    {
+      "t": 160,
+      "state": "hitstun",
+      "health": [
+        839,
+        888
+      ],
+      "nails": 6,
+      "spatial": {
+        "serial": 3,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 133,
+          "life": 107,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 2,
+          "orders": 3,
+          "lastOrder": 48,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 78,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [],
+        "transports": 1,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 126,
+          "life": 106,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 71
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 126,
+          "life": 106,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 54
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 126,
+          "life": 106,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 20
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 126,
+          "life": 106,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 90
+        }
+      ]
+    },
+    {
+      "t": 189,
+      "state": "idle",
+      "health": [
+        839,
+        888
+      ],
+      "nails": 6,
+      "spatial": {
+        "serial": 3,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": {
+          "age": 158,
+          "life": 82,
+          "cast": 1,
+          "exits": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "selected": 2,
+          "orders": 3,
+          "lastOrder": 48,
+          "entryX": 295,
+          "entryY": 529,
+          "stored": null,
+          "releaseAt": 78,
+          "recursions": 0,
+          "recursiveId": null,
+          "formed": true,
+          "first": true
+        },
+        "remotes": [],
+        "transports": 1,
+        "feints": 0
+      },
+      "exits": [
+        {
+          "id": 1,
+          "x": 460,
+          "y": 525,
+          "direction": 1,
+          "age": 151,
+          "life": 81,
+          "source": "crossfire",
+          "role": "front",
+          "signal": "idle",
+          "signalTick": 79
+        },
+        {
+          "id": 2,
+          "x": 580,
+          "y": 410,
+          "direction": 1,
+          "age": 151,
+          "life": 81,
+          "source": "crossfire",
+          "role": "sky",
+          "signal": "idle",
+          "signalTick": 62
+        },
+        {
+          "id": 3,
+          "x": 730,
+          "y": 529,
+          "direction": -1,
+          "age": 151,
+          "life": 81,
+          "source": "crossfire",
+          "role": "reverse",
+          "signal": "idle",
+          "signalTick": 28
+        },
+        {
+          "id": 4,
+          "x": 650,
+          "y": 556,
+          "direction": -1,
+          "age": 151,
+          "life": 81,
+          "source": "crossfire",
+          "role": "low",
+          "signal": "idle",
+          "signalTick": 98
+        }
+      ]
+    }
+  ],
+  "spent": 4
+}

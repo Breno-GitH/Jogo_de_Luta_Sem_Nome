@@ -1,0 +1,101 @@
+{
+  "source": "a01874d251efdaa875ba42f8f854845ea9ba2e49",
+  "engine": "66333086f71b1a686865685d",
+  "files": [
+    {
+      "file": "browser-published.json",
+      "normalization": "lf",
+      "sha256": "a8ad6e0aa078507a06e723a17c4dd0765f6f8b93796b14c77398ac9fcb816e5c"
+    },
+    {
+      "file": "browser-published.log",
+      "normalization": "lf",
+      "sha256": "d0fac61db191f437ff445cd0ed9e70d28a03a4aea8fa3fd0a343bf9a0d03c80c"
+    },
+    {
+      "file": "evade-1-f17.png",
+      "normalization": "binary",
+      "sha256": "b900b9b07a1302a08c88d950d3138dd7d534ba317dcad23ddc470e9ec02feb8e"
+    },
+    {
+      "file": "general-before-final-guards.json.gz",
+      "normalization": "binary",
+      "sha256": "692697c392389e7696e65cfbe71e8c63b937c1d464083a1d005510fc07eaf6d6"
+    },
+    {
+      "file": "johnny-release.json.gz",
+      "normalization": "binary",
+      "sha256": "527cfe0f7e285cdd402953ffcca32cb74139027bd3b64321c1c024d47957ee88"
+    },
+    {
+      "file": "lan-published.json",
+      "normalization": "lf",
+      "sha256": "fe48819567a8a6775cc203387548f9ea54fa56f2db925f92261fa5d685d8b1eb"
+    },
+    {
+      "file": "omni-1-f62.png",
+      "normalization": "binary",
+      "sha256": "c330af7509278a6f155aee773dba64d5785b33991e318007687aed54763d54a2"
+    },
+    {
+      "file": "opposition-mine.json",
+      "normalization": "lf",
+      "sha256": "e83a4c6c9cf816dd22922be09c16b1f7e116c99abf52e723373962f97af5b2f4"
+    },
+    {
+      "file": "opposition-mine.webm",
+      "normalization": "binary",
+      "sha256": "637e2e1b46253d353a98c30b480528e882d6938a666ad4638c76dfacda2e0598"
+    },
+    {
+      "file": "opposition-omni.json",
+      "normalization": "lf",
+      "sha256": "ad9e51f81d7269de67961e48bbcef2939154364e903ad08515c5eff852ceb93a"
+    },
+    {
+      "file": "opposition-omni.webm",
+      "normalization": "binary",
+      "sha256": "81df88d9296b87894f683f8c16ca720db1d9b1550cc695a64785ecf7b052879a"
+    },
+    {
+      "file": "opposition-shell.json",
+      "normalization": "lf",
+      "sha256": "36bd8036e7a2d918c54edcbc3df96040645e2924e592f86077aeebaba6ec6291"
+    },
+    {
+      "file": "opposition-shell.webm",
+      "normalization": "binary",
+      "sha256": "2e5e44638ef80187481e9bdaf7f85088ce56cb61a9461ff32d33a8cecb372b32"
+    },
+    {
+      "file": "protected.json",
+      "normalization": "lf",
+      "sha256": "04750bc45a0d61d726eb14986ce1932e6a4e4a77c891c3650b5da85aac2f550d"
+    },
+    {
+      "file": "sprites-published.json",
+      "normalization": "lf",
+      "sha256": "1bcd4303ec3502e0fe954aba2a7ae0539f7a09389276419c1cb1a1b4afdbdb9e"
+    },
+    {
+      "file": "upper--1-f17.png",
+      "normalization": "binary",
+      "sha256": "925fc285f70e03f735e1783a11dc88a2d4923d57f11e123d368ef5ffbfd6c489"
+    },
+    {
+      "file": "upper-1-f17.png",
+      "normalization": "binary",
+      "sha256": "bdf0fd9ac78724ed604091413595ff07261cb8e8293657369e6ece3face1abbc"
+    },
+    {
+      "file": "upperRear-1-f22.png",
+      "normalization": "binary",
+      "sha256": "e710a5179b7b9155c31d44e024aa887a00d3f3dcc779964aa5c363a37f300d48"
+    },
+    {
+      "file": "xampp-published.log",
+      "normalization": "lf",
+      "sha256": "847aab6c5cb2540c48695467aefb915ebc825a5d1e033f565438745ca7e1666f"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:19536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\johnny9-controls.pw.mjs:5:59 › 9.0 production Training accepts all nine keyboard commands (40.6s)
+  ok 2 e2e\johnny9-controls.pw.mjs:5:59 › 9.0 production Training accepts all nine simulated-standard-usb commands (36.8s)
+
+  2 passed (1.3m)

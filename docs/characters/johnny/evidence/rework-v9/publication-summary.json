@@ -1,0 +1,81 @@
+{
+  "verifiedAt": "2026-12-19T22:28:31.867Z",
+  "publishedSourceCommit": "40543169f291a47832ca188ac07077483d7cd5b5",
+  "visualGameplayCommit": "fec29a4",
+  "engineVersion": "5bd54885a30f287f27a5136f",
+  "buildTime": "2026-12-19T22:24:01.197Z",
+  "aliases": [
+    "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+    "http://localhost/2025/M.S.F.D/",
+    "http://localhost/jogo-luta/"
+  ],
+  "http": {
+    "common": [
+      {
+        "log": "common-main.log",
+        "files": 296
+      },
+      {
+        "log": "common-alias.log",
+        "files": 296
+      }
+    ],
+    "sourceDistHttpJohnnySpritesPerAddress": 52,
+    "spriteReports": [
+      "published/sprites-main.json",
+      "published/sprites-alias.json"
+    ]
+  },
+  "lan": {
+    "matchingStepHashes": 937,
+    "counts": [
+      937,
+      937
+    ],
+    "commands": [
+      "johnnyNailBullet",
+      "johnnyTea",
+      "johnnyNailBarrage",
+      "johnnyTrackingHole",
+      "johnnyWormhole",
+      "johnnyCrossfire",
+      "johnnyGoldenTandem"
+    ],
+    "divergences": 0,
+    "report": "published/lan.json",
+    "topology": "Two actual Socket.IO clients through the published Apache WebSocket proxy on this computer; authoritative input-only protocol, every received step replayed and compared."
+  },
+  "browser": {
+    "passed": 2,
+    "commandsPerScheme": 9,
+    "schemes": [
+      "keyboard",
+      "simulated-standard-usb"
+    ],
+    "physicalGamepadOperated": false,
+    "log": "published/controls.log"
+  },
+  "publicationCompatibilityChecks": {
+    "files": 13,
+    "tests": 252,
+    "passed": true,
+    "log": "published/xampp-publication.log"
+  },
+  "recoveredAttempts": [
+    {
+      "log": "published/xampp-first-attempt.log",
+      "reason": "Apache was not running. Its existing configuration passed syntax validation; the existing installation was started without configuration changes, then publication was repeated successfully."
+    },
+    {
+      "log": "published/lan-first-attempt.log",
+      "reason": "The first LAN script released down for only one tick. Johnny requires two released ticks between taps. The script was corrected; the engine rules were unchanged. The repeated run exercised tea and Gambit and compared every received step successfully."
+    }
+  ],
+  "limitations": [
+    "LAN clients run on the same computer.",
+    "The standard USB gamepad mapping was exercised with simulated input, not a physical controller.",
+    "Human competitive balance still requires player feedback.",
+    "The source commit identifies the actual deployed package; subsequent evidence-only commits do not change its gameplay."
+  ],
+  "mainMerged": false
+}

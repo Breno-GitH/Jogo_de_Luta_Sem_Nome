@@ -57,7 +57,7 @@ describe("Arcade and match flow", () => {
       expect(session.currentDifficulty).toBe(floor.tier);
       expect(session.palette).toBe(floor.palette);
       expect(session.match.wins).toEqual([0, 0]);
-      expect(session.match.fighters[1].health).toBe(1000);
+      expect(session.match.fighters[1].health).toBe(session.match.fighters[1].data.health);
       expect(session.bot.profile.reaction).toBeLessThan(reaction);
       expect(session.bot.profile.punish).toBeGreaterThan(punish);
       reaction = session.bot.profile.reaction;

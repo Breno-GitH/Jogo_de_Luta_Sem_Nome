@@ -1,0 +1,379 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\node_modules\\playwright\\cli.js",
+      "test",
+      "e2e/johnny-network.pw.mjs",
+      "e2e/johnny-base.pw.mjs",
+      "e2e/johnny-performance.pw.mjs",
+      "-g",
+      "7.0|registered cels|mounted combat runs",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\playwright.config.mjs",
+    "rootDir": "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/xampp/htdocs/2025/Jogo_de_Luta_Sem_Nome/e2e",
+        "testIgnore": [
+          "**/online/**"
+        ],
+        "testMatch": [
+          "**/*.pw.mjs"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e",
+        "snapshotDir": "C:\\xampp\\htdocs\\2025\\Jogo_de_Luta_Sem_Nome\\e2e",
+        "testIgnore": "**/online/**",
+        "testMatch": "**/*.pw.mjs",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost/2025/Jogo_de_Luta_Sem_Nome/",
+          "channel": "chrome",
+          "headless": true,
+          "launchOptions": {
+            "args": [
+              "--no-proxy-server"
+            ]
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1100
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "johnny-base.pw.mjs",
+      "file": "johnny-base.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "registered cels have clean alpha, stable baseline and mirrored geometry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:37:12.106Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "251f253ac78468773610-0bab704b39a2e39f5990",
+          "file": "johnny-base.pw.mjs",
+          "line": 122,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "johnny-network.pw.mjs",
+      "file": "johnny-network.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "7.0 registered art preserves the approved model and consistent pivots",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 797,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:37:45.462Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-47c0e312eb279bab6481",
+          "file": "johnny-network.pw.mjs",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "7.0 all nine ground/mounted commands, physical maze, exposed body and complete ACT4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 64548,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:38:11.733Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-a7fe062236f7785f83c0",
+          "file": "johnny-network.pw.mjs",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "7.0 complete moving BOT match versus samurai",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 210000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12955,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:39:16.321Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-34a50954b920648d115d",
+          "file": "johnny-network.pw.mjs",
+          "line": 328,
+          "column": 3
+        },
+        {
+          "title": "7.0 complete moving BOT match versus goku",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 210000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20243,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:39:29.308Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-b5bf234dddcf49a92320",
+          "file": "johnny-network.pw.mjs",
+          "line": 328,
+          "column": 3
+        },
+        {
+          "title": "7.0 complete moving BOT match versus yuta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 210000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12506,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:39:49.583Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c4d2f777a83eaf6c1c6-a7e86050eddf01cad6bb",
+          "file": "johnny-network.pw.mjs",
+          "line": 328,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "johnny-performance.pw.mjs",
+      "file": "johnny-performance.pw.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mounted combat runs on actual animation frames with bounded presentation cost",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T17:40:02.734Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "722e8a484ae97a766f61-4b208504445252fa6a0d",
+          "file": "johnny-performance.pw.mjs",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T17:37:10.438Z",
+    "duration": 205583.251,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

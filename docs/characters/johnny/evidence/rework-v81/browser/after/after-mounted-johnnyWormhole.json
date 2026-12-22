@@ -1,0 +1,152 @@
+{
+  "label": "after",
+  "move": "johnnyWormhole",
+  "other": "sasuke",
+  "problem": "remote-pressure",
+  "mounted": true,
+  "calls": [
+    {
+      "id": "johnnyWormhole",
+      "t": 0,
+      "accepted": true
+    },
+    {
+      "id": "johnnyWormhole",
+      "t": 75,
+      "accepted": true
+    }
+  ],
+  "samples": [
+    {
+      "t": 14,
+      "nails": 10,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        264,
+        630.2500000000003
+      ]
+    },
+    {
+      "t": 23,
+      "nails": 10,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        216,
+        607.0000000000005
+      ]
+    },
+    {
+      "t": 42,
+      "nails": 10,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        216,
+        495.3999999999998
+      ]
+    },
+    {
+      "t": 96,
+      "nails": 10,
+      "state": "attack",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        980,
+        1000
+      ],
+      "positions": [
+        138,
+        264.4500000000005
+      ]
+    },
+    {
+      "t": 160,
+      "nails": 10,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        862,
+        1000
+      ],
+      "positions": [
+        110.40316107653682,
+        255.15000000000052
+      ]
+    },
+    {
+      "t": 269,
+      "nails": 10,
+      "state": "hitstun",
+      "assist": "absent",
+      "horse": "mounted",
+      "health": [
+        744,
+        1000
+      ],
+      "positions": [
+        105,
+        227.25000000000048
+      ]
+    }
+  ],
+  "hits": [
+    {
+      "at": 106,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 59,
+      "blocked": false
+    },
+    {
+      "at": 139,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 59,
+      "blocked": false
+    },
+    {
+      "at": 172,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 59,
+      "blocked": false
+    },
+    {
+      "at": 238,
+      "move": "stand_medium",
+      "attacker": 1,
+      "damage": 59,
+      "blocked": false
+    }
+  ],
+  "maxHoles": 0,
+  "maxExits": 0,
+  "gyroFrames": 0,
+  "horseFrames": 270,
+  "damageDealt": 0,
+  "damageTaken": 236,
+  "initialNails": 10,
+  "spent": 0,
+  "finalNails": 10,
+  "source": "real engine and renderer, identical scripted opponent/input policies, normal contact rules",
+  "p95": 6.699999995529652
+}

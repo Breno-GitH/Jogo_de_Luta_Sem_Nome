@@ -1,0 +1,559 @@
+{
+  "rows": [
+    {
+      "kind": "special",
+      "id": "johnnyNailBullet",
+      "began": true,
+      "clips": [
+        "crouch",
+        "johnnyNailBullet",
+        "idle"
+      ],
+      "nails": 9,
+      "hp": 980,
+      "hits": [
+        {
+          "move": "johnnyNailBullet",
+          "blocked": false
+        }
+      ],
+      "horse": "absent"
+    },
+    {
+      "kind": "special",
+      "id": "johnnyNailBarrage",
+      "began": true,
+      "clips": [
+        "crouch",
+        "johnnyNailBarrage",
+        "idle"
+      ],
+      "nails": 7,
+      "hp": 980,
+      "hits": [
+        {
+          "move": "johnnyNailBarrage",
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "blocked": false
+        },
+        {
+          "move": "johnnyNailBarrage",
+          "blocked": false
+        }
+      ],
+      "horse": "absent"
+    },
+    {
+      "kind": "special",
+      "id": "johnnyGoldenDrill",
+      "began": true,
+      "clips": [
+        "crouch",
+        "johnnyGoldenDrill",
+        "idle"
+      ],
+      "nails": 9,
+      "hp": 980,
+      "hits": [
+        {
+          "move": "johnnyGoldenDrill",
+          "blocked": false
+        }
+      ],
+      "horse": "absent"
+    },
+    {
+      "kind": "special",
+      "id": "johnnyTrackingHole",
+      "began": true,
+      "clips": [
+        "crouch",
+        "johnnyTrackingHole",
+        "idle"
+      ],
+      "nails": 9,
+      "hp": 980,
+      "hits": [
+        {
+          "move": "johnnyTrackingHole",
+          "blocked": false
+        }
+      ],
+      "horse": "absent"
+    },
+    {
+      "kind": "special",
+      "id": "johnnyWormhole",
+      "began": true,
+      "clips": [
+        "crouch",
+        "guardLow",
+        "johnnyUppercut",
+        "idle"
+      ],
+      "nails": 10,
+      "hp": 980,
+      "hits": [
+        {
+          "move": "johnnyUppercut:1",
+          "blocked": false
+        }
+      ],
+      "horse": "absent"
+    },
+    {
+      "kind": "special",
+      "id": "johnnyCrossfire",
+      "began": true,
+      "clips": [
+        "crouch",
+        "johnnyCrossfire",
+        "idle"
+      ],
+      "nails": 8,
+      "hp": 980,
+      "hits": [
+        {
+          "move": "johnnyCrossfire",
+          "blocked": false
+        },
+        {
+          "move": "johnnyCrossfire",
+          "blocked": false
+        }
+      ],
+      "horse": "absent"
+    },
+    {
+      "kind": "special",
+      "id": "johnnyTea",
+      "began": true,
+      "clips": [
+        "crouch",
+        "idle",
+        "teaPrepare",
+        "teaSip",
+        "teaRecover"
+      ],
+      "nails": 6,
+      "hp": 739,
+      "hits": [],
+      "horse": "absent"
+    },
+    {
+      "kind": "special",
+      "id": "johnnySlowDancer",
+      "began": true,
+      "clips": [
+        "crouch",
+        "idle",
+        "horseMount",
+        "horseIdle"
+      ],
+      "nails": 10,
+      "hp": 980,
+      "hits": [],
+      "horse": "mounted"
+    },
+    {
+      "kind": "special",
+      "id": "johnnyGoldenTandem",
+      "began": true,
+      "clips": [
+        "crouch",
+        "idle",
+        "johnnyGoldenTandem"
+      ],
+      "nails": 10,
+      "hp": 980,
+      "hits": [
+        {
+          "move": "johnnySteelBall:0:1",
+          "blocked": false
+        }
+      ],
+      "horse": "absent"
+    },
+    {
+      "kind": "ricochet",
+      "seen": true,
+      "ball": true,
+      "phases": [
+        "absent",
+        "enter",
+        "action",
+        "recover",
+        "exit"
+      ],
+      "properties": [],
+      "hits": [
+        "johnnyNailBarrage",
+        "johnnyNailBarrage"
+      ],
+      "redirects": 1,
+      "guards": 0,
+      "mark": false,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "transfer",
+      "seen": true,
+      "ball": false,
+      "phases": [
+        "absent",
+        "enter",
+        "action",
+        "recover",
+        "exit"
+      ],
+      "properties": [
+        "confirm"
+      ],
+      "hits": [
+        "johnnyGoldenDrill"
+      ],
+      "redirects": 0,
+      "guards": 0,
+      "mark": false,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "mark",
+      "seen": true,
+      "ball": true,
+      "phases": [
+        "absent",
+        "enter",
+        "action",
+        "recover",
+        "exit"
+      ],
+      "properties": [],
+      "hits": [
+        "johnnyTrackingHole"
+      ],
+      "redirects": 1,
+      "guards": 0,
+      "mark": true,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "double",
+      "seen": true,
+      "ball": true,
+      "phases": [
+        "absent",
+        "enter",
+        "action",
+        "recover",
+        "exit"
+      ],
+      "properties": [],
+      "hits": [
+        "johnnyCrossfire",
+        "johnnyCrossfire",
+        "johnnySteelBall:0:2"
+      ],
+      "redirects": 0,
+      "guards": 0,
+      "mark": false,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "whirl",
+      "seen": true,
+      "ball": true,
+      "phases": [
+        "absent",
+        "enter",
+        "action",
+        "recover",
+        "exit"
+      ],
+      "properties": [],
+      "hits": [
+        "johnnyCrossfire",
+        "johnnyCrossfire",
+        "johnnyWhirl:0:1:0"
+      ],
+      "redirects": 0,
+      "guards": 0,
+      "mark": false,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "recoil",
+      "seen": true,
+      "ball": false,
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "properties": [],
+      "hits": [
+        "johnnySpinRecoil:1"
+      ],
+      "redirects": 0,
+      "guards": 0,
+      "mark": false,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "guard",
+      "seen": true,
+      "ball": false,
+      "phases": [
+        "enter",
+        "action",
+        "recover",
+        "exit",
+        "absent"
+      ],
+      "properties": [],
+      "hits": [],
+      "redirects": 0,
+      "guards": 1,
+      "mark": false,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "uppercut",
+      "seen": true,
+      "ball": true,
+      "phases": [
+        "absent",
+        "enter",
+        "action",
+        "recover",
+        "exit"
+      ],
+      "properties": [],
+      "hits": [
+        "johnnyUppercut:1",
+        "johnnySteelBall:0:1"
+      ],
+      "redirects": 0,
+      "guards": 0,
+      "mark": false,
+      "assist": "absent",
+      "cinematic": false
+    },
+    {
+      "kind": "glide",
+      "side": 1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 0,
+      "moved": -79.5,
+      "nails": 10,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "uppercut",
+      "side": 1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 1,
+      "moved": 0,
+      "nails": 10,
+      "hp": 952,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "wormhole",
+      "side": 1,
+      "began": true,
+      "echo": true,
+      "blocked": false,
+      "damages": 0,
+      "moved": 0,
+      "nails": 9,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "attack",
+        "idle"
+      ]
+    },
+    {
+      "kind": "block",
+      "side": 1,
+      "began": true,
+      "echo": false,
+      "blocked": true,
+      "damages": 0,
+      "moved": 0,
+      "nails": 9,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "crouch"
+      ]
+    },
+    {
+      "kind": "collision",
+      "side": 1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 0,
+      "moved": 21.5,
+      "nails": 10,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "recovery",
+      "side": 1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 1,
+      "moved": -15.82302522724109,
+      "nails": 10,
+      "hp": 1000,
+      "attackerHp": 915,
+      "states": [
+        "idle",
+        "crouch"
+      ]
+    },
+    {
+      "kind": "glide",
+      "side": -1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 0,
+      "moved": 79.5,
+      "nails": 10,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "uppercut",
+      "side": -1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 1,
+      "moved": 0,
+      "nails": 10,
+      "hp": 952,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "wormhole",
+      "side": -1,
+      "began": true,
+      "echo": true,
+      "blocked": false,
+      "damages": 0,
+      "moved": 0,
+      "nails": 9,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "attack",
+        "idle"
+      ]
+    },
+    {
+      "kind": "block",
+      "side": -1,
+      "began": true,
+      "echo": false,
+      "blocked": true,
+      "damages": 0,
+      "moved": 0,
+      "nails": 9,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "crouch"
+      ]
+    },
+    {
+      "kind": "collision",
+      "side": -1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 0,
+      "moved": -21.5,
+      "nails": 10,
+      "hp": 1000,
+      "attackerHp": 980,
+      "states": [
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "kind": "recovery",
+      "side": -1,
+      "began": true,
+      "echo": false,
+      "blocked": false,
+      "damages": 1,
+      "moved": 15.823025227241601,
+      "nails": 10,
+      "hp": 1000,
+      "attackerHp": 915,
+      "states": [
+        "idle",
+        "crouch"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "name": "nine-specials-v3"
+    },
+    {
+      "name": "gyro-strategic-functions-v3"
+    },
+    {
+      "name": "glide-uppercut-wormhole-defense-v3"
+    }
+  ],
+  "errors": []
+}

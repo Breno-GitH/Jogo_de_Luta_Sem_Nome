@@ -1,0 +1,50 @@
+{
+  "status": "Supplementary gameplay atlases; all approved existing PNGs preserved.",
+  "referenceSheets": [
+    "johnny-techniques-v3.png",
+    "spin-fx-v5.png",
+    "gyro-cooperation-v5.png"
+  ],
+  "direction": "Same costume, palette, proportions and contour treatment; exactly two connected arms, complete silhouettes, stable feet/pivots, genuine transparency. Source prompts are summarized, not falsely transcribed.",
+  "files": [
+    {
+      "file": "public/sprites/johnny/arsenal-shooting-v9.png",
+      "sha256": "babfe9eb779f27fc9ce046b10c630974cebecf97c74bfe01cf0eb883833a247d",
+      "origin": "Original image generation for M.S.F.D., using existing approved Johnny/Gyro/Spin sheets as visual references; no third-party sprite imports.",
+      "generation": "exec-f54db717-4aca-4399-aa79-c4f72d94befc.png",
+      "columns": 6,
+      "rows": 2,
+      "targetHeight": 74,
+      "promptSummary": "12 poses: fixed precision aim, release, recoil, heavy concentration and recovery. Full low Johnny body; no facial portraits.",
+      "summaryIsVerbatimPrompt": false,
+      "alpha": "True alpha, packed atlas, 0/255; no second registration crop or bilinear filtering.",
+      "changes": "Prepared and registered once through the native sprite pipeline; inspected on the actual game renderer."
+    },
+    {
+      "file": "public/sprites/johnny/arsenal-fx-v9.png",
+      "sha256": "6ae9c8986240def9a9c2210bd84b275f3a575c5028c979df11612766b6176649",
+      "origin": "Original image generation for M.S.F.D., using existing approved Johnny/Gyro/Spin sheets as visual references; no third-party sprite imports.",
+      "generation": "exec-ec48805d-fda7-44ce-837f-4cdfe03efca5.png",
+      "columns": 6,
+      "rows": 4,
+      "targetHeight": null,
+      "promptSummary": "24 cels: Mortar formation/warning/column/dissipation, rotating Cannon, partial Shell folds and mine states.",
+      "summaryIsVerbatimPrompt": false,
+      "alpha": "True alpha, packed atlas, 0/255; no second registration crop or bilinear filtering.",
+      "changes": "Prepared and registered once through the native sprite pipeline; inspected on the actual game renderer."
+    },
+    {
+      "file": "public/sprites/johnny/gyro-arsenal-v9.png",
+      "sha256": "23bea71bf4198e6be4effcee396721ef6f0bdbab006e6d6104d7b0863dc99e74",
+      "origin": "Original image generation for M.S.F.D., using existing approved Johnny/Gyro/Spin sheets as visual references; no third-party sprite imports.",
+      "generation": "exec-0c6fd7ee-28c3-4915-a7d6-1020a2918d65.png",
+      "columns": 6,
+      "rows": 3,
+      "targetHeight": 135,
+      "promptSummary": "18 connected full-body poses for Deception, Puppeteer and Interception; empty hands where the simulation draws a physical ball.",
+      "summaryIsVerbatimPrompt": false,
+      "alpha": "True alpha, packed atlas, 0/255; no second registration crop or bilinear filtering.",
+      "changes": "Prepared and registered once through the native sprite pipeline; inspected on the actual game renderer."
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "rows": [
+    {
+      "name": "air-aim",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 1,
+      "redirects": 0,
+      "contacts": [],
+      "nails": 9,
+      "state": "idle"
+    },
+    {
+      "name": "crossfire-spread",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 3,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 66,
+          "move": "johnnyNailBarrage",
+          "damage": 29,
+          "blocked": false
+        },
+        {
+          "frame": 75,
+          "move": "johnnySteelBall:0:1",
+          "damage": 22,
+          "blocked": false
+        }
+      ],
+      "nails": 7,
+      "state": "idle"
+    },
+    {
+      "name": "crossfire-delay",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 3,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 56,
+          "move": "johnnyNailBarrage",
+          "damage": 29,
+          "blocked": false
+        },
+        {
+          "frame": 87,
+          "move": "johnnyNailBarrage",
+          "damage": 29,
+          "blocked": false
+        }
+      ],
+      "nails": 7,
+      "state": "walk"
+    },
+    {
+      "name": "two-ball-ricochet",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 3,
+      "redirects": 2,
+      "contacts": [
+        {
+          "frame": 64,
+          "move": "johnnyNailBarrage",
+          "damage": 29,
+          "blocked": false
+        },
+        {
+          "frame": 79,
+          "move": "johnnyNailBarrage",
+          "damage": 27,
+          "blocked": false
+        }
+      ],
+      "nails": 7,
+      "state": "idle"
+    },
+    {
+      "name": "golden-return",
+      "started": true,
+      "maxHoles": 2,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 1,
+      "redirects": 1,
+      "contacts": [
+        {
+          "frame": 61,
+          "move": "johnnySteelBall:0:2",
+          "damage": 24,
+          "blocked": false
+        }
+      ],
+      "nails": 9,
+      "state": "idle"
+    },
+    {
+      "name": "three-hunting-holes",
+      "started": true,
+      "maxHoles": 3,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 3,
+      "redirects": 0,
+      "contacts": [],
+      "nails": 7,
+      "state": "idle"
+    },
+    {
+      "name": "remote-finger",
+      "started": true,
+      "maxHoles": 1,
+      "maxExits": 1,
+      "maxParts": 1,
+      "maxTransports": 0,
+      "spent": 2,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 60,
+          "move": "johnnyWormhole",
+          "damage": 0,
+          "blocked": false
+        }
+      ],
+      "nails": 8,
+      "state": "idle"
+    },
+    {
+      "name": "split-torso",
+      "started": true,
+      "maxHoles": 1,
+      "maxExits": 1,
+      "maxParts": 1,
+      "maxTransports": 0,
+      "spent": 2,
+      "redirects": 0,
+      "contacts": [],
+      "nails": 8,
+      "state": "idle"
+    },
+    {
+      "name": "second-manifestation",
+      "started": true,
+      "maxHoles": 1,
+      "maxExits": 2,
+      "maxParts": 1,
+      "maxTransports": 0,
+      "spent": 3,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 60,
+          "move": "johnnyWormhole",
+          "damage": 0,
+          "blocked": false
+        }
+      ],
+      "nails": 7,
+      "state": "idle"
+    },
+    {
+      "name": "four-exits",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 4,
+      "maxParts": 0,
+      "maxTransports": 2,
+      "spent": 2,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 49,
+          "move": "johnnyCrossfire",
+          "damage": 37,
+          "blocked": false
+        }
+      ],
+      "nails": 8,
+      "state": "idle"
+    },
+    {
+      "name": "recursive-shot",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 4,
+      "maxParts": 0,
+      "maxTransports": 2,
+      "spent": 1,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 75,
+          "move": "johnnyCrossfire",
+          "damage": 37,
+          "blocked": false
+        }
+      ],
+      "nails": 9,
+      "state": "idle"
+    },
+    {
+      "name": "portal-feint",
+      "started": true,
+      "maxHoles": 1,
+      "maxExits": 1,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 1,
+      "redirects": 0,
+      "contacts": [],
+      "nails": 9,
+      "state": "idle"
+    },
+    {
+      "name": "whirling-fortress",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 0,
+      "redirects": 0,
+      "contacts": [],
+      "nails": 10,
+      "state": "idle"
+    },
+    {
+      "name": "tea-under-cover",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 0,
+      "redirects": 0,
+      "contacts": [],
+      "nails": 7,
+      "state": "idle"
+    },
+    {
+      "name": "zero-nails",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 0,
+      "redirects": 0,
+      "contacts": [],
+      "nails": 0,
+      "state": "idle"
+    },
+    {
+      "name": "two-horses",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 3,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 56,
+          "move": "johnnyNailBarrage",
+          "damage": 29,
+          "blocked": false
+        },
+        {
+          "frame": 71,
+          "move": "johnnyNailBarrage",
+          "damage": 27,
+          "blocked": false
+        },
+        {
+          "frame": 86,
+          "move": "johnnyNailBarrage",
+          "damage": 25,
+          "blocked": false
+        }
+      ],
+      "nails": 7,
+      "state": "idle"
+    },
+    {
+      "name": "repulse-rushdown",
+      "started": true,
+      "maxHoles": 0,
+      "maxExits": 0,
+      "maxParts": 0,
+      "maxTransports": 0,
+      "spent": 0,
+      "redirects": 0,
+      "contacts": [
+        {
+          "frame": 7,
+          "move": "johnnySpinRecoil:1",
+          "damage": 28,
+          "blocked": false
+        }
+      ],
+      "nails": 10,
+      "state": "idle"
+    }
+  ]
+}

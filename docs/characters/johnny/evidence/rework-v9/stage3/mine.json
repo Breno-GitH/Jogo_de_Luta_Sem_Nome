@@ -1,0 +1,543 @@
+{
+  "scenario": "mine",
+  "accepted": true,
+  "activated": true,
+  "mask": false,
+  "remote": false,
+  "beamStarted": false,
+  "hits": [
+    {
+      "t": 113,
+      "move": "stand_medium",
+      "damage": 66,
+      "blocked": false,
+      "attacker": 1
+    },
+    {
+      "t": 125,
+      "move": "johnnyPhantomMine:1:1",
+      "damage": 58,
+      "blocked": false,
+      "attacker": 0
+    }
+  ],
+  "states": [
+    {
+      "t": 8,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 10,
+      "spatial": {
+        "serial": 0,
+        "minePlan": {
+          "cast": 1,
+          "age": 9,
+          "type": "ambush",
+          "targetX": 340,
+          "reuse": false,
+          "done": false
+        },
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 21,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": {
+          "cast": 1,
+          "age": 22,
+          "type": "ambush",
+          "targetX": 340,
+          "reuse": false,
+          "done": true
+        },
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "formation",
+            "age": 7,
+            "life": 409,
+            "activations": 0,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 25,
+      "state": "attack",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": {
+          "cast": 1,
+          "age": 26,
+          "type": "ambush",
+          "targetX": 340,
+          "reuse": false,
+          "done": true
+        },
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "ready",
+            "age": 1,
+            "life": 405,
+            "activations": 0,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 32,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "ready",
+            "age": 8,
+            "life": 398,
+            "activations": 0,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 37,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "ready",
+            "age": 13,
+            "life": 393,
+            "activations": 0,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 44,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "ready",
+            "age": 20,
+            "life": 386,
+            "activations": 0,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 60,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "ready",
+            "age": 36,
+            "life": 370,
+            "activations": 0,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 90,
+      "state": "idle",
+      "health": [
+        980,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "ready",
+            "age": 66,
+            "life": 340,
+            "activations": 0,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 115,
+      "state": "hitstun",
+      "health": [
+        914,
+        1000
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [
+          {
+            "id": 1,
+            "seed": {
+              "move": "johnnyTrackingHole",
+              "cast": 1,
+              "kind": "holeSeed",
+              "x": 266,
+              "y": 529,
+              "previousX": 266,
+              "previousY": 529,
+              "vx": 0,
+              "vy": 0,
+              "direction": 1,
+              "life": 420,
+              "id": 1,
+              "charged": true
+            },
+            "type": "ambush",
+            "x": 340,
+            "y": 578,
+            "targetX": 340,
+            "origin": 340,
+            "direction": 1,
+            "phase": "warning",
+            "age": 7,
+            "life": 317,
+            "activations": 1,
+            "contacted": false,
+            "infused": false,
+            "relayUses": 0,
+            "travel": 0
+          }
+        ],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 160,
+      "state": "idle",
+      "health": [
+        914,
+        942
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    },
+    {
+      "t": 189,
+      "state": "idle",
+      "health": [
+        914,
+        942
+      ],
+      "nails": 9,
+      "spatial": {
+        "serial": 1,
+        "minePlan": null,
+        "mines": [],
+        "chain": [],
+        "shell": null,
+        "omni": null,
+        "remotes": [],
+        "transports": 0,
+        "feints": 0
+      },
+      "exits": []
+    }
+  ],
+  "spent": 1
+}
